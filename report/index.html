@@ -172,6 +172,13 @@ textarea{min-height:64px}
 .impbody{white-space:pre-wrap;font:inherit;font-size:13px;color:var(--muted);background:var(--bg);border-radius:9px;padding:8px 10px;margin:8px 0 0;max-height:200px;overflow:auto}
 .carry{background:var(--done-soft);color:var(--done);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;margin:4px 0 6px;display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .afterreply{font-size:13px}
+.seg{display:flex;gap:4px;background:var(--chip);border-radius:12px;padding:3px;margin:4px 0 8px}
+.seg button{flex:1;padding:8px 4px;border-radius:9px;font-weight:900;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+.laprow{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;margin:6px 0}
+.laprow b{font-size:14px}
+.pkday{font-weight:900;font-size:13px;color:var(--muted);margin:12px 0 2px}
+.histedit{width:100%;min-height:40vh;font-size:14px;line-height:1.6}
 .unit.moved{box-shadow:0 0 0 3px var(--accent);transition:box-shadow .3s}
 .empty{font-size:13px;color:var(--muted);border:2px dashed var(--line);border-radius:12px;padding:10px;text-align:center}
 
@@ -305,9 +312,11 @@ textarea{min-height:64px}
 
   <section class="card" id="cardLong">
     <h2><span class="n">2</span>長期のタスク<span class="keep">🔒 次の日も残る</span></h2>
-    <p class="hint">1〜3ヶ月のタスク。<b>教科・教材名・ページ数や個数・周回数・いつまでに</b>を全部そろえます。終わったら左のチェック。<b>期限が近い順</b>に自動で並びます。</p>
+    <p class="hint">1〜3ヶ月のタスク。<b>教科・教材名・ページ数や個数・周回数・いつまでに</b>を全部そろえます。終わったら左のチェック。<b>並び方</b>は下でえらべます。</p>
+    <div class="seg" id="longSortSeg"><button data-v="due">期限が近い順</button><button data-v="book">教材ごと（中は期限順）</button></div>
     <div id="longList"></div>
     <button class="btn block" id="addLong">＋ 長期のタスクを追加</button>
+    <button class="btn block" id="addLaps" style="margin-top:8px">🔁 同じ教材の1周目・2周目…をまとめて追加</button>
   </section>
 
   <section class="card" id="cardTqc">
@@ -340,6 +349,8 @@ textarea{min-height:64px}
     <div class="chips" id="presetChips" hidden></div>
     <button class="btn block" id="addTask">＋ 今日のタスクを追加</button>
     <button class="btn block" id="fromPlan" style="margin-top:8px">📅 計画マップから入れる</button>
+    <button class="btn block" id="fromPast" style="margin-top:8px">🗂 前の日・過去のタスクからえらぶ</button>
+    <label class="switch" style="margin-top:10px"><input type="checkbox" id="optCarry"> 前の日の教材を、次の日に自動で引きつぐ</label>
   </section>
 
   <section class="card" id="cardReview">
@@ -404,6 +415,7 @@ textarea{min-height:64px}
     <textarea class="out" id="outText"></textarea>
     <div class="cnt" id="outCount"></div>
     <div class="mini" style="margin-top:2px">直したいところがあれば、ここで直接書きかえられます。</div>
+    <button class="btn block" id="outSync" hidden style="margin-top:8px">✏️ 直した所を入力画面にも入れる</button>
     <div class="sharehint" id="shareHint" hidden></div>
     <div class="partbox" id="partBox" hidden></div>
     <div class="nextbox" id="nextBox" hidden></div>
@@ -427,6 +439,22 @@ textarea{min-height:64px}
   <div class="body" id="planBody"></div>
   <div class="acts" style="padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)">
     <button class="btn primary block" id="planApply">この内容で入れる</button>
+  </div>
+</div>
+
+<div class="sheet" id="lapSheet">
+  <div class="sh"><h3>周回ごとにまとめて追加</h3><button class="btn ghost" data-close>閉じる</button></div>
+  <div class="body" id="lapBody"></div>
+  <div class="acts" style="padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)">
+    <button class="btn primary block" id="lapApply">まとめて追加する</button>
+  </div>
+</div>
+
+<div class="sheet" id="pastSheet">
+  <div class="sh"><h3>前の日・過去のタスクからえらぶ</h3><button class="btn ghost" data-close>閉じる</button></div>
+  <div class="body" id="pastBody"></div>
+  <div class="acts" style="padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)">
+    <button class="btn primary block" id="pastApply">えらんだタスクを入れる</button>
   </div>
 </div>
 
@@ -942,7 +970,7 @@ const HSync = (function(){
 })();
 /* HSYNC END */
 
-const VER = 17;
+const VER = 18;
 const KEY = 'studyreport-v1';
 const BK = 'studyreport-backup';
 const DEF_SUBJECTS = ['英語','数学','国語','理科','社会','その他'];
@@ -964,7 +992,7 @@ function fix(s){
   delete s._savedAt;   // v8：保存した時刻は中身に入れない（同期で毎回「変わった」とみなさないため）
   s.goal ??= ''; s.longTasks ??= []; s.max ??= {t:'',q:'',c:''}; s.systems ??= [];
   s.today ??= emptyToday(); s.history ??= []; s.books ??= []; s.streak ??= {count:0,last:''};
-  s.afters ??= []; s.opt ??= {}; s.opt.streak ??= true; s.opt.room ??= ''; s.opt.subjects ??= DEF_SUBJECTS.slice(); s.presets ??= [];
+  s.afters ??= []; s.opt ??= {}; s.opt.streak ??= true; s.opt.room ??= ''; s.opt.subjects ??= DEF_SUBJECTS.slice(); s.opt.longSort ??= 'due'; s.opt.carry ??= true; s.presets ??= [];
   s.longTasks = s.longTasks.map(t=>{
     if(t && typeof t.text === 'string' && t.book===undefined){ const n=newLong(); n.book=t.text; n.done=!!t.done; return n; }
     return Object.assign(newLong(), t);
@@ -1149,10 +1177,18 @@ goalTa.oninput=()=>{ S.goal=goalTa.value; markFilled(goalTa); goalTa.classList.r
 /* v17：長期のタスクは期限が近い順に自動で並べる（みーずの要望）。期限が空のものはいちばん下（入れた順のまま） */
 function sortLong(){
   const before=S.longTasks.map(t=>t.id).join();
+  const cmpDue=(x,y)=>{ x=x||''; y=y||''; if(x===y) return 0; if(!x) return 1; if(!y) return -1; return x<y?-1:1; };
+  // v18：「教材ごと（中は期限順）」もえらべる（ユウキ・ハルネコの要望）。教材のまとまりは、その中でいちばん近い期限の順
+  const key=t=>(t.subj||'')+'|'+String(t.book||'').trim();
+  const first={};
+  if(S.opt.longSort==='book') S.longTasks.forEach(t=>{ const k=key(t); if(!(k in first) || cmpDue(t.due, first[k])<0) first[k]=t.due||''; });
+  const ord={}; S.longTasks.forEach((t,i)=>{ const k=key(t); if(!(k in ord)) ord[k]=i; });
   S.longTasks=S.longTasks.map((t,i)=>[t,i]).sort((a,b)=>{
-    const x=a[0].due||'', y=b[0].due||'';
-    if(x!==y){ if(!x) return 1; if(!y) return -1; return x<y?-1:1; }
-    return a[1]-b[1];
+    if(S.opt.longSort==='book'){
+      const ka=key(a[0]), kb=key(b[0]);
+      if(ka!==kb){ const c=cmpDue(first[ka], first[kb]); return c || (ord[ka]-ord[kb]); }
+    }
+    return cmpDue(a[0].due, b[0].due) || (a[1]-b[1]);
   }).map(p=>p[0]);
   return before!==S.longTasks.map(t=>t.id).join();
 }
@@ -1165,6 +1201,7 @@ function resortLong(t){
 }
 function renderLong(){
   sortLong();
+  document.querySelectorAll('#longSortSeg button').forEach(b=>b.classList.toggle('on', b.dataset.v===(S.opt.longSort||'due')));
   const box=$('longList'); box.innerHTML='';
   if(!S.longTasks.length) box.append(el('div',{class:'empty'},'まだありません。下の「＋ 長期のタスクを追加」から書きましょう。'));
   S.longTasks.forEach((t,i)=>{
@@ -1524,6 +1561,187 @@ $('planApply').onclick=()=>{
   setTimeout(()=>$('cardTask').scrollIntoView({behavior:'smooth',block:'start'}),300);
 };
 
+
+/* ===== v18：長期のタスクの並び方 ===== */
+document.querySelectorAll('#longSortSeg button').forEach(b=>b.onclick=()=>{ S.opt.longSort=b.dataset.v; flush(); renderLong(); toast(b.dataset.v==='book'?'教材ごとにまとめて並べました（中は期限が近い順）':'期限が近い順に並べました'); });
+
+/* ===== v18：同じ教材の1周目・2周目…をまとめて追加（ユウキ・ハルネコ「1周ずつ登録するのに時間がかかる」） ===== */
+let lapCtx=null;
+function openLaps(){
+  lapCtx={subj:'', book:'', range:'', n:3, gap:14, dues:[]};
+  const now=new Date(); const add=d=>{ const x=new Date(now); x.setDate(x.getDate()+d); return todayStr(x); };
+  const fill=()=>{ const c=lapCtx; const base=c.dues[0]||add(c.gap); c.dues=[]; for(let k=0;k<c.n;k++){ const d=new Date(base+'T00:00:00'); d.setDate(d.getDate()+c.gap*k); c.dues.push(todayStr(d)); } };
+  fill();
+  const draw=()=>{
+    const b=$('lapBody'); b.innerHTML=''; const c=lapCtx;
+    b.append(el('p',{class:'mini'},'1つの教材を、周回ごとに期限をつけてまとめて入れます。期限は自分で直せます。'));
+    b.append(el('div',{class:'lbl'},'教科'));
+    const chips=el('div',{class:'chips'});
+    S.opt.subjects.filter(x=>x!=='その他').forEach(x=>chips.append(el('button',{class:'chip'+(c.subj===x?' on':''),onclick:()=>{ c.subj=(c.subj===x?'':x); draw(); }},x)));
+    b.append(chips);
+    b.append(el('div',{class:'lbl'},'教材名と、ページ数や個数'));
+    const bk=el('input',{type:'text',list:'bookList',placeholder:'教材名（例：青チャート）'}); bk.value=c.book; markFilled(bk); bk.oninput=()=>{ c.book=bk.value; markFilled(bk); };
+    const rg=el('input',{type:'text',placeholder:'ページ・個数（例：1〜150）'}); rg.value=c.range; markFilled(rg); rg.oninput=()=>{ c.range=rg.value; markFilled(rg); };
+    b.append(el('div',{class:'grid2'},bk,rg));
+    b.append(el('div',{class:'lbl'},'何周？'));
+    const nc=el('div',{class:'chips'});
+    [2,3,4,5].forEach(v=>nc.append(el('button',{class:'chip'+(c.n===v?' on':''),onclick:()=>{ c.n=v; fill(); draw(); }},v+'周')));
+    b.append(nc);
+    b.append(el('div',{class:'lbl'},'1周ごとの間（2周目からの期限を自動で入れます）'));
+    const gc=el('div',{class:'chips'});
+    [['1週間',7],['2週間',14],['3週間',21],['1ヶ月',30]].forEach(([l,v])=>gc.append(el('button',{class:'chip'+(c.gap===v?' on':''),onclick:()=>{ c.gap=v; fill(); draw(); }},l)));
+    b.append(gc);
+    b.append(el('div',{class:'lbl'},'周回ごとの期限'));
+    c.dues.forEach((d,k)=>{
+      const di=el('input',{type:'date'}); di.value=d; markFilled(di);
+      di.onchange=()=>{ c.dues[k]=di.value; if(k===0){ fill(); draw(); } };
+      b.append(el('div',{class:'laprow'}, el('b',{},(k+1)+'周目'), di));
+    });
+    const pv=c.dues.map((d,k)=>longLine({due:d,subj:c.subj,book:c.book,range:c.range,laps:(k+1)+'周目'})).join('\n');
+    b.append(el('div',{class:'preview'},pv));
+    bk.addEventListener('input',()=>{ b.querySelector('.preview').textContent=c.dues.map((d,k)=>longLine({due:d,subj:c.subj,book:c.book,range:c.range,laps:(k+1)+'周目'})).join('\n'); });
+    rg.addEventListener('input',()=>{ b.querySelector('.preview').textContent=c.dues.map((d,k)=>longLine({due:d,subj:c.subj,book:c.book,range:c.range,laps:(k+1)+'周目'})).join('\n'); });
+  };
+  draw(); openSheet('lapSheet');
+}
+$('addLaps').onclick=openLaps;
+$('lapApply').onclick=()=>{
+  const c=lapCtx; if(!c) return;
+  if(!String(c.book).trim()){ toast('教材名を入れてください'); return; }
+  if(c.dues.some(d=>!d)){ toast('期限が空の周があります'); return; }
+  S.longTasks=S.longTasks.filter(t=>longLine(t));   // 何も書いていない長期のタスクは片づける
+  c.dues.forEach((d,k)=>{ const t=newLong(); t.subj=c.subj; t.book=String(c.book).trim(); t.range=String(c.range).trim(); t.laps=(k+1)+'周目'; t.due=d; S.longTasks.push(t); });
+  if(!S.books.includes(c.book.trim())) S.books.unshift(c.book.trim());
+  flush(); closeSheets(); renderLong(); toast(c.n+'周ぶんを追加しました');
+  setTimeout(()=>$('cardLong').scrollIntoView({behavior:'smooth',block:'start'}),300);
+};
+
+/* ===== v18：前の日・過去のタスクからえらぶ／自動で引きつぐか ===== */
+$('optCarry').onchange=e=>{ S.opt.carry=e.target.checked; flush(); toast(e.target.checked?'次の日も、前の日の教材が自動で入ります':'次の日は、タスクが空の状態から始まります'); };
+let pastCtx=null;
+function pastSources(){
+  const out=[], seen={};
+  const push=(date, label, tasks)=>{
+    const list=[];
+    tasks.forEach(t=>{ if(!(t.subj||t.book)) return; const k=date+'|'+t.subj+'|'+t.book+'|'+(t.range||''); if(seen[k]) return; seen[k]=1; list.push(t); });
+    if(list.length) out.push({date, label, tasks:list});
+  };
+  const days={};
+  (S.prevTasks||[]).forEach(p=>{ days[p.date]=days[p.date]||[]; days[p.date].push(...p.tasks); });
+  (S.history||[]).forEach(h=>{ if(h.date===S.today.date) return; try{ const r=parseReport(h.text); days[h.date]=days[h.date]||[]; days[h.date].push(...r.tasks.map(t=>({subj:t.subj,book:t.book,range:t.range}))); }catch(e){} });
+  Object.keys(days).filter(d=>d<S.today.date).sort().reverse().slice(0,14).forEach(d=>push(d, fmtMD(d), days[d]));
+  return out;
+}
+function openPast(){
+  const b=$('pastBody'); b.innerHTML='';
+  const src=pastSources(); const rows=[];
+  if(!src.length){ b.append(el('p',{class:'mini',style:'font-size:14px;color:var(--ink)'},'まだ前の日のタスクがありません。報告をコピーした日や、次の日になった日のタスクが、ここにたまります。')); $('pastApply').hidden=true; openSheet('pastSheet'); return; }
+  $('pastApply').hidden=false;
+  const y=new Date(); y.setDate(y.getDate()-1); const yd=todayStr(y);
+  src.forEach(g=>{
+    b.append(el('div',{class:'pkday'}, g.label+(g.date===yd?'（きのう）':'')));
+    g.tasks.forEach(t=>{
+      const cb=el('input',{type:'checkbox'});
+      const row=el('label',{class:'plrow off'}, cb, el('div',{}, el('div',{style:'font-weight:900'}, [t.subj,(t.book||'')+(t.range||'')].filter(Boolean).join('　'))));
+      cb.onchange=()=>row.classList.toggle('off',!cb.checked);
+      b.append(row); rows.push({cb,t});
+    });
+  });
+  const same=el('input',{type:'checkbox'});
+  b.append(el('label',{class:'switch',style:'margin-top:12px'}, same, 'ページ・個数も同じにする（同じ所をくり返すとき）'));
+  b.append(el('p',{class:'mini'},'入れないときは「前回は〇〜〇」と出るので、今日のページだけ入れればOKです。'));
+  pastCtx={rows, same};
+  openSheet('pastSheet');
+}
+$('fromPast').onclick=openPast;
+$('pastApply').onclick=()=>{
+  if(!pastCtx) return;
+  const pick=pastCtx.rows.filter(r=>r.cb.checked).map(r=>r.t);
+  if(!pick.length){ toast('1つ以上えらんでください'); return; }
+  const keep=S.today.tasks.filter(x=>x.range||x.h||x.m||x.rate!==''||x.review||x.golden);
+  S.today.tasks=keep.concat(pick.map(p=>{ const t=newTask(); t.subj=p.subj||''; t.book=p.book||''; t.prevRange=p.range||''; if(pastCtx.same.checked) t.range=p.range||''; return t; }));
+  S.today.carried=false;
+  flush(); closeSheets(); renderAll(); toast(pick.length+'こ入れました');
+  setTimeout(()=>$('cardTask').scrollIntoView({behavior:'smooth',block:'start'}),300);
+};
+
+/* ===== v18：報告文を直したら、入力画面にも入れる（ユウキ・ハルネコ「確認している画面から直接訂正して、元の入力と連動」） =====
+   次の日に引きつがれる所（目標・長期のタスク・TQCのMAX・仕組み）と、その日の報告なら今日のタスク・レビュー・TQCも入れる */
+function syncFromText(txt, isToday, oldTxt){
+  const r=parseReport(txt);
+  // 直したところ（見出しごと）だけを入れる。さわっていない所は今の入力のまま（あとから足した長期のタスクなどを消さないため）
+  const o=oldTxt!=null ? parseReport(oldTxt) : null;
+  const J=v=>JSON.stringify(v);
+  const ch=(f)=>!o || J(f(o))!==J(f(r));
+  const sel={
+    goal: ch(x=>x.goal),
+    long: ch(x=>x.longTasks.map(t=>[longLine(t),t.done])),
+    max:  ch(x=>x.max),
+    sys:  ch(x=>x.systems.map(y=>[y.text,y.st])),
+    today: isToday && ch(x=>[x.tqc,x.tqcReview]),
+    tasks: isToday && ch(x=>x.tasks.map(t=>[taskLine(t),t.review,t.golden]))
+  };
+  if(!Object.values(sel).some(Boolean)) return 0;
+  // 長期のタスクと仕組みは、直した行だけを置きかえる（ほかの行・あとから足した行は残す）
+  const lineDiff=(oldArr,newArr,keyF,curArr,apply,make)=>{
+    const ok=oldArr.map(keyF), nk=newArr.map(keyF);
+    const rem=[], add=[]; const nk2=nk.slice(); const ok2=ok.slice();
+    ok.forEach((k,i)=>{ const j=nk2.indexOf(k); if(j>=0) nk2[j]=null; else rem.push(i); });
+    nk.forEach((k,i)=>{ const j=ok2.indexOf(k); if(j>=0) ok2[j]=null; else add.push(i); });
+    rem.forEach((oi,n)=>{
+      const cur=curArr.find(c=>keyF(c)===ok[oi]);
+      if(n<add.length){ if(cur) apply(cur,newArr[add[n]]); else curArr.push(make(newArr[add[n]])); }
+      else if(cur) curArr.splice(curArr.indexOf(cur),1);
+    });
+    add.slice(rem.length).forEach(ni=>curArr.push(make(newArr[ni])));
+  };
+  if(o && sel.long){
+    lineDiff(o.longTasks, r.longTasks, t=>J([longLine(t),!!t.done]), S.longTasks,
+      (c,n)=>Object.assign(c,{subj:n.subj,book:n.book,range:n.range,laps:n.laps,due:n.due,done:n.done}),
+      n=>Object.assign(newLong(),n,{id:uid()}));
+    sel.long=false;
+  }
+  if(o && sel.sys){
+    lineDiff(o.systems, r.systems, y=>y.text.trim(), S.systems,
+      (c,n)=>{ c.text=n.text; }, n=>({id:uid(), text:n.text}));
+    if(isToday) r.systems.forEach(y=>{ const c=S.systems.find(x=>x.text.trim()===y.text.trim()); if(c && y.st) S.today.sysDone[c.id]=y.st; });
+    sel.sys=false;
+  }
+  const st={}; S.systems.forEach(x=>{ st[x.text.trim()]=S.today.sysDone[x.id]; });
+  const prevToday=JSON.stringify(S.today);
+  applyReport(r, sel);
+  if(!isToday){   // 前の日の報告：今日の ⭕️❌ は今日のまま（文がおなじ仕組みは引きつぐ）
+    S.today=JSON.parse(prevToday); S.today.sysDone={};
+    S.systems.forEach(x=>{ const v=st[x.text.trim()]; if(v) S.today.sysDone[x.id]=v; });
+    flush(); renderAll();
+  }
+  return 1;
+}
+let outBuilt='';
+$('outText').addEventListener('input',()=>{ $('outSync').hidden = $('outText').value===outBuilt; });
+$('outSync').onclick=async()=>{
+  if(!(await dlg('入力画面にも入れる','直した報告文の中身を、入力画面（目標・長期のタスク・TQC・今日のタスクとレビュー・仕組み）に入れます。よろしいですか？', false))) return;
+  syncFromText($('outText').value, true, outBuilt);
+  outBuilt=$('outText').value; $('outSync').hidden=true;
+  toast('入力画面にも入れました');
+};
+function histEdit(h, box){
+  box.innerHTML='';
+  const ta=el('textarea',{class:'histedit'}); ta.value=h.text;
+  const isToday=h.date===S.today.date;
+  const cb=el('input',{type:'checkbox'}); cb.checked=true;
+  box.append(ta, el('label',{class:'switch'}, cb, isToday ? '入力画面にも入れる（今日の入力が、この内容になります）' : '目標・長期のタスク・仕組みなど、次の日に引きつがれる所も直す'));
+  box.append(el('div',{class:'row',style:'flex-wrap:nowrap;margin-top:6px'},
+    el('button',{class:'btn',onclick:()=>$('histBtn').click()},'やめる'),
+    el('button',{class:'btn primary block',onclick:()=>{
+      const old=h.text; h.text=ta.value.replace(/\s+$/,'');
+      if(cb.checked) syncFromText(h.text, isToday, old); else flush();
+      toast(cb.checked?'直して、入力画面にも入れました':'直しました');
+      $('histBtn').click();
+    }},'直した内容で保存')));
+  autoGrow(ta); ta.focus();
+}
+
 /* ===== よく使う教材 ===== */
 function addPreset(subj, book, range){
   if(!subj && !book) return;
@@ -1593,7 +1811,7 @@ function parseLongLine(str, done){
   parts.forEach(p=>{
     const md=p.match(/^(\d{1,2})[\/月](\d{1,2})日?まで$/);
     if(md){ t.due=dueFromMD(+md[1], +md[2]); return; }
-    if(/^[0-9０-９]+周$/.test(p)){ t.laps=p; return; }
+    if(/^[0-9０-９]+周目?$/.test(p)){ t.laps=p; return; }
     rest.push(p);
   });
   if(rest.length>1 && rest[0].length<=6) t.subj=rest.shift();
@@ -1886,7 +2104,7 @@ $('makeBtn').onclick=()=>{
   stopMic();
   flush();
   const r=build();
-  $('outText').value=r.text;
+  $('outText').value=r.text; outBuilt=r.text; $('outSync').hidden=true;
   const mb=$('missBox');
   if(r.miss.length){ mb.hidden=false; mb.innerHTML='⚠️ 入力できていないところが'+r.miss.length+'こあります<ul>'+r.miss.map(x=>'<li>'+x+'</li>').join('')+'</ul><div style="font-weight:700;margin-top:6px">「閉じる」を押すと、その場所が赤くなります。このままコピーもできます。</div>'; }
   else mb.hidden=true;
@@ -1943,6 +2161,7 @@ function renderParts(){
   $('shareBtn').hidden = n>1;
   /* v14：「📤 送る」で送るとき、Discordの検索に何を入れるか（部屋の名前は学年だけで「勉強」では出てこない・ゆきの質問） */
   const sh=$('shareHint'), rm=ROOMS.find(r=>r[1]===S.opt.room);
+  if(S.opt.room==='dm' || String(S.opt.room).startsWith('link:')){ sh.hidden = n>1 || !navigator.share; sh.innerHTML='📤 <b>送る</b>で送るときは、送り先の検索に<b>送りたい相手や部屋の名前</b>を入れます。'; return; }
   sh.hidden = n>1 || !navigator.share;
   sh.innerHTML = '📤 <b>送る</b>で送るときは、送り先の検索に'+(rm? '「<b>'+rm[0]+'</b>」' : '自分の学年（例：<b>中学2年生</b>）')+'と入れます。部屋の名前は学年だけなので、「勉強」では出てきません。';
   if(n<=1){ pb.hidden=true; cb.textContent='📋 コピーする'; return; }
@@ -1991,19 +2210,22 @@ $('shareBtn').onclick=async()=>{
 const GUILD='1024687018543943710';
 const ROOMS=[['小学生','1062560729670090782'],['中学1年生','1042624721516236920'],['中学2年生','1042624783596138597'],['中学3年生','1042624814470406154'],
   ['高校1年生','1042624850629505145'],['高校2年生','1042624886306246779'],['高校3年生','1042624918929551390'],['大学生以上','1061515883316518912']];
-const roomName=id=>{ const r=ROOMS.find(x=>x[1]===id); return r? r[0] : ''; };
-const appUrl=id=>`discord://-/channels/${GUILD}/${id}`;
-const webUrl=id=>`https://discord.com/channels/${GUILD}/${id}`;
+const roomName=id=>{ if(id==='dm') return 'DM'; if(String(id).startsWith('link:')) return S.opt.roomLabel||'登録した送り先'; const r=ROOMS.find(x=>x[1]===id); return r? r[0] : ''; };
+/* v18：提出先に DM と「リンクを貼った部屋・DM」をえらべる（ユウキ・ハルネコ「DMで提出する場合もある」） */
+const roomPath=id=> id==='dm' ? '@me' : String(id).startsWith('link:') ? String(id).slice(5) : `${GUILD}/${id}`;
+const appUrl=id=>`discord://-/channels/${roomPath(id)}`;
+const webUrl=id=>`https://discord.com/channels/${roomPath(id)}`;
+const roomBtnLabel=id=> id==='dm' ? 'DMの一覧を開く' : String(id).startsWith('link:') ? roomName(id)+'を開く' : roomName(id)+'の部屋を開く';
 function showNext(i,n){
   const b=$('nextBox'); b.hidden=false; b.innerHTML='';
   b.append(el('div',{class:'msg'}, n>1 ? `✅ ${i+1}通目（${i+1}/${n}）をコピーしました` : '✅ コピーしました。あとは部屋に貼るだけです'));
   const id=S.opt.room;
   if(id){
-    b.append(el('a',{class:'room',href:appUrl(id)},'💬 '+roomName(id)+'の部屋を開く'));
-    b.append(el('div',{class:'how'}, '部屋が開いたら、入力欄を長押しして「ペースト」→ 送信。'+(n>1 && i<n-1 ? 'そのあと、この画面にもどって '+(i+2)+'通目をコピーします。' : '')));
+    b.append(el('a',{class:'room',href:appUrl(id)},'💬 '+roomBtnLabel(id)));
+    b.append(el('div',{class:'how'}, (id==='dm'?'DMの一覧から送る相手をえらび、':'部屋が開いたら、')+'入力欄を長押しして「ペースト」→ 送信。'+(n>1 && i<n-1 ? 'そのあと、この画面にもどって '+(i+2)+'通目をコピーします。' : '')));
     const row=el('div',{class:'row',style:'justify-content:center;gap:14px'});
     row.append(el('a',{class:'chg',href:webUrl(id),target:'_blank',rel:'noopener'},'アプリが開かないとき（ブラウザで開く）'));
-    row.append(el('button',{class:'chg',onclick:()=>openRoomPick(()=>showNext(i,n))},'部屋を変える'));
+    row.append(el('button',{class:'chg',onclick:()=>openRoomPick(()=>showNext(i,n))},'送り先を変える'));
     b.append(row);
   }else{
     b.append(el('button',{class:'room',onclick:()=>openRoomPick(()=>showNext(i,n))},'💬 勉強報告の部屋をえらぶ'));
@@ -2013,7 +2235,19 @@ function showNext(i,n){
 }
 function renderRoomGrid(box, onPick){
   box.innerHTML='';
-  ROOMS.forEach(([name,id])=>box.append(el('button',{class: S.opt.room===id?'on':'', onclick:()=>{ S.opt.room=id; flush(); renderRoomGrid(box,onPick); if(onPick) onPick(); }}, name)));
+  const pick=id=>{ S.opt.room=id; flush(); renderRoomGrid(box,onPick); if(onPick) onPick(); };
+  ROOMS.forEach(([name,id])=>box.append(el('button',{class: S.opt.room===id?'on':'', onclick:()=>pick(id)}, name)));
+  box.append(el('button',{class: S.opt.room==='dm'?'on':'', onclick:()=>pick('dm')}, '✉️ DMで出す'));
+  const isLink=String(S.opt.room).startsWith('link:');
+  box.append(el('button',{class: isLink?'on':'', onclick:async()=>{
+    const v=await dlg('送り先のリンクを貼る','Discordで送り先の部屋（またはDM）のリンクをコピーして貼りつけてください。\nパソコンのDiscordなら、部屋の名前を右クリック →「リンクをコピー」でとれます。', true, 'https://discord.com/channels/…');
+    if(v===null) return;
+    const m=String(v).match(/discord(?:app)?\.com\/channels\/(@me|\d+)(?:\/(\d+))?/);
+    if(!m){ toast('Discordのリンクではないようです'); return; }
+    const nm=await dlg('送り先の名前','ボタンに出す名前を入れてください（例：ヒラ先生へのDM）', true, 'ヒラ先生へのDM');
+    S.opt.roomLabel=(nm||'').trim()||'登録した送り先';
+    pick('link:'+m[1]+(m[2]?'/'+m[2]:''));
+  }}, isLink? '🔗 '+(S.opt.roomLabel||'リンクの送り先') : '🔗 リンクを貼って登録'));
 }
 function openRoomPick(after){
   renderRoomGrid($('roomPick'), ()=>{ $('roomSheet').classList.remove('show'); if(after) after(); });
@@ -2028,8 +2262,10 @@ $('histBtn').onclick=()=>{
   S.history.forEach(h=>{
     b.append(el('div',{class:'hist'},
       el('div',{class:'row',style:'justify-content:space-between'}, el('span',{class:'d'},fmtMD(h.date)),
-        el('button',{class:'btn',style:'padding:6px 12px',onclick:async()=>{ try{ await navigator.clipboard.writeText(h.text); toast('コピーしました'); }catch(e){ toast('コピーできませんでした'); } }},'コピー')),
-      (()=>{ const pre=el('pre',{class:'fold'},h.text); const box=el('div',{},pre);
+        el('div',{class:'row',style:'flex-wrap:nowrap;gap:6px'},
+          el('button',{class:'btn',style:'padding:6px 12px',onclick:e=>histEdit(h, e.target.closest('.hist').querySelector('.hbox'))},'✏️ 直す'),
+          el('button',{class:'btn',style:'padding:6px 12px',onclick:async()=>{ try{ await navigator.clipboard.writeText(h.text); toast('コピーしました'); }catch(e){ toast('コピーできませんでした'); } }},'コピー'))),
+      (()=>{ const pre=el('pre',{class:'fold'},h.text); const box=el('div',{class:'hbox'},pre);
         if(h.text.split('\n').length>6){ const mb=el('button',{class:'more',onclick:()=>{ const f=pre.classList.toggle('fold'); mb.textContent=f?'▼ 全文を見る':'▲ たたむ'; }},'▼ 全文を見る'); box.append(mb); }
         else pre.classList.remove('fold');
         return box; })()));
@@ -2054,7 +2290,10 @@ $('wipeAll').onclick=()=>{ if(HSync.code()){ toast('同期中は消せません�
 /* 今日だけリセット */
 function taskTemplates(){ return S.today.tasks.filter(t=>t.subj||t.book).map(t=>({subj:t.subj,book:t.book,range:t.range})); }
 function resetToday(carry){
-  let tpl=(carry===false)? [] : taskTemplates(), fromTm=false;
+  // v18：前の日の入力を「過去のタスクからえらぶ」に残す（消してしまっても、また取りこめるように）
+  const old=S.today.tasks.filter(t=>t.subj||t.book);
+  if(old.length && S.today.date){ S.prevTasks=(S.prevTasks||[]).filter(p=>p.date!==S.today.date); S.prevTasks.unshift({date:S.today.date, tasks:old.map(t=>({subj:t.subj,book:t.book,range:t.range}))}); S.prevTasks=S.prevTasks.slice(0,14); }
+  let tpl=(carry===false || S.opt.carry===false)? [] : taskTemplates(), fromTm=false;
   // v13：前の日に「明日のタスク」を書いていれば、それを今日のタスクにする（引きつぐ がオンのとき）
   const tm=(S.tomorrow.tasks||[]).filter(x=>x.subj||x.book||x.range);
   if(carry!==false && tm.length && S.tomorrow.made && S.tomorrow.made<todayStr()){
@@ -2084,6 +2323,7 @@ function renderAll(){
   renderHeader();
   goalTa.value=S.goal; markFilled(goalTa); autoGrow(goalTa);
   renderLong(); renderTasks(); renderReview(); renderSys(); renderAfter(); renderOther(); renderTm();
+  $('optCarry').checked = S.opt.carry!==false;
   bindTqc();
   tqcTa.value=S.today.tqcReview; markFilled(tqcTa); autoGrow(tqcTa);
   renderPresets();
@@ -2254,10 +2494,10 @@ else if(guideNum < 3) openGuide(guideSlides().findIndex(x=>x.t==='アフター�
 else if(guideNum < GUIDE_V) openGuide(guideSlides().findIndex(x=>x.t==='計画マップから入れる'));   // v13   // v9までのスライドを見た人には、新しい1枚から
 
 /* ===================== 同期（v8） ===================== */
-function dlg(title, msg, withInput){
+function dlg(title, msg, withInput, ph){
   return new Promise(res => {
     const bg = document.createElement('div'); bg.className = 'dlg-bg';
-    bg.innerHTML = `<div class="dlg"><h3></h3><p></p>${withInput ? '<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="abcd-2345">' : ''}
+    bg.innerHTML = `<div class="dlg"><h3></h3><p></p>${withInput ? '<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (ph||'abcd-2345').replace(/"/g,'') + '">' : ''}
       <div class="row"><button class="btn" data-r="no">やめる</button><button class="btn primary" data-r="ok">${withInput ? '入れる' : 'はい'}</button></div></div>`;
     bg.querySelector('h3').textContent = title; bg.querySelector('p').textContent = msg;
     document.body.appendChild(bg);

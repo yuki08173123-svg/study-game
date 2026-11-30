@@ -482,6 +482,36 @@ nav.tabs .dot{position:absolute; top:4px; right:26%; width:9px; height:9px; bord
 .gitem.did .gt{color:var(--muted); text-decoration:line-through; text-decoration-thickness:2px;}
 .gitem .tow{font-size:11px; font-weight:900; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:5px 9px; flex:none;}
 .gitem .del2{width:24px; display:grid; place-items:center; flex:none;}
+/* 目標タブの中の「目標／月間マップ／年間マップ」 */
+.gpages{display:flex; gap:4px; background:var(--chip); border-radius:12px; padding:4px; margin-top:12px;}
+.gpages button{flex:1; padding:9px 0; border-radius:9px; font-size:13.5px; font-weight:900; color:var(--muted);}
+.gpages button.on{background:var(--card); color:var(--accent); box-shadow:var(--shadow);}
+.mnav{display:flex; align-items:center; gap:10px; margin:12px 0 10px;}
+.mnav b{flex:1; text-align:center; font-size:18px; font-weight:900;}
+.mnav b small{display:block; font-size:11px; color:var(--muted); font-weight:700;}
+.mnav button{width:42px; height:42px; border-radius:12px; background:var(--card); border:1px solid var(--line); font-size:18px; font-weight:900; color:var(--accent); flex:none;}
+.mmrow{display:flex; align-items:center; gap:9px; background:var(--card); border:1px solid var(--line); border-radius:13px; padding:9px 10px; margin-bottom:7px;}
+.mmrow .rk{width:32px; height:32px; border-radius:9px; background:var(--accent-soft); color:var(--accent); font-weight:900; font-size:15px; flex:none;}
+.mmrow .rk.none{background:var(--chip); color:var(--muted); font-size:11px;}
+.mmrow .tx{flex:1; min-width:0; font-size:14.5px; font-weight:700; word-break:break-word; text-align:left;}
+.mmrow .tx small{display:block; font-size:11.5px; color:var(--muted); font-weight:900; margin-top:2px;}
+.mmrow .rt{font-size:12px; font-weight:900; flex:none; padding:6px 9px; border-radius:999px; background:var(--chip); color:var(--muted); min-width:46px;}
+.mmrow .rt.full{background:var(--done-soft); color:var(--done);}
+.mmrow .tow{font-size:11px; font-weight:900; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:6px 9px; flex:none;}
+.ywrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:14px; background:var(--card);}
+table.ytbl{border-collapse:separate; border-spacing:0; font-size:12.5px; line-height:1.45;}
+.ytbl th, .ytbl td{border-right:1px solid var(--line); border-bottom:1px solid var(--line); vertical-align:top;}
+.ytbl thead th{background:var(--chip); padding:8px 4px; font-weight:900; min-width:108px; text-align:center;}
+.ytbl thead th.now{background:var(--accent); color:var(--accent-ink);}
+.ytbl th.rl{position:sticky; left:0; z-index:2; background:var(--card); min-width:70px; max-width:78px; font-weight:900; padding:8px 6px; text-align:left; word-break:break-all; cursor:pointer;}
+.ytbl thead th.rl{z-index:3; background:var(--chip); cursor:default;}
+.ytbl td{min-width:108px; width:108px; height:62px; padding:6px 7px; cursor:pointer; white-space:pre-wrap; word-break:break-word;}
+.ytbl td.now{background:var(--accent-soft);}
+.ytbl td.ok{background:var(--done-soft);}
+.ytbl td.ok::before{content:'✓ '; color:var(--done); font-weight:900;}
+.ytbl td.empty{color:var(--line); text-align:center; vertical-align:middle; font-size:16px;}
+.ytbl tr:last-child th, .ytbl tr:last-child td{border-bottom:none;}
+.ytbl th:last-child, .ytbl td:last-child{border-right:none;}
 .gitem .del2 svg{width:14px; height:14px; stroke:var(--muted); fill:none; stroke-width:2.2; stroke-linecap:round;}
 .gadd{width:100%; margin-top:8px; background:var(--chip); border-radius:12px; padding:10px; font-size:13.5px; font-weight:900; color:var(--accent);}
 
@@ -674,6 +704,10 @@ nav.tabs .dot{position:absolute; top:4px; right:26%; width:9px; height:9px; bord
   </section>
 
   <section id="tabGoal" class="hidden">
+    <div class="gpages" id="gPages"><button data-p="goal" class="on">目標</button><button data-p="month">月間マップ</button><button data-p="year">年間マップ</button></div>
+    <div id="gpMonth" class="hidden"></div>
+    <div id="gpYear" class="hidden"></div>
+    <div id="gpGoal">
     <div class="autonote" style="margin-top:12px">
       <svg viewBox="0 0 24 24"><path d="M4 21V4.5M4 5h13l-2.2 3.6L17 12H4"/></svg>
       <span><b>長い計画を書くところです。</b>次のテストまで、入試まで、といった目標を作って、やることを月ごとに並べます。「今週へ」を押すと、今週の計画に入れられます。</span>
@@ -681,6 +715,7 @@ nav.tabs .dot{position:absolute; top:4px; right:26%; width:9px; height:9px; bord
     <div id="goals"></div>
     <button class="bigbtn" id="btnGoalAdd">＋ 目標をふやす</button>
     <button class="subbtn" id="btnBunseki">分析マップから読みこむ（貼りつけ）</button>
+    </div>
   </section>
 
   <section id="tabHist" class="hidden">
@@ -817,7 +852,7 @@ nav.tabs .dot{position:absolute; top:4px; right:26%; width:9px; height:9px; bord
 
 <script>
 'use strict';
-const VER = 63;
+const VER = 64;
 const PROF_KEY = 'planmap_profiles', CUR_KEY = 'planmap_cur';
 const PID = localStorage.getItem(CUR_KEY) || '0';
 const KEY = PID === '0' ? 'planmap_v1' : 'planmap_p' + PID;
@@ -1234,7 +1269,7 @@ function renderTQC(){
   + '</div>'
   + '<div class="formula">'+fmtH(r.T)+' × '+r.Q+' × '+r.C+' ÷ 1000 ＝ '+r.score+'</div>';
 }
-function renderAll(){ renderWeekBar(); renderDays(); renderRep(); renderKinds(); renderPend(); renderDay(); renderTQC(); renderTop(); renderPast(); renderGoals(); renderQ(); renderRank(); save(); }
+function renderAll(){ renderWeekBar(); renderDays(); renderRep(); renderKinds(); renderPend(); renderDay(); renderTQC(); renderTop(); renderPast(); renderGoalTab(); renderQ(); renderRank(); save(); }
 
 function renderHist(){
   const keys = Object.keys(S.weeks).filter(k=>{ const r = tqcOf(k); return r.all>0; }).sort();
@@ -1993,6 +2028,372 @@ function openToWeek(it){
     toast(md(addDays(m,i))+'（'+WD[i]+'）に入れました');
   };
 }
+/* ---------- 月間マップ・年間マップ（目標タブの中・2026-11 Vczzさんの要望） ----------
+   紙の様式に合わせる。
+   月間マップ＝「◯月の目標」＋表（順位・達成するToDo・期限・達成度）。月の目標は時間わりの右上と同じ S.monthGoals。
+   年間マップ＝12か月の欄 × 行（テスト・模試、教科など自分で決める）に書きこむ。終わったら ✓。
+   S.monthMaps['YYYY-MM'] = { items:[{id,text,due,rank,rate}] }
+   S.yearMaps['YYYY-MM（はじまりの月）'] = { goal, rows:[{id,label}], cells:{ 'rowId|月': {t, ok} } }
+   見ている月・年は画面の状態なので S には入れない（同期で「変化」に数えないため）。 */
+let gPage = 'goal';
+try{ gPage = localStorage.getItem('planmap_gpage') || 'goal'; }catch(e){}
+let mmKey = iso(new Date()).slice(0,7);
+let ymStartOverride = null;
+const YM_ROWS = ['テスト・模試','英語','数学','国語','理科','社会'];
+
+function renderGoalTab(){
+  document.querySelectorAll('#gPages button').forEach(b=>b.classList.toggle('on', b.dataset.p === gPage));
+  $('#gpGoal').classList.toggle('hidden', gPage !== 'goal');
+  $('#gpMonth').classList.toggle('hidden', gPage !== 'month');
+  $('#gpYear').classList.toggle('hidden', gPage !== 'year');
+  if(gPage === 'goal') renderGoals();
+  if(gPage === 'month') renderMonthMap();
+  if(gPage === 'year') renderYearMap();
+}
+$('#gPages').onclick = e => {
+  const b = e.target.closest('button[data-p]'); if(!b) return;
+  gPage = b.dataset.p;
+  try{ localStorage.setItem('planmap_gpage', gPage); }catch(e){}
+  renderGoalTab(); window.scrollTo(0,0);
+};
+
+/* ===== 月間マップ ===== */
+function mmOf(k, make){
+  if(!S.monthMaps || typeof S.monthMaps !== 'object'){ if(!make) return { items:[] }; S.monthMaps = {}; }
+  if(!S.monthMaps[k]){ if(!make) return { items:[] }; S.monthMaps[k] = { items:[] }; }
+  if(!Array.isArray(S.monthMaps[k].items)) S.monthMaps[k].items = [];
+  return S.monthMaps[k];
+}
+function mmSorted(k){
+  return mmOf(k).items.slice().sort((a,b)=>{
+    const ra = a.rank || 999, rb = b.rank || 999;
+    if(ra !== rb) return ra - rb;
+    return (a.due||'9') < (b.due||'9') ? -1 : (a.due||'9') > (b.due||'9') ? 1 : 0;
+  });
+}
+function ymLabel(k){ return (+k.slice(0,4))+'年'+(+k.slice(5,7))+'月'; }
+function shiftMonth(k, n){ const d = new Date(+k.slice(0,4), +k.slice(5,7)-1+n, 1); return iso(d).slice(0,7); }
+function setMonthGoal(k, v){
+  if(!S.monthGoals) S.monthGoals = {};
+  if(v) S.monthGoals[k] = v; else delete S.monthGoals[k];
+}
+function renderMonthMap(){
+  const k = mmKey, items = mmSorted(k), m = +k.slice(5,7);
+  const done = items.filter(x=>(Number(x.rate)||0) >= 100).length;
+  const avg = items.length ? Math.round(items.reduce((a,x)=>a+(Number(x.rate)||0),0)/items.length) : 0;
+  $('#gpMonth').innerHTML =
+      '<div class="mnav"><button data-mm="prev" aria-label="前の月">‹</button><b>'+ymLabel(k)+'<small>月間マップ</small></b><button data-mm="next" aria-label="次の月">›</button></div>'
+    + '<div class="field"><div class="lab">【'+m+'】月の目標</div><input type="text" id="mmGoal" value="'+esc((S.monthGoals||{})[k]||'')+'" placeholder="例）定期テストで数学80点" enterkeyhint="done"></div>'
+    + (items.length
+        ? '<div style="display:flex; justify-content:space-between; font-size:12px; font-weight:900; color:var(--muted); margin:4px 2px 7px"><span>順位・達成するToDo・期限</span><span>達成度 平均 '+avg+'%（'+done+'/'+items.length+' 達成）</span></div>'
+          + items.map(x=>'<div class="mmrow" data-i="'+x.id+'">'
+            + '<button class="rk'+(x.rank?'':' none')+'" data-mm="edit">'+(x.rank||'順位')+'</button>'
+            + '<button class="tx" data-mm="edit">'+esc(x.text)+(x.due ? '<small>期限 '+esc(md(parseISO(x.due)))+'</small>' : '')+'</button>'
+            + '<button class="rt'+((Number(x.rate)||0)>=100?' full':'')+'" data-mm="rate">'+(x.rate === '' || x.rate == null ? '達成度' : x.rate+'%')+'</button>'
+            + '<button class="tow" data-mm="week">今週へ</button></div>').join('')
+        : '<div class="empty" style="padding:22px 8px"><b>この月のToDoはまだありません</b>教科・教材名・ページ数・個数・目標正答率まで書くと、<br>あとで今週の計画に入れやすくなります<span class="down">↓</span></div>')
+    + '<button class="bigbtn" data-mm="add">＋ ToDoをふやす</button>'
+    + '<button class="subbtn" data-mm="fromgoal">目標のやることから入れる</button>'
+    + '<button class="subbtn" data-mm="img">画像にする（#月間マップ に提出）</button>'
+    + '<p class="note" style="margin:10px 2px 0">「今週へ」を押すと、今週の計画の好きな日に入ります。紙の月間マップと同じ形の画像にもできます。</p>';
+  const gi = $('#mmGoal');
+  gi.addEventListener('input', ()=>{ setMonthGoal(k, gi.value.trim()); save(); });
+  gi.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); gi.blur(); } });
+}
+$('#gpMonth').onclick = e => {
+  const b = e.target.closest('[data-mm]'); if(!b) return;
+  const a = b.dataset.mm, k = mmKey;
+  if(a === 'prev' || a === 'next'){ mmKey = shiftMonth(k, a === 'prev' ? -1 : 1); renderMonthMap(); return; }
+  if(a === 'add'){ openMmEditor(k, null); return; }
+  if(a === 'fromgoal'){ openMmFromGoals(k); return; }
+  if(a === 'img'){ openImageSheet(l=>drawMonthMap(l, k), '月間マップ（'+ymLabel(k)+'）', '月間マップ_'+k, '紙の月間マップと同じ形です。このまま #月間マップ に提出できます。'); return; }
+  const row = e.target.closest('.mmrow'); if(!row) return;
+  const it = mmOf(k).items.find(x=>x.id === row.dataset.i); if(!it) return;
+  if(a === 'edit') openMmEditor(k, it);
+  else if(a === 'week') openToWeek(it);
+  else if(a === 'rate') openRatePicker(it, ()=>{ save(); renderMonthMap(); });
+};
+function openRatePicker(it, after){
+  const vals = [0,10,20,30,40,50,60,70,80,90,100];
+  const sh = openSheet('<h2>達成度</h2><p style="color:var(--muted); font-size:12.5px; margin-bottom:8px">'+esc(it.text)+'</p>'
+    + '<div class="mchips" id="rtPick">'+vals.map(v=>'<button data-v="'+v+'" class="'+(Number(it.rate)===v && it.rate!==''?'on':'')+'">'+v+'%</button>').join('')+'</div>'
+    + '<button class="subbtn" id="rtClear">まだ決めない（空欄）</button>');
+  sh.querySelector('#rtPick').onclick = e => { const b = e.target.closest('button[data-v]'); if(!b) return; it.rate = +b.dataset.v; sh.remove(); after(); };
+  sh.querySelector('#rtClear').onclick = ()=>{ it.rate = ''; sh.remove(); after(); };
+}
+function openMmEditor(k, it){
+  const isNew = !it, n = mmOf(k).items.length + (isNew ? 1 : 0), maxR = Math.max(10, n);
+  let rank = it ? (it.rank||0) : 0;
+  const first = k+'-01', last = iso(new Date(+k.slice(0,4), +k.slice(5,7), 0));
+  const sh = openSheet('<h2>'+(isNew?'ToDoをふやす':'ToDoを直す')+'</h2>'
+    + '<div class="field"><div class="lab">達成するToDo</div><input type="text" id="mmText" value="'+esc(it?it.text:'')+'" placeholder="例）数学 青チャート p40〜80 を正答率90%" enterkeyhint="done"></div>'
+    + '<div class="field"><div class="lab">順位（大事な順）</div><div class="mchips" id="mmRank" style="margin:7px 0 0">'
+    + '<button data-r="0">なし</button>'+Array.from({length:maxR},(_,i)=>'<button data-r="'+(i+1)+'">'+(i+1)+'</button>').join('')+'</div></div>'
+    + '<div class="field"><div class="lab">期限</div><div class="gorange"><input type="date" id="mmDue" value="'+esc(it&&it.due||'')+'" min="'+first+'" max="'+last+'"><button class="subbtn" id="mmEnd" style="margin:0; width:auto; padding:10px 12px">月末</button></div></div>'
+    + '<button class="bigbtn" id="mmOK">きめる</button>'
+    + (isNew ? '' : '<button class="subbtn" id="mmDel" style="color:var(--sun)">このToDoを消す</button>'));
+  const sync = ()=>sh.querySelectorAll('#mmRank button').forEach(b=>b.classList.toggle('on', +b.dataset.r === rank));
+  sync();
+  sh.querySelector('#mmRank').onclick = e => { const b = e.target.closest('button[data-r]'); if(!b) return; rank = +b.dataset.r; sync(); };
+  sh.querySelector('#mmEnd').onclick = ()=>{ sh.querySelector('#mmDue').value = last; };
+  const inp = sh.querySelector('#mmText');
+  if(isNew) setTimeout(()=>inp.focus(), 60);
+  const ok = ()=>{
+    const t = inp.value.trim(); if(!t){ toast('ToDoを書いてください'); return; }
+    const due = sh.querySelector('#mmDue').value || '';
+    if(isNew) mmOf(k, true).items.push({ id:uid(), text:t, due, rank, rate:'' });
+    else { it.text = t; it.due = due; it.rank = rank; }
+    sh.remove(); save(); renderMonthMap();
+  };
+  sh.querySelector('#mmOK').onclick = ok;
+  inp.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); ok(); } });
+  if(!isNew) sh.querySelector('#mmDel').onclick = ()=>{
+    if(!confirm('「'+it.text+'」を消しますか？')) return;
+    const arr = mmOf(k).items, at = arr.indexOf(it); arr.splice(at, 1);
+    sh.remove(); save(); renderMonthMap();
+    toastUndo('「'+it.text+'」を消しました', ()=>{ mmOf(k, true).items.splice(at, 0, it); save(); renderMonthMap(); toast('もどしました'); });
+  };
+}
+/* 目標タブのやることのうち、この月が期限のもの（期限なしも）を月間マップに入れる */
+function openMmFromGoals(k){
+  const have = {}; mmOf(k).items.forEach(x=>{ have[x.text] = 1; });
+  const list = [];
+  goalsOf().forEach(g=>(g.items||[]).forEach(x=>{
+    if(x.done) return;
+    const d = dueToDate(x.due);
+    if(d && d.slice(0,7) !== k) return;
+    list.push({ g, x, d });
+  }));
+  if(!list.length){ toast('この月が期限の、目標のやることはありません'); return; }
+  const sh = openSheet('<h2>目標のやることから入れる</h2>'
+    + '<p style="color:var(--muted); font-size:12.5px; margin-bottom:8px">'+ymLabel(k)+'が期限のもの（期限なしも）です。押すと月間マップに入ります。</p>'
+    + '<div id="mmFg">'+list.map((o,i)=>'<button class="subbtn" data-i="'+i+'" style="text-align:left; margin-top:6px'+(have[o.x.text]?'; opacity:.45':'')+'">'
+      + esc(o.x.text)+'<br><span style="font-size:11.5px; color:var(--muted)">'+esc(o.g.name)+(o.d?'・期限 '+esc(md(parseISO(o.d))):'')+(have[o.x.text]?'・もう入っています':'')+'</span></button>').join('')+'</div>');
+  sh.querySelector('#mmFg').onclick = e => {
+    const b = e.target.closest('button[data-i]'); if(!b) return;
+    const o = list[+b.dataset.i];
+    if(have[o.x.text]){ toast('もう入っています'); return; }
+    mmOf(k, true).items.push({ id:uid(), text:o.x.text, due:o.d || '', rank:0, rate:'' });
+    have[o.x.text] = 1; b.style.opacity = '.45'; save(); renderMonthMap();
+    toast('月間マップに入れました');
+  };
+}
+
+/* ===== 年間マップ ===== */
+function ymStart(){ return ymStartOverride || ((S.yearStart === 1) ? 1 : 4); }
+function ymKeyFor(d, st){ const y = d.getFullYear(), m = d.getMonth()+1; return (m >= st ? y : y-1) + '-' + String(st).padStart(2,'0'); }
+let ymKey = null;
+function ymCur(){ if(!ymKey || +ymKey.slice(5,7) !== ymStart()) ymKey = ymKeyFor(new Date(), ymStart()); return ymKey; }
+function ymMonths(k){ const y = +k.slice(0,4), st = +k.slice(5,7); return Array.from({length:12},(_,i)=>{ const d = new Date(y, st-1+i, 1); return { y:d.getFullYear(), m:d.getMonth()+1 }; }); }
+function ymOf(k, make){
+  const has = S.yearMaps && S.yearMaps[k];
+  if(!has){
+    const v = { goal:'', rows: YM_ROWS.map((l,i)=>({ id:'r'+i, label:l })), cells:{} };
+    if(!make) return v;
+    if(!S.yearMaps || typeof S.yearMaps !== 'object') S.yearMaps = {};
+    S.yearMaps[k] = v;
+  }
+  const o = S.yearMaps[k];
+  if(!Array.isArray(o.rows)) o.rows = []; if(!o.cells || typeof o.cells !== 'object') o.cells = {};
+  return o;
+}
+function ymTitle(k){ const ms = ymMonths(k), a = ms[0], b = ms[11]; return a.y+'年'+a.m+'月〜'+(b.y!==a.y?b.y+'年':'')+b.m+'月'; }
+function renderYearMap(){
+  const k = ymCur(), o = ymOf(k), ms = ymMonths(k), now = new Date(), nm = now.getMonth()+1, ny = now.getFullYear();
+  $('#gpYear').innerHTML =
+      '<div class="mnav"><button data-ym="prev" aria-label="前の年">‹</button><b>'+esc(ymTitle(k))+'<small>年間マップ</small></b><button data-ym="next" aria-label="次の年">›</button></div>'
+    + '<div class="field"><div class="lab">この1年の目標</div><input type="text" id="ymGoal" value="'+esc(o.goal||'')+'" placeholder="例）第一志望に合格する" enterkeyhint="done"></div>'
+    + '<div class="ywrap" id="ywrap"><table class="ytbl"><thead><tr><th class="rl"></th>'
+    + ms.map(x=>'<th class="'+(x.y===ny&&x.m===nm?'now':'')+'">'+x.m+'月</th>').join('')+'</tr></thead><tbody>'
+    + o.rows.map(r=>'<tr><th class="rl" data-ym="row" data-r="'+r.id+'">'+esc(r.label)+'</th>'
+        + ms.map(x=>{ const c = o.cells[r.id+'|'+x.m] || {}, t = (c.t||'').trim();
+            const cls = [t||c.ok?'':'empty', c.ok?'ok':'', (x.y===ny&&x.m===nm)?'now':''].filter(Boolean).join(' ');
+            return '<td class="'+cls+'" data-ym="cell" data-r="'+r.id+'" data-m="'+x.m+'">'+(t ? esc(t) : (c.ok ? '' : '＋'))+'</td>'; }).join('')
+        + '</tr>').join('')
+    + '</tbody></table></div>'
+    + '<button class="subbtn" data-ym="addrow">＋ 行をふやす（教科・テストなど）</button>'
+    + '<div class="gview" style="margin-top:12px"><button data-ym="st4" class="'+(ymStart()===4?'on':'')+'">4月はじまり</button><button data-ym="st1" class="'+(ymStart()===1?'on':'')+'">1月はじまり</button></div>'
+    + '<button class="bigbtn" data-ym="img">画像にする（#年間マップ に提出）</button>'
+    + '<p class="note" style="margin:10px 2px 0">マスを押すと書けます。終わったら「できた」で ✓ がつきます。左の行の名前を押すと、名前を変えたり消したりできます。表は横にすべらせて見られます。</p>';
+  const gi = $('#ymGoal');
+  gi.addEventListener('input', ()=>{ ymOf(k, true).goal = gi.value.trim(); save(); });
+  gi.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); gi.blur(); } });
+  const th = $('#ywrap thead th.now');   // 今月の列が見えるように
+  if(th){ const w = $('#ywrap'), lb = $('#ywrap thead th.rl'); w.scrollLeft = Math.max(0, th.offsetLeft - (lb ? lb.offsetWidth : 80)); }
+}
+$('#gpYear').onclick = e => {
+  const b = e.target.closest('[data-ym]'); if(!b) return;
+  const a = b.dataset.ym, k = ymCur();
+  if(a === 'prev' || a === 'next'){ ymKey = (+k.slice(0,4) + (a === 'prev' ? -1 : 1)) + k.slice(4); renderYearMap(); return; }
+  if(a === 'st4' || a === 'st1'){ S.yearStart = a === 'st1' ? 1 : 4; ymKey = null; save(); renderYearMap(); return; }
+  if(a === 'img'){ openImageSheet(l=>drawYearMap(l, k), '年間マップ（'+ymTitle(k)+'）', '年間マップ_'+k, '紙の年間マップと同じ形です。このまま #年間マップ に提出できます。'); return; }
+  if(a === 'addrow'){
+    const sh = openSheet('<h2>行をふやす</h2><div class="field"><div class="lab">行の名前</div><input type="text" id="yrNew" placeholder="例）英語、数学、テスト・模試、部活" enterkeyhint="done"></div><button class="bigbtn" id="yrAdd">ふやす</button>');
+    const inp = sh.querySelector('#yrNew'); setTimeout(()=>inp.focus(), 60);
+    const go = ()=>{ const v = inp.value.trim(); if(!v){ toast('名前を書いてください'); return; }
+      ymOf(k, true).rows.push({ id:uid(), label:v }); sh.remove(); save(); renderYearMap(); };
+    sh.querySelector('#yrAdd').onclick = go;
+    inp.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); go(); } });
+    return;
+  }
+  if(a === 'row'){ openYmRow(k, b.dataset.r); return; }
+  if(a === 'cell'){ openYmCell(k, b.dataset.r, +b.dataset.m); return; }
+};
+function openYmCell(k, rid, m){
+  const o = ymOf(k), r = o.rows.find(x=>x.id === rid); if(!r) return;
+  const c = o.cells[rid+'|'+m] || { t:'', ok:false };
+  let ok = !!c.ok;
+  const sh = openSheet('<h2>'+m+'月・'+esc(r.label)+'</h2>'
+    + '<div class="field"><textarea id="ycT" rows="4" placeholder="例）学校 中間テスト（10/16〜20）&#10;青チャート 1周目 p1〜120">'+esc(c.t||'')+'</textarea></div>'
+    + '<div class="mchips"><button id="ycOk">できた ✓</button></div>'
+    + '<button class="bigbtn" id="ycSave">きめる</button>');
+  const okB = sh.querySelector('#ycOk'), drawOk = ()=>okB.classList.toggle('on', ok);
+  drawOk(); okB.onclick = ()=>{ ok = !ok; drawOk(); };
+  setTimeout(()=>sh.querySelector('#ycT').focus(), 60);
+  sh.querySelector('#ycSave').onclick = ()=>{
+    const t = sh.querySelector('#ycT').value.replace(/\s+$/,'');
+    const mo = ymOf(k, true);
+    if(t || ok) mo.cells[rid+'|'+m] = { t, ok }; else delete mo.cells[rid+'|'+m];
+    sh.remove(); save(); renderYearMap();
+  };
+}
+function openYmRow(k, rid){
+  const o = ymOf(k), r = o.rows.find(x=>x.id === rid); if(!r) return;
+  const sh = openSheet('<h2>行を直す</h2>'
+    + '<div class="field"><div class="lab">行の名前</div><input type="text" id="yrL" value="'+esc(r.label)+'" enterkeyhint="done"></div>'
+    + '<div class="mchips"><button id="yrUp">上へ</button><button id="yrDown">下へ</button></div>'
+    + '<button class="bigbtn" id="yrOK">きめる</button>'
+    + '<button class="subbtn" id="yrDel" style="color:var(--sun)">この行を消す（書いたことも消えます）</button>');
+  const move = d => { const mo = ymOf(k, true), i = mo.rows.findIndex(x=>x.id === rid), j = i + d;
+    if(j < 0 || j >= mo.rows.length) return; const t = mo.rows[i]; mo.rows[i] = mo.rows[j]; mo.rows[j] = t; save(); renderYearMap(); };
+  sh.querySelector('#yrUp').onclick = ()=>move(-1);
+  sh.querySelector('#yrDown').onclick = ()=>move(1);
+  sh.querySelector('#yrOK').onclick = ()=>{ const v = sh.querySelector('#yrL').value.trim(); if(!v) return;
+    const mo = ymOf(k, true); mo.rows.find(x=>x.id === rid).label = v; sh.remove(); save(); renderYearMap(); };
+  sh.querySelector('#yrDel').onclick = ()=>{
+    if(!confirm('「'+r.label+'」の行を消しますか？この行に書いたことも消えます。')) return;
+    const mo = ymOf(k, true); mo.rows = mo.rows.filter(x=>x.id !== rid);
+    Object.keys(mo.cells).forEach(c=>{ if(c.indexOf(rid+'|') === 0) delete mo.cells[c]; });
+    sh.remove(); save(); renderYearMap();
+  };
+}
+
+/* ===== 提出用の画像（紙と同じ形） ===== */
+function mapCanvas(W, H){
+  const dpr = Math.min(2, Math.sqrt(16000000/(W*H)));
+  const cv = document.createElement('canvas'); cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  return { cv, g };
+}
+function wrapText(g, text, maxW, maxLines){
+  const out = [];
+  String(text||'').split('\n').forEach(par=>{
+    let line = '';
+    for(const ch of par){ if(g.measureText(line+ch).width > maxW && line){ out.push(line); line = ch; } else line += ch; }
+    out.push(line);
+  });
+  if(maxLines && out.length > maxLines){ const cut = out.slice(0, maxLines); let l = cut[maxLines-1];
+    while(l && g.measureText(l+'…').width > maxW) l = l.slice(0,-1); cut[maxLines-1] = l+'…'; return cut; }
+  return out;
+}
+function drawMonthMap(light, k){
+  const F = "'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif";
+  const INK = '#16202F', MUT = '#7C8899', DONE = '#12A06A', ACC = '#2C6FE4';
+  const items = mmSorted(k), m = +k.slice(5,7);
+  const W = 1080, PAD = 44, ROWH = 76, rows = Math.max(12, items.length);
+  const TOP = 236, H = TOP + 56 + rows*ROWH + 70;
+  const { cv, g } = mapCanvas(W, H);
+  g.fillStyle = '#fff'; g.fillRect(0,0,W,H);
+  g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(PAD, 40, W-PAD*2, H-40-56);
+  // 見出し
+  g.fillStyle = INK; g.textBaseline = 'alphabetic'; g.textAlign = 'center'; g.font = '900 46px '+F; g.fillText('月間マップ', W/2, 98);
+  g.textAlign = 'left'; g.font = '700 22px '+F; g.fillStyle = MUT; g.fillText(S.name||'', PAD+18, 94);
+  g.textAlign = 'right'; g.fillText(ymLabel(k), W-PAD-18, 94);
+  g.lineWidth = 2; g.beginPath(); g.moveTo(PAD, 122); g.lineTo(W-PAD, 122); g.stroke();
+  // 月の目標
+  const mg = (S.monthGoals||{})[k] || '';
+  g.textAlign = 'left'; g.fillStyle = INK; g.font = '900 26px '+F; g.fillText('【 '+m+' 】月の目標', PAD+18, 162);
+  if(mg){ g.font = '700 24px '+F; const ls = wrapText(g, mg, W-PAD*2-300, 2); ls.forEach((l,i)=>g.fillText(l, PAD+270, 162 + i*32)); }
+  g.beginPath(); g.moveTo(PAD, TOP-24); g.lineTo(W-PAD, TOP-24); g.stroke();
+  // 表
+  const cx = [PAD, PAD+92, W-PAD-250, W-PAD-130, W-PAD];   // 順位｜ToDo｜期限｜達成度
+  const hy = TOP-24, by = hy+56;
+  g.fillStyle = '#F2F5F9'; g.fillRect(PAD+1.5, hy+1, W-PAD*2-3, 55);
+  g.fillStyle = INK; g.font = '900 22px '+F; g.textAlign = 'center';
+  ['順位','達成するToDo（教科・教材名・ページ数・個数・目標正答率など）','期限','達成度'].forEach((t,i)=>{
+    g.font = (i === 1 ? '900 18px ' : '900 22px ')+F; g.fillText(t, (cx[i]+cx[i+1])/2, hy+36); });
+  g.lineWidth = 2; g.beginPath(); g.moveTo(PAD, by); g.lineTo(W-PAD, by); g.stroke();
+  for(let i=1;i<=3;i++){ g.beginPath(); g.moveTo(cx[i], hy); g.lineTo(cx[i], by+rows*ROWH); g.stroke(); }
+  g.lineWidth = 1.2; g.strokeStyle = '#9AA6B5';
+  for(let r=1;r<rows;r++){ g.beginPath(); g.moveTo(PAD, by+r*ROWH); g.lineTo(W-PAD, by+r*ROWH); g.stroke(); }
+  items.forEach((x,r)=>{
+    const y = by + r*ROWH, full = (Number(x.rate)||0) >= 100;
+    if(full){ g.fillStyle = light ? 'rgba(18,160,106,.07)' : 'rgba(18,160,106,.12)'; g.fillRect(PAD+1.5, y+1, W-PAD*2-3, ROWH-2); }
+    g.fillStyle = INK; g.textAlign = 'center'; g.font = '900 28px '+F;
+    if(x.rank) g.fillText(String(x.rank), (cx[0]+cx[1])/2, y+ROWH/2+10);
+    g.textAlign = 'left'; g.font = '700 22px '+F;
+    const ls = wrapText(g, x.text, cx[2]-cx[1]-28, 2);
+    ls.forEach((l,i)=>g.fillText(l, cx[1]+14, y + (ls.length === 1 ? ROWH/2+8 : 32 + i*28)));
+    g.textAlign = 'center'; g.font = '700 21px '+F;
+    if(x.due) g.fillText(md(parseISO(x.due)), (cx[2]+cx[3])/2, y+ROWH/2+8);
+    if(x.rate !== '' && x.rate != null){ g.fillStyle = full ? DONE : (light ? INK : ACC); g.font = '900 24px '+F; g.fillText(x.rate+'%', (cx[3]+cx[4])/2, y+ROWH/2+9); }
+  });
+  g.fillStyle = '#AEB9C8'; g.font = '700 16px '+F; g.textAlign = 'right'; g.fillText(stampText(), W-PAD, H-22);
+  g.textAlign = 'left'; g.fillText('計画マップ', PAD, H-22);
+  return cv;
+}
+function drawYearMap(light, k){
+  const F = "'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif";
+  const INK = '#16202F', MUT = '#7C8899', DONE = '#12A06A', ACC = '#2C6FE4';
+  const o = ymOf(k), ms = ymMonths(k);
+  const W = 1920, PAD = 36, LBL = 150, colW = (W-PAD*2-LBL)/12, FS = 17, LH = 23;
+  const meas = mapCanvas(10,10).g; meas.font = '700 '+FS+'px '+F;
+  const rowH = o.rows.map(r=>{
+    let mx = 3;
+    ms.forEach(x=>{ const c = o.cells[r.id+'|'+x.m]; if(c && (c.t||c.ok)) mx = Math.max(mx, wrapText(meas, (c.ok?'✓ ':'')+(c.t||''), colW-16).length); });
+    return Math.min(14, mx)*LH + 18;
+  });
+  const TOP = 190, HEADH = 46, H = TOP + HEADH + rowH.reduce((a,b)=>a+b,0) + 70;
+  const { cv, g } = mapCanvas(W, H);
+  g.fillStyle = '#fff'; g.fillRect(0,0,W,H);
+  g.fillStyle = INK; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.font = '900 48px '+F; g.fillText('年間マップ', PAD, 86);
+  g.font = '900 26px '+F; g.fillStyle = ACC; g.fillText(ymTitle(k), PAD+280, 84);
+  g.textAlign = 'right'; g.font = '700 24px '+F; g.fillStyle = MUT; g.fillText(S.name||'', W-PAD, 84);
+  g.textAlign = 'left'; g.fillStyle = INK; g.font = '900 24px '+F; g.fillText('この1年の目標', PAD, 140);
+  if(o.goal){ g.font = '700 26px '+F; g.fillText(wrapText(g, o.goal, W-PAD*2-220, 1)[0], PAD+200, 141); }
+  else { g.strokeStyle = '#C9D3E0'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(PAD+200, 146); g.lineTo(W-PAD, 146); g.stroke(); }
+  const gx = PAD, gy = TOP, gw = W-PAD*2, gh = HEADH + rowH.reduce((a,b)=>a+b,0);
+  const now = new Date(), nm = now.getMonth()+1, ny = now.getFullYear();
+  g.fillStyle = '#F2F5F9'; g.fillRect(gx, gy, gw, HEADH);
+  ms.forEach((x,i)=>{ const x0 = gx+LBL+i*colW;
+    if(x.y===ny && x.m===nm){ g.fillStyle = light ? '#E3EBFB' : '#DCE7FB'; g.fillRect(x0, gy, colW, gh); }
+    g.fillStyle = INK; g.font = '900 22px '+F; g.textAlign = 'center'; g.fillText(x.m+'月', x0+colW/2, gy+31); });
+  let y = gy + HEADH;
+  o.rows.forEach((r,ri)=>{
+    g.fillStyle = INK; g.textAlign = 'left'; g.font = '900 19px '+F;
+    wrapText(g, r.label, LBL-18, 4).forEach((l,i)=>g.fillText(l, gx+10, y+28+i*24));
+    ms.forEach((x,i)=>{
+      const c = o.cells[r.id+'|'+x.m]; if(!c || !(c.t||c.ok)) return;
+      const x0 = gx+LBL+i*colW;
+      if(c.ok){ g.fillStyle = light ? 'rgba(18,160,106,.08)' : 'rgba(18,160,106,.14)'; g.fillRect(x0+1, y+1, colW-2, rowH[ri]-2); }
+      g.font = '700 '+FS+'px '+F; g.textAlign = 'left';
+      wrapText(g, (c.ok?'✓ ':'')+(c.t||''), colW-16, 14).forEach((l,j)=>{
+        g.fillStyle = (j === 0 && c.ok) ? DONE : INK; g.fillText(l, x0+8, y+24+j*LH); });
+    });
+    y += rowH[ri];
+  });
+  // 線
+  g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(gx, gy, gw, gh);
+  g.lineWidth = 2; g.beginPath(); g.moveTo(gx, gy+HEADH); g.lineTo(gx+gw, gy+HEADH); g.stroke();
+  g.beginPath(); g.moveTo(gx+LBL, gy); g.lineTo(gx+LBL, gy+gh); g.stroke();
+  g.lineWidth = 1.2; g.strokeStyle = '#9AA6B5';
+  for(let i=1;i<12;i++){ const x0 = gx+LBL+i*colW; g.beginPath(); g.moveTo(x0, gy); g.lineTo(x0, gy+gh); g.stroke(); }
+  let yy = gy+HEADH; rowH.slice(0,-1).forEach(h=>{ yy += h; g.beginPath(); g.moveTo(gx, yy); g.lineTo(gx+gw, yy); g.stroke(); });
+  g.fillStyle = '#AEB9C8'; g.font = '700 16px '+F; g.textAlign = 'right'; g.fillText(stampText(), W-PAD, H-24);
+  g.textAlign = 'left'; g.fillText('計画マップ　✓＝できた', PAD, H-24);
+  return cv;
+}
+
 $('#goals').onclick = e => {
   const b = e.target.closest('[data-act]'); if(!b) return;
   const act = b.dataset.act;
@@ -3129,7 +3530,7 @@ document.querySelectorAll('nav.tabs button').forEach(b=>{
     ['Plan','Goal','Hist','Set'].forEach(t=>$('#tab'+t).classList.toggle('hidden', t !== b.dataset.tab));
     $('#weekbar').classList.toggle('hidden', b.dataset.tab !== 'Plan');
     if(b.dataset.tab === 'Hist') renderHist();
-    if(b.dataset.tab === 'Goal') renderGoals();
+    if(b.dataset.tab === 'Goal') renderGoalTab();
   };
 });
 $('#histList').onclick = e => {
@@ -3373,7 +3774,8 @@ const SLIDES = [
   </div>
 </div>
 <p>下の<b>「目標」</b>タブでは、次のテストや入試など<b>長いはんいの計画</b>を書けます。<br>
-やることは<b>月ごと</b >にならびます。<b>「今週へ」</b>を押すと、そのまま今週の計画に入ります。<br>分析マップのアプリでコピーした行動タスクは、<b>「分析マップから読みこむ」</b>で貼りつけると、ここに入ります。</p>`,
+やることは<b>月ごと</b >にならびます。<b>「今週へ」</b>を押すと、そのまま今週の計画に入ります。<br>
+上の<b>「月間マップ」「年間マップ」</b>では、紙のマップと同じものが作れます。月間マップのToDoも「今週へ」で今週に入り、画像にしてそのまま提出できます。<br>分析マップのアプリでコピーした行動タスクは、<b>「分析マップから読みこむ」</b>で貼りつけると、ここに入ります。</p>`,
 
 `<span class="snum">⑧</span>
 <h3>日曜のお知らせと、カウントダウン</h3>

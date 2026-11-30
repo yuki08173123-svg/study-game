@@ -63,6 +63,7 @@ function handle_(p) {
     if (action === 'rank_put') return rankPut_(p);
     if (action === 'rank_list') return rankList_(p);
     if (action === 'rank_leave') return rankLeave_(p);
+    if (action === 'rank_history') return rankHistory_(p);
     return { ok: false, err: 'action がちがいます' };
   } catch (err) {
     return { ok: false, err: 'エラー: ' + (err && err.message ? err.message : err) };
@@ -210,6 +211,12 @@ function rankWk_(v) {
   return String(v).trim();
 }
 function rankOkWeek_(w) { return /^\d{4}-\d{2}-\d{2}$/.test(String(w || '')); }
+/* 週（2026-11-23）の n週あと（n=-1 なら前の週） */
+function rankShiftWeek_(w, n) {
+  var p = String(w).split('-').map(Number);
+  var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 7 * n));
+  return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+}
 
 /* ---------- 数字 ---------- */
 function rankInt_(v, max) {
@@ -271,14 +278,14 @@ function rankRows_(all, week, meId) {
 /* その週と前の週の両方に行がある人の、TQCスコアの伸び率（％）の順位。
    前の週のスコアが0点の人は割れないので外す。伸びていない人（0％以下）は出さない。
    伸び率が同じなら同じ順位（ならびは、その週のスコアが大きい順）。（2026-11-30 ヒラさんの決定：伸び率で測る） */
-function rankGrowthRows_(all, week, prevWeek) {
+function rankGrowthRows_(all, week, prevWeek, meId) {
   var prev = {};
   all.forEach(function (r) {
     if (r.week === prevWeek && !r.hide && r.id) prev[r.id] = rankScore_(r.tmin, r.q, r.c);
   });
   var rows = all.filter(function (r) { return r.week === week && !r.hide && r.id && prev[r.id] >= 1; }).map(function (r) {
     var cur = rankScore_(r.tmin, r.q, r.c), was = prev[r.id];
-    return { name: r.name, prev: was, score: cur, rate: Math.floor((cur - was) * 100 / was), row: r.row };
+    return { name: r.name, prev: was, score: cur, rate: Math.floor((cur - was) * 100 / was), me: !!meId && r.id === meId, row: r.row };
   }).filter(function (r) { return r.rate > 0; });
   rows.sort(function (a, b) { return (b.rate - a.rate) || (b.score - a.score) || (a.row - b.row); });
   var rank = 0;
@@ -295,8 +302,24 @@ function rankList_(p) {
   var id = String(p.id || '').trim().toLowerCase();
   var week = String(p.week || '') || rankMonday_(0);
   if (!rankOkWeek_(week)) return { ok: false, err: '週の形がちがいます' };
-  var rows = rankRows_(rankRead_(rankSheet_()), week, okCode_(id) ? id : '');
-  return { ok: true, rank: 1, week: week, thisWeek: rankMonday_(0), rows: rows, n: rows.length };
+  var all = rankRead_(rankSheet_()), me = okCode_(id) ? id : '';
+  var rows = rankRows_(all, week, me);
+  return { ok: true, rank: 1, week: week, thisWeek: rankMonday_(0), rows: rows, n: rows.length,
+           growth: rankGrowthRows_(all, week, rankShiftWeek_(week, -1), me) };
+}
+/* ---------- これまでのランキング（終わった週を、新しい順に全部） ---------- */
+function rankHistory_(p) {
+  var id = String(p.id || '').trim().toLowerCase(), me = okCode_(id) ? id : '';
+  var all = rankRead_(rankSheet_()), cur = rankMonday_(0), seen = {}, weeks = [];
+  all.forEach(function (r) { if (rankOkWeek_(r.week) && r.week < cur && !seen[r.week]) { seen[r.week] = 1; weeks.push(r.week); } });
+  weeks.sort().reverse();
+  var out = [];
+  weeks.forEach(function (w) {
+    var rows = rankRows_(all, w, me);
+    if (!rows.length) return;
+    out.push({ week: w, rows: rows, growth: rankGrowthRows_(all, w, rankShiftWeek_(w, -1), me) });
+  });
+  return { ok: true, rank: 1, history: 1, thisWeek: cur, weeks: out };
 }
 
 /* ---------- 送る（1人・1週につき1行。同じ週は上書き） ---------- */

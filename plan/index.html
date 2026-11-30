@@ -419,6 +419,12 @@ nav.tabs .dot{position:absolute; top:4px; right:26%; width:9px; height:9px; bord
 #rankField.hot .lab{color:var(--new); opacity:1; font-weight:900;}
 #rankField.hot .chk{font-size:15.5px; font-weight:900;}
 #rankField.hot .chk input{accent-color:var(--new); width:23px; height:23px;}
+.rank .rk-sub{display:flex; align-items:baseline; gap:8px; padding:13px 14px 7px; border-top:1px solid var(--line); font-size:13px; font-weight:900;}
+.rank .rk-sub span{font-size:11px; color:var(--muted); font-weight:700;}
+.rank .rk-row .sc.grow{color:var(--done);}
+.rank .rk-hist{color:var(--ink);}
+.rank .rk-hn{margin-left:auto; font-size:12px; color:var(--muted); font-weight:800;}
+.rk-hweek{margin-top:12px; padding:0; overflow:hidden;}
 .rank .rk-msg{padding:8px 14px 13px; font-size:12.5px; color:var(--muted); font-weight:700; line-height:1.7;}
 .rank .rk-more{display:block; width:100%; padding:10px; border-top:1px solid var(--line); font-size:13px; font-weight:900; color:var(--accent);}
 .rank .rk-foot{display:flex; align-items:center; gap:8px; padding:8px 8px 9px 14px; border-top:1px solid var(--line); font-size:11px; color:var(--muted); font-weight:700;}
@@ -860,7 +866,7 @@ table.ytbl{border-collapse:separate; border-spacing:0; font-size:12.5px; line-he
 
 <script>
 'use strict';
-const VER = 66;
+const VER = 67;
 const PROF_KEY = 'planmap_profiles', CUR_KEY = 'planmap_cur';
 const PID = localStorage.getItem(CUR_KEY) || '0';
 const KEY = PID === '0' ? 'planmap_v1' : 'planmap_p' + PID;
@@ -2938,7 +2944,7 @@ function rankSchedule(ms){
   RK.t = setTimeout(()=>rankPush(false), ms || 3000);
 }
 function rankTake(r){
-  if(r && r.ok && r.rank){ RK.ready = true; RK.err = ''; RK.data[r.week] = { rows:r.rows||[], at:Date.now() }; return true; }
+  if(r && r.ok && r.rank){ RK.ready = true; RK.err = ''; RK.data[r.week] = { rows:r.rows||[], growth:(Array.isArray(r.growth) ? r.growth : null), at:Date.now() }; return true; }
   if(r && !r.ok && /action/.test(r.err||'')){ RK.ready = false; RK.err = ''; return false; }   // 受け取り側が、まだ新しくなっていない
   RK.err = (r && r.err) || 'つながりませんでした';
   return false;
@@ -2990,6 +2996,22 @@ function rankRowHtml(r){
     + '<span class="nm"><b>'+esc(r.name)+(r.me?'（あなた）':'')+'</b><span class="num">T '+fmtH(r.tmin/60)+'h ・ Q '+r.q+' ・ C '+r.c+'%</span></span>'
     + '<span class="sc num">'+r.score+'<em>点</em></span></div>';
 }
+/* 伸びランキングの1行（前の週からのTQCスコアの伸び率。受け取り側の rankGrowthRows_ が順位をつける） */
+function rankGrowHtml(r){
+  return '<div class="rk-row'+(r.me?' me':'')+(r.rank<=3?' top':'')+'"><span class="no num">'+r.rank+'</span>'
+    + '<span class="nm"><b>'+esc(r.name)+(r.me?'（あなた）':'')+'</b><span class="num">'+r.prev+'点 → '+r.score+'点</span></span>'
+    + '<span class="sc num grow">＋'+r.rate+'<em>%</em></span></div>';
+}
+function rankGrowBlock(g, label, all){
+  if(!Array.isArray(g)) return '';   // 受け取り側がまだ古いときは出さない
+  let h = '<div class="rk-sub">📈 伸びランキング<span>'+label+'からの伸び率</span></div>';
+  if(!g.length) return h + '<div class="rk-msg">伸びた人は、まだいません。2週つづけて参加して、前の週よりスコアが上がった人がここに出ます。</div>';
+  const top = all ? g : g.filter(r=>r.rank <= 10), me = g.find(r=>r.me);
+  h += top.map(rankGrowHtml).join('');
+  if(me && top.indexOf(me) < 0) h += '<div class="rk-gap">⋮</div>' + rankGrowHtml(me);
+  return h;
+}
+const RK_HIST_BTN = '<button class="rk-more rk-hist" data-a="hist">📚 これまでのランキングを見る</button>';
 function renderRank(){
   const el = $('#rankCard'); if(!el) return;
   const o = rankGet(), avail = rankAvail();
@@ -3005,7 +3027,8 @@ function renderRank(){
   if(!o.on){
     el.innerHTML = '<div class="rk-head"><b>今週のランキング</b></div>'
       + '<div class="rk-msg">参加すると、自分の順位と、みんなのTQCスコアが見られます。<br>毎日なにかを押す必要はありません。自動で入ります。</div>'
-      + '<button class="subbtn rk-join" data-a="join">ランキングに参加する</button>';
+      + '<button class="subbtn rk-join" data-a="join">ランキングに参加する</button>'
+      + RK_HIST_BTN;
     return;
   }
   const off = Math.min(RK.off || 0, rankMaxOff()), prev = off > 0, k = rankViewKey(), m = parseISO(k), d = RK.data[k];
@@ -3031,14 +3054,42 @@ function renderRank(){
       if(me && rows.indexOf(me) >= 10) h += '<div class="rk-gap">⋮</div>' + rankRowHtml(me);
     }
     if(rows.length > 10) h += '<button class="rk-more" data-a="more">'+(RK.all ? '上の10人だけにする' : 'ぜんぶ見る（'+rows.length+'人）')+'</button>';
+    h += rankGrowBlock(d.growth, prev ? 'その前の週' : '先週', RK.all);
     h += '<div class="rk-foot"><span>'+(RK.busy ? '更新しています…' : (RK.err ? esc(RK.err) : fmtAt(d.at)+' の順位です'))+'</span><button data-a="upd">更新</button></div>';
   }
+  if(RK.ready) h += RK_HIST_BTN;
   el.innerHTML = h;
+}
+/* これまでのランキング：終わった週を、新しい順に全部ならべる（参加していない人も見られる） */
+async function openRankHistory(){
+  const o = rankGet();
+  const sh = openSheet('<h2>これまでのランキング</h2>'
+    + '<p style="font-size:12.5px; color:var(--muted); font-weight:700">終わった週の結果です。新しい週が上です。</p>'
+    + '<div id="rkHist"><div class="card rank rk-hweek"><div class="rk-msg" style="padding-top:13px">読みこんでいます…</div></div></div>');
+  const box = sh.querySelector('#rkHist');
+  let r = null;
+  try{ r = await syncCall({ action:'rank_history', id:(o.on ? o.id : '') }); }catch(e){}
+  if(!r || !r.ok || !Array.isArray(r.weeks)){
+    const old = r && /action/.test(r.err||'');
+    box.innerHTML = '<div class="card rank rk-hweek"><div class="rk-msg" style="padding-top:13px">'
+      + (old ? 'これまでのランキングは、いま じゅんび中です。' : esc((r && r.err) || 'つながりませんでした。もう一度ためしてください。')) + '</div></div>';
+    return;
+  }
+  if(!r.weeks.length){ box.innerHTML = '<div class="card rank rk-hweek"><div class="rk-msg" style="padding-top:13px">まだ、終わった週の記録がありません。</div></div>'; return; }
+  box.innerHTML = r.weeks.map(w=>{
+    const m = parseISO(w.week), me = (w.rows||[]).find(x=>x.me);
+    return '<div class="card rank rk-hweek"><div class="rk-head"><b>'+md(m)+'〜'+md(addDays(m,6))+'</b><span class="rk-hn">参加 '+w.rows.length+'人</span></div>'
+      + (me ? '<div class="rk-me">あなたは<b class="num">'+me.rank+'</b>位でした</div>' : '<div style="height:8px"></div>')
+      + w.rows.map(rankRowHtml).join('')
+      + rankGrowBlock(w.growth, 'その前の週', true)
+      + '</div>';
+  }).join('');
 }
 $('#rankCard').onclick = e => {
   const b = e.target.closest('button[data-a]'); if(!b) return;
   const a = b.dataset.a;
   if(a === 'join'){ rankJoinSheet(); return; }
+  if(a === 'hist'){ openRankHistory(); return; }
   if(a === 'more'){ RK.all = !RK.all; renderRank(); return; }
   if(a === 'upd'){ RK.err = ''; rankPush(true); return; }
   if(a === 'older' || a === 'newer' || a === 'now'){
@@ -3763,7 +3814,7 @@ const SLIDES = [
 <p><b>T</b>＝1週間の勉強時間　<b>Q</b>＝きわまった数（★）　<b>C</b>＝達成率<br>
 <b>TQCスコア ＝ T × Q × C ÷ 1000</b>（小数点は切りすて）<br>
 毎日つけていけば、自動で出ます。</p>
-<p><b>ランキング</b>：設定で「ランキングに参加する」をオンにすると、このTQCスコアが<b>自動で</b>ランキングに入り、「今週」タブで自分の順位とみんなの数字が見られます。「‹」を押すと、前の週の結果もさかのぼって見られます。<br>
+<p><b>ランキング</b>：設定で「ランキングに参加する」をオンにすると、このTQCスコアが<b>自動で</b>ランキングに入り、「今週」タブで自分の順位とみんなの数字が見られます。「‹」を押すと、前の週の結果もさかのぼって見られます。「📈 伸びランキング」は、前の週からスコアがどれだけ伸びたか（％）の順位です。「これまでのランキング」を押すと、終わった週の結果がぜんぶ並びます。<br>
 送るのは名前・T・Q・C・スコアだけです。参加しない人は、何もしなくて大丈夫です。</p>`,
 
 `<span class="snum">⑥</span>

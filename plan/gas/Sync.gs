@@ -268,6 +268,28 @@ function rankRows_(all, week, meId) {
   return rows;
 }
 
+/* その週と前の週の両方に行がある人の、TQCスコアの伸び率（％）の順位。
+   前の週のスコアが0点の人は割れないので外す。伸びていない人（0％以下）は出さない。
+   伸び率が同じなら同じ順位（ならびは、その週のスコアが大きい順）。（2026-11-30 ヒラさんの決定：伸び率で測る） */
+function rankGrowthRows_(all, week, prevWeek) {
+  var prev = {};
+  all.forEach(function (r) {
+    if (r.week === prevWeek && !r.hide && r.id) prev[r.id] = rankScore_(r.tmin, r.q, r.c);
+  });
+  var rows = all.filter(function (r) { return r.week === week && !r.hide && r.id && prev[r.id] >= 1; }).map(function (r) {
+    var cur = rankScore_(r.tmin, r.q, r.c), was = prev[r.id];
+    return { name: r.name, prev: was, score: cur, rate: Math.floor((cur - was) * 100 / was), row: r.row };
+  }).filter(function (r) { return r.rate > 0; });
+  rows.sort(function (a, b) { return (b.rate - a.rate) || (b.score - a.score) || (a.row - b.row); });
+  var rank = 0;
+  rows.forEach(function (r, i) {
+    var p = rows[i - 1];
+    if (!p || p.rate !== r.rate) rank = i + 1;
+    r.rank = rank;
+    delete r.row;
+  });
+  return rows;
+}
 /* ---------- 見る ---------- */
 function rankList_(p) {
   var id = String(p.id || '').trim().toLowerCase();
@@ -347,7 +369,7 @@ function rankMd_(ymd, add) {
 function rankHours_(tmin) { return String(Math.round(tmin / 60 * 10) / 10); }
 /* 名前の中の記号で、Discordの太字や打ち消しにならないようにする */
 function rankEsc_(s) { return String(s).replace(/([\\*_~`|>#@\[\]()])/g, '\\$1'); }
-function rankText_(week, rows, title) {
+function rankText_(week, rows, title, growth) {
   var lines = [];
   lines.push('📊 ' + (title || '先週のTQCランキング') + '（' + rankMd_(week, 0) + '〜' + rankMd_(week, 6) + '）　参加 ' + rows.length + '人');
   lines.push('');
@@ -360,6 +382,21 @@ function rankText_(week, rows, title) {
   if (rows.length > shown.length) {
     lines.push('');
     lines.push('ほか ' + (rows.length - shown.length) + '人が参加しています。全員の順位は、計画マップのアプリの「先週」で見られます。');
+  }
+  // 伸びランキング：前の週からのTQCスコアの伸び率（2026-11-30 ヒラさんの案）
+  if (growth && growth.length) {
+    var gTop = growth.length > 10 ? 10 : 5;
+    var gShown = growth.filter(function (r) { return r.rank <= gTop; });
+    lines.push('');
+    lines.push('📈 伸びランキング（その前の週からのTQCスコアの伸び率）　伸びた人 ' + growth.length + '人');
+    lines.push('');
+    gShown.forEach(function (r) {
+      lines.push(r.rank + '位　' + rankEsc_(r.name) + '　＋' + r.rate + '％（' + r.prev + '点→' + r.score + '点）');
+    });
+    if (growth.length > gShown.length) {
+      lines.push('');
+      lines.push('ほか ' + (growth.length - gShown.length) + '人も伸びています。');
+    }
   }
   lines.push('');
   lines.push('TQCスコア＝T（勉強時間）×Q（極まった数）×C（達成率）÷1000');
@@ -395,9 +432,10 @@ function rankPostWeekly() {
   if (!url) return;
   var week = rankMonday_(-1);
   if (props.getProperty('RANK_POSTED') === week) return;      // 同じ週を2回出さない
-  var rows = rankRows_(rankRead_(rankSheet_()), week, '');
+  var all = rankRead_(rankSheet_());
+  var rows = rankRows_(all, week, '');
   if (!rows.length) return;                                   // 参加が0人の週は出さない
-  rankSend_(url, rankText_(week, rows, ''));
+  rankSend_(url, rankText_(week, rows, '', rankGrowthRows_(all, week, rankMonday_(-2))));
   props.setProperty('RANK_POSTED', week);
 }
 /* 文面のたしかめ用。テスト用の部屋（RANK_WEBHOOK_TEST）に出す。先週が空なら今週のぶんで出す */
@@ -405,10 +443,10 @@ function rankPostTest() {
   var url = PropertiesService.getScriptProperties().getProperty('RANK_WEBHOOK_TEST');
   if (!url) throw new Error('スクリプト プロパティに RANK_WEBHOOK_TEST がありません');
   var all = rankRead_(rankSheet_());
-  var week = rankMonday_(-1), rows = rankRows_(all, week, ''), title = '【テスト】先週のTQCランキング';
-  if (!rows.length) { week = rankMonday_(0); rows = rankRows_(all, week, ''); title = '【テスト】今週のTQCランキング（とちゅう）'; }
+  var week = rankMonday_(-1), prevWeek = rankMonday_(-2), rows = rankRows_(all, week, ''), title = '【テスト】先週のTQCランキング';
+  if (!rows.length) { week = rankMonday_(0); prevWeek = rankMonday_(-1); rows = rankRows_(all, week, ''); title = '【テスト】今週のTQCランキング（とちゅう）'; }
   if (!rows.length) throw new Error('まだ誰も参加していません');
-  rankSend_(url, rankText_(week, rows, title));
+  rankSend_(url, rankText_(week, rows, title, rankGrowthRows_(all, week, prevWeek)));
 }
 function rankTriggerOff() {
   ScriptApp.getProjectTriggers().forEach(function (t) {

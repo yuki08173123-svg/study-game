@@ -351,9 +351,16 @@ function rankText_(week, rows, title) {
   var lines = [];
   lines.push('📊 ' + (title || '先週のTQCランキング') + '（' + rankMd_(week, 0) + '〜' + rankMd_(week, 6) + '）　参加 ' + rows.length + '人');
   lines.push('');
-  rows.forEach(function (r) {
+  // 出す人数：参加が10人より多ければ10位まで、10人以下なら5位まで（同じ順位の人は全員出す）（2026-11-30 ヒラさんの決定）
+  var top = rows.length > 10 ? 10 : 5;
+  var shown = rows.filter(function (r) { return r.rank <= top; });
+  shown.forEach(function (r) {
     lines.push(r.rank + '位　' + rankEsc_(r.name) + '　' + r.score + '点（T ' + rankHours_(r.tmin) + '時間・Q ' + r.q + '・C ' + r.c + '％）');
   });
+  if (rows.length > shown.length) {
+    lines.push('');
+    lines.push('ほか ' + (rows.length - shown.length) + '人が参加しています。全員の順位は、計画マップのアプリの「先週」で見られます。');
+  }
   lines.push('');
   lines.push('TQCスコア＝T（勉強時間）×Q（極まった数）×C（達成率）÷1000');
   lines.push('参加のしかた：計画マップのアプリ → 設定 →「ランキングに参加する」');

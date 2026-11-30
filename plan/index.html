@@ -20,7 +20,7 @@
   --done:#12A06A; --done-soft:#E3F5EC;
   --star:#C9982F; --star-soft:#FBF2DC;
   --chip:#EDF1F7; --shadow:0 1px 3px rgba(20,40,70,.08); --shadow-lg:0 8px 24px rgba(20,40,70,.14);
-  --sun:#E0574C; --new:#E9640F;
+  --sun:#E0574C; --new:#E9640F; --new-ink:#FFFFFF; --new-soft:#FDEEE3;
   --navy1:#12203C; --navy2:#27456F; --gold:#E7CE93;
 }
 @media (prefers-color-scheme: dark){
@@ -30,7 +30,7 @@
     --done:#4FCB98; --done-soft:#1B3A2E;
     --star:#E4BC63; --star-soft:#3A2E18;
     --chip:#242D3D; --shadow:0 1px 3px rgba(0,0,0,.4); --shadow-lg:0 8px 24px rgba(0,0,0,.5);
-    --sun:#F08A80; --new:#FF9450;
+    --sun:#F08A80; --new:#FF9450; --new-ink:#1F1206; --new-soft:#3A2617;
   }
 }
 :root[data-theme="dark"]{
@@ -39,7 +39,7 @@
   --done:#4FCB98; --done-soft:#1B3A2E;
   --star:#E4BC63; --star-soft:#3A2E18;
   --chip:#242D3D; --shadow:0 1px 3px rgba(0,0,0,.4); --shadow-lg:0 8px 24px rgba(0,0,0,.5);
-  --sun:#F08A80; --new:#FF9450;
+  --sun:#F08A80; --new:#FF9450; --new-ink:#1F1206; --new-soft:#3A2617;
 }
 *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
 html{-webkit-text-size-adjust:100%;}
@@ -411,6 +411,12 @@ nav.tabs .dot{position:absolute; top:4px; right:26%; width:9px; height:9px; bord
 .rank .rk-row .sc{font-size:20px; font-weight:900; text-align:right; white-space:nowrap;}
 .rank .rk-row .sc em{font-size:10px; font-style:normal; color:var(--muted); margin-left:2px;}
 .rank .rk-gap{padding:1px 14px 3px; text-align:center; color:var(--muted); font-weight:900; border-top:1px solid var(--line);}
+.rank .rk-join{width:auto; display:block; margin:2px 14px 14px; background:var(--new); border-color:var(--new); color:var(--new-ink); font-size:15px; font-weight:900; padding:13px 12px; box-shadow:0 4px 14px rgba(233,100,15,.32);}
+.rank .rk-join::before{content:'🏆 ';}
+#rankField.hot{background:var(--new-soft); border:2px solid var(--new); border-radius:14px; padding:12px 12px 10px;}
+#rankField.hot .lab{color:var(--new); opacity:1; font-weight:900;}
+#rankField.hot .chk{font-size:15.5px; font-weight:900;}
+#rankField.hot .chk input{accent-color:var(--new); width:23px; height:23px;}
 .rank .rk-msg{padding:8px 14px 13px; font-size:12.5px; color:var(--muted); font-weight:700; line-height:1.7;}
 .rank .rk-more{display:block; width:100%; padding:10px; border-top:1px solid var(--line); font-size:13px; font-weight:900; color:var(--accent);}
 .rank .rk-foot{display:flex; align-items:center; gap:8px; padding:8px 8px 9px 14px; border-top:1px solid var(--line); font-size:11px; color:var(--muted); font-weight:700;}
@@ -852,7 +858,7 @@ table.ytbl{border-collapse:separate; border-spacing:0; font-size:12.5px; line-he
 
 <script>
 'use strict';
-const VER = 64;
+const VER = 65;
 const PROF_KEY = 'planmap_profiles', CUR_KEY = 'planmap_cur';
 const PID = localStorage.getItem(CUR_KEY) || '0';
 const KEY = PID === '0' ? 'planmap_v1' : 'planmap_p' + PID;
@@ -888,8 +894,10 @@ const WD = ['月','火','水','木','金','土','日'];
 const DEF_MIN = 30;
 /* Qランキング（スプレッドシート）に送る設定
    plan/gas/QRanking.gs をスプレッドシートに貼って「ウェブアプリ」としてデプロイし、
-   出てきたURLを Q_GAS_URL に入れる。空のあいだは、この機能は表示されない。 */
-const Q_GAS_URL = 'https://script.google.com/macros/s/AKfycbwdmkn5BE6mdMd9PSsnUoXXf6njRZ1vYXflA1Z-FLGG_HDzNHWukIWU7t065iL-xCbH/exec';
+   出てきたURLを Q_GAS_URL に入れる。空のあいだは、この機能は表示されない。
+   2026-11-30：Qランキングは11月で終わり、TQCランキング（自動）に切りかえたので空にした（設定の欄と「今週」の送るボタンが出なくなる）。
+   もとのURL：https://script.google.com/macros/s/AKfycbwdmkn5BE6mdMd9PSsnUoXXf6njRZ1vYXflA1Z-FLGG_HDzNHWukIWU7t065iL-xCbH/exec */
+const Q_GAS_URL = '';
 const Q_SECRET  = 'hiramap-2026';
 
 function defS(){ return { weeks:{}, name:'', weekGoal:'', defMin:DEF_MIN, cur:'', day:0,
@@ -2984,6 +2992,7 @@ function renderRank(){
   $('#swRank').checked = rankShown();
   $('#setRankOn').checked = !!o.on;
   $('#rankNameBox').classList.toggle('hidden', !o.on);
+  $('#rankField').classList.toggle('hot', !o.on);   // 参加していないあいだは、オレンジで目立たせる
   if(document.activeElement !== $('#setRankName')) $('#setRankName').value = o.name || '';
   if(!avail || !rankShown()){ el.classList.add('hidden'); return; }
   el.classList.remove('hidden');

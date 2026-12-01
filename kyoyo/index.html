@@ -138,16 +138,17 @@ figure{margin:0}
 table.cmp{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
 table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 table.cmp thead th{font-size:12px;color:var(--ink2);letter-spacing:.06em}
-table.cmp tbody th{white-space:nowrap;font-weight:700}
+table.cmp tbody th{font-weight:700;min-width:4.2em}
+table.cmp td,table.cmp thead th{min-width:4.6em}
 table.cmp tr.on th,table.cmp tr.on td{color:var(--accent);font-weight:700;background:var(--soft)}
 table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:0}
-.bars{display:flex;flex-direction:column;gap:8px;font-size:14px}
-.bars .b{display:grid;grid-template-columns:6.5em 1fr 5em;gap:8px;align-items:center}
+.bars{display:grid;grid-template-columns:minmax(0,max-content) minmax(60px,1fr) max-content;gap:8px;align-items:center;font-size:14px}
+.bars .b{display:contents}
 .bars .trk{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
 .bars .trk span{display:block;height:100%;background:var(--ink2);border-radius:4px}
 .bars .b.on .trk span{background:var(--accent)}
 .bars .b.on{color:var(--accent);font-weight:700}
-.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pyr{display:flex;flex-direction:column;align-items:center;gap:4px}
 .pyr div{border:1.5px solid var(--line);border-radius:8px;text-align:center;font-size:14px;font-weight:700;padding:5px 6px;line-height:1.4}
 .pyr div.on{border-color:var(--accent);background:var(--soft);color:var(--accent)}
@@ -162,12 +163,25 @@ svg.dg .acc{fill:var(--accent)}
 svg.dg .sub{fill:var(--ink2);font-size:11px}
 svg.dg .pt{fill:var(--accent)}
 .deep{display:flex;flex-direction:column;gap:8px}
+[hidden]{display:none!important}
 .deepout{white-space:pre-wrap;border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:15px}
 .ask{display:flex;gap:8px}
 .ask input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px}
 .note{font-size:12px;color:var(--ink2)}
 
 /* ふり返り */
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:9px 6px;font-size:14px;font-weight:700;color:var(--ink2);min-height:42px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-family:var(--display);font-weight:800;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stats b small{font-size:15px;color:var(--ink2)}
+.stats span{font-size:12px;color:var(--ink2)}
+details.item.day>summary{grid-template-columns:1fr auto}
+details.item.day>summary .t{font-weight:700}
+details.item.day details.item{background:var(--bg)}
+.filebtn{display:inline-flex;align-items:center;cursor:pointer;position:relative}
+.filebtn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:500;min-height:36px}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -208,7 +222,6 @@ body.inquiz main{padding-bottom:40px}
 }
 @media (max-width:420px){
   .qtext{font-size:21px} .today h1{font-size:30px} .score{font-size:46px}
-  .bars .b{grid-template-columns:5.2em 1fr 4.4em}
 }
 </style>
 </head>
@@ -225,8 +238,18 @@ body.inquiz main{padding-bottom:40px}
 </div></nav>
 
 <script>window.QUIZ_BANK = [];</script>
-<script src="q1.js?v=1"></script>
-<script src="q2.js?v=1"></script>
+<script src="q1.js?v=2"></script>
+<script src="q2.js?v=2"></script>
+<script src="q3.js?v=2"></script>
+<script src="q4.js?v=2"></script>
+<script src="q5.js?v=2"></script>
+<script src="q6.js?v=2"></script>
+<script src="q7.js?v=2"></script>
+<script src="q8.js?v=2"></script>
+<script src="q9.js?v=2"></script>
+<script src="q10.js?v=2"></script>
+<script src="q11.js?v=2"></script>
+<script src="q12.js?v=2"></script>
 <script>
 (function () {
   "use strict";
@@ -237,7 +260,7 @@ body.inquiz main{padding-bottom:40px}
   var CAT = {}; CATS.forEach(function (c) { CAT[c[0]] = c[1]; });
   var IV = [2, 5, 10, 21, 45, 90];          // 正解するたびに次に出るまでの日数がのびる
   var KEY = "kyoyo10.v1";
-  var VER = 1;                               // 版。sw.js と version.json も同じ数にする
+  var VER = 2;                               // 版。sw.js と version.json も同じ数にする
   var APP_URL = "https://yuki08173123-svg.github.io/study-game/kyoyo/"; // カレンダーの予定に書くリンク
   var EVENT_TITLE = "教養クイズ｜今日の10問";
   var view = document.getElementById("view");
@@ -258,18 +281,32 @@ body.inquiz main{padding-bottom:40px}
   function shuffle(arr, rnd) { rnd = rnd || Math.random; var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   /* ---------- 記録（この端末＋アカウント） ---------- */
-  function fresh() { return { v: 1, q: {}, day: null, hist: {}, cats: {}, rem: { on: false, time: "21:00", eventId: "" }, upd: 0 }; }
+  function fresh() { return { v: 1, q: {}, day: null, hist: {}, log: {}, cats: {}, rem: { on: false, time: "21:00", eventId: "" }, upd: 0 }; }
   function normalize(o) {
     var f = fresh(); if (!o || o.v !== 1) return f;
-    f.q = o.q || {}; f.day = o.day || null; f.hist = o.hist || {}; f.cats = o.cats || {};
-    f.rem = Object.assign(f.rem, o.rem || {}); f.upd = o.upd || 0; return f;
+    f.q = o.q || {}; f.day = o.day || null; f.hist = o.hist || {}; f.log = o.log || {}; f.cats = o.cats || {};
+    f.rem = Object.assign(f.rem, o.rem || {}); f.upd = o.upd || 0;
+    // 前の版の記録には履歴がないので、今日のぶんだけ作っておく
+    if (f.day && f.day.ans && !f.log[f.day.date]) {
+      var arr = []; (f.day.ids || []).forEach(function (id) { if (id in f.day.ans) arr.push(id + (f.day.ans[id] ? "o" : "x")); });
+      if (arr.length) f.log[f.day.date] = arr;
+    }
+    return f;
   }
-  var S = fresh();
-  try { var raw = localStorage.getItem(KEY); if (raw) S = normalize(JSON.parse(raw)); } catch (e) {}
+  var S = fresh(), saveFail = false;
+  [KEY, KEY + ".bak"].forEach(function (k) {   // 本体と控えの2か所に書き、新しいほうを読む
+    try { var raw = localStorage.getItem(k); if (!raw) return; var o = JSON.parse(raw); if (o && o.v === 1 && (o.upd || 0) >= S.upd) S = normalize(o); } catch (e) {}
+  });
+  function store() {
+    var s = JSON.stringify(S), ok = true;
+    try { localStorage.setItem(KEY, s); } catch (e) { ok = false; }
+    try { localStorage.setItem(KEY + ".bak", s); } catch (e) {}
+    saveFail = !ok;
+  }
   var remote = { ref: null, busy: false, dirty: false, state: "local", timer: 0 };
   function save() {
     S.upd = Date.now();
-    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    store();
     if (remote.ref) { clearTimeout(remote.timer); remote.timer = setTimeout(push, 700); }
   }
   function push() {
@@ -285,7 +322,7 @@ body.inquiz main{padding-bottom:40px}
     remote.ref.get().then(function (snap) {
       var r = snap.exists ? normalize(snap.data()) : null;
       if (r && r.upd > S.upd) {
-        S = r; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+        S = r; store();
         remote.state = "synced"; if (sess && sess.rec) sess = null; render();
       } else if (S.upd > 0 && (!r || S.upd > r.upd)) { push(); }
       else { remote.state = "synced"; if (first && tab === "remind") render(); }
@@ -336,6 +373,17 @@ body.inquiz main{padding-bottom:40px}
     else { st.b = 0; st.d = addDays(today, 1); }
     S.q[id] = st;
     var h = S.hist[today] || { n: 0, ok: 0 }; h.n++; if (ok) h.ok++; S.hist[today] = h;
+  }
+  // 履歴：答えるたびに必ず1行残す（解き直しも）。"wh01o"＝正解、"wh01x"＝不正解、末尾の r は解き直し
+  function logAns(id, ok, kind) { var t = ymd(); (S.log[t] = S.log[t] || []).push(id + (ok ? "o" : "x") + (kind === "retry" ? "r" : "")); }
+  function parseLog(e) { var m = /^(.+?)([ox])(r?)$/.exec(String(e)); return m ? { id: m[1], ok: m[2] === "o", retry: !!m[3] } : null; }
+  function mergeState(a, b) {   // 控えを読みこむとき、どちらの記録も消さずに合わせる
+    var o = normalize(JSON.parse(JSON.stringify(a)));
+    Object.keys(b.q).forEach(function (id) { var x = o.q[id], y = b.q[id]; if (!x || (y.n || 0) > (x.n || 0) || ((y.n || 0) === (x.n || 0) && (y.l || "") > (x.l || ""))) o.q[id] = y; });
+    Object.keys(b.hist).forEach(function (d) { var x = o.hist[d], y = b.hist[d]; if (!x || (y.n || 0) > (x.n || 0)) o.hist[d] = y; else if (y.done) x.done = true; });
+    Object.keys(b.log).forEach(function (d) { if (!o.log[d] || b.log[d].length > o.log[d].length) o.log[d] = b.log[d]; });
+    if (b.day && (!o.day || b.day.date > o.day.date)) o.day = b.day;
+    return o;
   }
   function streak() {
     var d = ymd(), n = 0;
@@ -415,6 +463,7 @@ body.inquiz main{padding-bottom:40px}
 
   function renderHome() {
     var today = ymd(), day = todayDay(), html = "";
+    if (saveFail && remote.state !== "synced") html += '<p class="msg err" role="alert">記録をこの端末に保存できませんでした。ブラウザの「プライベート」表示をやめるか、空き容量を確かめてください。</p>';
     html += '<section class="card today"><p class="date">' + jdate(today) + "</p>";
     if (!BANK.length) {
       html += "<h1>今日の10問</h1><p class=\"muted\">問題を読み込めませんでした。ページを開き直してください。</p>";
@@ -507,7 +556,8 @@ body.inquiz main{padding-bottom:40px}
     if (!sess || !cur || cur.done) return;
     var ok = cur.order[i] === 0; cur.pick = i; cur.done = true;
     sess.ans[cur.id] = ok ? 1 : 0;
-    if (sess.rec) { grade(cur.id, ok); save(); }
+    if (sess.rec) grade(cur.id, ok);
+    logAns(cur.id, ok, sess.kind); save();
     render();
   }
   function finish() {
@@ -528,16 +578,19 @@ body.inquiz main{padding-bottom:40px}
     html += '<section class="stack"><h2>出た問題と解説</h2>' + result.ids.map(function (id) { return item(BYID[id], result.ans[id] ? "ok" : "ng", !result.ans[id]); }).join("") + "</section>";
     view.innerHTML = html;
   }
-  function item(q, mark, open) {
+  function item(q, mark, open, note) {
     if (!q) return "";
     var st = S.q[q.id];
     return '<details class="item"' + (open ? " open" : "") + '><summary><i class="dot" style="background:var(--c-' + q.c + ')"></i><span class="t">' +
-      (mark ? '<span class="mk ' + mark + '">' + (mark === "ok" ? "○" : "×") + "</span>" : "") + esc(q.q) + '</span><span class="n">' + (st ? "次 " + md(st.d) : "") + '</span></summary><div class="body">' + explain(q) + "</div></details>";
+      (mark ? '<span class="mk ' + mark + '">' + (mark === "ok" ? "○" : "×") + "</span>" : "") + esc(q.q) + '</span><span class="n">' + (note != null ? esc(note) : st ? "次 " + md(st.d) : "") + '</span></summary><div class="body">' + explain(q) + "</div></details>";
   }
 
   function renderReview() {
     var seen = BANK.filter(function (q) { return S.q[q.id]; });
-    var html = '<section class="stack"><h1 class="qtext" style="margin:0">ふり返り</h1><p class="muted">一度解いた問題の解説を、いつでも読み返せます。</p></section>';
+    var html = '<section class="stack"><h1 class="qtext" style="margin:0">ふり返り</h1><div class="seg" role="group" aria-label="見かたの切り替え">' +
+      [["q", "問題ごと"], ["day", "日ごとの履歴"]].map(function (k) { return '<button type="button" data-act="rview" data-k="' + k[0] + '" aria-pressed="' + ((filter.view || "q") === k[0]) + '">' + k[1] + "</button>"; }).join("") + "</div></section>";
+    if (filter.view === "day") return renderHistory(html);
+    html += '<p class="muted">一度解いた問題の解説を、いつでも読み返せます。</p>';
     if (!seen.length) { view.innerHTML = html + '<div class="card empty">まだ解いた問題がありません。<br>「今日」の10問を解くと、ここに解説がたまっていきます。</div>'; return; }
     var kinds = [["all", "すべて"], ["weak", "苦手"], ["due", "もうすぐ出る"], ["done", "覚えた"]];
     html += '<div class="filters">' + kinds.map(function (k) { return '<button type="button" class="chip" data-act="fkind" data-k="' + k[0] + '" aria-pressed="' + (filter.kind === k[0]) + '">' + k[1] + "</button>"; }).join("") +
@@ -554,6 +607,49 @@ body.inquiz main{padding-bottom:40px}
     html += '<p class="note">' + list.length + "問</p>";
     html += list.length ? '<section class="stack">' + list.map(function (q) { return item(q, "", false); }).join("") + "</section>" : '<div class="card empty">この条件に当てはまる問題はありません。</div>';
     view.innerHTML = html;
+  }
+
+  function renderHistory(html) {
+    var days = {}; Object.keys(S.hist).forEach(function (d) { days[d] = 1; }); Object.keys(S.log).forEach(function (d) { days[d] = 1; });
+    var list = Object.keys(days).sort().reverse();
+    if (!list.length) { view.innerHTML = html + '<div class="card empty">まだ記録がありません。<br>問題に答えると、その場でここに残ります。</div>'; return; }
+    var rows = list.map(function (d) {
+      var es = (S.log[d] || []).map(parseLog).filter(Boolean), h = S.hist[d] || { n: 0, ok: 0 };
+      return { d: d, es: es, n: es.length || h.n || 0, ok: es.length ? es.filter(function (r) { return r.ok; }).length : h.ok || 0 };
+    });
+    var tn = 0, tok = 0; rows.forEach(function (r) { tn += r.n; tok += r.ok; });
+    html += '<section class="card"><div class="stats"><div><b>' + list.length + "</b><span>解いた日</span></div><div><b>" + tn + "</b><span>答えた回数</span></div><div><b>" + (tn ? Math.round(tok / tn * 100) : 0) + "<small>％</small></b><span>正解率</span></div></div></section>";
+    var thisYear = ymd().slice(0, 4), show = rows.slice(0, ui.histN || 30);
+    html += '<section class="stack">' + show.map(function (r, i) {
+      return '<details class="item day"' + (i === 0 ? " open" : "") + '><summary><span class="t">' + (r.d.slice(0, 4) !== thisYear ? r.d.slice(0, 4) + "年" : "") + jdate(r.d) + '</span><span class="n">' + r.ok + " / " + r.n + ' 問正解</span></summary><div class="body stack">' +
+        (r.es.length ? r.es.map(function (e) { return item(BYID[e.id], e.ok ? "ok" : "ng", false, e.retry ? "解き直し" : ""); }).join("") : '<p class="muted">この日は、問題ごとの記録が残っていません。</p>') + "</div></details>";
+    }).join("") + "</section>";
+    if (rows.length > show.length) html += '<div class="row"><button type="button" class="btn ghost" data-act="histmore">もっと前を見る</button></div>';
+    view.innerHTML = html;
+  }
+
+  /* ---------- 控え（書き出し・読みこみ） ---------- */
+  var INCLAUDE = !!(window.claude && typeof window.claude.use === "function");
+  function exportBackup() {
+    try {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" }));
+      a.download = "kyoyo10-" + ymd() + ".json"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+      ui.bk = "控えを書き出しました（" + ymd() + "）。"; ui.bkErr = false;
+    } catch (e) { ui.bk = "書き出せませんでした。"; ui.bkErr = true; }
+    render();
+  }
+  function importBackup(file) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var o = JSON.parse(rd.result); if (!o || o.v !== 1 || typeof o.q !== "object") throw 0;
+        S = mergeState(S, normalize(o)); save(); ui.bk = "控えを読みこみました。いまの記録と合わせてあります。"; ui.bkErr = false;
+      } catch (e) { ui.bk = "このファイルは読みこめませんでした。"; ui.bkErr = true; }
+      render();
+    };
+    rd.onerror = function () { ui.bk = "このファイルは読みこめませんでした。"; ui.bkErr = true; render(); };
+    rd.readAsText(file);
   }
 
   /* ---------- リマインド ---------- */
@@ -641,6 +737,12 @@ body.inquiz main{padding-bottom:40px}
       '<p class="muted">問題は全部で ' + BANK.length + " 問。正解すると 2日後 → 5日後 → 10日後 → 3週間後…と間をあけて、まちがえると翌日にもう一度出ます。</p>" +
       (ui.confirmReset ? '<p class="msg err">これまでの記録がすべて消えます。元には戻せません。</p><div class="row"><button type="button" class="btn danger" data-act="resetyes">記録を消す</button><button type="button" class="btn" data-act="resetno">やめておく</button></div>'
         : '<div class="row"><button type="button" class="btn ghost" data-act="reset">記録をリセットする</button></div>') + "</section>";
+    var nAns = 0; Object.keys(S.log).forEach(function (d) { nAns += S.log[d].length; });
+    html += '<section class="card stack"><h2>記録と履歴</h2><p>答えるたびに、その場で記録します（解き直しもふくめて全部）。これまでに <b>' + Object.keys(S.log).length + "</b> 日・<b>" + nAns + "</b> 回ぶんの履歴があります。</p>" +
+      '<p class="muted">「ふり返り」の「日ごとの履歴」で、いつ・どの問題に・正解したかを見られます。</p>' +
+      (INCLAUDE ? "" : '<div class="row"><button type="button" class="btn ghost" data-act="bkout">控えを書き出す</button><label class="btn ghost filebtn" for="bkfile">控えを読みこむ<input type="file" id="bkfile" accept="application/json,.json"></label></div>' +
+        '<p class="muted">機種を変えるときや、もしものときのために、記録をファイルにして残せます。読みこんでも、いまの記録は消えません。</p>') +
+      (ui.bk ? '<p class="msg ' + (ui.bkErr ? "err" : "") + '" role="status">' + esc(ui.bk) + "</p>" : "") + "</section>";
     html += '<section class="card stack"><h2>アプリの更新</h2><p class="muted">いまの版：v' + VER + '</p>' +
       (ui.upd ? '<p class="msg" role="status">' + esc(ui.upd) + "</p>" : "") +
       '<div class="row"><button type="button" class="btn ghost" data-act="updcheck">更新を確認</button>' +
@@ -658,6 +760,7 @@ body.inquiz main{padding-bottom:40px}
     }, function () { if (!silent) { ui.upd = "調べられませんでした。"; if (tab === "remind" && !sess && !result) render(); } });
   }
   function updateNow() {
+    if (S.upd) store();
     var go = function () { location.replace(location.pathname + "?u=" + Date.now()); };
     var jobs = [];
     try {
@@ -716,6 +819,9 @@ body.inquiz main{padding-bottom:40px}
     else if (act === "quit" || act === "home") { tab = "today"; sess = null; cur = null; result = null; render(); window.scrollTo(0, 0); }
     else if (act === "retry") { var w = result.ids.filter(function (id) { return !result.ans[id]; }); startSession({ kind: "retry", ids: shuffle(w), ans: {}, rec: false }); }
     else if (act === "fkind") { filter.kind = t.getAttribute("data-k"); render(); }
+    else if (act === "rview") { filter.view = t.getAttribute("data-k"); render(); }
+    else if (act === "histmore") { ui.histN = (ui.histN || 30) + 30; render(); }
+    else if (act === "bkout") exportBackup();
     else if (act === "deep") askAI(t.closest(".deep"), "");
     else if (act === "remset") { var v = document.getElementById("remtime").value; if (/^\d\d:\d\d$/.test(v)) setReminder(v); }
     else if (act === "remoff") clearReminder();
@@ -732,6 +838,7 @@ body.inquiz main{padding-bottom:40px}
   document.addEventListener("change", function (ev) {
     var t = ev.target;
     if (t.id === "fcat") { filter.cat = t.value; render(); }
+    else if (t.id === "bkfile") { if (t.files && t.files[0]) importBackup(t.files[0]); }
     else if (t.id === "remtime") { var a = document.getElementById("gcal"); if (a && /^\d\d:\d\d$/.test(t.value)) a.href = gcalLink(t.value); }
     else if (t.hasAttribute && t.hasAttribute("data-cat")) {
       var c = t.getAttribute("data-cat");
@@ -753,6 +860,8 @@ body.inquiz main{padding-bottom:40px}
   });
 
   render();
+  if (!INCLAUDE) { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {} }
+  window.addEventListener("pagehide", function () { if (S.upd) store(); });
   checkUpdate(true);
   if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 

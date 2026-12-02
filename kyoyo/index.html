@@ -4,26 +4,27 @@
 <meta charset="utf-8">
 <script src="../common/users.js?v=1" data-app="kyoyo"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>まいにち教養10問</title>
+<title>まいにち教養15問</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="教養10問">
+<meta name="apple-mobile-web-app-title" content="教養15問">
 <meta name="theme-color" content="#F1F3F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E131E" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-/* レイアウト: 1列の学習帳。問題は明朝で大きく、解説の大事な語は蛍光ペンで引く。下に3つのタブ。 */
+/* レイアウト: 1列の学習帳。問題は明朝で大きく、解説の大事な語は蛍光ペンで引く。下に4つのタブ。 */
 :root{
   --bg:#F1F3F7; --surface:#FFFFFF; --ink:#18223A; --ink2:#59647A; --line:#D8DDE7;
   --accent:#2747A8; --accent-ink:#FFFFFF; --soft:#E6EBF7; --marker:#FFE066;
   --ok:#14774F; --ok-bg:#E1F3EA; --ng:#BF3535; --ng-bg:#FBE7E5;
   --c-wh:#C2553A; --c-jh:#B7791F; --c-ph:#7A5BC0; --c-ec:#2E8A5F; --c-po:#3D6FD1;
   --c-sc:#1B93A8; --c-ar:#C94F8A; --c-li:#8A6A3F; --c-re:#D08A1D; --c-ge:#4C8F2F;
+  --gs:#7A4FB0; --gs-bg:#F1EAFB; --s1:#2747A8; --s2:#B8650A;   /* 勘の色・グラフの2色（色覚の検査済み） */
   --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
   --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
 }
@@ -32,12 +33,14 @@
     --bg:#0E131E; --surface:#172032; --ink:#E8ECF4; --ink2:#9BA6BC; --line:#2A3550;
     --accent:#93AAFF; --accent-ink:#0E131E; --soft:#212C46; --marker:#6A5810;
     --ok:#62D3A2; --ok-bg:#12332A; --ng:#FF8E84; --ng-bg:#3A1D1D; color-scheme:dark;
+    --gs:#C3A6FF; --gs-bg:#2A2142; --s1:#6E88EC; --s2:#C27E22;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E131E; --surface:#172032; --ink:#E8ECF4; --ink2:#9BA6BC; --line:#2A3550;
   --accent:#93AAFF; --accent-ink:#0E131E; --soft:#212C46; --marker:#6A5810;
   --ok:#62D3A2; --ok-bg:#12332A; --ng:#FF8E84; --ng-bg:#3A1D1D; color-scheme:dark;
+    --gs:#C3A6FF; --gs-bg:#2A2142; --s1:#6E88EC; --s2:#C27E22;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -112,7 +115,63 @@ p{margin:0}
 .choice.ng{border-color:var(--ng);background:var(--ng-bg)} .choice.ng .k{background:var(--ng);color:var(--surface)}
 .choice.dim{opacity:.6}
 .verdict{font-weight:700;font-size:18px}
-.verdict.ok{color:var(--ok)} .verdict.ng{color:var(--ng)}
+.verdict.ok{color:var(--ok)} .verdict.ng{color:var(--ng)} .verdict.gs{color:var(--gs)}
+.guessrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.btn.guess[aria-pressed="true"]{background:var(--gs-bg);border-color:var(--gs);color:var(--gs)}
+.choice.ok.gs{border-color:var(--gs);background:var(--gs-bg)} .choice.ok.gs .k{background:var(--gs)}
+.pips i.gs{background:var(--gs)}
+/* レベル */
+.lvcard{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+.lvbadge{grid-row:span 2;width:64px;height:64px;border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;line-height:1.05;font-family:var(--display);font-weight:800}
+.lvbadge small{display:block;font-size:11px;font-family:var(--body);font-weight:700;letter-spacing:.06em}
+.lvbadge b{font-size:28px}
+.lvname{font-weight:700;font-size:17px;line-height:1.4}
+.lvtoday{margin-left:8px;font-size:12px;color:var(--accent);font-weight:700;white-space:nowrap}
+.xpbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.xpbar span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.lvmeta{grid-column:1/-1;font-size:13px;color:var(--ink2);display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.lvmeta b{color:var(--ink)}
+.xpgain{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-top:10px}
+.xpgain .plus{color:var(--accent);font-family:var(--display);font-weight:800;font-size:22px}
+.lvup{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:700;margin-top:10px}
+/* 成長のグラフ */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums}
+.tile b small{font-size:14px;color:var(--ink2);font-weight:600}
+.tile span{font-size:12px;color:var(--ink2)}
+.charthead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.seg.sm{min-width:150px} .seg.sm button{min-height:34px;padding:4px 10px;font-size:12px}
+.legend2{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.legend2 i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.chart{position:relative;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .ax{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+.chart .ax.now{fill:var(--ink);font-weight:700}
+.chart .l1,.chart .l2{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .l1{stroke:var(--s1)} .chart .l2{stroke:var(--s2)}
+.chart .a1{fill:var(--s1);opacity:.1}
+.chart .d1{fill:var(--s1);stroke:var(--surface);stroke-width:2} .chart .d2{fill:var(--s2);stroke:var(--surface);stroke-width:2}
+.chart .v1{fill:var(--s1);font-size:12px;font-weight:700} .chart .v2{fill:var(--s2);font-size:12px;font-weight:700}
+.chart .vt{fill:var(--ink);font-size:11px;font-weight:700}
+.chart .bar{fill:var(--s1)}
+.chart .goal{stroke:var(--ink2);stroke-width:1;stroke-dasharray:4 3}
+.chart .guide{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+.chart .hit{fill:transparent}
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.55;padding:6px 10px;border-radius:8px;white-space:pre-line;max-width:250px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:16px;grid-auto-columns:1fr;gap:3px}
+.heat span{font-size:9px;line-height:1;color:var(--ink2);align-self:center}
+.heat i,.heatleg i{display:block;aspect-ratio:1;border-radius:3px;background:var(--soft)}
+.heat i.out{visibility:hidden}
+.heat i.now{outline:2px solid var(--ink);outline-offset:-1px}
+.h1{background:color-mix(in srgb,var(--s1) 30%,var(--soft))!important} .h2{background:color-mix(in srgb,var(--s1) 55%,var(--soft))!important}
+.h3{background:color-mix(in srgb,var(--s1) 80%,var(--soft))!important} .h4{background:var(--s1)!important}
+.heatleg{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink2);justify-content:flex-end}
+.heatleg i{width:11px}
+.numwrap{overflow-x:auto}
+table.cmp.numtbl th,table.cmp.numtbl td{min-width:0;white-space:nowrap;padding:6px 7px;text-align:right;font-variant-numeric:tabular-nums}
+table.cmp.numtbl th:first-child,table.cmp.numtbl td:first-child{text-align:left}
 
 /* 解説 */
 .exp{display:flex;flex-direction:column;gap:12px}
@@ -193,7 +252,7 @@ details.item summary .n{font-size:12px;color:var(--ink2);white-space:nowrap;font
 details.item summary .dot{margin-top:9px}
 details.item .body{padding:0 14px 14px}
 .mk{font-weight:700;width:1.3em;display:inline-block}
-.mk.ok{color:var(--ok)} .mk.ng{color:var(--ng)}
+.mk.ok{color:var(--ok)} .mk.ng{color:var(--ng)} .mk.gs{color:var(--gs)}
 .empty{text-align:center;color:var(--ink2);padding:28px 12px}
 
 /* 設定 */
@@ -210,7 +269,7 @@ a{color:var(--accent)}
 
 /* 下のタブ */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 nav.tabs button{border:0;background:none;padding:12px 4px 10px;font-size:13px;font-weight:700;color:var(--ink2);border-top:3px solid transparent;margin-top:-1px;min-height:52px}
 nav.tabs button[aria-current="page"]{color:var(--accent);border-top-color:var(--accent)}
 body.inquiz nav.tabs{display:none}
@@ -227,29 +286,30 @@ body.inquiz main{padding-bottom:40px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand">まいにち<b>教養</b>10問</div>
+  <div class="brand">まいにち<b>教養</b>15問</div>
   <div class="topright"><button type="button" data-users-tag hidden></button><div class="streakpill" id="streakpill"></div></div>
 </div></header>
 <main><div class="wrap" id="view"></div></main>
 <nav class="tabs" aria-label="画面の切り替え"><div class="wrap">
   <button type="button" data-tab="today" id="tab-today">今日</button>
+  <button type="button" data-tab="growth" id="tab-growth">成長</button>
   <button type="button" data-tab="review" id="tab-review">ふり返り</button>
-  <button type="button" data-tab="remind" id="tab-remind">リマインド・設定</button>
+  <button type="button" data-tab="remind" id="tab-remind">設定</button>
 </div></nav>
 
 <script>window.QUIZ_BANK = [];</script>
-<script src="q1.js?v=2"></script>
-<script src="q2.js?v=2"></script>
-<script src="q3.js?v=2"></script>
-<script src="q4.js?v=2"></script>
-<script src="q5.js?v=2"></script>
-<script src="q6.js?v=2"></script>
-<script src="q7.js?v=2"></script>
-<script src="q8.js?v=2"></script>
-<script src="q9.js?v=2"></script>
-<script src="q10.js?v=2"></script>
-<script src="q11.js?v=2"></script>
-<script src="q12.js?v=2"></script>
+<script src="q1.js?v=3"></script>
+<script src="q2.js?v=3"></script>
+<script src="q3.js?v=3"></script>
+<script src="q4.js?v=3"></script>
+<script src="q5.js?v=3"></script>
+<script src="q6.js?v=3"></script>
+<script src="q7.js?v=3"></script>
+<script src="q8.js?v=3"></script>
+<script src="q9.js?v=3"></script>
+<script src="q10.js?v=3"></script>
+<script src="q11.js?v=3"></script>
+<script src="q12.js?v=3"></script>
 <script>
 (function () {
   "use strict";
@@ -258,11 +318,13 @@ body.inquiz main{padding-bottom:40px}
   var CATS = [["wh","世界史"],["jh","日本史"],["ph","哲学・思想"],["ec","経済"],["po","政治・社会"],
               ["sc","科学"],["ar","芸術"],["li","文学"],["re","宗教・文化"],["ge","地理・世界"]];
   var CAT = {}; CATS.forEach(function (c) { CAT[c[0]] = c[1]; });
-  var IV = [2, 5, 10, 21, 45, 90];          // 正解するたびに次に出るまでの日数がのびる
+  var IV = [3, 7, 14, 30, 60, 120];         // 自信をもって正解するたびに、次に出るまでの日数がのびる
+  var GUESS_DAYS = 2;                         // 勘で正解：2日後（まちがいは翌日）
+  var DAILY = 15;                             // 1日の問題数
   var KEY = "kyoyo10.v1";
-  var VER = 2;                               // 版。sw.js と version.json も同じ数にする
+  var VER = 3;                               // 版。sw.js と version.json も同じ数にする
   var APP_URL = "https://yuki08173123-svg.github.io/study-game/kyoyo/"; // カレンダーの予定に書くリンク
-  var EVENT_TITLE = "教養クイズ｜今日の10問";
+  var EVENT_TITLE = "教養クイズ｜今日の15問";
   var view = document.getElementById("view");
 
   /* ---------- 小道具 ---------- */
@@ -338,8 +400,8 @@ body.inquiz main{padding-bottom:40px}
     var seen = pool.filter(function (q) { return S.q[q.id] && !ex[q.id]; });
     var unseen = pool.filter(function (q) { return !S.q[q.id] && !ex[q.id]; });
     var due = seen.filter(function (q) { return S.q[q.id].d <= today; })
-      .sort(function (a, b) { var x = S.q[a.id], y = S.q[b.id]; return x.d < y.d ? -1 : x.d > y.d ? 1 : x.b - y.b; });
-    var maxRev = unseen.length >= 4 ? 6 : 10;
+      .sort(function (a, b) { var x = S.q[a.id], y = S.q[b.id], px = prio(x), py = prio(y); return px - py || (x.d < y.d ? -1 : x.d > y.d ? 1 : x.b - y.b); });
+    var maxRev = unseen.length >= 5 ? 10 : DAILY;
     var picks = due.slice(0, maxRev), nRev = picks.length;
     // 新しい問題は、まだあまり解いていない分野から順に1問ずつ
     var seenByCat = {}; CATS.forEach(function (c) { seenByCat[c[0]] = 0; });
@@ -347,36 +409,41 @@ body.inquiz main{padding-bottom:40px}
     var groups = {}; shuffle(unseen, rnd).forEach(function (q) { (groups[q.c] = groups[q.c] || []).push(q); });
     var order = shuffle(Object.keys(groups), rnd).sort(function (a, b) { return seenByCat[a] - seenByCat[b]; });
     var nNew = 0;
-    while (picks.length < 10 && order.length) {
-      for (var i = 0; i < order.length && picks.length < 10; i++) {
+    while (picks.length < DAILY && order.length) {
+      for (var i = 0; i < order.length && picks.length < DAILY; i++) {
         var g = groups[order[i]]; if (g.length) { picks.push(g.shift()); nNew++; }
       }
       order = order.filter(function (c) { return groups[c].length; });
     }
-    if (picks.length < 10) {
+    if (picks.length < DAILY) {
       var chosen = {}; picks.forEach(function (q) { chosen[q.id] = 1; });
       var rest = seen.filter(function (q) { return !chosen[q.id]; })
         .sort(function (a, b) { var x = S.q[a.id], y = S.q[b.id]; return x.b - y.b || (x.d < y.d ? -1 : 1); });
-      while (picks.length < 10 && rest.length) { picks.push(rest.shift()); nRev++; }
+      while (picks.length < DAILY && rest.length) { picks.push(rest.shift()); nRev++; }
     }
-    if (picks.length < 10 && exclude && exclude.length) {
+    if (picks.length < DAILY && exclude && exclude.length) {
       var have = {}; picks.forEach(function (q) { have[q.id] = 1; });
       var again = shuffle(pool.filter(function (q) { return !have[q.id]; }), rnd);
-      while (picks.length < 10 && again.length) { picks.push(again.shift()); nRev++; }
+      while (picks.length < DAILY && again.length) { picks.push(again.shift()); nRev++; }
     }
     return { ids: shuffle(picks, rnd).map(function (q) { return q.id; }), nRev: nRev, nNew: nNew };
   }
-  function grade(id, ok) {
+  // 復習に入れる順：まちがえた問題 → 勘で当たった問題 → そのほか
+  function prio(st) { return st.b === 0 ? 0 : st.g ? 1 : 2; }
+  // r：1＝自信をもって正解、2＝勘で正解、0＝まちがい
+  function grade(id, r) {
     var today = ymd(), st = S.q[id] || { b: 0, n: 0, ok: 0 };
     st.n++; st.l = today;
-    if (ok) { st.ok++; st.b = Math.min(st.b + 1, 6); st.d = addDays(today, IV[st.b - 1]); }
-    else { st.b = 0; st.d = addDays(today, 1); }
+    if (r === 1) { st.ok++; st.b = Math.min(st.b + 1, 6); st.d = addDays(today, IV[st.b - 1]); delete st.g; }
+    else if (r === 2) { st.ok++; st.b = 1; st.d = addDays(today, GUESS_DAYS); st.g = 1; }
+    else { st.b = 0; st.d = addDays(today, 1); delete st.g; }
     S.q[id] = st;
-    var h = S.hist[today] || { n: 0, ok: 0 }; h.n++; if (ok) h.ok++; S.hist[today] = h;
+    var h = S.hist[today] || { n: 0, ok: 0 }; h.n++; if (r) h.ok++; if (r === 2) h.g = (h.g || 0) + 1; S.hist[today] = h;
   }
-  // 履歴：答えるたびに必ず1行残す（解き直しも）。"wh01o"＝正解、"wh01x"＝不正解、末尾の r は解き直し
-  function logAns(id, ok, kind) { var t = ymd(); (S.log[t] = S.log[t] || []).push(id + (ok ? "o" : "x") + (kind === "retry" ? "r" : "")); }
-  function parseLog(e) { var m = /^(.+?)([ox])(r?)$/.exec(String(e)); return m ? { id: m[1], ok: m[2] === "o", retry: !!m[3] } : null; }
+  // 履歴：答えるたびに必ず1行残す（解き直しも）。"wh01o"＝正解、"wh01g"＝勘で正解、"wh01x"＝不正解、末尾の r は解き直し
+  function logMark(id, r, kind) { return id + (r === 1 ? "o" : r === 2 ? "g" : "x") + (kind === "retry" ? "r" : ""); }
+  function logAns(id, r, kind) { var t = ymd(); (S.log[t] = S.log[t] || []).push(logMark(id, r, kind)); return S.log[t].length - 1; }
+  function parseLog(e) { var m = /^(.+?)([oxg])(r?)$/.exec(String(e)); return m ? { id: m[1], ok: m[2] !== "x", guess: m[2] === "g", retry: !!m[3] } : null; }
   function mergeState(a, b) {   // 控えを読みこむとき、どちらの記録も消さずに合わせる
     var o = normalize(JSON.parse(JSON.stringify(a)));
     Object.keys(b.q).forEach(function (id) { var x = o.q[id], y = b.q[id]; if (!x || (y.n || 0) > (x.n || 0) || ((y.n || 0) === (x.n || 0) && (y.l || "") > (x.l || ""))) o.q[id] = y; });
@@ -448,14 +515,15 @@ body.inquiz main{padding-bottom:40px}
   /* ---------- 画面 ---------- */
   var tab = "today", sess = null, cur = null, result = null, filter = { kind: "all", cat: "" }, ui = { msg: "", err: false, busy: false, confirmReset: false };
   var ai = null, mcp = null;
-  function setTab(t) { tab = t; sess = null; result = null; cur = null; ui.msg = ""; ui.confirmReset = false; render(); window.scrollTo(0, 0); }
+  function setTab(t) { tab = t; sess = null; result = null; cur = null; hideTip(); ui.msg = ""; ui.confirmReset = false; render(); window.scrollTo(0, 0); }
   function render() {
     document.body.classList.toggle("inquiz", !!sess);
-    ["today", "review", "remind"].forEach(function (t) { var b = document.getElementById("tab-" + t); if (t === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    ["today", "growth", "review", "remind"].forEach(function (t) { var b = document.getElementById("tab-" + t); if (t === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     var n = streak();
     document.getElementById("streakpill").innerHTML = n ? "連続 <b>" + n + "</b> 日" : "";
     if (sess) return renderQuiz();
     if (result) return renderResult();
+    if (tab === "growth") return renderGrowth();
     if (tab === "review") return renderReview();
     if (tab === "remind") return renderRemind();
     renderHome();
@@ -466,26 +534,27 @@ body.inquiz main{padding-bottom:40px}
     if (saveFail && remote.state !== "synced") html += '<p class="msg err" role="alert">記録をこの端末に保存できませんでした。ブラウザの「プライベート」表示をやめるか、空き容量を確かめてください。</p>';
     html += '<section class="card today"><p class="date">' + jdate(today) + "</p>";
     if (!BANK.length) {
-      html += "<h1>今日の10問</h1><p class=\"muted\">問題を読み込めませんでした。ページを開き直してください。</p>";
+      html += "<h1>今日の15問</h1><p class=\"muted\">問題を読み込めませんでした。ページを開き直してください。</p>";
     } else if (!day) {
       var plan = planSet(0);
-      html += "<h1>今日の10問</h1>" +
+      html += "<h1>今日の15問</h1>" +
         '<div class="mix">' + (plan.nRev ? '<span class="tag">復習 ' + plan.nRev + "問</span>" : "") + (plan.nNew ? '<span class="tag">新しい問題 ' + plan.nNew + "問</span>" : "") + "</div>" +
         '<button type="button" class="btn primary big" data-act="start">はじめる</button>';
     } else if (!day.done) {
       var left = day.ids.filter(function (id) { return !(id in day.ans); }).length;
-      html += "<h1>" + (day.extra ? "おかわりの10問" : "今日の10問") + "</h1>" +
+      html += "<h1>" + (day.extra ? "おかわりの15問" : "今日の15問") + "</h1>" +
         '<div class="mix"><span class="tag">あと ' + left + "問</span></div>" +
         '<button type="button" class="btn primary big" data-act="resume">つづきから</button>';
     } else {
       var h = S.hist[today] || { n: 0, ok: 0 };
       html += '<h1>今日のぶんは完了</h1><div class="scorebox"><div><div class="score">' + h.ok + "<small> / " + h.n + ' 問正解</small></div></div>' +
         (h.n && h.ok === h.n ? stamp() : "") + "</div>" +
-        '<p class="muted" style="margin-block:8px 14px">まちがえた問題は明日、正解した問題は数日後にもう一度出ます。</p>' +
-        '<div class="row"><button type="button" class="btn" data-act="more">おかわり10問</button>' +
+        '<p class="muted" style="margin-block:8px 14px">まちがえた問題は明日、勘で当たった問題は2日後、正解した問題は数日後にもう一度出ます。</p>' +
+        '<div class="row"><button type="button" class="btn" data-act="more">おかわり15問</button>' +
         '<button type="button" class="btn ghost" data-act="lastresult">今日の結果を見る</button></div>';
     }
     html += "</section>";
+    if (BANK.length) html += lvCard(xpTable());
 
     // 直近7日
     html += '<section class="stack"><h2>この1週間</h2><div class="week">';
@@ -522,7 +591,7 @@ body.inquiz main{padding-bottom:40px}
   }
 
   function startSession(s) { sess = s; cur = null; result = null; render(); window.scrollTo(0, 0); }
-  function dailySession() { var day = todayDay(); return { kind: "daily", ids: day.ids, ans: day.ans, rec: true, title: day.extra ? "おかわり" : "今日の10問" }; }
+  function dailySession() { var day = todayDay(); day.gs = day.gs || {}; return { kind: "daily", ids: day.ids, ans: day.ans, gs: day.gs, rec: true, title: day.extra ? "おかわり" : "今日の15問" }; }
   function renderQuiz() {
     var idx = sess.ids.findIndex(function (id) { return !(id in sess.ans); });
     if (cur && cur.done) idx = sess.ids.indexOf(cur.id);
@@ -532,7 +601,7 @@ body.inquiz main{padding-bottom:40px}
     if (!cur || cur.id !== q.id) cur = { id: q.id, order: shuffle([0, 1, 2, 3]), pick: -1, done: false };
     var st = S.q[q.id], isNew = !st || (cur.done && st.n === 1 && sess.rec);
     var html = '<div class="qhead"><div class="pips" role="img" aria-label="' + sess.ids.length + "問中 " + (idx + 1) + '問目">' +
-      sess.ids.map(function (id, i) { return '<i class="' + (id in sess.ans ? (sess.ans[id] ? "ok" : "ng") : i === idx ? "cur" : "") + '"></i>'; }).join("") + "</div>" +
+      sess.ids.map(function (id, i) { return '<i class="' + (id in sess.ans ? (sess.ans[id] ? (sess.gs && sess.gs[id] ? "gs" : "ok") : "ng") : i === idx ? "cur" : "") + '"></i>'; }).join("") + "</div>" +
       '<button type="button" class="btn ghost" data-act="quit">中断する</button></div>';
     html += '<section class="stack"><div class="qmeta"><span class="tag"><i class="dot" style="background:var(--c-' + q.c + ')"></i>' + CAT[q.c] + "</span>" +
       '<span class="tag">' + (sess.kind === "retry" ? "解き直し" : isNew ? "はじめての問題" : "復習") + "</span>" +
@@ -540,49 +609,71 @@ body.inquiz main{padding-bottom:40px}
       '<h1 class="qtext">' + esc(q.q) + "</h1></section>";
     html += '<div class="choices">' + cur.order.map(function (ci, i) {
       var cls = "";
-      if (cur.done) cls = ci === 0 ? " ok" : (i === cur.pick ? " ng" : " dim");
+      if (cur.done) cls = ci === 0 ? " ok" + (cur.guess ? " gs" : "") : (i === cur.pick ? " ng" : " dim");
       return '<button type="button" class="choice' + cls + '" data-act="pick" data-i="' + i + '"' + (cur.done ? " disabled" : "") + '><span class="k">' + (i + 1) + "</span><span>" + esc(q.a[ci]) + "</span></button>";
     }).join("") + "</div>";
     if (cur.done) {
       var ok = cur.order[cur.pick] === 0, last = idx === sess.ids.length - 1;
-      html += '<section class="card stack" id="expl"><p class="verdict ' + (ok ? "ok" : "ng") + '">' + (ok ? "○ 正解" : "× 不正解") +
-        (sess.rec ? '<span class="muted" style="font-weight:400">　次は ' + md(S.q[q.id].d) + " に出ます</span>" : "") + "</p>" + explain(q) + "</section>" +
+      var gsNow = ok && cur.guess;
+      html += '<section class="card stack" id="expl"><p class="verdict ' + (gsNow ? "gs" : ok ? "ok" : "ng") + '">' + (gsNow ? "△ 正解（勘）" : ok ? "○ 正解" : "× 不正解") +
+        (sess.rec ? '<span class="muted" style="font-weight:400">　次は ' + md(S.q[q.id].d) + " に出ます</span>" : "") + "</p>" +
+        (ok ? '<div class="guessrow"><button type="button" class="btn guess" data-act="guess" aria-pressed="' + !!cur.guess + '" title="キーボードの G でも押せます">' + (cur.guess ? "△ 勘で当たった（取り消す）" : "△ 勘で当たった") + "</button>" +
+          '<span class="note">' + (!sess.rec ? "履歴に「勘」として残します。" : cur.guess ? "まちがえた問題の次に、2日後にもう一度出します。" : "自信がなかったら押してください。早めにもう一度出します。") + "</span></div>" : "") +
+        explain(q) + "</section>" +
         '<button type="button" class="btn primary big" data-act="next" id="nextbtn">' + (last ? "結果を見る" : "次の問題へ") + "</button>";
     }
     view.innerHTML = html;
-    if (cur.done) { var e = document.getElementById("expl"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    if (cur.done && !cur.noScroll) { var e = document.getElementById("expl"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    if (cur) cur.noScroll = false;
   }
+  function clone(o) { return o == null ? null : JSON.parse(JSON.stringify(o)); }
   function pick(i) {
     if (!sess || !cur || cur.done) return;
-    var ok = cur.order[i] === 0; cur.pick = i; cur.done = true;
+    var ok = cur.order[i] === 0; cur.pick = i; cur.done = true; cur.guess = false;
     sess.ans[cur.id] = ok ? 1 : 0;
-    if (sess.rec) grade(cur.id, ok);
-    logAns(cur.id, ok, sess.kind); save();
+    if (sess.rec) { var dd = ymd(); cur.snap = { day: dd, st: clone(S.q[cur.id]), h: clone(S.hist[dd]) }; grade(cur.id, ok ? 1 : 0); }
+    cur.logDay = ymd(); cur.logIdx = logAns(cur.id, ok ? 1 : 0, sess.kind); save();
     render();
+  }
+  // 正解したあとで「勘で当たった」を押す／取り消す
+  function toggleGuess() {
+    if (!sess || !cur || !cur.done || cur.order[cur.pick] !== 0) return;
+    cur.guess = !cur.guess; var r = cur.guess ? 2 : 1;
+    if (sess.rec && cur.snap) {
+      if (cur.snap.st) S.q[cur.id] = clone(cur.snap.st); else delete S.q[cur.id];
+      if (cur.snap.h) S.hist[cur.snap.day] = clone(cur.snap.h); else delete S.hist[cur.snap.day];
+      grade(cur.id, r);
+    }
+    var lg = S.log[cur.logDay]; if (lg && cur.logIdx < lg.length) lg[cur.logIdx] = logMark(cur.id, r, sess.kind);
+    sess.gs = sess.gs || {}; if (cur.guess) sess.gs[cur.id] = 1; else delete sess.gs[cur.id];
+    save(); cur.noScroll = true; render();
   }
   function finish() {
     var s = sess; sess = null; cur = null;
     if (s.kind === "daily") { var day = todayDay(); if (day) { day.done = true; var h = S.hist[day.date] || { n: 0, ok: 0 }; h.done = true; S.hist[day.date] = h; save(); } }
-    result = { kind: s.kind, ids: s.ids.slice(), ans: Object.assign({}, s.ans) };
+    result = { kind: s.kind, ids: s.ids.slice(), ans: Object.assign({}, s.ans), gs: Object.assign({}, s.gs || {}) };
     render(); window.scrollTo(0, 0);
   }
   function renderResult() {
     var ok = result.ids.filter(function (id) { return result.ans[id]; }).length, n = result.ids.length;
-    var wrong = result.ids.filter(function (id) { return !result.ans[id]; });
+    var gsd = result.gs || {}, gsN = result.ids.filter(function (id) { return result.ans[id] && gsd[id]; }).length;
+    var wrong = result.ids.filter(function (id) { return !result.ans[id] || gsd[id]; });
     var word = ok === n ? "全問正解。この調子です。" : ok >= n * 0.7 ? "よくできました。まちがえた問題だけ見直しておきましょう。" : "まちがえた問題こそ、覚えるチャンスです。解説を読んでおきましょう。";
-    var html = '<section class="card"><p class="muted">' + (result.kind === "retry" ? "解き直しの結果" : "結果") + '</p><div class="scorebox"><div class="score">' + ok + "<small> / " + n + " 問正解</small></div>" + (ok === n ? stamp() : "") + "</div>" +
+    var html = '<section class="card"><p class="muted">' + (result.kind === "retry" ? "解き直しの結果" : "結果") + '</p><div class="scorebox"><div class="score">' + ok + "<small> / " + n + " 問正解</small></div>" + (ok === n && !gsN ? stamp() : "") + "</div>" +
+      (gsN ? '<p class="muted">うち <b style="color:var(--gs)">△ 勘で正解 ' + gsN + "問</b>（2日後にもう一度出ます）</p>" : "") +
+      xpBlock() +
       '<p style="margin-block:8px 14px">' + word + '</p><div class="row">' +
-      (wrong.length ? '<button type="button" class="btn primary" data-act="retry">まちがえた' + wrong.length + "問を解き直す</button>" : "") +
-      (result.kind !== "retry" ? '<button type="button" class="btn" data-act="more">おかわり10問</button>' : "") +
+      (wrong.length ? '<button type="button" class="btn primary" data-act="retry">' + (gsN ? "まちがい・勘の" : "まちがえた") + wrong.length + "問を解き直す</button>" : "") +
+      (result.kind !== "retry" ? '<button type="button" class="btn" data-act="more">おかわり15問</button>' : "") +
       '<button type="button" class="btn ghost" data-act="home">ホームへ</button></div></section>';
-    html += '<section class="stack"><h2>出た問題と解説</h2>' + result.ids.map(function (id) { return item(BYID[id], result.ans[id] ? "ok" : "ng", !result.ans[id]); }).join("") + "</section>";
+    html += '<section class="stack"><h2>出た問題と解説</h2>' + result.ids.map(function (id) { return item(BYID[id], result.ans[id] ? (gsd[id] ? "gs" : "ok") : "ng", !result.ans[id]); }).join("") + "</section>";
     view.innerHTML = html;
   }
   function item(q, mark, open, note) {
     if (!q) return "";
     var st = S.q[q.id];
     return '<details class="item"' + (open ? " open" : "") + '><summary><i class="dot" style="background:var(--c-' + q.c + ')"></i><span class="t">' +
-      (mark ? '<span class="mk ' + mark + '">' + (mark === "ok" ? "○" : "×") + "</span>" : "") + esc(q.q) + '</span><span class="n">' + (note != null ? esc(note) : st ? "次 " + md(st.d) : "") + '</span></summary><div class="body">' + explain(q) + "</div></details>";
+      (mark ? '<span class="mk ' + mark + '">' + (mark === "ok" ? "○" : mark === "gs" ? "△" : "×") + "</span>" : "") + esc(q.q) + '</span><span class="n">' + (note != null ? esc(note) : st ? "次 " + md(st.d) : "") + '</span></summary><div class="body">' + explain(q) + "</div></details>";
   }
 
   function renderReview() {
@@ -591,8 +682,8 @@ body.inquiz main{padding-bottom:40px}
       [["q", "問題ごと"], ["day", "日ごとの履歴"]].map(function (k) { return '<button type="button" data-act="rview" data-k="' + k[0] + '" aria-pressed="' + ((filter.view || "q") === k[0]) + '">' + k[1] + "</button>"; }).join("") + "</div></section>";
     if (filter.view === "day") return renderHistory(html);
     html += '<p class="muted">一度解いた問題の解説を、いつでも読み返せます。</p>';
-    if (!seen.length) { view.innerHTML = html + '<div class="card empty">まだ解いた問題がありません。<br>「今日」の10問を解くと、ここに解説がたまっていきます。</div>'; return; }
-    var kinds = [["all", "すべて"], ["weak", "苦手"], ["due", "もうすぐ出る"], ["done", "覚えた"]];
+    if (!seen.length) { view.innerHTML = html + '<div class="card empty">まだ解いた問題がありません。<br>「今日」の15問を解くと、ここに解説がたまっていきます。</div>'; return; }
+    var kinds = [["all", "すべて"], ["weak", "苦手"], ["guess", "勘で正解"], ["due", "もうすぐ出る"], ["done", "覚えた"]];
     html += '<div class="filters">' + kinds.map(function (k) { return '<button type="button" class="chip" data-act="fkind" data-k="' + k[0] + '" aria-pressed="' + (filter.kind === k[0]) + '">' + k[1] + "</button>"; }).join("") +
       '<select class="chip" id="fcat" aria-label="分野でしぼる"><option value="">全分野</option>' + CATS.map(function (c) { return '<option value="' + c[0] + '"' + (filter.cat === c[0] ? " selected" : "") + ">" + c[1] + "</option>"; }).join("") + "</select></div>";
     var soon = addDays(ymd(), 2);
@@ -600,6 +691,7 @@ body.inquiz main{padding-bottom:40px}
       var st = S.q[q.id];
       if (filter.cat && q.c !== filter.cat) return false;
       if (filter.kind === "weak") return st.b === 0 || st.ok / st.n < 0.6;
+      if (filter.kind === "guess") return !!st.g;
       if (filter.kind === "due") return st.d <= soon;
       if (filter.kind === "done") return st.b >= 4;
       return true;
@@ -622,7 +714,7 @@ body.inquiz main{padding-bottom:40px}
     var thisYear = ymd().slice(0, 4), show = rows.slice(0, ui.histN || 30);
     html += '<section class="stack">' + show.map(function (r, i) {
       return '<details class="item day"' + (i === 0 ? " open" : "") + '><summary><span class="t">' + (r.d.slice(0, 4) !== thisYear ? r.d.slice(0, 4) + "年" : "") + jdate(r.d) + '</span><span class="n">' + r.ok + " / " + r.n + ' 問正解</span></summary><div class="body stack">' +
-        (r.es.length ? r.es.map(function (e) { return item(BYID[e.id], e.ok ? "ok" : "ng", false, e.retry ? "解き直し" : ""); }).join("") : '<p class="muted">この日は、問題ごとの記録が残っていません。</p>') + "</div></details>";
+        (r.es.length ? r.es.map(function (e) { return item(BYID[e.id], e.guess ? "gs" : e.ok ? "ok" : "ng", false, e.retry ? "解き直し" : ""); }).join("") : '<p class="muted">この日は、問題ごとの記録が残っていません。</p>') + "</div></details>";
     }).join("") + "</section>";
     if (rows.length > show.length) html += '<div class="row"><button type="button" class="btn ghost" data-act="histmore">もっと前を見る</button></div>';
     view.innerHTML = html;
@@ -652,6 +744,162 @@ body.inquiz main{padding-bottom:40px}
     rd.readAsText(file);
   }
 
+  /* ---------- レベルと成長 ---------- */
+  var XPV = { o: 10, g: 6, x: 3, or: 4, gr: 3, xr: 1 }, XP_DONE = 30;
+  var TITLES = [[1, "教養の芽"], [5, "学びの旅人"], [10, "物知り"], [20, "博識"], [30, "教養人"], [40, "賢者"], [50, "知の巨人"]];
+  function lvTitle(L) { var s = TITLES[0][1]; TITLES.forEach(function (x) { if (L >= x[0]) s = x[1]; }); return s; }
+  function lvNext(L) { for (var i = 0; i < TITLES.length; i++) if (TITLES[i][0] > L) return TITLES[i]; return null; }
+  function lvInfo(xp) { var L = 1, need = 100, rest = xp; while (rest >= need) { rest -= need; L++; need = 100 + 25 * (L - 1); } return { L: L, into: rest, need: need, title: lvTitle(L) }; }
+  function allDays() { var o = {}; Object.keys(S.hist).forEach(function (d) { o[d] = 1; }); Object.keys(S.log).forEach(function (d) { o[d] = 1; }); return Object.keys(o).sort(); }
+  // XPは履歴から毎回計算する（保存しないので、記録とずれない）
+  function xpTable() {
+    var byDay = {}, total = 0, run = 0, prev = "", best = 0;
+    allDays().forEach(function (d) {
+      var es = (S.log[d] || []).map(parseLog).filter(Boolean), h = S.hist[d] || { n: 0, ok: 0 };
+      var r = { d: d, n: 0, ok: 0, g: 0, x: 0, xp: 0, done: !!h.done };
+      if (es.length) es.forEach(function (e) {
+        var k = e.guess ? "g" : e.ok ? "o" : "x"; r.n++;
+        if (k === "o") r.ok++; else if (k === "g") r.g++; else r.x++;
+        r.xp += XPV[k + (e.retry ? "r" : "")];
+      });
+      else { r.n = h.n || 0; r.g = h.g || 0; r.ok = (h.ok || 0) - r.g; r.x = Math.max(0, r.n - r.ok - r.g); r.xp = r.ok * 10 + r.g * 6 + r.x * 3; }
+      if (r.done) { run = (prev && addDays(prev, 1) === d && byDay[prev].done) ? run + 1 : 1; r.xp += XP_DONE + 5 * Math.min(run, 6); best = Math.max(best, run); }
+      else run = 0;
+      prev = d; byDay[d] = r; total += r.xp;
+    });
+    return { byDay: byDay, total: total, best: best };
+  }
+  function lvCard(xt) {
+    var li = lvInfo(xt.total), td = xt.byDay[ymd()], nx = lvNext(li.L), left = li.need - li.into;
+    return '<section class="card lvcard" aria-label="レベル ' + li.L + "、" + esc(li.title) + '"><div class="lvbadge"><div><small>Lv</small><b>' + li.L + "</b></div></div>" +
+      '<div class="lvname">' + esc(li.title) + (td && td.xp ? '<span class="lvtoday">今日 +' + td.xp + " XP</span>" : "") + "</div>" +
+      '<div class="xpbar" role="img" aria-label="次のレベルまで あと ' + left + ' XP"><span style="width:' + (li.into / li.need * 100).toFixed(1) + '%"></span></div>' +
+      '<div class="lvmeta"><span>次のレベルまで あと <b>' + left + "</b> XP</span><span>" + (nx ? "Lv " + nx[0] + " で「" + esc(nx[1]) + "」" : "最高の称号です") + "</span></div></section>";
+  }
+  function xpBlock() {
+    var xt = xpTable(), td = xt.byDay[ymd()], dx = td ? td.xp : 0, a = lvInfo(xt.total - dx), b = lvInfo(xt.total);
+    return '<div class="xpgain"><span class="plus">今日 +' + dx + ' XP</span><span class="muted">Lv ' + b.L + "「" + esc(b.title) + "」・次まで あと " + (b.need - b.into) + " XP</span></div>" +
+      (b.L > a.L ? '<p class="lvup">レベルアップ！ Lv ' + a.L + " → Lv " + b.L + (b.title !== a.title ? "　称号が「" + esc(b.title) + "」になりました" : "") + "</p>" : "");
+  }
+  // 履歴をたどって、日ごとの「出会った問題」「身についた問題（2回以上つづけて正解）」を出す
+  function replay() {
+    var box = {}, seen = 0, solid = 0, out = {};
+    allDays().forEach(function (d) {
+      (S.log[d] || []).map(parseLog).filter(Boolean).forEach(function (e) {
+        if (e.retry || !BYID[e.id]) return;
+        var b0 = box[e.id];
+        if (b0 == null) { seen++; b0 = 0; } else if (b0 >= 2) solid--;
+        var b = e.guess ? 1 : e.ok ? Math.min(b0 + 1, 6) : 0;
+        box[e.id] = b; if (b >= 2) solid++;
+      });
+      out[d] = { seen: seen, solid: solid };
+    });
+    return out;
+  }
+  function niceMax(v) { if (v <= 5) return 5; var p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+  function f1(v) { return Math.round(v * 10) / 10; }
+  function tile(v, label) { return '<div class="tile"><b>' + v + "</b><span>" + label + "</span></div>"; }
+  function renderGrowth() {
+    var xt = xpTable(), days = allDays();
+    var html = '<section class="stack"><h1 class="qtext" style="margin:0">成長</h1><p class="muted">解くたびにXPがたまり、レベルが上がります。毎日の積み重ねが、ここに形になって残ります。</p></section>' + lvCard(xt);
+    var seen = 0, solid = 0, nAns = 0;
+    BANK.forEach(function (q) { var st = S.q[q.id]; if (st) { seen++; if (st.b >= 2) solid++; } });
+    Object.keys(xt.byDay).forEach(function (d) { nAns += xt.byDay[d].n; });
+    html += '<div class="tiles">' + tile(nAns, "答えた回数") + tile(seen + "<small> / " + BANK.length + "</small>", "出会った問題") +
+      tile(solid, "身についた問題") + tile(xt.best + "<small> 日</small>", "いちばん長い連続") + "</div>";
+    if (!days.length) { view.innerHTML = html + '<div class="card empty">問題を解くと、ここにグラフが育っていきます。</div>'; return; }
+    html += chartGrowth(days) + chartDaily(xt) + chartHeat(xt) + tableView(xt, days);
+    html += '<p class="note">XPのたまり方：自信をもって正解 10、勘で正解 6、まちがい 3、解き直し 1〜4。1日分を解き終えると 30、続けて解いた日はさらに最大 30。</p>';
+    view.innerHTML = html;
+  }
+  function chartGrowth(days) {
+    var rp = replay(), today = ymd(), range = ui.grange || "30";
+    var start = range === "all" ? days[0] : addDays(today, -29); if (start < days[0]) start = days[0];
+    var last = { seen: 0, solid: 0 }, pts = [];
+    days.forEach(function (d) { if (d < start) last = rp[d]; });
+    for (var d = start; d <= today; d = addDays(d, 1)) { if (rp[d]) last = rp[d]; pts.push({ d: d, a: last.seen, b: last.solid }); }
+    var W = 330, H = 200, L = 34, R = 40, T = 12, B = 24, n = pts.length, pw = W - L - R, ph = H - T - B;
+    var max = niceMax(Math.max(5, pts[n - 1].a));
+    function X(i) { return f1(L + (n === 1 ? pw / 2 : i * pw / (n - 1))); }
+    function Y(v) { return f1(T + ph - v / max * ph); }
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="出会った問題と身についた問題の累計の推移。いま出会った問題 ' + pts[n - 1].a + "問、身についた問題 " + pts[n - 1].b + '問">';
+    [0, max / 2, max].forEach(function (v) { s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="ax" x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + "</text>"; });
+    var pa = pts.map(function (p, i) { return (i ? "L" : "M") + X(i) + "," + Y(p.a); }).join(""), pb = pts.map(function (p, i) { return (i ? "L" : "M") + X(i) + "," + Y(p.b); }).join("");
+    if (n > 1) s += '<path class="a1" d="' + pa + "L" + X(n - 1) + "," + Y(0) + "L" + X(0) + "," + Y(0) + 'Z"/><path class="l2" d="' + pb + '"/><path class="l1" d="' + pa + '"/>';
+    var xl = n === 1 ? [0] : n < 7 ? [0, n - 1] : [0, Math.floor((n - 1) / 2), n - 1];
+    xl.forEach(function (i) { s += '<text class="ax' + (i === n - 1 ? " now" : "") + '" x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="' + (n === 1 ? "middle" : i === 0 ? "start" : i === n - 1 ? "end" : "middle") + '">' + md(pts[i].d) + "</text>"; });
+    var ya = Y(pts[n - 1].a), yb = Y(pts[n - 1].b), la = ya, lb = yb;
+    if (lb - la < 14) { var mid = (la + lb) / 2; la = mid - 7; lb = mid + 7; }
+    s += '<circle class="d2" cx="' + X(n - 1) + '" cy="' + yb + '" r="4.5"/><circle class="d1" cx="' + X(n - 1) + '" cy="' + ya + '" r="4.5"/>' +
+      '<text class="v1" x="' + (X(n - 1) + 9) + '" y="' + (la + 4) + '">' + pts[n - 1].a + '</text><text class="v2" x="' + (X(n - 1) + 9) + '" y="' + (lb + 4) + '">' + pts[n - 1].b + "</text>";
+    s += '<line class="guide" x1="0" x2="0" y1="' + T + '" y2="' + (T + ph) + '" visibility="hidden"/>';
+    var cw = n === 1 ? pw : pw / (n - 1);
+    pts.forEach(function (p, i) { s += '<rect class="hit" x="' + f1(X(i) - cw / 2) + '" y="' + T + '" width="' + f1(cw) + '" height="' + ph + '" data-gx="' + X(i) + '" data-tip="' + esc(jdate(p.d) + "\n出会った問題 " + p.a + "\n身についた問題 " + p.b) + '"/>'; });
+    s += "</svg>";
+    return '<section class="card stack"><div class="charthead"><h2>積み重ね</h2><div class="seg sm" role="group" aria-label="期間">' +
+      [["30", "30日"], ["all", "ぜんぶ"]].map(function (k) { return '<button type="button" data-act="grange" data-k="' + k[0] + '" aria-pressed="' + (range === k[0]) + '">' + k[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div class="legend2"><span><i style="background:var(--s1)"></i>出会った問題</span><span><i style="background:var(--s2)"></i>身についた問題（2回以上つづけて正解）</span></div>' +
+      '<div class="chart">' + s + "</div></section>";
+  }
+  function rbar(x, y, w, h, r) { r = Math.min(r, h / 2, w / 2); return "M" + f1(x) + "," + f1(y + h) + "V" + f1(y + r) + "Q" + f1(x) + "," + f1(y) + " " + f1(x + r) + "," + f1(y) + "H" + f1(x + w - r) + "Q" + f1(x + w) + "," + f1(y) + " " + f1(x + w) + "," + f1(y + r) + "V" + f1(y + h) + "Z"; }
+  function chartDaily(xt) {
+    var today = ymd(), N = 14, rows = [];
+    for (var i = N - 1; i >= 0; i--) { var d = addDays(today, -i); rows.push(xt.byDay[d] || { d: d, n: 0, ok: 0, g: 0, x: 0, xp: 0 }); }
+    var W = 330, H = 180, L = 28, R = 34, T = 14, B = 22, pw = W - L - R, ph = H - T - B, slot = pw / N, bw = slot * 0.62;
+    var max = niceMax(Math.max(DAILY, Math.max.apply(null, rows.map(function (r) { return r.n; }))) * 1.05);
+    function Y(v) { return T + ph - v / max * ph; }
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="この2週間の、日ごとに答えた数。今日は ' + rows[N - 1].n + '回">';
+    [0, max / 2, max].forEach(function (v) { s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + f1(Y(v)) + '" y2="' + f1(Y(v)) + '"/><text class="ax" x="' + (L - 6) + '" y="' + f1(Y(v) + 4) + '" text-anchor="end">' + v + "</text>"; });
+    s += '<line class="goal" x1="' + L + '" x2="' + (W - R) + '" y1="' + f1(Y(DAILY)) + '" y2="' + f1(Y(DAILY)) + '"/><text class="ax" x="' + (W - R + 4) + '" y="' + f1(Y(DAILY) + 4) + '">目標' + DAILY + "</text>";
+    rows.forEach(function (r, i) {
+      var x = L + i * slot + (slot - bw) / 2, now = i === N - 1;
+      if (r.n) s += '<path class="bar" d="' + rbar(x, Y(r.n), bw, ph + T - Y(r.n), 4) + '"/>';
+      if (now && r.n) s += '<text class="vt" x="' + f1(x + bw / 2) + '" y="' + f1(Y(r.n) - 5) + '" text-anchor="middle">' + r.n + "</text>";
+      s += '<text class="ax' + (now ? " now" : "") + '" x="' + f1(x + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + parseYmd(r.d).getDate() + "</text>";
+      s += '<rect class="hit" x="' + f1(L + i * slot) + '" y="' + T + '" width="' + f1(slot) + '" height="' + ph + '" data-tip="' + esc(jdate(r.d) + "\n" + (r.n ? "答えた " + r.n + "回（正解 " + r.ok + "・勘 " + r.g + "・まちがい " + r.x + "）\n+" + r.xp + " XP" : "記録なし")) + '"/>';
+    });
+    s += "</svg>";
+    return '<section class="card stack"><h2>この2週間、毎日解いた数</h2><div class="chart">' + s + '</div><p class="note">点線は1日の目標（' + DAILY + "問）。おかわりや解き直しもふくみます。</p></section>";
+  }
+  function chartHeat(xt) {
+    var today = ymd(), td = parseYmd(today), WEEKS = 17, start = addDays(today, -(7 * (WEEKS - 1) + td.getDay()));
+    var cells = ["日", "", "火", "", "木", "", "土"].map(function (w) { return "<span>" + w + "</span>"; }).join(""), nDays = 0;
+    for (var i = 0; i < WEEKS * 7; i++) {
+      var d = addDays(start, i);
+      if (d > today) { cells += '<i class="out"></i>'; continue; }
+      var r = xt.byDay[d], n = r ? r.n : 0, c = n >= 30 ? "h4" : n >= 15 ? "h3" : n >= 6 ? "h2" : n >= 1 ? "h1" : "";
+      if (n) nDays++;
+      cells += '<i class="' + c + (d === today ? " now" : "") + '" data-tip="' + esc(jdate(d) + "\n" + (n ? n + "回 答えた" : "記録なし")) + '"></i>';
+    }
+    return '<section class="card stack"><h2>毎日の積み重ね（この4か月）</h2><div class="chart heat" role="img" aria-label="この4か月で解いた日は ' + nDays + '日">' + cells + "</div>" +
+      '<div class="heatleg">少ない<i></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i>多い</div>' +
+      '<p class="note">1マスが1日。右はしの列が今週です。解いた数が多い日ほど、色が濃くなります。</p></section>';
+  }
+  function tableView(xt, days) {
+    var list = days.slice().reverse().slice(0, 30);
+    return '<details class="item day"><summary><span class="t">数字で見る（日ごとの表）</span><span class="n">' + list.length + "日</span></summary>" +
+      '<div class="body"><div class="numwrap"><table class="cmp numtbl"><thead><tr><th>日付</th><th>答えた</th><th>正解</th><th>勘</th><th>まちがい</th><th>XP</th></tr></thead><tbody>' +
+      list.map(function (d) { var r = xt.byDay[d]; return "<tr><td>" + md(d) + "</td><td>" + r.n + "</td><td>" + r.ok + "</td><td>" + r.g + "</td><td>" + r.x + "</td><td>" + r.xp + "</td></tr>"; }).join("") +
+      "</tbody></table></div></div></details>";
+  }
+  // グラフの数字（指やマウスを当てると出る）
+  var tipEl = null;
+  function showTip(t, ev) {
+    if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "tip"; tipEl.setAttribute("aria-hidden", "true"); document.body.appendChild(tipEl); }
+    tipEl.textContent = t.getAttribute("data-tip"); tipEl.hidden = false;
+    var w = tipEl.offsetWidth, h = tipEl.offsetHeight, left = Math.min(window.innerWidth - w - 8, Math.max(8, ev.clientX - w / 2)), top = ev.clientY - h - 16;
+    if (top < 8) top = ev.clientY + 20;
+    tipEl.style.left = left + "px"; tipEl.style.top = top + "px";
+    var ch = t.closest(".chart"), g = ch && ch.querySelector(".guide"), gx = t.getAttribute("data-gx");
+    document.querySelectorAll(".chart .guide").forEach(function (x) { if (x !== g) x.setAttribute("visibility", "hidden"); });
+    if (g && gx) { g.setAttribute("x1", gx); g.setAttribute("x2", gx); g.setAttribute("visibility", "visible"); }
+  }
+  function hideTip() { if (tipEl) tipEl.hidden = true; document.querySelectorAll(".chart .guide").forEach(function (x) { x.setAttribute("visibility", "hidden"); }); }
+  function onTip(ev) { var t = ev.target && ev.target.closest ? ev.target.closest(".chart [data-tip]") : null; if (t) showTip(t, ev); else if (tipEl && !tipEl.hidden) hideTip(); }
+  document.addEventListener("pointermove", onTip);
+  document.addEventListener("pointerdown", onTip);
+  window.addEventListener("scroll", hideTip, { passive: true });
+
   /* ---------- リマインド ---------- */
   function nextStart(time) {
     var a = time.split(":").map(Number), d = new Date(); d.setHours(a[0], a[1], 0, 0);
@@ -660,7 +908,7 @@ body.inquiz main{padding-bottom:40px}
     function iso(x) { return ymd(x) + "T" + pad(x.getHours()) + ":" + pad(x.getMinutes()) + ":00"; }
     return { start: iso(d), end: iso(e) };
   }
-  function eventDesc() { return "今日の10問を解く時間です。" + (APP_URL ? "\n" + APP_URL : ""); }
+  function eventDesc() { return "今日の15問を解く時間です。" + (APP_URL ? "\n" + APP_URL : ""); }
   function gcalLink(time) {
     var t = nextStart(time), z = function (s) { return s.replace(/[-:]/g, ""); }, tz = "";
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
@@ -734,7 +982,7 @@ body.inquiz main{padding-bottom:40px}
 
     var where = remote.state === "synced" ? "アカウントに保存しています。スマホとパソコンで同じ記録が使えます。" : remote.state === "error" ? "アカウントへの保存に失敗しました。いまはこの端末にだけ保存しています。" : "この端末（このブラウザ）にだけ保存しています。";
     html += '<section class="card stack"><h2>記録の保存先</h2><p>' + where + "</p>" +
-      '<p class="muted">問題は全部で ' + BANK.length + " 問。正解すると 2日後 → 5日後 → 10日後 → 3週間後…と間をあけて、まちがえると翌日にもう一度出ます。</p>" +
+      '<p class="muted">問題は全部で ' + BANK.length + " 問。自信をもって正解すると 3日後 → 1週間後 → 2週間後 → 1か月後…と間をあけ、勘で当たったら2日後、まちがえると翌日にもう一度出ます。</p>" +
       (ui.confirmReset ? '<p class="msg err">これまでの記録がすべて消えます。元には戻せません。</p><div class="row"><button type="button" class="btn danger" data-act="resetyes">記録を消す</button><button type="button" class="btn" data-act="resetno">やめておく</button></div>'
         : '<div class="row"><button type="button" class="btn ghost" data-act="reset">記録をリセットする</button></div>') + "</section>";
     var nAns = 0; Object.keys(S.log).forEach(function (d) { nAns += S.log[d].length; });
@@ -813,11 +1061,13 @@ body.inquiz main{padding-bottom:40px}
       var pl = planSet(n, all); if (!pl.ids.length) return;
       S.day = { date: ymd(), ids: pl.ids, ans: {}, done: false, extra: n, all: all.concat(pl.ids) }; save(); startSession(dailySession());
     }
-    else if (act === "lastresult") { var d = todayDay(); if (d) { result = { kind: "daily", ids: d.ids.slice(), ans: Object.assign({}, d.ans) }; render(); window.scrollTo(0, 0); } }
+    else if (act === "lastresult") { var d = todayDay(); if (d) { result = { kind: "daily", ids: d.ids.slice(), ans: Object.assign({}, d.ans), gs: Object.assign({}, d.gs || {}) }; render(); window.scrollTo(0, 0); } }
     else if (act === "pick") pick(Number(t.getAttribute("data-i")));
     else if (act === "next") { cur = null; render(); window.scrollTo(0, 0); }
     else if (act === "quit" || act === "home") { tab = "today"; sess = null; cur = null; result = null; render(); window.scrollTo(0, 0); }
-    else if (act === "retry") { var w = result.ids.filter(function (id) { return !result.ans[id]; }); startSession({ kind: "retry", ids: shuffle(w), ans: {}, rec: false }); }
+    else if (act === "retry") { var w = result.ids.filter(function (id) { return !result.ans[id] || (result.gs && result.gs[id]); }); startSession({ kind: "retry", ids: shuffle(w), ans: {}, gs: {}, rec: false }); }
+    else if (act === "guess") toggleGuess();
+    else if (act === "grange") { ui.grange = t.getAttribute("data-k"); render(); }
     else if (act === "fkind") { filter.kind = t.getAttribute("data-k"); render(); }
     else if (act === "rview") { filter.view = t.getAttribute("data-k"); render(); }
     else if (act === "histmore") { ui.histN = (ui.histN || 30) + 30; render(); }
@@ -850,6 +1100,7 @@ body.inquiz main{padding-bottom:40px}
     if (!sess || !cur || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
     if (!cur.done && /^[1-4]$/.test(ev.key)) { ev.preventDefault(); pick(Number(ev.key) - 1); }
+    else if (cur.done && (ev.key === "g" || ev.key === "G")) { ev.preventDefault(); toggleGuess(); }
     else if (cur.done && ev.key === "Enter" && !(ev.target && ev.target.tagName === "BUTTON")) { ev.preventDefault(); cur = null; render(); window.scrollTo(0, 0); }
   });
   var lastDay = ymd();
@@ -859,6 +1110,11 @@ body.inquiz main{padding-bottom:40px}
     if (ymd() !== lastDay) { lastDay = ymd(); if (!sess) render(); }
   });
 
+  (function topUp() {
+    var d = todayDay(); if (!d || d.done || d.extra || d.ids.length >= DAILY) return;
+    var add = planSet(0, d.all || d.ids).ids.slice(0, DAILY - d.ids.length);
+    if (add.length) { d.ids = d.ids.concat(add); d.all = (d.all || d.ids.slice(0, d.ids.length - add.length)).concat(add); save(); }
+  })();
   render();
   if (!INCLAUDE) { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {} }
   window.addEventListener("pagehide", function () { if (S.upd) store(); });

@@ -121,6 +121,9 @@ p{margin:0}
 .choice.ok.gs{border-color:var(--gs);background:var(--gs-bg)} .choice.ok.gs .k{background:var(--gs)}
 .pips i.gs{background:var(--gs)}
 /* レベル */
+.quickcard{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.quickcard h2{color:var(--ink);font-size:16px;letter-spacing:.04em}
+.quickcard .btn{flex:none;border-color:var(--accent);color:var(--accent)}
 .lvcard{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
 .lvbadge{grid-row:span 2;width:64px;height:64px;border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;line-height:1.05;font-family:var(--display);font-weight:800}
 .lvbadge small{display:block;font-size:11px;font-family:var(--body);font-weight:700;letter-spacing:.06em}
@@ -298,18 +301,18 @@ body.inquiz main{padding-bottom:40px}
 </div></nav>
 
 <script>window.QUIZ_BANK = [];</script>
-<script src="q1.js?v=3"></script>
-<script src="q2.js?v=3"></script>
-<script src="q3.js?v=3"></script>
-<script src="q4.js?v=3"></script>
-<script src="q5.js?v=3"></script>
-<script src="q6.js?v=3"></script>
-<script src="q7.js?v=3"></script>
-<script src="q8.js?v=3"></script>
-<script src="q9.js?v=3"></script>
-<script src="q10.js?v=3"></script>
-<script src="q11.js?v=3"></script>
-<script src="q12.js?v=3"></script>
+<script src="q1.js?v=4"></script>
+<script src="q2.js?v=4"></script>
+<script src="q3.js?v=4"></script>
+<script src="q4.js?v=4"></script>
+<script src="q5.js?v=4"></script>
+<script src="q6.js?v=4"></script>
+<script src="q7.js?v=4"></script>
+<script src="q8.js?v=4"></script>
+<script src="q9.js?v=4"></script>
+<script src="q10.js?v=4"></script>
+<script src="q11.js?v=4"></script>
+<script src="q12.js?v=4"></script>
 <script>
 (function () {
   "use strict";
@@ -321,8 +324,9 @@ body.inquiz main{padding-bottom:40px}
   var IV = [3, 7, 14, 30, 60, 120];         // 自信をもって正解するたびに、次に出るまでの日数がのびる
   var GUESS_DAYS = 2;                         // 勘で正解：2日後（まちがいは翌日）
   var DAILY = 15;                             // 1日の問題数
+  var QUICK = 5;                              // ちょこっと解くときの問題数
   var KEY = "kyoyo10.v1";
-  var VER = 3;                               // 版。sw.js と version.json も同じ数にする
+  var VER = 4;                               // 版。sw.js と version.json も同じ数にする
   var APP_URL = "https://yuki08173123-svg.github.io/study-game/kyoyo/"; // カレンダーの予定に書くリンク
   var EVENT_TITLE = "教養クイズ｜今日の15問";
   var view = document.getElementById("view");
@@ -393,15 +397,15 @@ body.inquiz main{padding-bottom:40px}
 
   /* ---------- 出題のしくみ ---------- */
   function catOn(c) { return S.cats[c] !== false; }
-  function planSet(extra, exclude) {
-    var today = ymd(), rnd = rng(hash(today + ":" + extra));
+  function planSet(extra, exclude, size) {
+    var N = size || DAILY, today = ymd(), rnd = rng(hash(today + ":" + extra));
     var ex = {}; (exclude || []).forEach(function (id) { ex[id] = 1; });
     var pool = BANK.filter(function (q) { return catOn(q.c); });
     var seen = pool.filter(function (q) { return S.q[q.id] && !ex[q.id]; });
     var unseen = pool.filter(function (q) { return !S.q[q.id] && !ex[q.id]; });
     var due = seen.filter(function (q) { return S.q[q.id].d <= today; })
       .sort(function (a, b) { var x = S.q[a.id], y = S.q[b.id], px = prio(x), py = prio(y); return px - py || (x.d < y.d ? -1 : x.d > y.d ? 1 : x.b - y.b); });
-    var maxRev = unseen.length >= 5 ? 10 : DAILY;
+    var maxRev = unseen.length >= N / 3 ? Math.round(N * 2 / 3) : N;   // 15問なら復習は最大10、5問なら最大3
     var picks = due.slice(0, maxRev), nRev = picks.length;
     // 新しい問題は、まだあまり解いていない分野から順に1問ずつ
     var seenByCat = {}; CATS.forEach(function (c) { seenByCat[c[0]] = 0; });
@@ -409,22 +413,22 @@ body.inquiz main{padding-bottom:40px}
     var groups = {}; shuffle(unseen, rnd).forEach(function (q) { (groups[q.c] = groups[q.c] || []).push(q); });
     var order = shuffle(Object.keys(groups), rnd).sort(function (a, b) { return seenByCat[a] - seenByCat[b]; });
     var nNew = 0;
-    while (picks.length < DAILY && order.length) {
-      for (var i = 0; i < order.length && picks.length < DAILY; i++) {
+    while (picks.length < N && order.length) {
+      for (var i = 0; i < order.length && picks.length < N; i++) {
         var g = groups[order[i]]; if (g.length) { picks.push(g.shift()); nNew++; }
       }
       order = order.filter(function (c) { return groups[c].length; });
     }
-    if (picks.length < DAILY) {
+    if (picks.length < N) {
       var chosen = {}; picks.forEach(function (q) { chosen[q.id] = 1; });
       var rest = seen.filter(function (q) { return !chosen[q.id]; })
         .sort(function (a, b) { var x = S.q[a.id], y = S.q[b.id]; return x.b - y.b || (x.d < y.d ? -1 : 1); });
-      while (picks.length < DAILY && rest.length) { picks.push(rest.shift()); nRev++; }
+      while (picks.length < N && rest.length) { picks.push(rest.shift()); nRev++; }
     }
-    if (picks.length < DAILY && exclude && exclude.length) {
+    if (picks.length < N && exclude && exclude.length) {
       var have = {}; picks.forEach(function (q) { have[q.id] = 1; });
       var again = shuffle(pool.filter(function (q) { return !have[q.id]; }), rnd);
-      while (picks.length < DAILY && again.length) { picks.push(again.shift()); nRev++; }
+      while (picks.length < N && again.length) { picks.push(again.shift()); nRev++; }
     }
     return { ids: shuffle(picks, rnd).map(function (q) { return q.id; }), nRev: nRev, nNew: nNew };
   }
@@ -554,6 +558,8 @@ body.inquiz main{padding-bottom:40px}
         '<button type="button" class="btn ghost" data-act="lastresult">今日の結果を見る</button></div>';
     }
     html += "</section>";
+    if (BANK.length) html += '<section class="card quickcard"><div><h2>ちょこっと' + QUICK + '問</h2><p class="muted">すき間時間に' + QUICK + '問だけ。XPがたまり、答えは復習の予定にも入ります。</p></div>' +
+      '<button type="button" class="btn" data-act="quick">' + QUICK + "問解く</button></section>";
     if (BANK.length) html += lvCard(xpTable());
 
     // 直近7日
@@ -590,6 +596,13 @@ body.inquiz main{padding-bottom:40px}
       '<path d="M22 20c-6-8-1-15 7-9M78 20c6-8 1-15-7-9M10 62c-9 3-9 12 0 13M90 62c9 3 9 12 0 13M40 92c-2 8 18 8 20 0"/></g></svg>';
   }
 
+  function quickSession() {
+    var today = ymd(), ex = {}, d = todayDay();
+    if (d) (d.all || d.ids).forEach(function (id) { ex[id] = 1; });
+    Object.keys(S.q).forEach(function (id) { if (S.q[id].l === today) ex[id] = 1; });
+    var p = planSet("q" + Date.now(), Object.keys(ex), QUICK);
+    return { kind: "quick", ids: p.ids, ans: {}, gs: {}, rec: true, xp0: xpTable().total };
+  }
   function startSession(s) { sess = s; cur = null; result = null; render(); window.scrollTo(0, 0); }
   function dailySession() { var day = todayDay(); day.gs = day.gs || {}; return { kind: "daily", ids: day.ids, ans: day.ans, gs: day.gs, rec: true, title: day.extra ? "おかわり" : "今日の15問" }; }
   function renderQuiz() {
@@ -651,7 +664,7 @@ body.inquiz main{padding-bottom:40px}
   function finish() {
     var s = sess; sess = null; cur = null;
     if (s.kind === "daily") { var day = todayDay(); if (day) { day.done = true; var h = S.hist[day.date] || { n: 0, ok: 0 }; h.done = true; S.hist[day.date] = h; save(); } }
-    result = { kind: s.kind, ids: s.ids.slice(), ans: Object.assign({}, s.ans), gs: Object.assign({}, s.gs || {}) };
+    result = { kind: s.kind, ids: s.ids.slice(), ans: Object.assign({}, s.ans), gs: Object.assign({}, s.gs || {}), xp0: s.xp0 };
     render(); window.scrollTo(0, 0);
   }
   function renderResult() {
@@ -659,12 +672,12 @@ body.inquiz main{padding-bottom:40px}
     var gsd = result.gs || {}, gsN = result.ids.filter(function (id) { return result.ans[id] && gsd[id]; }).length;
     var wrong = result.ids.filter(function (id) { return !result.ans[id] || gsd[id]; });
     var word = ok === n ? "全問正解。この調子です。" : ok >= n * 0.7 ? "よくできました。まちがえた問題だけ見直しておきましょう。" : "まちがえた問題こそ、覚えるチャンスです。解説を読んでおきましょう。";
-    var html = '<section class="card"><p class="muted">' + (result.kind === "retry" ? "解き直しの結果" : "結果") + '</p><div class="scorebox"><div class="score">' + ok + "<small> / " + n + " 問正解</small></div>" + (ok === n && !gsN ? stamp() : "") + "</div>" +
+    var html = '<section class="card"><p class="muted">' + (result.kind === "retry" ? "解き直しの結果" : result.kind === "quick" ? "ちょこっと" + QUICK + "問の結果" : "結果") + '</p><div class="scorebox"><div class="score">' + ok + "<small> / " + n + " 問正解</small></div>" + (ok === n && !gsN ? stamp() : "") + "</div>" +
       (gsN ? '<p class="muted">うち <b style="color:var(--gs)">△ 勘で正解 ' + gsN + "問</b>（2日後にもう一度出ます）</p>" : "") +
-      xpBlock() +
+      xpBlock(result) +
       '<p style="margin-block:8px 14px">' + word + '</p><div class="row">' +
       (wrong.length ? '<button type="button" class="btn primary" data-act="retry">' + (gsN ? "まちがい・勘の" : "まちがえた") + wrong.length + "問を解き直す</button>" : "") +
-      (result.kind !== "retry" ? '<button type="button" class="btn" data-act="more">おかわり15問</button>' : "") +
+      (result.kind === "quick" ? '<button type="button" class="btn" data-act="quick">もう' + QUICK + "問</button>" : result.kind !== "retry" ? '<button type="button" class="btn" data-act="more">おかわり15問</button>' : "") +
       '<button type="button" class="btn ghost" data-act="home">ホームへ</button></div></section>';
     html += '<section class="stack"><h2>出た問題と解説</h2>' + result.ids.map(function (id) { return item(BYID[id], result.ans[id] ? (gsd[id] ? "gs" : "ok") : "ng", !result.ans[id]); }).join("") + "</section>";
     view.innerHTML = html;
@@ -776,9 +789,10 @@ body.inquiz main{padding-bottom:40px}
       '<div class="xpbar" role="img" aria-label="次のレベルまで あと ' + left + ' XP"><span style="width:' + (li.into / li.need * 100).toFixed(1) + '%"></span></div>' +
       '<div class="lvmeta"><span>次のレベルまで あと <b>' + left + "</b> XP</span><span>" + (nx ? "Lv " + nx[0] + " で「" + esc(nx[1]) + "」" : "最高の称号です") + "</span></div></section>";
   }
-  function xpBlock() {
-    var xt = xpTable(), td = xt.byDay[ymd()], dx = td ? td.xp : 0, a = lvInfo(xt.total - dx), b = lvInfo(xt.total);
-    return '<div class="xpgain"><span class="plus">今日 +' + dx + ' XP</span><span class="muted">Lv ' + b.L + "「" + esc(b.title) + "」・次まで あと " + (b.need - b.into) + " XP</span></div>" +
+  function xpBlock(res) {
+    var xt = xpTable(), td = xt.byDay[ymd()], dx = td ? td.xp : 0, gain = res && res.kind === "quick" && res.xp0 != null ? Math.max(0, xt.total - res.xp0) : null;
+    var a = lvInfo(xt.total - (gain != null ? gain : dx)), b = lvInfo(xt.total);
+    return '<div class="xpgain"><span class="plus">' + (gain != null ? "+" + gain + " XP</span><span class=\"muted\">今日の合計 +" + dx + " XP</span>" : "今日 +" + dx + " XP</span>") + '<span class="muted">Lv ' + b.L + "「" + esc(b.title) + "」・次まで あと " + (b.need - b.into) + " XP</span></div>" +
       (b.L > a.L ? '<p class="lvup">レベルアップ！ Lv ' + a.L + " → Lv " + b.L + (b.title !== a.title ? "　称号が「" + esc(b.title) + "」になりました" : "") + "</p>" : "");
   }
   // 履歴をたどって、日ごとの「出会った問題」「身についた問題（2回以上つづけて正解）」を出す
@@ -1056,6 +1070,7 @@ body.inquiz main{padding-bottom:40px}
     var act = t.getAttribute("data-act");
     if (act === "start") { var p = planSet(0); S.day = { date: ymd(), ids: p.ids, ans: {}, done: false, extra: 0, all: p.ids.slice() }; save(); startSession(dailySession()); }
     else if (act === "resume") { if (todayDay()) startSession(dailySession()); else render(); }
+    else if (act === "quick") { var qs = quickSession(); if (qs.ids.length) startSession(qs); }
     else if (act === "more") {
       var day = todayDay(), n = day ? (day.extra || 0) + 1 : 0, all = day ? (day.all || day.ids).slice() : [];
       var pl = planSet(n, all); if (!pl.ids.length) return;

@@ -479,7 +479,7 @@ body.timing .ov{top:var(--sbh,52px);padding-top:8px}
 <script src="idioms.js?v=3"></script>
 <script>
 'use strict';
-const VER = 15;
+const VER = 16;
 /* ===================== 使う人（兄弟で1台） =====================
    1人目は今までの保存場所のまま（記録はそのまま残る）。2人目からは保存の名前のうしろに「__id」をつけて分ける。
    切りかえたらページを読みなおす。レベル・仕分け・計画・記録・タイマーはすべて人ごと。 */
@@ -999,8 +999,8 @@ function openWord(i, list){
 }
 
 /* ===================== 音声 =====================
-   1分解説の音声は audio/w/NNNN.mp3（単語）・audio/i/NNN.mp3（熟語）。tools/eiken-audio.py で作る。
-   英語はネイティブの声（Ava）、日本語は Nanami。区切りの開始秒は audio/?/index.json。
+   1分解説の音声は audio/w/NNNN.mp3（単語）・audio/i/NNN.mp3（熟語）。~/eiken-ch/app_audio_build.py で作る（2026-12-04 から）。
+   英語は Kokoro の af_bella、日本語は AivisSpeech の morioki（どちらも無料・商用可）。解説の中の英語も英語の声が読む。区切りの開始秒は audio/?/index.json。
    区切りの1つ目（見出し語）だけを鳴らすと「発音」になる。
    ファイルがない・再生できないときだけ、端末の読み上げ（speechSynthesis）にする。 */
 let AIDX = null;

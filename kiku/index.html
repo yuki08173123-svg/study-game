@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script src="../common/users.js?v=1" data-app="kiku"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>聞いて考える音声学習</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="聞いて考える">
+<meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<style>
+/* 1列の画面。ホーム（教材の一覧）→ 作る（3つの手順）→ 聞く（再生）。 */
+:root{
+  --bg:#F3F1EC; --surface:#FFFFFF; --ink:#1D2125; --ink2:#5E666F; --line:#DCD8CF;
+  --accent:#1F6F5C; --accent-ink:#FFFFFF; --soft:#E3EFEB;
+  --q:#B5541C; --q-bg:#FBEBDD; --ans:#2A55B0; --ans-bg:#E4EBFA; --think:#7A4FB0; --think-bg:#EFE7FA;
+  --body:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121417; --surface:#1C2024; --ink:#ECEEF0; --ink2:#A0A8B1; --line:#30363C;
+    --accent:#5FC8AC; --accent-ink:#0E1513; --soft:#1C302A;
+    --q:#F0A070; --q-bg:#3A2618; --ans:#8DAEFF; --ans-bg:#1E2A45; --think:#C6A6FF; --think-bg:#2B2140;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{border:0;background:none;padding:6px 8px 6px 0;font-size:16px;color:var(--accent);cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 40px)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card h2{font-size:16px;margin:0 0 8px}
+.muted{color:var(--ink2);font-size:14px;margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn.big{width:100%;font-size:17px;padding:14px}
+.btn.ghost{background:transparent}
+.btn.danger{color:#C0392B}
+.btn:disabled{opacity:.45;cursor:default}
+textarea,input[type=text],select{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.step{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:2px}
+.msg{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0 0}
+.msg.err{background:var(--q-bg);color:var(--q)}
+.item{display:flex;gap:12px;align-items:center}
+.item .t{font-weight:700}
+.item .grow{flex:1;min-width:0}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font-size:20px;cursor:pointer}
+/* 再生画面 */
+.stage{min-height:46vh;display:flex;flex-direction:column}
+.tag{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;margin-bottom:10px;background:var(--soft);color:var(--accent)}
+.tag.q{background:var(--q-bg);color:var(--q)} .tag.a{background:var(--ans-bg);color:var(--ans)} .tag.think{background:var(--think-bg);color:var(--think)}
+.sec{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.text{font-size:19px;line-height:1.85}
+.text .now{background:var(--soft);border-radius:4px}
+.qbox{font-size:21px;font-weight:700;line-height:1.7}
+.count{font-size:64px;font-weight:800;color:var(--think);text-align:center;margin:18px 0 0;font-variant-numeric:tabular-nums}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:22px;margin:18px 0 8px}
+.ctrl button{border:0;background:none;cursor:pointer;color:var(--ink);font-size:15px;min-width:56px;min-height:56px;border-radius:50%}
+.ctrl .main{width:78px;height:78px;background:var(--accent);color:var(--accent-ink);font-size:30px}
+.time{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.toc{list-style:none;margin:0;padding:0;max-height:50vh;overflow:auto}
+.toc li button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.toc li button.cur{color:var(--accent);font-weight:700}
+details summary{cursor:pointer;font-weight:700}
+pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px;font-size:13px;line-height:1.6;margin:8px 0 0}
+[data-users-tag]{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <button type="button" class="back" id="back" hidden>‹ もどる</button>
+  <h1 id="title">聞いて考える音声学習</h1>
+  <button type="button" data-users-tag hidden></button>
+</header>
+<main id="view"></main>
+
+<script>
+(function () {
+  "use strict";
+  var VER = 1;                                // 版。sw.js と version.json も同じ数にする
+  var KEY = "kiku.v1";
+  var CPS = 6.2;                              // 1秒に読む文字数のめやす（速さ1.0のとき）
+  var view = document.getElementById("view");
+  var titleEl = document.getElementById("title");
+  var backBtn = document.getElementById("back");
+
+  /* ---------- 保存 ---------- */
+  var S = load();
+  function load() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (!d || !d.items) d = { items: [], set: {} };
+    var s = d.set;
+    if (!s.rate) s.rate = 1.1;
+    if (!s.think) s.think = 10;
+    if (!s.mode) s.mode = "all";
+    if (s.wake === undefined) s.wake = true;
+    if (!d.seeded) { d.items.push(sampleItem()); d.seeded = true; }
+    return d;
+  }
+  function store() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { alert("保存できませんでした。教材が多すぎるかもしれません。古い教材を消してください。"); } }
+
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function fmt(sec) { sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec / 60), s = sec % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+  function mins(sec) { return Math.max(1, Math.round(sec / 60)) + "分"; }
+
+  /* ---------- AIの文章を読みとる ---------- */
+  // 形：タイトル：〇〇 ／ ＃ 章の名前 ／ 【解説】段落… ／ 【問題】 Q：… A：… 解説：…
+  function parse(raw) {
+    var lines = String(raw || "").replace(/\r/g, "").split("\n");
+    // AIの前置き（「もちろんです！」など）は飛ばす：最初の目印の行から読む
+    var first = -1;
+    for (var li = 0; li < lines.length && first < 0; li++) {
+      var tl = lines[li].replace(/\*\*|__|`/g, "").trim();
+      if (/^タイトル\s*[:：]|^[#＃]+\s*\S|^[【\[［]\s*(解説|問題|確認問題)\s*[】\]］]|^(Q|Ｑ)\s*[0-9０-９]*\s*[:：]/.test(tl)) first = li;
+    }
+    if (first > 0) lines = lines.slice(first);
+    var out = { title: "", sections: [] };
+    var sec = null, mode = "ex", q = null, field = null, para = [];
+    function newSec(t) { flush(); sec = { title: t || "", ex: [], qs: [] }; out.sections.push(sec); mode = "ex"; q = null; }
+    function ensure() { if (!sec) newSec(""); }
+    function flush() { if (para.length && sec) { sec.ex.push(para.join("")); } para = []; }
+    lines.forEach(function (ln) {
+      var t = ln.replace(/\*\*|__|`/g, "").replace(/^\s*>\s?/, "").trim();
+      if (!t || /^```/.test(t) || /^[-=＿_]{3,}$/.test(t)) { if (mode === "ex") flush(); return; }
+      if (/^[（(]?\s*(つづく|続く|つづきます|続きます)\s*[)）]?$/.test(t)) return;
+      var m;
+      if ((m = t.match(/^タイトル\s*[:：]\s*(.+)$/))) { out.title = m[1].trim(); return; }
+      if ((m = t.match(/^[#＃]+\s*(.+)$/))) { newSec(m[1].replace(/^(第?\s*[0-9０-９一二三四五六七八九十]+\s*章\s*[:：.．]?\s*)/, function (x) { return x; }).trim()); return; }
+      if (/^[【\[［]\s*解説\s*[】\]］]\s*$/.test(t)) { ensure(); flush(); mode = "ex"; q = null; return; }
+      if (/^[【\[［]\s*(問題|確認問題)\s*[】\]］]\s*$/.test(t)) { ensure(); flush(); mode = "qs"; q = null; return; }
+      if ((m = t.match(/^(?:Q|Ｑ|問題?\s*[0-9０-９]*)\s*[0-9０-９]*\s*[:：.．、)）]\s*(.*)$/))) {
+        ensure(); flush(); mode = "qs"; q = { q: m[1], a: "", x: "" }; sec.qs.push(q); field = "q"; return;
+      }
+      if (q && (m = t.match(/^(?:A|Ａ|答え?|正解)\s*[0-9０-９]*\s*[:：.．、)）]\s*(.*)$/))) { q.a += m[1]; field = "a"; return; }
+      if (q && (m = t.match(/^(?:解説|説明)\s*[:：]\s*(.*)$/))) { q.x += m[1]; field = "x"; return; }
+      t = t.replace(/^[-・•*]\s+/, "");
+      if (mode === "qs" && q) { q[field] += (q[field] ? " " : "") + t; return; }
+      ensure(); mode = "ex"; para.push(t); flush();   // 1行＝1段落
+    });
+    flush();
+    out.sections = out.sections.filter(function (s) { return s.ex.length || s.qs.length; });
+    out.sections.forEach(function (s) { s.qs = s.qs.filter(function (x) { return x.q && x.a; }); });
+    return out;
+  }
+
+  /* ---------- 読み上げる順番を作る ---------- */
+  function sentences(p) {
+    var parts = String(p).match(/[^。！？!?]+[。！？!?」』）)]*|[^。！？!?]+$/g) || [p];
+    var res = [];
+    parts.forEach(function (s) {
+      s = s.trim(); if (!s) return;
+      while (s.length > 120) {             // 長すぎる文は読点で分ける（途中で止まるのを防ぐ）
+        var cut = s.lastIndexOf("、", 110); if (cut < 30) cut = 110;
+        res.push(s.slice(0, cut + 1)); s = s.slice(cut + 1);
+      }
+      if (s) res.push(s);
+    });
+    return res;
+  }
+  function speakable(t) {
+    return String(t).replace(/[（(]([^）)]{0,40})[）)]/g, "、$1、").replace(/[「」『』【】［］\[\]＃#*]/g, "").replace(/→/g, "、つまり、").replace(/〜|～/g, "から").replace(/[:：]/g, "、");
+  }
+  function build(item, mode) {
+    var steps = [], blocks = [], qn = 0;
+    function block(label, kind) { blocks.push({ label: label, kind: kind, start: steps.length }); return blocks.length - 1; }
+    item.sections.forEach(function (sec, si) {
+      var secName = sec.title || (item.sections.length > 1 ? "パート" + (si + 1) : "");
+      if (mode !== "qs" && sec.ex.length) {
+        sec.ex.forEach(function (p, pi) {
+          var b = block((secName ? secName + "　" : "") + "解説 " + (pi + 1), "ex");
+          var ss = sentences(p);
+          if (pi === 0 && secName) steps.push({ k: "head", text: secName + "。", b: b, si: si });
+          ss.forEach(function (s, i) { steps.push({ k: "ex", text: s, b: b, si: si, pi: pi, n: i }); });
+        });
+      }
+      if (mode !== "ex") {
+        sec.qs.forEach(function (q) {
+          qn++;
+          var b = block("問題 " + qn + "　" + q.q.slice(0, 24), "q");
+          steps.push({ k: "q", text: "問題" + qn + "。" + q.q, b: b, si: si, q: q, qn: qn });
+          steps.push({ k: "think", b: b, si: si, q: q, qn: qn });
+          steps.push({ k: "a", text: "答え。" + q.a + (q.x ? "。" + q.x : ""), b: b, si: si, q: q, qn: qn });
+        });
+      }
+    });
+    if (steps.length) { var b = block("おわり", "end"); steps.push({ k: "end", text: "これで終わりです。おつかれさまでした。", b: b }); }
+    return { steps: steps, blocks: blocks };
+  }
+  function stepSec(st, set) {
+    if (st.k === "think") return set.think;
+    return speakable(st.text).length / (CPS * set.rate) + 0.35;
+  }
+  function totalSec(item, mode, set) {
+    var p = build(item, mode); var t = 0;
+    p.steps.forEach(function (s) { t += stepSec(s, set); }); return t;
+  }
+
+  /* ---------- 声 ---------- */
+  var synth = window.speechSynthesis;
+  var voices = [];
+  function loadVoices() { if (!synth) return; voices = synth.getVoices().filter(function (v) { return /^ja/i.test(v.lang); }); }
+  if (synth) { loadVoices(); synth.onvoiceschanged = function () { loadVoices(); if (screen === "home") renderHome(); }; }
+  function pickVoice() {
+    if (!voices.length) return null;
+    for (var i = 0; i < voices.length; i++) if (voices[i].voiceURI === S.set.voice) return voices[i];
+    var pref = voices.filter(function (v) { return /Kyoko|O-ren|Otoya|Nanami|Google/i.test(v.name); });
+    return pref[0] || voices[0];
+  }
+  function speak(text, tok) {
+    return new Promise(function (res) {
+      if (!synth) { setTimeout(res, 600); return; }
+      var done = false, u = new SpeechSynthesisUtterance(speakable(text));
+      u.lang = "ja-JP"; u.rate = S.set.rate; var v = pickVoice(); if (v) u.voice = v;
+      var fin = function () { if (done) return; done = true; clearTimeout(dog); res(); };
+      u.onend = fin; u.onerror = fin;
+      // まれに「読み終わり」の知らせが来ないことがあるので、見込みの3倍で先へ進む
+      var dog = setTimeout(fin, (u.text.length / (CPS * S.set.rate)) * 3000 + 4000);
+      synth.speak(u);
+    });
+  }
+  var actx = null;
+  function chime(freq, len, vol) {
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + (len || 0.4));
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + (len || 0.4) + 0.05);
+      if (window.__MUTE) g.gain.value = 0;
+    } catch (e) {}
+  }
+  function wait(ms, tok) { return new Promise(function (res) { setTimeout(res, ms); }); }
+
+  /* ---------- 再生 ---------- */
+  var P = null;          // { item, steps, blocks, pos, playing, tok, left }
+  var tokN = 0, wake = null;
+  function keepAwake(on) {
+    try {
+      if (on && S.set.wake && navigator.wakeLock && !wake) navigator.wakeLock.request("screen").then(function (w) { wake = w; w.addEventListener("release", function () { wake = null; }); }, function () {});
+      if (!on && wake) { wake.release(); wake = null; }
+    } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && P && P.playing) keepAwake(true); });
+
+  function openPlayer(id) {
+    var item = S.items.filter(function (x) { return x.id === id; })[0]; if (!item) return;
+    var p = build(item, S.set.mode);
+    P = { item: item, steps: p.steps, blocks: p.blocks, pos: 0, playing: false, tok: 0, left: 0, toc: false };
+    var saved = item.prog && item.prog[S.set.mode];
+    if (saved && saved < p.steps.length - 1) P.pos = saved;
+    screen = "play"; renderPlay();
+    setMedia();
+  }
+  function savePos() {
+    if (!P) return;
+    P.item.prog = P.item.prog || {};
+    P.item.prog[S.set.mode] = P.pos >= P.steps.length - 1 ? 0 : P.pos;
+    P.item.last = Date.now(); store();
+  }
+  async function run() {
+    var tok = ++tokN; P.playing = true; keepAwake(true); renderPlay();
+    while (P && P.playing && tok === tokN && P.pos < P.steps.length) {
+      var st = P.steps[P.pos]; renderPlay();
+      if (st.k === "think") {
+        chime(880, 0.35);
+        P.left = S.set.think;
+        while (P.left > 0 && tok === tokN) {
+          renderCount(); await wait(1000); if (tok !== tokN) return;
+          P.left--; if (P.left > 0 && P.left <= 3) chime(660, 0.12, 0.12);
+        }
+        chime(1175, 0.5);
+        await wait(400);
+      } else {
+        if (st.k === "q") { chime(523, 0.25); await wait(350); }
+        if (st.k === "head") { chime(392, 0.5, 0.18); await wait(500); }
+        await speak(st.text, tok);
+        if (tok !== tokN) return;
+        var gap = st.k === "a" ? 1200 : st.k === "head" ? 500 : (P.steps[P.pos + 1] && P.steps[P.pos + 1].b !== st.b) ? 700 : 150;
+        await wait(gap);
+      }
+      if (tok !== tokN) return;
+      P.pos++; savePos();
+    }
+    if (P && tok === tokN && P.pos >= P.steps.length) { P.playing = false; P.pos = P.steps.length - 1; keepAwake(false); savePos(); renderPlay(); }
+  }
+  function stop() { tokN++; if (synth) synth.cancel(); if (P) P.playing = false; keepAwake(false); }
+  function toggle() { if (!P) return; if (P.playing) { stop(); savePos(); renderPlay(); } else { if (P.pos >= P.steps.length - 1 && P.steps[P.pos] && P.steps[P.pos].k === "end") P.pos = 0; chime(1, 0.01, 0.0002); run(); } }
+  function jump(pos) { var was = P.playing; stop(); P.pos = Math.max(0, Math.min(pos, P.steps.length - 1)); savePos(); if (was) run(); else renderPlay(); }
+  function prev() {
+    var cur = P.steps[P.pos]; var bs = P.blocks[cur.b].start;
+    if (P.pos > bs + 1 || (P.pos > bs && cur.k !== "think" && cur.k !== "a")) jump(bs);
+    else jump(cur.b > 0 ? P.blocks[cur.b - 1].start : 0);
+  }
+  function next() { var cur = P.steps[P.pos]; var nb = P.blocks[cur.b + 1]; jump(nb ? nb.start : P.steps.length - 1); }
+  function setMedia() {
+    if (!("mediaSession" in navigator) || !P) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: P.item.title, artist: "聞いて考える音声学習" });
+      navigator.mediaSession.setActionHandler("play", function () { if (!P.playing) toggle(); });
+      navigator.mediaSession.setActionHandler("pause", function () { if (P.playing) toggle(); });
+      navigator.mediaSession.setActionHandler("nexttrack", next);
+      navigator.mediaSession.setActionHandler("previoustrack", prev);
+    } catch (e) {}
+  }
+
+  /* ---------- 画面 ---------- */
+  var screen = "home", draft = null, ui = {};
+  function go(s) { if (screen === "play") { stop(); savePos(); P = null; } screen = s; render(); window.scrollTo(0, 0); }
+  function render() { if (screen === "home") renderHome(); else if (screen === "make") renderMake(); else if (screen === "edit") renderEdit(); else renderPlay(); }
+
+  function seg(name, val, opts) {
+    return '<div class="seg" role="group">' + opts.map(function (o) {
+      return '<button type="button" data-seg="' + name + '" data-v="' + o[0] + '" aria-pressed="' + (String(val) === String(o[0])) + '">' + esc(o[1]) + "</button>";
+    }).join("") + "</div>";
+  }
+
+  function renderHome() {
+    titleEl.textContent = "聞いて考える音声学習"; backBtn.hidden = true;
+    var h = '<section class="card"><p style="margin:0">学びたい内容をAIに音声教材にしてもらい、<b>解説 → 問題 → 考える時間 → 答えと解説</b>の順に読み上げます。通学や移動中に、画面を見なくても学べます。</p></section>';
+    h += '<button type="button" class="btn primary big" data-act="new">＋ 新しい教材を作る</button><div style="height:14px"></div>';
+    var items = S.items.slice().sort(function (a, b) { return (b.last || b.created) - (a.last || a.created); });
+    if (!items.length) h += '<p class="muted">まだ教材がありません。</p>';
+    items.forEach(function (it) {
+      var p = build(it, S.set.mode), t = totalSec(it, S.set.mode, S.set);
+      var pos = (it.prog && it.prog[S.set.mode]) || 0, pct = p.steps.length ? Math.round(pos / p.steps.length * 100) : 0;
+      var nq = 0; it.sections.forEach(function (s) { nq += s.qs.length; });
+      h += '<section class="card item"><div class="grow"><div class="t">' + esc(it.title) + '</div><div class="muted" style="margin:2px 0">約' + mins(t) + "・問題" + nq + "問" + (pos ? "・続きから" : "") + '</div><div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="edit" data-id="' + it.id + '" style="min-height:36px;padding:6px 12px;font-size:14px">中身を見る・直す</button></div></div>' +
+        '<button type="button" class="play" data-act="open" data-id="' + it.id + '" aria-label="' + esc(it.title) + 'を聞く">▶</button></section>';
+    });
+    h += '<section class="card"><h2>聞き方の設定</h2>';
+    h += '<label class="f">読み上げの速さ</label>' + seg("rate", S.set.rate, [[0.9, "ゆっくり"], [1.1, "ふつう"], [1.3, "少し速く"], [1.5, "速く"], [1.8, "とても速く"]]);
+    h += '<label class="f">考える時間（問題のあと）</label>' + seg("think", S.set.think, [[5, "5秒"], [10, "10秒"], [15, "15秒"], [20, "20秒"], [30, "30秒"]]);
+    h += '<label class="f">聞く内容</label>' + seg("mode", S.set.mode, [["all", "ぜんぶ"], ["ex", "解説だけ"], ["qs", "問題だけ（復習）"]]);
+    h += '<label class="f">声</label>';
+    if (voices.length) {
+      var cur = pickVoice();
+      h += '<select id="voice">' + voices.map(function (v) { return '<option value="' + esc(v.voiceURI) + '"' + (cur && cur.voiceURI === v.voiceURI ? " selected" : "") + ">" + esc(v.name) + "</option>"; }).join("") + "</select>";
+      h += '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="trial">声を試す</button></div>';
+    } else h += '<p class="muted">日本語の声が見つかりません。スマホの設定で日本語の読み上げ音声を入れてください。</p>';
+    h += '<label class="f">再生中は画面を消さない</label>' + seg("wake", S.set.wake ? 1 : 0, [[1, "消さない（おすすめ）"], [0, "ふつう"]]);
+    h += '<p class="muted">スマホの読み上げは、画面が消えると止まることがあります。「消さない」にしておけば、画面をつけたままポケットに入れて聞けます。</p></section>';
+    h += '<div data-users-card></div>';
+    h += '<section class="card"><h2>アプリの更新</h2><p class="muted">いまの版：v' + VER + "</p>" + (ui.upd ? '<p class="msg" role="status">' + esc(ui.upd) + "</p>" : "") +
+      '<div class="row"><button type="button" class="btn ghost" data-act="updcheck">更新を確認</button>' + (ui.newVer ? '<button type="button" class="btn primary" data-act="updnow">新しい版にする</button>' : "") + "</div></section>";
+    view.innerHTML = h;
+  }
+
+  /* 作る：3つの手順 */
+  function plan(minutes, think) {
+    var nq = Math.max(4, Math.round(minutes * 0.5));
+    var qSec = 40 + think;                                  // 1問あたり：問題・答え・解説の読み上げ＋考える時間
+    var exChars = Math.max(1200, Math.round(((minutes * 60 - nq * qSec) * CPS * 1.1) / 100) * 100);
+    var parts = Math.max(2, Math.min(6, Math.round(minutes / 9)));
+    return { nq: nq, ex: exChars, parts: parts };
+  }
+  function promptText(d) {
+    var pl = plan(d.min, S.set.think);
+    var perQ = Math.max(2, Math.round(pl.nq / pl.parts));
+    var t = "あなたは、耳だけで学べる音声教材を作るプロの先生です。\n" +
+      "下の【学習したい内容】" + (d.text.trim() ? "" : "（このあとに添付・貼りつけする資料）") + "をもとに、通学や移動中に「聞くだけ」で学べる、約" + d.min + "分の音声教材の台本を作ってください。\n\n" +
+      "＜作り方＞\n" +
+      "・全体を" + pl.parts + "つのパートに分け、パートごとに「解説 → 確認問題」の順にする\n" +
+      "・解説は全部で約" + pl.ex + "字（1パートあたり約" + Math.round(pl.ex / pl.parts / 100) * 100 + "字）。大事なことは言い方を変えて2回出す\n" +
+      "・確認問題は全部で" + pl.nq + "問（1パートあたり" + perQ + "問前後）。そのパートの解説に出てきたことだけを聞く\n" +
+      "・問題は、頭の中で答えられる一問一答か、「〜を一言で説明すると？」の形にする。選択肢は使わないか、使っても3つまで\n" +
+      "・答えは短く言い切り、そのあとに「なぜそうなるか」を1〜3文で解説する\n" +
+      "・耳で聞くので、表・図・箇条書き・記号・かっこ書き・英語の略語の多用は使わず、話し言葉の文章で書く。数式や記号は読み方で書く（例：x の2乗）\n" +
+      "・資料にないことを足すときは、確実に正しいことだけにする\n" +
+      (d.level ? "・聞く人：" + d.level + "\n" : "") +
+      "\n＜書き方（この形を必ず守る。読み上げアプリが読み取ります）＞\n" +
+      "タイトル：教材の名前\n" +
+      "# パート1：パートの名前\n" +
+      "【解説】\n" +
+      "解説の文章。段落ごとに改行する。\n" +
+      "【問題】\n" +
+      "Q：問題文\n" +
+      "A：答え\n" +
+      "解説：答えの理由\n" +
+      "Q：問題文\n" +
+      "A：答え\n" +
+      "解説：答えの理由\n" +
+      "# パート2：パートの名前\n" +
+      "（同じ形でくり返す）\n\n" +
+      "＜注意＞\n" +
+      "・前置きやあいさつ、最後のまとめのコメントは書かず、「タイトル：」から書き始める\n" +
+      "・長くて1回で書ききれないときは、パートの区切りで止めて最後に「（つづく）」とだけ書く。「つづき」と言われたら、同じ形で続きのパートから書く\n";
+    t += d.text.trim() ? "\n【学習したい内容】\n" + d.text.trim() + "\n" : "\n【学習したい内容】\n（このメッセージに資料を添付するか、ここに貼りつけてください）\n";
+    return t;
+  }
+
+  function renderMake() {
+    titleEl.textContent = "新しい教材を作る"; backBtn.hidden = false;
+    var d = draft;
+    var pl = plan(d.min, S.set.think);
+    var h = '<section class="card"><div class="step"><div class="num">1</div><div class="grow" style="flex:1;min-width:0"><h2>学習したい内容を入れる</h2>' +
+      '<textarea id="src" placeholder="教科書やノートの文章、まとめたいことを貼りつけ（写真やPDFしかない場合は、ここは空のままでOK。手順2でAIに直接添付します）">' + esc(d.text) + "</textarea>" +
+      '<div class="row" style="margin-top:8px"><label class="btn ghost" style="font-size:14px">文字のファイルを読みこむ<input type="file" id="srcfile" accept=".txt,.md,text/plain" hidden></label></div>' +
+      '<label class="f">音声の長さ</label>' + seg("min", d.min, [[10, "10分"], [20, "20分"], [30, "30分"], [40, "40分"], [50, "50分"]]) +
+      '<p class="muted">めやす：解説 約' + pl.ex + "字・確認問題 " + pl.nq + "問（考える時間 " + S.set.think + "秒）</p>" +
+      '<label class="f">聞く人（自由）</label><input type="text" id="lvl" placeholder="例：中学3年生／大学受験の日本史が苦手な高校2年生" value="' + esc(d.level) + '">' +
+      "</div></div></section>";
+    h += '<section class="card"><div class="step"><div class="num">2</div><div style="flex:1;min-width:0"><h2>AIに作ってもらう</h2>' +
+      '<p class="muted" style="margin-top:0">下のボタンで「お願い文」をコピーして、ChatGPT・Gemini・Claude などのAI（無料でOK）に貼って送ります。写真やPDFの資料は、AIの画面で一緒に添付してください。</p>' +
+      '<button type="button" class="btn primary big" data-act="copy">お願い文をコピーする</button>' +
+      (ui.copied ? '<p class="msg" role="status">' + esc(ui.copied) + "</p>" : "") +
+      '<div class="row" style="margin-top:10px"><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="btn ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></div>' +
+      '<p class="muted">長い教材だと、AIが途中で「（つづく）」と止まります。そのときは AI に「つづき」と送って、出てきた文章を手順3で下に足していきます。</p>' +
+      '<details><summary>お願い文の中身を見る</summary><pre class="ex">' + esc(promptText(d)) + "</pre></details>" +
+      "</div></div></section>";
+    h += '<section class="card"><div class="step"><div class="num">3</div><div style="flex:1;min-width:0"><h2>AIの答えを貼りつける</h2>' +
+      '<textarea id="ans" placeholder="AIの答えを、ぜんぶコピーしてここに貼りつけ。つづきがあるときは、この下に足して貼る">' + esc(d.raw) + "</textarea>" +
+      '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="paste">貼りつける</button></div>' +
+      '<div id="chk">' + (ui.check || "") + "</div>" +
+      '<button type="button" class="btn primary big" data-act="save" style="margin-top:12px">この内容で教材にする</button>' +
+      '<details style="margin-top:12px"><summary>AIを使わずに自分で書く</summary><p class="muted">この形で書けば、自分で作った問題でも読み上げられます。</p><pre class="ex">タイトル：光合成\n# パート1：光合成とは\n【解説】\n光合成は、植物が光のエネルギーを使って…\n【問題】\nQ：光合成で使われるエネルギーは何のエネルギー？\nA：光のエネルギー\n解説：植物は太陽の光を受けて…</pre></details>' +
+      "</div></div></section>";
+    view.innerHTML = h;
+  }
+  function checkHtml(raw) {
+    if (!raw.trim()) return "";
+    var r = parse(raw), nq = 0, np = 0, chars = 0;
+    r.sections.forEach(function (s) { nq += s.qs.length; np += s.ex.length; s.ex.forEach(function (p) { chars += p.length; }); });
+    if (!r.sections.length) return '<p class="msg err">読み取れませんでした。AIの答えをそのまま全部貼りつけてください。</p>';
+    var t = totalSec({ sections: r.sections }, "all", S.set);
+    var cut = /[（(]\s*(つづく|続く)/.test(raw.trim().slice(-30));
+    return '<p class="msg" role="status">読み取れました：' + (r.title ? "「" + esc(r.title) + "」・" : "") + "パート" + r.sections.length + "・解説 " + chars + "字・問題 " + nq + "問 → 約" + mins(t) + "</p>" +
+      (cut ? '<p class="msg err">最後が「（つづく）」になっています。AIに「つづき」と送って、続きをこの下に足して貼ると、もっと長くなります（このまま教材にしてもOK）。</p>' : "") +
+      (nq === 0 ? '<p class="msg err">問題が見つかりません。「Q：」「A：」の形になっているか見てください。</p>' : "");
+  }
+
+  function renderEdit() {
+    var it = S.items.filter(function (x) { return x.id === ui.editId; })[0]; if (!it) { go("home"); return; }
+    titleEl.textContent = "中身を見る・直す"; backBtn.hidden = false;
+    var h = '<section class="card"><label class="f" style="margin-top:0">教材の名前</label><input type="text" id="etitle" value="' + esc(it.title) + '">' +
+      '<label class="f">中身（AIの答えと同じ形）</label><textarea id="eraw" style="min-height:50vh">' + esc(it.raw) + "</textarea>" +
+      (ui.check || "") +
+      '<div class="row" style="margin-top:12px"><button type="button" class="btn primary" data-act="esave">保存する</button><button type="button" class="btn ghost" data-act="ecopy">中身をコピー（友だちに渡す）</button></div></section>' +
+      '<section class="card"><button type="button" class="btn danger ghost" data-act="del">この教材を消す</button></section>';
+    view.innerHTML = h;
+  }
+
+  function renderPlay() {
+    if (!P) return;
+    titleEl.textContent = P.item.title; backBtn.hidden = false;
+    if (!P.steps.length) { view.innerHTML = '<section class="card"><p>この設定（' + ({ ex: "解説だけ", qs: "問題だけ" }[S.set.mode] || "") + '）で読むものがありません。ホームの「聞く内容」を変えてください。</p></section>'; return; }
+    var st = P.steps[P.pos], sec = P.item.sections[st.si] || {}, body = "";
+    var secLine = sec.title ? '<p class="sec">' + esc(sec.title) + "</p>" : "";
+    if (st.k === "ex" || st.k === "head") {
+      var pi = st.k === "head" ? 0 : st.pi, ss = sentences(sec.ex[pi] || "");
+      body = '<span class="tag">解説</span>' + secLine + '<div class="text">' + ss.map(function (s, i) { return '<span class="' + (st.k === "ex" && i === st.n ? "now" : "") + '">' + esc(s) + "</span>"; }).join("") + "</div>";
+    } else if (st.k === "q") {
+      body = '<span class="tag q">問題 ' + st.qn + "</span>" + secLine + '<div class="qbox">' + esc(st.q.q) + "</div>";
+    } else if (st.k === "think") {
+      body = '<span class="tag think">考える時間</span>' + secLine + '<div class="qbox">' + esc(st.q.q) + '</div><div class="count" id="count">' + (P.playing ? P.left || S.set.think : S.set.think) + "</div>";
+    } else if (st.k === "a") {
+      body = '<span class="tag a">答え</span>' + secLine + '<div class="qbox">' + esc(st.q.q) + '</div><div class="qbox" style="color:var(--ans);margin-top:12px">' + esc(st.q.a) + "</div>" + (st.q.x ? '<div class="text" style="margin-top:10px">' + esc(st.q.x) + "</div>" : "");
+    } else {
+      body = '<span class="tag">おわり</span><div class="qbox">おつかれさまでした！</div><p class="muted">もう一度聞くときは ▶ を押します。ホームの「聞く内容」を「問題だけ」にすると、問題だけで復習できます。</p>';
+    }
+    var done = 0, all = 0;
+    P.steps.forEach(function (s, i) { var x = stepSec(s, S.set); all += x; if (i < P.pos) done += x; });
+    var h = '<section class="card stage" aria-live="polite">' + body + "</section>" +
+      '<div class="bar"><i style="width:' + (all ? done / all * 100 : 0) + '%"></i></div><div class="time"><span>' + fmt(done) + "</span><span>のこり 約" + mins(all - done) + "</span></div>" +
+      '<div class="ctrl"><button type="button" data-act="prev" aria-label="前へ">⏮<br><small>前へ</small></button>' +
+      '<button type="button" class="main" data-act="toggle" aria-label="' + (P.playing ? "止める" : "再生") + '">' + (P.playing ? "❚❚" : "▶") + "</button>" +
+      '<button type="button" data-act="next" aria-label="次へ">⏭<br><small>次へ</small></button></div>' +
+      '<p class="muted" style="text-align:center">速さ ' + S.set.rate + "倍・考える時間 " + S.set.think + "秒・" + ({ all: "ぜんぶ", ex: "解説だけ", qs: "問題だけ" }[S.set.mode]) + "（ホームで変えられます）</p>" +
+      '<section class="card"><details' + (P.toc ? " open" : "") + ' id="tocd"><summary>目次（押すとそこから）</summary><ul class="toc">' +
+      P.blocks.map(function (b, i) { return '<li><button type="button" data-act="goto" data-i="' + i + '" class="' + (st.b === i ? "cur" : "") + '">' + esc(b.label) + "</button></li>"; }).join("") + "</ul></details></section>";
+    view.innerHTML = h;
+    var d = document.getElementById("tocd"); if (d) d.addEventListener("toggle", function () { P.toc = d.open; });
+    if ("mediaSession" in navigator) try { navigator.mediaSession.playbackState = P.playing ? "playing" : "paused"; } catch (e) {}
+  }
+  function renderCount() { var c = document.getElementById("count"); if (c) c.textContent = P.left; }
+
+  /* ---------- 操作 ---------- */
+  view.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-seg],[data-act]"); if (!b) return;
+    if (b.dataset.seg) {
+      var k = b.dataset.seg, v = b.dataset.v;
+      if (k === "min") { draft.min = Number(v); renderMake(); return; }
+      if (k === "wake") S.set.wake = v === "1"; else if (k === "mode") S.set.mode = v; else S.set[k] = Number(v);
+      store(); renderHome(); return;
+    }
+    var a = b.dataset.act;
+    if (a === "new") { draft = { text: "", min: 20, level: "", raw: "" }; ui.copied = ""; ui.check = ""; go("make"); }
+    else if (a === "open") openPlayer(b.dataset.id);
+    else if (a === "edit") { ui.editId = b.dataset.id; ui.check = ""; go("edit"); }
+    else if (a === "toggle") toggle();
+    else if (a === "prev") prev();
+    else if (a === "next") next();
+    else if (a === "goto") jump(P.blocks[Number(b.dataset.i)].start);
+    else if (a === "trial") { if (synth) { synth.cancel(); var u = new SpeechSynthesisUtterance("問題1。光合成で使われるのは、何のエネルギーでしょう？"); u.lang = "ja-JP"; u.rate = S.set.rate; var v2 = pickVoice(); if (v2) u.voice = v2; synth.speak(u); } }
+    else if (a === "copy") {
+      var txt = promptText(draft);
+      copy(txt).then(function () { ui.copied = "コピーしました。AIの入力らんに貼って送ってください。"; renderMake(); }, function () { ui.copied = "コピーできませんでした。「お願い文の中身を見る」を開いて、長押しでコピーしてください。"; renderMake(); });
+    }
+    else if (a === "paste") {
+      if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(function (t) { draft.raw = (draft.raw.trim() ? draft.raw.replace(/\s+$/, "") + "\n" : "") + t; ui.check = checkHtml(draft.raw); renderMake(); var c = document.getElementById("chk"); if (c) c.scrollIntoView({ block: "center" }); }, function () { alert("貼りつけできませんでした。入力らんを長押しして「ペースト」を選んでください。"); });
+      else alert("入力らんを長押しして「ペースト」を選んでください。");
+    }
+    else if (a === "save") {
+      var r = parse(draft.raw); var nq = 0; r.sections.forEach(function (s) { nq += s.qs.length; });
+      if (!r.sections.length) { ui.check = '<p class="msg err">まだ読み取れる内容がありません。手順3にAIの答えを貼りつけてください。</p>'; renderMake(); return; }
+      var it = { id: uid(), title: r.title || (draft.text.trim().slice(0, 20) || "無題の教材"), created: Date.now(), raw: draft.raw, sections: r.sections };
+      S.items.push(it); store(); draft = null; go("home"); openPlayer(it.id);
+    }
+    else if (a === "esave") {
+      var it2 = S.items.filter(function (x) { return x.id === ui.editId; })[0];
+      var raw = document.getElementById("eraw").value, r2 = parse(raw);
+      if (!r2.sections.length) { ui.check = '<p class="msg err">読み取れる内容がないので保存しませんでした。</p>'; renderEdit(); return; }
+      it2.raw = raw; it2.sections = r2.sections; it2.title = document.getElementById("etitle").value.trim() || r2.title || it2.title; it2.prog = {};
+      store(); ui.check = ""; go("home");
+    }
+    else if (a === "ecopy") { var it3 = S.items.filter(function (x) { return x.id === ui.editId; })[0]; copy(it3.raw.indexOf("タイトル") === 0 ? it3.raw : "タイトル：" + it3.title + "\n" + it3.raw).then(function () { alert("コピーしました。友だちは「新しい教材を作る」の手順3に貼れば同じ教材を聞けます。"); }); }
+    else if (a === "del") { if (confirm("この教材を消しますか？元にもどせません。")) { S.items = S.items.filter(function (x) { return x.id !== ui.editId; }); store(); go("home"); } }
+    else if (a === "updcheck") checkUpdate(false);
+    else if (a === "updnow") updateNow();
+  });
+  view.addEventListener("input", function (e) {
+    var id = e.target.id;
+    if (!draft && id !== "eraw") return;
+    if (id === "src") draft.text = e.target.value;
+    else if (id === "lvl") draft.level = e.target.value;
+    else if (id === "ans") { draft.raw = e.target.value; clearTimeout(ui.t); ui.t = setTimeout(function () { ui.check = checkHtml(draft.raw); var c = document.getElementById("chk"); if (c) c.innerHTML = ui.check; }, 700); }
+    else if (id === "eraw") { clearTimeout(ui.t); }
+  });
+  view.addEventListener("change", function (e) {
+    if (e.target.id === "voice") { S.set.voice = e.target.value; store(); }
+    if (e.target.id === "srcfile" && e.target.files[0]) {
+      var fr = new FileReader(); fr.onload = function () { draft.text = (draft.text ? draft.text + "\n" : "") + fr.result; renderMake(); }; fr.readAsText(e.target.files[0]);
+    }
+  });
+  backBtn.addEventListener("click", function () { go("home"); });
+  function copy(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function (res, rej) { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); ok ? res() : rej(); });
+  }
+
+  /* ---------- アプリの更新 ---------- */
+  function checkUpdate(silent) {
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var v = Number(j.v) || 0;
+      if (v > VER) { ui.newVer = v; ui.upd = "新しい版 v" + v + " があります" + (j.note ? "：" + j.note : "") + "。"; }
+      else { ui.newVer = 0; ui.upd = silent ? "" : "いまが最新です（v" + VER + "）。"; }
+      if (screen === "home") renderHome();
+    }, function () { if (!silent) { ui.upd = "調べられませんでした。"; if (screen === "home") renderHome(); } });
+  }
+  function updateNow() {
+    var go2 = function () { location.replace(location.pathname + "?u=" + Date.now()); };
+    var jobs = [];
+    try {
+      if ("serviceWorker" in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (x) { return x.unregister(); })); }));
+      if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+    } catch (e) {}
+    Promise.all(jobs).then(go2, go2);
+  }
+
+  /* ---------- お試しの教材 ---------- */
+  function sampleItem() {
+    var raw = "タイトル：お試し　光合成のしくみ\n" +
+      "# パート1：光合成とは\n【解説】\n" +
+      "光合成とは、植物が光のエネルギーを使って、自分の栄養をつくるはたらきのことです。\n" +
+      "材料は二つあります。根から吸い上げた水と、葉から取り入れた二酸化炭素です。この二つを、光のエネルギーで組み立て直して、デンプンなどの栄養をつくります。\n" +
+      "このとき、いらなくなったものとして酸素が出てきます。私たちが吸っている酸素の多くは、植物の光合成から生まれたものです。\n" +
+      "もう一度まとめます。光合成は、水と二酸化炭素を材料に、光のエネルギーで栄養をつくり、酸素を出すはたらきです。\n" +
+      "【問題】\nQ：光合成の材料となる二つのものは何でしょう？\nA：水と二酸化炭素\n解説：水は根から、二酸化炭素は葉から取り入れます。\n" +
+      "Q：光合成で出てくる気体は何でしょう？\nA：酸素\n解説：栄養をつくるときに、いらなくなったものとして出てきます。\n" +
+      "# パート2：光合成が行われる場所\n【解説】\n" +
+      "光合成は、葉の細胞の中にある、葉緑体という小さな粒で行われます。\n" +
+      "葉緑体は緑色をしています。葉が緑色に見えるのは、この葉緑体がたくさんあるからです。\n" +
+      "光合成をする場所は、葉の中の葉緑体。緑色の粒、と覚えておきましょう。\n" +
+      "【問題】\nQ：光合成が行われる、細胞の中の緑色の粒を何というでしょう？\nA：葉緑体\n解説：葉が緑色に見えるのは、葉緑体がたくさんあるからです。\n";
+    var r = parse(raw);
+    return { id: "sample", title: r.title, created: 1, raw: raw, sections: r.sections };
+  }
+
+  render();
+  checkUpdate(true);
+  if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  window.__kiku = { parse: parse, build: build, plan: plan };   // 確認用
+})();
+</script>
+</body>
+</html>

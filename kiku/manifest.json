@@ -1,0 +1,16 @@
+{
+  "name": "聞いて考える音声学習",
+  "short_name": "聞いて考える",
+  "description": "学びたい内容をAIで音声教材にして、解説→問題→考える時間→答えと解説の順に読み上げる。通学や移動中に聞いて学べる",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F1EC",
+  "theme_color": "#F3F1EC",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英検 単熟語アプリ｜1日目は無料で全部ためせる</title>
+<meta name="description" content="英検5級〜準1級の単語と熟語を、毎日の予定・1分解説の音声・テスト・まちがえた語のくり返しで覚えきるアプリ。各級980円（税込）・買い切り。最初の1日分は無料。">
+<link rel="icon" href="../eiken-3/icon-192.png">
+<!-- 販売ページ（2026-12-04 作成）。決まった売り方：級ごとに980円・最初の1日分は無料・塾生は無料コード。
+     公開する前に：支払いリンクは本番（2026-12-05 作成・plink_1Uj4kLFZJ2nn4tb38anRjHgh）。テスト用は https://buy.stripe.com/test_eVq3cvgyseVy08A1Kl9EI02 -->
+<style>
+:root{--bg:#F3F6FA;--card:#fff;--chip:#E4EAF2;--line:#D3DCE7;--ink:#16202C;--muted:#4F5B6B;--ai:#1F4E8C;--ai-soft:#E1EAF6;--shu:#D0413A;--shu-soft:#FBE4E2;--ok:#2E7A57;--ok-soft:#DDF0E5;--gold:#B07D1C;--gold-soft:#F7EBCF;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","BIZ UDPGothic","Yu Gothic",sans-serif;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header.hero{background:var(--ai);color:#fff;padding:44px 0 40px}
+.hero .eyebrow{display:inline-block;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 14px;font-size:13px;letter-spacing:.08em}
+.hero h1{font-size:clamp(26px,6vw,38px);line-height:1.35;margin:14px 0 10px;letter-spacing:.02em}
+.hero p{margin:0;opacity:.92}
+.hero .price{margin-top:18px;font-size:15px}
+.hero .price b{font-size:34px;letter-spacing:.02em}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:14px;padding:15px 12px;font-size:16px;border:0;cursor:pointer}
+.btn.main{background:#fff;color:var(--ai);margin-top:20px}
+.btn.blue{background:var(--ai);color:#fff}
+.btn.line{background:var(--card);color:var(--ai);border:2px solid var(--ai)}
+.btn.off{background:var(--chip);color:var(--muted);cursor:default}
+section{padding:34px 0 6px}
+h2{font-size:22px;margin:0 0 14px;letter-spacing:.02em}
+h2 small{display:block;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:12px 0}
+.feat{display:grid;gap:12px}
+.feat .card{margin:0}
+.feat h3{margin:0 0 4px;font-size:17px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--ai-soft);color:var(--ai);font-weight:800;align-items:center;justify-content:center;margin-right:8px;font-size:14px}
+.listen{display:grid;gap:10px}
+.listen .card{display:flex;gap:14px;align-items:center;margin:0}
+.listen .w{font-family:'Lexend',system-ui,sans-serif;font-size:22px;font-weight:700}
+.listen .m{color:var(--shu);font-size:14px}
+.listen audio{width:100%;margin-top:6px}
+.grades{display:grid;gap:12px}
+.grade{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;scroll-margin-top:16px}
+.grade.now{border:2px solid var(--ai)}
+.grade h3{margin:0;font-size:20px}
+.grade .cnt{color:var(--muted);font-size:14px}
+.grade .yen{font-size:15px;margin:6px 0 12px}
+.grade .yen b{font-size:26px}
+.grade .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:3px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.wait{background:var(--chip);color:var(--muted)}
+.steps .card{margin:10px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 2px;color:var(--muted)}
+table.law{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+table.law th,table.law td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+table.law th{background:var(--chip);width:34%;font-weight:700}
+.todo{background:var(--gold-soft);color:#6b4a07;border-radius:8px;padding:2px 8px;font-weight:700}
+footer{margin:40px 0 0;padding:26px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">英検5級〜準1級</span>
+    <h1>英検の単語と熟語を、<br>何周もして覚えきる。</h1>
+    <p>毎日やる分が決まっていて、覚える → テスト → まちがえた語のくり返しまで、アプリがぜんぶ組み立てます。</p>
+    <div class="price"><b>980</b>円（税込）／級・買い切り・月額なし</div>
+    <a class="btn main" href="#grades">最初の1日分を無料でためす</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2><small>WHAT</small>このアプリでできること</h2>
+  <div class="feat">
+    <div class="card"><h3>毎日やる分が、最初から決まっている</h3><p>1日の数（3級なら200語）と周回の数を選ぶだけ。何日目に何番から何番をやるか、アプリが予定を作ります。先に進めば予定も前に詰まります。</p></div>
+    <div class="card"><h3>1分解説を、音声で聞ける</h3><p>1つの単語ごとに、意味・使い方・例文・まちがえやすい所を約20〜30秒で読み上げます。解説の中の英語は英語の声が読むので、発音もいっしょに入ります。</p></div>
+    <div class="card"><h3>テストの結果が、自動で記録される</h3><p>かかった時間と正答率が日ごとに残ります。英語→意味、意味→英語、例文のかっこ埋めの3つの出し方があります。</p></div>
+    <div class="card"><h3>まちがえた語は、翌日・3日後・7日後にもう一度</h3><p>リマインドが自動で出てきます。2回つづけて正解した語は「覚えた」に変わります。</p></div>
+    <div class="card"><h3>知っている語は外せる</h3><p>「仕分け」で完璧に知っている語を外すと、覚えるべき語だけが残ります。</p></div>
+    <div class="card"><h3>スマホのホーム画面に置いて、アプリのように使える</h3><p>インストールはいりません。ブラウザで開いてホーム画面に追加するだけ。兄弟で1台を使い分けることもできます。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><small>LISTEN</small>1分解説を聞いてみる</h2>
+  <p>英検3級のアプリに入っている音声です（そのままの長さ）。</p>
+  <div class="listen">
+    <div class="card"><div style="flex:1"><div class="w">find</div><div class="m">〜を見つける</div><audio controls preload="none" src="../eiken-3/audio/w/0005.mp3"></audio></div></div>
+    <div class="card"><div style="flex:1"><div class="w">because of ~</div><div class="m">〜のために</div><audio controls preload="none" src="../eiken-3/audio/i/117.mp3"></audio></div></div>
+  </div>
+</section>
+
+<section class="steps">
+  <h2><small>HOW</small>買う前に、1日目をまるごとためせます</h2>
+  <div class="card"><span class="num">1</span>下の「無料でためす」から、アプリを開きます。</div>
+  <div class="card"><span class="num">2</span>最初の1日分（単語200語・熟語50個）は、カード・一覧・1分解説・テストまで全部使えます。</div>
+  <div class="card"><span class="num">3</span>続きを使いたくなったら購入。支払いが終わるとすぐにコードが出るので、アプリに入れれば2日目から先が開きます。いままでの記録はそのまま残ります。</div>
+</section>
+
+<section id="grades">
+  <h2><small>PRICE</small>級をえらぶ</h2>
+  <div class="grades">
+    <div class="grade now" id="eiken-3">
+      <h3>英検3級 単熟語<span class="tag ok">販売中</span></h3>
+      <div class="cnt">英単語1,000語・英熟語300個</div>
+      <div class="yen"><b>980</b>円（税込）・買い切り</div>
+      <div class="row">
+        <a class="btn line" href="../eiken-3/">無料でためす</a>
+        <a class="btn blue" href="https://buy.stripe.com/8x23cv4PK7t68F62Op9EI0t" data-stripe="live">購入する</a>
+      </div>
+    </div>
+    <div class="grade" id="eiken-5"><h3>英検5級 単熟語<span class="tag wait">準備中</span></h3><div class="cnt">英単語600語・英熟語100個</div><div class="yen"><b>980</b>円（税込）・買い切り</div><div class="btn off">音声を作り直しています</div></div>
+    <div class="grade" id="eiken-4"><h3>英検4級 単熟語<span class="tag wait">準備中</span></h3><div class="cnt">英単語700語・英熟語150個</div><div class="yen"><b>980</b>円（税込）・買い切り</div><div class="btn off">音声を作り直しています</div></div>
+    <div class="grade" id="eiken-p2"><h3>英検準2級 単熟語<span class="tag wait">準備中</span></h3><div class="cnt">英単語1,400語・英熟語400個</div><div class="yen"><b>980</b>円（税込）・買い切り</div><div class="btn off">音声を作り直しています</div></div>
+    <div class="grade" id="eiken-2"><h3>英検2級 単熟語<span class="tag wait">準備中</span></h3><div class="cnt">英単語1,400語・英熟語400個</div><div class="yen"><b>980</b>円（税込）・買い切り</div><div class="btn off">音声を作り直しています</div></div>
+    <div class="grade" id="eiken-p1"><h3>英検準1級 単熟語<span class="tag wait">準備中</span></h3><div class="cnt">英単語1,600語・英熟語500個</div><div class="yen"><b>980</b>円（税込）・買い切り</div><div class="btn off">音声を作り直しています</div></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">支払いは Stripe（クレジットカード・Apple Pay・Google Pay など）。支払いが終わると、すぐに画面とメールでコードが届きます。</p>
+</section>
+
+<section>
+  <h2><small>Q&amp;A</small>よくある質問</h2>
+  <details><summary>月額のお金はかかりますか？</summary><p>かかりません。1つの級につき980円（税込）を1回払うだけです。</p></details>
+  <details><summary>何台で使えますか？</summary><p>1つのコードで5台まで使えます。家族のスマホやタブレット、機種変更のときにも使えます。</p></details>
+  <details><summary>無料の分で記録した内容は、買ったあとも残りますか？</summary><p>残ります。コードを入れても、いままでの記録はそのまま続きから使えます。</p></details>
+  <details><summary>アプリのインストールはいりますか？</summary><p>いりません。スマホのブラウザで開いて、ホーム画面に追加して使います。</p></details>
+  <details><summary>ネットがつながらない所でも使えますか？</summary><p>コードを入れるときだけ通信が必要です。そのあとは、一度開いた画面は電波が弱い所でも使えます。</p></details>
+  <details><summary>英検の過去問は入っていますか？</summary><p>過去問そのものは入っていません。過去問で出ているかを確かめて選んだ単語と熟語を、自分で作った例文と解説で覚えるアプリです。</p></details>
+</section>
+
+<section id="law">
+  <h2><small>LAW</small>特定商取引法にもとづく表記</h2>
+  <table class="law">
+    <tr><th>販売事業者</th><td>平山雄貴</td></tr>
+    <tr><th>運営責任者</th><td>平山雄貴</td></tr>
+    <tr><th>所在地</th><td>請求があれば遅滞なく開示します</td></tr>
+    <tr><th>電話番号</th><td>請求があれば遅滞なく開示します</td></tr>
+    <tr><th>メールアドレス</th><td><a href="mailto:yuki08173123@gmail.com">yuki08173123@gmail.com</a></td></tr>
+    <tr><th>販売価格</th><td>各級 980円（税込）</td></tr>
+    <tr><th>商品代金以外の必要料金</th><td>インターネットの通信料はお客さまのご負担です</td></tr>
+    <tr><th>支払方法</th><td>クレジットカード・Apple Pay・Google Pay など（Stripe）</td></tr>
+    <tr><th>支払時期</th><td>購入の手続きのときにお支払いいただきます</td></tr>
+    <tr><th>商品の引渡時期</th><td>支払いが終わったあと、すぐに画面とメールで購入コードをお知らせします</td></tr>
+    <tr><th>返品・キャンセル</th><td>デジタル商品のため、購入後の返品・返金はお受けしていません。購入の前に、最初の1日分（単語200語・熟語50個）を無料でお試しください。</td></tr>
+    <tr><th>動作環境</th><td>最近のiPhone・Androidのスマホ、タブレット、パソコンのブラウザ（Safari・Chrome など）</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>お問い合わせ：<a href="mailto:yuki08173123@gmail.com">yuki08173123@gmail.com</a></div>
+    <div style="margin-top:6px">英検®は、公益財団法人 日本英語検定協会の登録商標です。このアプリは、公益財団法人 日本英語検定協会の承認や推奨を受けたものではありません。</div>
+  </div>
+</footer>
+</body>
+</html>

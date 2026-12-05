@@ -479,7 +479,7 @@ body.timing .ov{top:var(--sbh,52px);padding-top:8px}
 <script src="idioms.js?v=3"></script>
 <script>
 'use strict';
-const VER = 16;
+const VER = 17;
 /* ===================== 使う人（兄弟で1台） =====================
    1人目は今までの保存場所のまま（記録はそのまま残る）。2人目からは保存の名前のうしろに「__id」をつけて分ける。
    切りかえたらページを読みなおす。レベル・仕分け・計画・記録・タイマーはすべて人ごと。 */
@@ -2139,6 +2139,20 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
 if('speechSynthesis' in window) try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { if(curTab() === 'set' && document.activeElement?.id !== 'sVoiceName') renderSet(); }; }catch(e){}
 if(S.timer) showBar();
 if(!S.guideSeen) setTimeout(() => openGuide(0), 300);
+</script>
+<script src="../common/eiken-license.js?v=1"></script>
+<script>
+/* 購入コード（2026-12-04〜）。無料は最初の1日分。ゲートの中身は common/eiken-license.js。
+   単語・熟語を開く入口（一覧・カード・1分解説・テスト・仕分け・印刷・1語の画面）で、無料の範囲より先を止める */
+EIKEN_LIC.install({ grade:'eiken-3', name:'英検3級 単熟語' });
+(function(){
+  const G = ids => EIKEN_LIC.guard(ids, BOOK);
+  const wrapIds = name => { const f = window[name]; window[name] = function(ids, ...r){ const ok = G(ids); if(!ok) return; return f.call(this, ok, ...r); }; };
+  ['openList', 'openCards', 'openLessonPicker', 'openLesson', 'startSort', 'printCards'].forEach(wrapIds);
+  const _test = startTest; startTest = function(o){ const ok = G(o && o.ids); if(o && o.ids && !ok) return; return _test.call(this, o && o.ids ? { ...o, ids: ok } : o); };
+  const _word = openWord; openWord = function(i, list){ if(!EIKEN_LIC.unlocked() && i >= EIKEN_LIC.freeN(BOOK)){ EIKEN_LIC.showBuy(); return; } return _word.call(this, i, list); };
+  const _set = renderSet; renderSet = function(){ const r = _set.apply(this, arguments); const el = $('#tab-set'); const h = EIKEN_LIC.settingsHTML(); if(el && h){ const d = document.createElement('div'); d.innerHTML = h; el.appendChild(d.firstChild); } return r; };
+})();
 </script>
 </body>
 </html>

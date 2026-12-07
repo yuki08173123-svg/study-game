@@ -398,11 +398,14 @@ function rankText_(week, rows, title, growth) {
   lines.push('');
   // 出す人数：参加が10人より多ければ10位まで、10人以下なら5位まで（同じ順位の人は全員出す）（2026-11-30 ヒラさんの決定）
   var top = rows.length > 10 ? 10 : 5;
-  var shown = rows.filter(function (r) { return r.rank <= top; });
+  // 0点の人は、名前を出さない（「ほか ○人が参加しています」の方に数える）（2026-12-07 ヒラさんの決定）
+  var shown = rows.filter(function (r) { return r.rank <= top && r.score > 0; });
   shown.forEach(function (r) {
     lines.push(r.rank + '位　' + rankEsc_(r.name) + '　' + r.score + '点（T ' + rankHours_(r.tmin) + '時間・Q ' + r.q + '・C ' + r.c + '％）');
   });
-  if (rows.length > shown.length) {
+  if (!shown.length) {
+    lines.push('今回は、点数がついた人はいませんでした。全員の記録は、計画マップのアプリの「先週」で見られます。');
+  } else if (rows.length > shown.length) {
     lines.push('');
     lines.push('ほか ' + (rows.length - shown.length) + '人が参加しています。全員の順位は、計画マップのアプリの「先週」で見られます。');
   }
@@ -423,9 +426,18 @@ function rankText_(week, rows, title, growth) {
   }
   lines.push('');
   lines.push('TQCスコア＝T（勉強時間）×Q（極まった数）×C（達成率）÷1000');
-  lines.push('参加のしかた：計画マップのアプリ → 設定 →「ランキングに参加する」');
+  // 参加のしかたは一番下に、リンクつきで（2026-12-07 ヒラさんの指示）。<> でかこむと、リンクの大きな見出しが出ない
+  lines.push('');
+  lines.push('▼ランキングへの参加のしかた');
+  lines.push('❶計画マップのアプリを開く');
+  lines.push('<' + RANK_APP_URL + '>');
+  lines.push('❷「今週」タブの、TQCスコアの下にあるオレンジ色の「ランキングに参加する」を押す');
+  lines.push('❸ランキングに出す名前を入れて、「参加する」を押す');
+  lines.push('参加は自由です。送られるのは、名前・T・Q・C・スコアだけです。');
   return lines;
 }
+var RANK_APP_URL = 'https://yuki08173123-svg.github.io/study-game/plan/';
+
 /* Discordは1回2000字まで。行の切れ目で分ける */
 function rankChunks_(lines) {
   var out = [], cur = '';

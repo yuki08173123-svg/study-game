@@ -297,6 +297,20 @@ function rankGrowthRows_(all, week, prevWeek, meId) {
   });
   return rows;
 }
+/* その前の週は0点で、この週に点がついた人（0点では伸び率が出せないので、伸びランキングとは別に出す）。
+   新しく参加した人（その前の週に行がない人）は入れない。点数の大きい順。（2026-12-07 ヒラさんの決定：0点からの一歩も認める） */
+function rankNewRows_(all, week, prevWeek) {
+  var prev = {};
+  all.forEach(function (r) {
+    if (r.week === prevWeek && !r.hide && r.id) prev[r.id] = rankScore_(r.tmin, r.q, r.c);
+  });
+  var rows = all.filter(function (r) { return r.week === week && !r.hide && r.id && prev[r.id] === 0; }).map(function (r) {
+    return { name: r.name, score: rankScore_(r.tmin, r.q, r.c), row: r.row };
+  }).filter(function (r) { return r.score >= 1; });
+  rows.sort(function (a, b) { return (b.score - a.score) || (a.row - b.row); });
+  rows.forEach(function (r) { delete r.row; });
+  return rows;
+}
 /* ---------- 見る ---------- */
 function rankList_(p) {
   var id = String(p.id || '').trim().toLowerCase();
@@ -392,7 +406,7 @@ function rankMd_(ymd, add) {
 function rankHours_(tmin) { return String(Math.round(tmin / 60 * 10) / 10); }
 /* 名前の中の記号で、Discordの太字や打ち消しにならないようにする */
 function rankEsc_(s) { return String(s).replace(/([\\*_~`|>#@\[\]()])/g, '\\$1'); }
-function rankText_(week, rows, title, growth) {
+function rankText_(week, rows, title, growth, fresh) {
   var lines = [];
   lines.push('📊 ' + (title || '先週のTQCランキング') + '（' + rankMd_(week, 0) + '〜' + rankMd_(week, 6) + '）　参加 ' + rows.length + '人');
   lines.push('');
@@ -422,6 +436,20 @@ function rankText_(week, rows, title, growth) {
     if (growth.length > gShown.length) {
       lines.push('');
       lines.push('ほか ' + (growth.length - gShown.length) + '人も伸びています。');
+    }
+  }
+  // 0点から点がついた人（2026-12-07 ヒラさんの決定）。多いときは伸びランキングと同じく5人（10人をこえたら10人）まで
+  if (fresh && fresh.length) {
+    var fTop = fresh.length > 10 ? 10 : 5;
+    lines.push('');
+    lines.push('🌱 新しく点がついた人（その前の週は0点）　' + fresh.length + '人');
+    lines.push('');
+    fresh.slice(0, fTop).forEach(function (r) {
+      lines.push(rankEsc_(r.name) + '　0点→' + r.score + '点');
+    });
+    if (fresh.length > fTop) {
+      lines.push('');
+      lines.push('ほか ' + (fresh.length - fTop) + '人も、点がつきました。');
     }
   }
   lines.push('');
@@ -470,7 +498,7 @@ function rankPostWeekly() {
   var all = rankRead_(rankSheet_());
   var rows = rankRows_(all, week, '');
   if (!rows.length) return;                                   // 参加が0人の週は出さない
-  rankSend_(url, rankText_(week, rows, '', rankGrowthRows_(all, week, rankMonday_(-2))));
+  rankSend_(url, rankText_(week, rows, '', rankGrowthRows_(all, week, rankMonday_(-2)), rankNewRows_(all, week, rankMonday_(-2))));
   props.setProperty('RANK_POSTED', week);
 }
 /* 文面のたしかめ用。テスト用の部屋（RANK_WEBHOOK_TEST）に出す。先週が空なら今週のぶんで出す */
@@ -481,7 +509,7 @@ function rankPostTest() {
   var week = rankMonday_(-1), prevWeek = rankMonday_(-2), rows = rankRows_(all, week, ''), title = '【テスト】先週のTQCランキング';
   if (!rows.length) { week = rankMonday_(0); prevWeek = rankMonday_(-1); rows = rankRows_(all, week, ''); title = '【テスト】今週のTQCランキング（とちゅう）'; }
   if (!rows.length) throw new Error('まだ誰も参加していません');
-  rankSend_(url, rankText_(week, rows, title, rankGrowthRows_(all, week, prevWeek)));
+  rankSend_(url, rankText_(week, rows, title, rankGrowthRows_(all, week, prevWeek), rankNewRows_(all, week, prevWeek)));
 }
 function rankTriggerOff() {
   ScriptApp.getProjectTriggers().forEach(function (t) {

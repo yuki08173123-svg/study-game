@@ -1,7 +1,7 @@
 /* 聞いて考える音声学習 の service worker
    方針:「ネットワーク優先」。まずネットから最新をとり、とれたものをキャッシュに控える。
    ネットがないときだけキャッシュで動く（キャッシュ優先にすると「直したのに古い画面」になるのでしない）。 */
-const VER = 'kiku-v1';
+const VER = 'kiku-v2';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {

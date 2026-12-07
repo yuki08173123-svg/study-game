@@ -94,7 +94,7 @@ pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px
 <script>
 (function () {
   "use strict";
-  var VER = 1;                                // 版。sw.js と version.json も同じ数にする
+  var VER = 2;                                // 版。sw.js と version.json も同じ数にする
   var KEY = "kiku.v1";
   var CPS = 6.2;                              // 1秒に読む文字数のめやす（速さ1.0のとき）
   var view = document.getElementById("view");
@@ -112,6 +112,7 @@ pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px
     if (!s.think) s.think = 10;
     if (!s.mode) s.mode = "all";
     if (s.wake === undefined) s.wake = true;
+    if (!s.loop) s.loop = "once";
     if (!d.seeded) { d.items.push(sampleItem()); d.seeded = true; }
     return d;
   }
@@ -251,6 +252,26 @@ pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px
   }
   function wait(ms, tok) { return new Promise(function (res) { setTimeout(res, ms); }); }
 
+  /* ---------- 画面が消えても続ける：とても小さな音の音声をくり返し流しておく ---------- */
+  // iPhone は「音声を再生しているページ」を画面が消えても止めない。読み上げはその間も続く。
+  var bgAudio = null;
+  function bgOn() {
+    try {
+      if (!bgAudio) {
+        var sr = 8000, n = sr * 2, buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+        var w = function (o, t) { for (var i = 0; i < t.length; i++) dv.setUint8(o + i, t.charCodeAt(i)); };
+        w(0, "RIFF"); dv.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); dv.setUint32(16, 16, true);
+        dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true);
+        dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, "data"); dv.setUint32(40, n * 2, true);
+        for (var i = 0; i < n; i++) dv.setInt16(44 + i * 2, i % 2 ? 1 : -1, true);
+        bgAudio = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" })));
+        bgAudio.loop = true; bgAudio.setAttribute("playsinline", "");
+      }
+      var pr = bgAudio.play(); if (pr && pr.catch) pr.catch(function () {});
+    } catch (e) {}
+  }
+  function bgOff() { try { if (bgAudio) bgAudio.pause(); } catch (e) {} }
+
   /* ---------- 再生 ---------- */
   var P = null;          // { item, steps, blocks, pos, playing, tok, left }
   var tokN = 0, wake = null;
@@ -262,12 +283,20 @@ pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px
   }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && P && P.playing) keepAwake(true); });
 
-  function openPlayer(id) {
-    var item = S.items.filter(function (x) { return x.id === id; })[0]; if (!item) return;
-    var p = build(item, S.set.mode);
-    P = { item: item, steps: p.steps, blocks: p.blocks, pos: 0, playing: false, tok: 0, left: 0, toc: false };
+  function loadItem(item, fromTop) {
+    var p = build(item, S.set.mode), was = P && P.playing;
+    P = { item: item, steps: p.steps, blocks: p.blocks, pos: 0, playing: !!was, tok: 0, left: 0, toc: false };
     var saved = item.prog && item.prog[S.set.mode];
-    if (saved && saved < p.steps.length - 1) P.pos = saved;
+    if (!fromTop && saved && saved < p.steps.length - 1) P.pos = saved;
+  }
+  function pickRandom(notId) {
+    var c = S.items.filter(function (x) { return x.id !== notId && build(x, S.set.mode).steps.length; });
+    if (!c.length) c = S.items.filter(function (x) { return build(x, S.set.mode).steps.length; });
+    return c.length ? c[Math.floor(Math.random() * c.length)] : null;
+  }
+  function openPlayer(id, shuffle) {
+    var item = S.items.filter(function (x) { return x.id === id; })[0]; if (!item) return;
+    P = null; loadItem(item, false); P.shuffle = !!shuffle;
     screen = "play"; renderPlay();
     setMedia();
   }
@@ -301,11 +330,20 @@ pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px
       if (tok !== tokN) return;
       P.pos++; savePos();
     }
-    if (P && tok === tokN && P.pos >= P.steps.length) { P.playing = false; P.pos = P.steps.length - 1; keepAwake(false); savePos(); renderPlay(); }
+    if (P && tok === tokN && P.pos >= P.steps.length) {
+      var how = P.shuffle ? "shuffle" : S.set.loop;
+      P.item.prog = P.item.prog || {}; P.item.prog[S.set.mode] = 0; P.item.last = Date.now(); store();
+      if (how === "repeat") { P.pos = 0; await speak("もう一度、はじめから聞きます。", tok); if (tok === tokN) run(); return; }
+      if (how === "shuffle") {
+        var nx = pickRandom(P.item.id);
+        if (nx) { var keep = P.shuffle; loadItem(nx, true); P.shuffle = keep; renderPlay(); setMedia(); await speak("次は、" + nx.title + "です。", tok); if (tok === tokN) run(); return; }
+      }
+      P.playing = false; P.pos = P.steps.length - 1; keepAwake(false); bgOff(); renderPlay();
+    }
   }
-  function stop() { tokN++; if (synth) synth.cancel(); if (P) P.playing = false; keepAwake(false); }
-  function toggle() { if (!P) return; if (P.playing) { stop(); savePos(); renderPlay(); } else { if (P.pos >= P.steps.length - 1 && P.steps[P.pos] && P.steps[P.pos].k === "end") P.pos = 0; chime(1, 0.01, 0.0002); run(); } }
-  function jump(pos) { var was = P.playing; stop(); P.pos = Math.max(0, Math.min(pos, P.steps.length - 1)); savePos(); if (was) run(); else renderPlay(); }
+  function stop() { tokN++; if (synth) synth.cancel(); if (P) P.playing = false; keepAwake(false); bgOff(); }
+  function toggle() { if (!P) return; if (P.playing) { stop(); savePos(); renderPlay(); } else { if (P.pos >= P.steps.length - 1 && P.steps[P.pos] && P.steps[P.pos].k === "end") P.pos = 0; chime(1, 0.01, 0.0002); bgOn(); run(); } }
+  function jump(pos) { var was = P.playing; stop(); P.pos = Math.max(0, Math.min(pos, P.steps.length - 1)); savePos(); if (was) { bgOn(); run(); } else renderPlay(); }
   function prev() {
     var cur = P.steps[P.pos]; var bs = P.blocks[cur.b].start;
     if (P.pos > bs + 1 || (P.pos > bs && cur.k !== "think" && cur.k !== "a")) jump(bs);
@@ -337,7 +375,9 @@ pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px
   function renderHome() {
     titleEl.textContent = "聞いて考える音声学習"; backBtn.hidden = true;
     var h = '<section class="card"><p style="margin:0">学びたい内容をAIに音声教材にしてもらい、<b>解説 → 問題 → 考える時間 → 答えと解説</b>の順に読み上げます。通学や移動中に、画面を見なくても学べます。</p></section>';
-    h += '<button type="button" class="btn primary big" data-act="new">＋ 新しい教材を作る</button><div style="height:14px"></div>';
+    h += '<button type="button" class="btn primary big" data-act="new">＋ 新しい教材を作る</button>';
+    if (S.items.length > 1) h += '<button type="button" class="btn big" data-act="shuffle" style="margin-top:10px">🔀 教材をランダムに聞く</button>';
+    h += '<div style="height:14px"></div>';
     var items = S.items.slice().sort(function (a, b) { return (b.last || b.created) - (a.last || a.created); });
     if (!items.length) h += '<p class="muted">まだ教材がありません。</p>';
     items.forEach(function (it) {
@@ -352,6 +392,7 @@ pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px
     h += '<label class="f">読み上げの速さ</label>' + seg("rate", S.set.rate, [[0.9, "ゆっくり"], [1.1, "ふつう"], [1.3, "少し速く"], [1.5, "速く"], [1.8, "とても速く"]]);
     h += '<label class="f">考える時間（問題のあと）</label>' + seg("think", S.set.think, [[5, "5秒"], [10, "10秒"], [15, "15秒"], [20, "20秒"], [30, "30秒"]]);
     h += '<label class="f">聞く内容</label>' + seg("mode", S.set.mode, [["all", "ぜんぶ"], ["ex", "解説だけ"], ["qs", "問題だけ（復習）"]]);
+    h += '<label class="f">教材を聞き終わったら</label>' + seg("loop", S.set.loop, [["once", "止まる"], ["repeat", "同じ教材をくり返す"], ["shuffle", "ほかの教材へ（ランダム）"]]);
     h += '<label class="f">声</label>';
     if (voices.length) {
       var cur = pickVoice();
@@ -359,7 +400,7 @@ pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px
       h += '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="trial">声を試す</button></div>';
     } else h += '<p class="muted">日本語の声が見つかりません。スマホの設定で日本語の読み上げ音声を入れてください。</p>';
     h += '<label class="f">再生中は画面を消さない</label>' + seg("wake", S.set.wake ? 1 : 0, [[1, "消さない（おすすめ）"], [0, "ふつう"]]);
-    h += '<p class="muted">スマホの読み上げは、画面が消えると止まることがあります。「消さない」にしておけば、画面をつけたままポケットに入れて聞けます。</p></section>';
+    h += '<p class="muted">画面を消しても、読み上げは続きます（ロック画面の再生ボタンで止める・次へもできます）。もし画面を消すと止まってしまうときは、「消さない」にして、画面をつけたままポケットに入れて聞いてください。</p></section>';
     h += '<div data-users-card></div>';
     h += '<section class="card"><h2>アプリの更新</h2><p class="muted">いまの版：v' + VER + "</p>" + (ui.upd ? '<p class="msg" role="status">' + esc(ui.upd) + "</p>" : "") +
       '<div class="row"><button type="button" class="btn ghost" data-act="updcheck">更新を確認</button>' + (ui.newVer ? '<button type="button" class="btn primary" data-act="updnow">新しい版にする</button>' : "") + "</div></section>";
@@ -485,7 +526,7 @@ pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px
       '<div class="ctrl"><button type="button" data-act="prev" aria-label="前へ">⏮<br><small>前へ</small></button>' +
       '<button type="button" class="main" data-act="toggle" aria-label="' + (P.playing ? "止める" : "再生") + '">' + (P.playing ? "❚❚" : "▶") + "</button>" +
       '<button type="button" data-act="next" aria-label="次へ">⏭<br><small>次へ</small></button></div>' +
-      '<p class="muted" style="text-align:center">速さ ' + S.set.rate + "倍・考える時間 " + S.set.think + "秒・" + ({ all: "ぜんぶ", ex: "解説だけ", qs: "問題だけ" }[S.set.mode]) + "（ホームで変えられます）</p>" +
+      '<p class="muted" style="text-align:center">速さ ' + S.set.rate + "倍・考える時間 " + S.set.think + "秒・" + ({ all: "ぜんぶ", ex: "解説だけ", qs: "問題だけ" }[S.set.mode]) + "・" + (P.shuffle ? "ランダムに続ける" : { once: "終わったら止まる", repeat: "くり返す", shuffle: "ランダムに続ける" }[S.set.loop]) + "（ホームで変えられます）</p>" +
       '<section class="card"><details' + (P.toc ? " open" : "") + ' id="tocd"><summary>目次（押すとそこから）</summary><ul class="toc">' +
       P.blocks.map(function (b, i) { return '<li><button type="button" data-act="goto" data-i="' + i + '" class="' + (st.b === i ? "cur" : "") + '">' + esc(b.label) + "</button></li>"; }).join("") + "</ul></details></section>";
     view.innerHTML = h;
@@ -500,12 +541,13 @@ pre.ex{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px
     if (b.dataset.seg) {
       var k = b.dataset.seg, v = b.dataset.v;
       if (k === "min") { draft.min = Number(v); renderMake(); return; }
-      if (k === "wake") S.set.wake = v === "1"; else if (k === "mode") S.set.mode = v; else S.set[k] = Number(v);
+      if (k === "wake") S.set.wake = v === "1"; else if (k === "mode" || k === "loop") S.set[k] = v; else S.set[k] = Number(v);
       store(); renderHome(); return;
     }
     var a = b.dataset.act;
     if (a === "new") { draft = { text: "", min: 20, level: "", raw: "" }; ui.copied = ""; ui.check = ""; go("make"); }
     else if (a === "open") openPlayer(b.dataset.id);
+    else if (a === "shuffle") { var rnd = pickRandom(""); if (rnd) { openPlayer(rnd.id, true); toggle(); } }
     else if (a === "edit") { ui.editId = b.dataset.id; ui.check = ""; go("edit"); }
     else if (a === "toggle") toggle();
     else if (a === "prev") prev();

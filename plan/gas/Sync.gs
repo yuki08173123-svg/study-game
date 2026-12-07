@@ -311,14 +311,19 @@ function rankNewRows_(all, week, prevWeek) {
   rows.forEach(function (r) { delete r.row; });
   return rows;
 }
+/* アプリに返す行：0点の人は名前を出さない。自分の行だけは、0点でも自分には見せる（2026-12-07 ヒラさんの決定）。
+   人数（n）は、0点の人もふくめた参加者の数のまま返す */
+function rankShown_(rows) {
+  return rows.filter(function (r) { return r.score > 0 || r.me; });
+}
 /* ---------- 見る ---------- */
 function rankList_(p) {
   var id = String(p.id || '').trim().toLowerCase();
   var week = String(p.week || '') || rankMonday_(0);
   if (!rankOkWeek_(week)) return { ok: false, err: '週の形がちがいます' };
   var all = rankRead_(rankSheet_()), me = okCode_(id) ? id : '';
-  var rows = rankRows_(all, week, me);
-  return { ok: true, rank: 1, week: week, thisWeek: rankMonday_(0), rows: rows, n: rows.length,
+  var rows = rankRows_(all, week, me), shown = rankShown_(rows);
+  return { ok: true, rank: 1, week: week, thisWeek: rankMonday_(0), rows: shown, n: rows.length, hidden: rows.length - shown.length,
            growth: rankGrowthRows_(all, week, rankShiftWeek_(week, -1), me) };
 }
 /* ---------- これまでのランキング（終わった週を、新しい順に全部） ---------- */
@@ -331,7 +336,8 @@ function rankHistory_(p) {
   weeks.forEach(function (w) {
     var rows = rankRows_(all, w, me);
     if (!rows.length) return;
-    out.push({ week: w, rows: rows, growth: rankGrowthRows_(all, w, rankShiftWeek_(w, -1), me) });
+    var shown = rankShown_(rows);
+    out.push({ week: w, rows: shown, n: rows.length, hidden: rows.length - shown.length, growth: rankGrowthRows_(all, w, rankShiftWeek_(w, -1), me) });
   });
   return { ok: true, rank: 1, history: 1, thisWeek: cur, weeks: out };
 }

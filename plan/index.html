@@ -426,6 +426,7 @@ nav.tabs .dot{position:absolute; top:4px; right:26%; width:9px; height:9px; bord
 .rank .rk-hn{margin-left:auto; font-size:12px; color:var(--muted); font-weight:800;}
 .rk-hweek{margin-top:12px; padding:0; overflow:hidden;}
 .rank .rk-msg{padding:8px 14px 13px; font-size:12.5px; color:var(--muted); font-weight:700; line-height:1.7;}
+.rank .rk-hid{padding:9px 14px 10px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); font-weight:700; line-height:1.6;}
 .rank .rk-more{display:block; width:100%; padding:10px; border-top:1px solid var(--line); font-size:13px; font-weight:900; color:var(--accent);}
 .rank .rk-foot{display:flex; align-items:center; gap:8px; padding:8px 8px 9px 14px; border-top:1px solid var(--line); font-size:11px; color:var(--muted); font-weight:700;}
 .rank .rk-foot button{margin-left:auto; font-size:12px; font-weight:900; color:var(--accent); padding:5px 8px; flex:none;}
@@ -866,7 +867,7 @@ table.ytbl{border-collapse:separate; border-spacing:0; font-size:12.5px; line-he
 
 <script>
 'use strict';
-const VER = 67;
+const VER = 68;
 const PROF_KEY = 'planmap_profiles', CUR_KEY = 'planmap_cur';
 const PID = localStorage.getItem(CUR_KEY) || '0';
 const KEY = PID === '0' ? 'planmap_v1' : 'planmap_p' + PID;
@@ -2944,7 +2945,7 @@ function rankSchedule(ms){
   RK.t = setTimeout(()=>rankPush(false), ms || 3000);
 }
 function rankTake(r){
-  if(r && r.ok && r.rank){ RK.ready = true; RK.err = ''; RK.data[r.week] = { rows:r.rows||[], growth:(Array.isArray(r.growth) ? r.growth : null), at:Date.now() }; return true; }
+  if(r && r.ok && r.rank){ RK.ready = true; RK.err = ''; RK.data[r.week] = { rows:r.rows||[], n:(typeof r.n === 'number' ? r.n : (r.rows||[]).length), growth:(Array.isArray(r.growth) ? r.growth : null), at:Date.now() }; return true; }
   if(r && !r.ok && /action/.test(r.err||'')){ RK.ready = false; RK.err = ''; return false; }   // 受け取り側が、まだ新しくなっていない
   RK.err = (r && r.err) || 'つながりませんでした';
   return false;
@@ -3011,6 +3012,9 @@ function rankGrowBlock(g, label, all){
   if(me && top.indexOf(me) < 0) h += '<div class="rk-gap">⋮</div>' + rankGrowHtml(me);
   return h;
 }
+/* 0点の人は名前を出さない。受け取り側が古いときも、ここで外す（自分の行だけは見せる） */
+function rankVisible(rows){ return (rows || []).filter(r => r.score > 0 || r.me); }
+function rankHiddenNote(n){ return '<div class="rk-hid">ほか '+n+'人が参加しています（0点の人は、名前を出していません）</div>'; }
 const RK_HIST_BTN = '<button class="rk-more rk-hist" data-a="hist">📚 これまでのランキングを見る</button>';
 function renderRank(){
   const el = $('#rankCard'); if(!el) return;
@@ -3042,17 +3046,19 @@ function renderRank(){
     h += '<div class="rk-msg">'+(RK.busy || !RK.err ? '読みこんでいます…' : esc(RK.err))+'</div>'
       + (RK.busy || !RK.err ? '' : '<button class="rk-more" data-a="upd">もう一度ためす</button>');
   }else{
-    const rows = d.rows, me = rows.find(r=>r.me);
+    // 0点の人は名前を出さない（自分の行だけは見せる）。人数は0点の人もふくめた参加者の数（2026-12-07 ヒラさんの決定）
+    const rows = rankVisible(d.rows), total = Math.max(d.n || 0, d.rows.length), hidden = total - rows.length, me = rows.find(r=>r.me);
     h += '<div class="rk-me">' + (me
-        ? (prev ? rankWeekName(off)+'は' : 'あなたは今')+'<b class="num">'+me.rank+'</b>位'+(prev?'でした':'')+'（'+rows.length+'人中）'
+        ? (prev ? rankWeekName(off)+'は' : 'あなたは今')+'<b class="num">'+me.rank+'</b>位'+(prev?'でした':'')+'（'+total+'人中）'
         : (prev ? 'この週は、ランキングに入っていません。' : 'やることに「できた」を1つつけると、ここに入ります。'))
       + '　<span style="font-weight:700; white-space:nowrap; display:inline-block">'+md(m)+'〜'+md(addDays(m,6))+'</span></div>';
-    if(!rows.length) h += '<div class="rk-msg" style="border-top:1px solid var(--line); padding-top:11px">まだ、だれも入っていません。</div>';
+    if(!rows.length) h += '<div class="rk-msg" style="border-top:1px solid var(--line); padding-top:11px">'+(total ? 'まだ、点数がついた人はいません。' : 'まだ、だれも入っていません。')+'</div>';
     else if(RK.all || rows.length <= 10) h += rows.map(rankRowHtml).join('');
     else{
       h += rows.slice(0,10).map(rankRowHtml).join('');
       if(me && rows.indexOf(me) >= 10) h += '<div class="rk-gap">⋮</div>' + rankRowHtml(me);
     }
+    if(rows.length && hidden > 0) h += rankHiddenNote(hidden);
     if(rows.length > 10) h += '<button class="rk-more" data-a="more">'+(RK.all ? '上の10人だけにする' : 'ぜんぶ見る（'+rows.length+'人）')+'</button>';
     h += rankGrowBlock(d.growth, prev ? 'その前の週' : '先週', RK.all);
     h += '<div class="rk-foot"><span>'+(RK.busy ? '更新しています…' : (RK.err ? esc(RK.err) : fmtAt(d.at)+' の順位です'))+'</span><button data-a="upd">更新</button></div>';
@@ -3077,10 +3083,11 @@ async function openRankHistory(){
   }
   if(!r.weeks.length){ box.innerHTML = '<div class="card rank rk-hweek"><div class="rk-msg" style="padding-top:13px">まだ、終わった週の記録がありません。</div></div>'; return; }
   box.innerHTML = r.weeks.map(w=>{
-    const m = parseISO(w.week), me = (w.rows||[]).find(x=>x.me);
-    return '<div class="card rank rk-hweek"><div class="rk-head"><b>'+md(m)+'〜'+md(addDays(m,6))+'</b><span class="rk-hn">参加 '+w.rows.length+'人</span></div>'
+    const m = parseISO(w.week), all = w.rows || [], rows = rankVisible(all), total = Math.max(w.n || 0, all.length), me = rows.find(x=>x.me);
+    return '<div class="card rank rk-hweek"><div class="rk-head"><b>'+md(m)+'〜'+md(addDays(m,6))+'</b><span class="rk-hn">参加 '+total+'人</span></div>'
       + (me ? '<div class="rk-me">あなたは<b class="num">'+me.rank+'</b>位でした</div>' : '<div style="height:8px"></div>')
-      + w.rows.map(rankRowHtml).join('')
+      + (rows.length ? rows.map(rankRowHtml).join('') : '<div class="rk-msg">点数がついた人は、いませんでした。</div>')
+      + (rows.length && total > rows.length ? rankHiddenNote(total - rows.length) : '')
       + rankGrowBlock(w.growth, 'その前の週', true)
       + '</div>';
   }).join('');

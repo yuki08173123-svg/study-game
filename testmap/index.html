@@ -126,6 +126,7 @@ details.ex dd{margin:0;color:var(--muted)}
 .tk .tx{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:4px 0;font-weight:700;font-size:16px;overflow-wrap:anywhere;line-height:1.45}
 .tk .tx small{display:inline-block;margin-left:6px;font-size:13px;color:var(--muted);font-weight:700}
 .tk.done .tx span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.tk .tx .ed{display:inline-block;font-style:normal;margin-left:6px;font-size:12px;font-weight:700;color:var(--muted);border:1px solid #d8d2c8;border-radius:8px;padding:0 6px;vertical-align:1px;white-space:nowrap}
 .laps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .lp{border:1.5px solid var(--line);border-radius:10px;padding:4px 4px 6px;text-align:center;position:relative}
 .lp .lb{font-size:11px;font-weight:700;color:var(--muted);display:block}
@@ -345,7 +346,7 @@ table.wk th.cur{background:var(--accent);color:var(--accent-ink)}
 </div>
 
 <script>
-const VER = 2;
+const VER = 3;
 const KEY = 'testmap-v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -485,14 +486,14 @@ function lapHTML(t, i) {
 function tabTask(b) {
   const m = cur;
   const subs = m.subj.concat([...new Set(m.tasks.map(t => t.subj))].filter(s => s && !m.subj.includes(s)));
-  let h = '<div class="tip">目標点に達するための<b>タスクを1行に1つ</b>（教材名・範囲・量・解き直し・リハーサルなど）。周回ごとに期限を書き、その周が終わったら✓。3周目まで✓がつくと<b>〇がぬりつぶされて完了</b>です。</div>';
+  let h = '<div class="tip">目標点に達するための<b>タスクを1行に1つ</b>（教材名・範囲・量・解き直し・リハーサルなど）。周回ごとに期限を書き、その周が終わったら✓。3周目まで✓がつくと<b>〇がぬりつぶされて完了</b>です。<br><b>タスクの名前を押すと、直す・消す</b>ができます。</div>';
   if (!subs.length) h += '<p class="empty">右上の「テスト・教科」から教科を選んでください。</p>';
   for (const s of subs) {
     const ts = m.tasks.filter(t => t.subj === s), dn = ts.filter(t => t.done).length;
     h += '<div class="subjh"><h3><span class="stag">' + esc(s) + '</span></h3><span class="cnt">完了 ' + dn + '/' + ts.length + '</span></div>';
     h += ts.map(t => '<div class="tk' + (t.done ? ' done' : '') + '" data-id="' + t.id + '"><div class="hd">'
       + '<button class="fin' + (t.done ? ' on' : '') + '" data-fin aria-label="完了"><i></i></button>'
-      + '<button class="tx" data-edit><span>' + esc(t.text) + '</span>' + (t.amt ? '<small>' + esc(t.amt) + '</small>' : '') + '</button></div>'
+      + '<button class="tx" data-edit><span>' + esc(t.text) + '</span>' + (t.amt ? '<small>' + esc(t.amt) + '</small>' : '') + '<em class="ed">✎ 直す</em></button></div>'
       + '<div class="laps">' + [0, 1, 2].map(i => lapHTML(t, i)).join('') + '</div></div>').join('');
     h += '<button class="add" data-add="' + esc(s) + '">＋ ' + esc(s) + 'のタスクを足す</button>';
   }

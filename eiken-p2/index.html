@@ -479,7 +479,7 @@ body.timing .ov{top:var(--sbh,52px);padding-top:8px}
 <script src="idioms.js?v=3"></script>
 <script>
 'use strict';
-const VER = 18;
+const VER = 19;
 /* ===================== 使う人（兄弟で1台） =====================
    1人目は今までの保存場所のまま（記録はそのまま残る）。2人目からは保存の名前のうしろに「__id」をつけて分ける。
    切りかえたらページを読みなおす。レベル・仕分け・計画・記録・タイマーはすべて人ごと。 */
@@ -1355,10 +1355,24 @@ const MEQ = {"こしょう":"こしょう","つらい":"つらい","なぞ":"な
    いちばん大事な意味（m）と ほかの意味（s）を、〜・品詞・空白をのぞき、書き方のちがい（MEQ）もそろえて比べる */
 function mkey(s){ const n = String(s || '').replace(/^(名|動|形|副|前|接|代|助|疑)\s+/, '').replace(/[〜～~（）()\s・、]/g, ''); return MEQ[n] || n; }
 function mset(w){ return new Set([w.m, ...(w.s || [])].map(mkey)); }
+/* 同じ漢字を使う意味は近いことが多い（塾生の声：transfer の「転勤する」と relocate の「移転する」）。
+   よく使う漢字（的・性・化 など）はのぞいて、正解の意味（ほかの意味も）と同じ漢字を使う語は選択肢に出さない */
+const KJ_STOP = new Set('的性化者物人不無非未大小上下中一気心事所方用法生子'.split(''));
+const KJ = new Map();
+function kjOf(x){
+  let r = KJ.get(x.i);
+  if(!r){
+    const pick = list => { const s = new Set(); list.forEach(t => { for(const c of String(t || '')) if(c >= '\u4e00' && c <= '\u9fff' && !KJ_STOP.has(c)) s.add(c); }); return s; };
+    r = { m: pick([x.m]), all: pick([x.m, ...(x.s || [])]) };
+    KJ.set(x.i, r);
+  }
+  return r;
+}
+function kjNear(w, x){ const a = kjOf(w), b = kjOf(x); for(const c of b.m) if(a.all.has(c)) return true; for(const c of a.m) if(b.all.has(c)) return true; return false; }
 function choicesFor(i, dir){
   const w = W[i], mine = mset(w), wk = mkey(w.m);
   const fp = p => (p || '').split('・')[0];
-  const ok = x => x.i !== i && !mine.has(mkey(x.m)) && !mset(x).has(wk);
+  const ok = x => x.i !== i && !mine.has(mkey(x.m)) && !mset(x).has(wk) && !kjNear(w, x);
   const same = W.filter(x => ok(x) && fp(x.p) === fp(w.p));
   const pool = shuffle(same.length >= 3 ? same : W.filter(ok));
   const picked = [], seen = new Set([dir === 'm2w' ? w.w : wk]);

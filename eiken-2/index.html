@@ -479,7 +479,7 @@ body.timing .ov{top:var(--sbh,52px);padding-top:8px}
 <script src="idioms.js?v=3"></script>
 <script>
 'use strict';
-const VER = 16;
+const VER = 17;
 /* ===================== 使う人（兄弟で1台） =====================
    1人目は今までの保存場所のまま（記録はそのまま残る）。2人目からは保存の名前のうしろに「__id」をつけて分ける。
    切りかえたらページを読みなおす。レベル・仕分け・計画・記録・タイマーはすべて人ごと。 */
@@ -2151,7 +2151,7 @@ if(!S.guideSeen) setTimeout(() => openGuide(0), 300);
 <script>
 /* 購入コード（2026-12-04〜）。無料は最初の1日分。ゲートの中身は common/eiken-license.js。
    単語・熟語を開く入口（一覧・カード・1分解説・テスト・仕分け・印刷・1語の画面）で、無料の範囲より先を止める */
-EIKEN_LIC.install({ grade:'eiken-2', name:'英検2級 単熟語', free:{ w:200, i:100 }, off:true });
+EIKEN_LIC.install({ grade:'eiken-2', name:'英検2級 単熟語', free:{ w:200, i:100 } });
 (function(){
   const G = ids => EIKEN_LIC.guard(ids, BOOK);
   const wrapIds = name => { const f = window[name]; window[name] = function(ids, ...r){ const ok = G(ids); if(!ok) return; return f.call(this, ok, ...r); }; };

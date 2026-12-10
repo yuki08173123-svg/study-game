@@ -18,7 +18,7 @@ GRADES = [
     dict(slug="4",  app="eiken-4",  name="4級",   words=700,  idioms=150, sale=False, link="https://buy.stripe.com/8x28wPcic6p2bRiex79EI0w"),
     dict(slug="3",  app="eiken-3",  name="3級",   words=1000, idioms=300, sale=True,  link="https://buy.stripe.com/8x23cv4PK7t68F62Op9EI0t"),
     dict(slug="p2", app="eiken-p2", name="準2級", words=1400, idioms=400, sale=True , link="https://buy.stripe.com/aFadR91DycNq4oQcoZ9EI0u"),
-    dict(slug="2",  app="eiken-2",  name="2級",   words=1400, idioms=400, sale=False, link="https://buy.stripe.com/7sY7sL5TOcNq5sU60B9EI0v"),
+    dict(slug="2",  app="eiken-2",  name="2級",   words=1400, idioms=400, sale=True , link="https://buy.stripe.com/7sY7sL5TOcNq5sU60B9EI0v"),
     dict(slug="p1", app="eiken-p1", name="準1級", words=1600, idioms=500, sale=False, link="https://buy.stripe.com/4gMfZhgys28MaNe88J9EI0y"),
 ]
 # 1分解説の見本の音声（単語の番号・熟語の番号。3級は入口のページと同じ find / because of ~）

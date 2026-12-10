@@ -95,7 +95,7 @@
         + '<p>' + esc(CFG.name) + ' は、最初の1日分（単語' + FREE.w + '語・熟語' + FREE.i + '個）を無料で使えます。'
         + 'その先を使うには、購入したときに出るコードを入れてください。</p>'
         + '<p class="dim">980円（税込）・買い切り・月額なし。1つのコードで5台まで使えます。いままでの記録はそのまま残ります。</p>'
-        + '<a class="btn" href="' + SHOP_URL + '#' + CFG.grade + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">購入ページを開く</a>'
+        + '<a class="btn" href="' + SHOP_URL + CFG.grade.replace('eiken-', '') + '/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">購入ページを開く</a>'
         + '<div style="margin-top:18px;font-weight:600">コードを持っている人</div>'
         + '<input id="elCode" type="text" inputmode="latin" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"'
         + ' placeholder="' + PREFIX[CFG.grade] + '-XXXX-XXXX" maxlength="14" style="width:100%;box-sizing:border-box;margin-top:6px;padding:13px 10px;font-size:18px;text-align:center;letter-spacing:.08em;border-radius:12px;border:1px solid #ccc">'
@@ -132,6 +132,8 @@
 
     install: function (cfg) {
       CFG = cfg;
+      if (cfg.free) FREE = cfg.free;   // 級ごとの1日目の数（例：5級は単語100語・熟語25個）。書かなければ 200語・50個
+      if (cfg.off) LICENSE_URL = '';   // 販売を始める前の級は off:true（ゲートは何もしない）。販売開始のときに off を消す
       var l = readLic();
       if (LICENSE_URL && l && l.code && Date.now() - (l.at || 0) > RECHECK_DAYS * 86400000) {
         verify(l.code).then(function (res) {

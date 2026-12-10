@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英検4級 単熟語アプリ｜1日目は無料で全部ためせる</title>
+<meta name="description" content="英検4級の英単語700語・英熟語150個を、毎日の予定・1分解説の音声・テスト・まちがえた語のくり返しで覚えきるアプリ。980円（税込）・買い切り。最初の1日分は無料。">
+<meta name="theme-color" content="#0E2444">
+<meta property="og:title" content="英検4級 単熟語アプリ｜1日目は無料で全部ためせる">
+<meta property="og:description" content="毎日の予定・1分解説の音声・テスト・まちがえた語のくり返しまで、アプリがぜんぶ組み立てます。各級980円（税込）・買い切り。">
+<meta property="og:image" content="https://yuki08173123-svg.github.io/study-game/eiken/4/img/1_today.jpg">
+<link rel="icon" href="../../eiken-4/icon-192.png">
+<!-- 英検4級の販売ページ。tools/eiken_shop_pages.py が eiken/index.html から作る（直接書きかえない）。 -->
+<style>
+:root{
+  --navy:#0E2444;--navy2:#1F4E8C;--ai:#1F4E8C;--ai-soft:#E6EEF8;
+  --bg:#F6F8FB;--card:#fff;--line:#DFE6EF;--ink:#14202E;--muted:#5A6676;
+  --shu:#D0413A;--gold:#C9962B;--gold2:#E7B850;--gold-soft:#FBF3E0;--ok:#2E7A57;--ok-soft:#DDF0E5;
+  --r:20px;--shadow:0 10px 30px rgba(14,36,68,.08),0 2px 6px rgba(14,36,68,.05)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif;line-height:1.8;-webkit-text-size-adjust:100%;font-feature-settings:"palt";letter-spacing:.02em}
+img{max-width:100%;display:block}
+a{color:var(--ai)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+
+/* 上の帯 */
+.nav{position:sticky;top:0;z-index:20;background:rgba(14,36,68,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.04em}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav .go{background:var(--gold2);color:var(--navy);text-decoration:none;font-weight:800;font-size:14px;padding:8px 16px;border-radius:99px}
+
+/* ボタン */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:14px;padding:16px 26px;font-size:16px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s;line-height:1.3}
+.btn:hover{transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(180deg,#F1C762,#DDA93A);color:#2A1C02;box-shadow:0 8px 20px rgba(221,169,58,.35)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn.blue{background:var(--ai);color:#fff;box-shadow:0 8px 18px rgba(31,78,140,.25)}
+.btn.line{background:#fff;color:var(--ai);border:2px solid var(--ai)}
+.btn.wide{width:100%}
+
+/* ヒーロー */
+.hero{background:radial-gradient(1200px 600px at 85% -10%,#2C63AE 0%,rgba(44,99,174,0) 60%),linear-gradient(160deg,#0E2444 0%,#16386A 55%,#1F4E8C 100%);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:96px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:700;letter-spacing:.08em}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--gold2);display:inline-block}
+.hero h1{font-size:clamp(30px,5.2vw,52px);line-height:1.3;margin:18px 0 16px;letter-spacing:.03em;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%,rgba(231,184,80,.55) 62%)}
+.hero .lead{margin:0;font-size:17px;opacity:.9;max-width:34em}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.badges li{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:700}
+.badges li::before{content:"✓ ";color:var(--gold2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.price-line{margin-top:16px;font-size:14px;opacity:.88}
+.price-line b{font-size:26px;letter-spacing:.02em;margin-right:2px}
+
+/* スマホの枠 */
+.phones{position:relative;height:560px}
+.phone{position:absolute;width:250px;border-radius:38px;background:#0A1424;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08) inset}
+.phone img{border-radius:30px;width:100%;height:auto}
+.phones .p1{right:150px;top:10px;transform:rotate(-4deg)}
+.phones .p2{right:0;top:60px;transform:rotate(5deg)}
+
+/* 数字の帯 */
+.stats{margin-top:-46px;position:relative;z-index:3}
+.stats .box{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:22px 10px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:28px;color:var(--navy);font-weight:900;letter-spacing:.01em;line-height:1.3}
+.stat b small{font-size:15px}
+.stat span{font-size:13px;color:var(--muted);font-weight:700}
+
+/* 見出し */
+section{padding:84px 0 0}
+.sh{text-align:center;margin:0 auto 40px;max-width:720px}
+.sh .en{display:inline-block;color:var(--gold);font-weight:900;font-size:13px;letter-spacing:.24em}
+.sh h2{font-size:clamp(24px,3.6vw,34px);margin:6px 0 10px;line-height:1.4;letter-spacing:.03em}
+.sh p{margin:0;color:var(--muted)}
+
+/* 特長（画面つき） */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin:0 0 72px}
+.feature.rev .txt{order:2}
+.feature .shot{display:flex;justify-content:center;position:relative}
+.feature .shot::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#DCE7F5 0%,rgba(220,231,245,0) 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.feature .shot .phone{position:relative;width:240px}
+.feature .no{display:inline-flex;align-items:center;gap:10px;color:var(--ai);font-weight:900;font-size:14px;letter-spacing:.12em}
+.feature .no::before{content:"";width:28px;height:2px;background:var(--gold)}
+.feature h3{font-size:clamp(21px,2.8vw,27px);line-height:1.45;margin:10px 0 14px}
+.feature p{margin:0 0 12px;color:var(--muted);font-size:16px}
+.points{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.points li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600}
+.points li::before{content:"✓";color:var(--ok);font-weight:900;margin-right:8px}
+.audio{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0 0;box-shadow:0 2px 8px rgba(14,36,68,.04)}
+.audio .w{font-weight:800;font-size:19px;letter-spacing:.01em}
+.audio .m{color:var(--shu);font-size:14px;margin-left:8px;font-weight:700}
+.audio audio{width:100%;height:36px;margin-top:6px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.mini .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.mini .ic{width:44px;height:44px;border-radius:12px;background:var(--ai-soft);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px}
+.mini h4{margin:0 0 6px;font-size:18px}
+.mini p{margin:0;color:var(--muted);font-size:15px}
+
+/* 声 */
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.voice{background:#fff;border-radius:var(--r);padding:30px 28px 24px;box-shadow:var(--shadow);position:relative}
+.voice::before{content:"“";position:absolute;top:-6px;left:20px;font-size:84px;line-height:1;color:var(--gold2);font-family:Georgia,serif}
+.voice blockquote{margin:14px 0 0;font-size:16px;line-height:1.9}
+.voice .who{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;gap:10px}
+.voice .av{width:34px;height:34px;border-radius:50%;background:var(--ai-soft);color:var(--ai);display:flex;align-items:center;justify-content:center;font-weight:900}
+.note{color:var(--muted);font-size:13px;text-align:center;margin:16px 0 0}
+
+/* 流れ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold2);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step h4{margin:0 0 6px;font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* 料金 */
+.pricing{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.plan{background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(14,36,68,.12);overflow:hidden;border:2px solid var(--navy2);scroll-margin-top:80px}
+.plan .top{background:linear-gradient(150deg,#0E2444,#1F4E8C);color:#fff;padding:26px 28px}
+.plan .top .tag{display:inline-block;background:var(--gold2);color:var(--navy);font-weight:900;font-size:12px;border-radius:99px;padding:3px 12px;letter-spacing:.06em}
+.plan h3{margin:10px 0 2px;font-size:24px}
+.plan .cnt{opacity:.85;font-size:14px}
+.plan .yen{margin-top:14px;font-size:15px}
+.plan .yen b{font-size:46px;font-weight:900;letter-spacing:.01em;margin-right:4px}
+.plan .body{padding:24px 28px 28px}
+.plan .points{margin:0 0 20px}
+.plan .points li{border:0;background:var(--bg)}
+.plan .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan .pay{font-size:12.5px;color:var(--muted);margin:14px 0 0;text-align:center}
+.others{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px 22px}
+.others h4{margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.og{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.og:last-child{border-bottom:0}
+.og b{font-size:16px}
+.og .c{display:block;font-size:12.5px;color:var(--muted)}
+.og .w{font-size:12px;font-weight:800;color:var(--muted);background:#EDF1F6;border-radius:99px;padding:3px 10px;white-space:nowrap}
+
+/* Q&A */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+summary{font-weight:800;cursor:pointer;padding:18px 52px 18px 20px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";color:var(--gold);font-weight:900;margin-right:10px}
+summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--ai);font-weight:400}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 20px 18px 44px;color:var(--muted)}
+
+/* 最後の案内 */
+.final{margin-top:90px;background:linear-gradient(150deg,#0E2444,#1F4E8C);color:#fff;text-align:center;padding:64px 0}
+.final h2{font-size:clamp(24px,3.6vw,34px);margin:0 0 10px;line-height:1.45}
+.final p{margin:0 0 26px;opacity:.88}
+.final .cta{justify-content:center}
+
+/* 特商法 */
+.law-wrap{padding-top:70px}
+.law-wrap h2{font-size:18px;margin:0 0 14px}
+table.law{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.law th,table.law td{border:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+table.law th{background:#F0F3F8;width:32%;font-weight:700}
+footer{margin:50px 0 0;padding:28px 0 110px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--muted)}
+
+/* スマホの下の購入バー */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:10px;transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+.bar .btn{flex:1;padding:13px 8px;font-size:15px;border-radius:12px}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:10px;padding-top:40px;padding-bottom:80px}
+  .phones{height:400px;margin:10px auto 0;width:100%;max-width:380px}
+  .phone{width:190px;border-radius:30px;padding:7px}
+  .phone img{border-radius:24px}
+  .phones .p1{left:4%;right:auto;top:0}
+  .phones .p2{right:4%;top:40px}
+  .stats .box{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .feature,.feature.rev{grid-template-columns:1fr;gap:26px;margin-bottom:64px}
+  .feature.rev .txt{order:0}
+  .feature .shot .phone{width:210px}
+  .mini,.voices,.steps,.pricing{grid-template-columns:1fr}
+  section{padding-top:68px}
+  .bar{display:flex}
+  .nav .go{display:none}
+}
+@media (max-width:420px){
+  .hero h1{font-size:29px}
+  .cta .btn{width:100%}
+  .plan .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../../eiken-4/icon-192.png" alt="">英検4級 単熟語アプリ</a>
+    <a class="go" href="#grades">料金と購入</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="chip"><i></i>英検4級</span>
+      <h1>英検4級の<br>単語と熟語を、<br><em>何周もして覚えきる。</em></h1>
+      <p class="lead">毎日やる分が決まっていて、覚える → テスト → まちがえた語のくり返しまで、アプリがぜんぶ組み立てます。</p>
+      <ul class="badges">
+        <li>全部の語に音声の1分解説</li>
+        <li>1日目は無料</li>
+        <li>買い切り・月額なし</li>
+      </ul>
+      <div class="cta">
+        <a class="btn gold" href="../../eiken-4/">最初の1日分を無料でためす →</a>
+        <a class="btn ghost" href="#grades">料金を見る</a>
+      </div>
+      <div class="price-line"><b>980</b>円（税込）・買い切り</div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1"><img src="img/1_today.jpg" alt="" width="600" height="1298"></div>
+      <div class="phone p2"><img src="img/2_card.jpg" alt="" width="600" height="1298"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap stats">
+  <div class="box">
+    <div class="stat"><b>700<small>語</small></b><span>英単語（4級）</span></div>
+    <div class="stat"><b>150<small>個</small></b><span>英熟語（4級）</span></div>
+    <div class="stat"><b>全部の語</b><span>に音声の1分解説</span></div>
+    <div class="stat"><b>5<small>台</small></b><span>1つのコードで使える数</span></div>
+  </div>
+</div>
+
+<main>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <span class="en">FEATURES</span>
+      <h2>このアプリでできること</h2>
+      <p>スマホ1台で「覚える → テスト → くり返す」が回ります。</p>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <span class="no">01</span>
+        <h3>毎日やる分が、<br>最初から決まっている</h3>
+        <p>1日の数（はじめは200語）と周回の数を選ぶだけ。何日目に何番から何番をやるか、アプリが予定を作ります。先に進めば予定も前に詰まります。</p>
+      </div>
+      <div class="shot"><div class="phone"><img src="img/1_today.jpg" alt="今日やる分の画面" width="600" height="1298" loading="lazy"></div></div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <span class="no">02</span>
+        <h3>1分解説を、<br>音声で聞ける</h3>
+        <p>1つの単語ごとに、意味・使い方・例文・まちがえやすい所を約20〜30秒で読み上げます。解説の中の英語は英語の声が読むので、発音もいっしょに入ります。</p>
+        <p style="font-size:14px;margin-top:16px">▼ 英検4級のアプリに入っている音声です（そのままの長さ）</p>
+        <div class="audio"><span class="w">see</span><span class="m">〜が見える</span><audio controls preload="none" src="../../eiken-4/audio/w/0005.mp3"></audio></div>
+        <div class="audio"><span class="w">get off ~</span><span class="m">〜を降りる</span><audio controls preload="none" src="../../eiken-4/audio/i/017.mp3"></audio></div>
+      </div>
+      <div class="shot"><div class="phone"><img src="img/3_lesson.jpg" alt="1分解説の画面" width="600" height="1298" loading="lazy"></div></div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <span class="no">03</span>
+        <h3>テストの結果が自動で記録され、<br>まちがえた語はもう一度出る</h3>
+        <p>かかった時間と正答率が日ごとに残ります。英語→意味、意味→英語、例文のかっこ埋めの3つの出し方があります。</p>
+        <ul class="points">
+          <li>まちがえた語は、翌日・3日後・7日後にもう一度</li>
+          <li>2回つづけて正解した語は「覚えた」に変わる</li>
+        </ul>
+      </div>
+      <div class="shot"><div class="phone"><img src="img/4_test.jpg" alt="テストの画面" width="600" height="1298" loading="lazy"></div></div>
+    </div>
+
+    <div class="mini">
+      <div class="card"><div class="ic">✂️</div><h4>知っている語は外せる</h4><p>「仕分け」で完璧に知っている語を外すと、覚えるべき語だけが残ります。</p></div>
+      <div class="card"><div class="ic">📱</div><h4>ホーム画面に置いて、アプリのように</h4><p>インストールはいりません。ブラウザで開いてホーム画面に追加するだけ。兄弟で1台を使い分けることもできます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <span class="en">VOICE</span>
+      <h2>使っている塾生の声</h2>
+    </div>
+    <div class="voices">
+      <div class="voice"><blockquote>わざわざ単語帳を開けない場面などでの勉強にとても便利です！ちょっとだけの電車待ちなどを有効に使えています。</blockquote><div class="who"><span class="av">H</span>塾生 Hさん（2026年10月14日）</div></div>
+      <div class="voice"><blockquote>「設定」で一括設定でき、とても便利です！<br>（中略）もう一度音声を聞きたい時には、再生▶︎ボタンを押すと、英語例文が何度も聞けるのも良いです😊</blockquote><div class="who"><span class="av">Y</span>塾生 Yさん（2026年10月12日）</div></div>
+    </div>
+    <p class="note">塾のDiscordに寄せられた感想を、原文のまま載せています。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <span class="en">HOW TO START</span>
+      <h2>買う前に、1日目をまるごとためせます</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>アプリを開く</h4><p>「無料でためす」から、アプリを開きます。</p></div>
+      <div class="step"><div class="n">2</div><h4>1日目を全部使う</h4><p>最初の1日分（単語100語・熟語30個）は、カード・一覧・1分解説・テストまで全部使えます。</p></div>
+      <div class="step"><div class="n">3</div><h4>続きを使いたくなったら購入</h4><p>支払いが終わるとすぐにコードが出るので、アプリに入れれば2日目から先が開きます。いままでの記録はそのまま残ります。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="grades">
+  <div class="wrap">
+    <div class="sh">
+      <span class="en">PRICE</span>
+      <h2>英検4級 単熟語</h2>
+      <p>980円（税込）を1回払うだけ。月額のお金はかかりません。</p>
+    </div>
+    <div class="pricing">
+      <div class="plan" id="eiken-4">
+        <div class="top">
+          <span class="tag">準備中</span>
+          <h3>英検4級 単熟語</h3>
+          <div class="cnt">英単語700語・英熟語150個</div>
+          <div class="yen"><b>980</b>円（税込）・買い切り</div>
+        </div>
+        <div class="body">
+          <ul class="points">
+            <li>全部の単語と熟語に、1分解説の音声</li>
+            <li>毎日の予定・テスト・くり返しを自動で</li>
+            <li>1つのコードで5台まで</li>
+            <li>最初の1日分は無料でためせる</li>
+          </ul>
+          <div class="row">
+            <a class="btn line" href="../../eiken-4/">無料でためす</a>
+            <span class="btn blue" style="opacity:.45;pointer-events:none">準備中</span>
+          </div>
+          <p class="pay">支払いは Stripe（クレジットカード・Apple Pay・Google Pay など）。支払いが終わると、すぐに画面とメールでコードが届きます。</p>
+        </div>
+      </div>
+      <div class="others">
+        <h4>ほかの級</h4>
+        <a class="og" href="../5/" style="text-decoration:none;color:inherit"><div><b>英検5級 単熟語</b><span class="c">英単語600語・英熟語100個・980円（税込）</span></div><span class="w">準備中</span></a>
+        <a class="og" href="../3/" style="text-decoration:none;color:inherit"><div><b>英検3級 単熟語</b><span class="c">英単語1,000語・英熟語300個・980円（税込）</span></div><span class="w">販売中 ›</span></a>
+        <a class="og" href="../p2/" style="text-decoration:none;color:inherit"><div><b>英検準2級 単熟語</b><span class="c">英単語1,400語・英熟語400個・980円（税込）</span></div><span class="w">販売中 ›</span></a>
+        <a class="og" href="../2/" style="text-decoration:none;color:inherit"><div><b>英検2級 単熟語</b><span class="c">英単語1,400語・英熟語400個・980円（税込）</span></div><span class="w">準備中</span></a>
+        <a class="og" href="../p1/" style="text-decoration:none;color:inherit"><div><b>英検準1級 単熟語</b><span class="c">英単語1,600語・英熟語500個・980円（税込）</span></div><span class="w">準備中</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="sh">
+      <span class="en">Q&amp;A</span>
+      <h2>よくある質問</h2>
+    </div>
+    <details><summary>月額のお金はかかりますか？</summary><p>かかりません。1つの級につき980円（税込）を1回払うだけです。</p></details>
+    <details><summary>何台で使えますか？</summary><p>1つのコードで5台まで使えます。家族のスマホやタブレット、機種変更のときにも使えます。</p></details>
+    <details><summary>無料の分で記録した内容は、買ったあとも残りますか？</summary><p>残ります。コードを入れても、いままでの記録はそのまま続きから使えます。</p></details>
+    <details><summary>アプリのインストールはいりますか？</summary><p>いりません。スマホのブラウザで開いて、ホーム画面に追加して使います。</p></details>
+    <details><summary>ネットがつながらない所でも使えますか？</summary><p>コードを入れるときだけ通信が必要です。そのあとは、一度開いた画面は電波が弱い所でも使えます。</p></details>
+    <details><summary>英検の過去問は入っていますか？</summary><p>過去問そのものは入っていません。過去問で出ているかを確かめて選んだ単語と熟語を、自分で作った例文と解説で覚えるアプリです。</p></details>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <h2>まずは1日目を、まるごと無料で。</h2>
+    <p>単語100語・熟語30個。カード・1分解説・テストまで全部ためせます。</p>
+    <div class="cta">
+      <a class="btn gold" href="../../eiken-4/">英検4級を無料でためす →</a>
+      <a class="btn ghost" href="#eiken-4">料金を見る</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap narrow law-wrap" id="law">
+  <h2>特定商取引法にもとづく表記</h2>
+  <table class="law">
+    <tr><th>販売事業者</th><td>平山雄貴</td></tr>
+    <tr><th>運営責任者</th><td>平山雄貴</td></tr>
+    <tr><th>所在地</th><td>請求があれば遅滞なく開示します</td></tr>
+    <tr><th>電話番号</th><td>請求があれば遅滞なく開示します</td></tr>
+    <tr><th>メールアドレス</th><td><a href="mailto:yuki08173123@gmail.com">yuki08173123@gmail.com</a></td></tr>
+    <tr><th>販売価格</th><td>各級 980円（税込）</td></tr>
+    <tr><th>商品代金以外の必要料金</th><td>インターネットの通信料はお客さまのご負担です</td></tr>
+    <tr><th>支払方法</th><td>クレジットカード・Apple Pay・Google Pay など（Stripe）</td></tr>
+    <tr><th>支払時期</th><td>購入の手続きのときにお支払いいただきます</td></tr>
+    <tr><th>商品の引渡時期</th><td>支払いが終わったあと、すぐに画面とメールで購入コードをお知らせします</td></tr>
+    <tr><th>返品・キャンセル</th><td>デジタル商品のため、購入後の返品・返金はお受けしていません。購入の前に、最初の1日分（単語100語・熟語30個）を無料でお試しください。</td></tr>
+    <tr><th>動作環境</th><td>最近のiPhone・Androidのスマホ、タブレット、パソコンのブラウザ（Safari・Chrome など）</td></tr>
+  </table>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap narrow">
+    <div>お問い合わせ：<a href="mailto:yuki08173123@gmail.com">yuki08173123@gmail.com</a></div>
+    <div style="margin-top:6px">英検®は、公益財団法人 日本英語検定協会の登録商標です。このアプリは、公益財団法人 日本英語検定協会の承認や推奨を受けたものではありません。</div>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn line" href="../../eiken-4/">無料でためす</a>
+  <span class="btn blue" style="opacity:.45">準備中</span>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar'),hero=document.getElementById('top'),grades=document.getElementById('grades');
+  if(!('IntersectionObserver' in window))return;
+  var heroIn=true,gradesIn=false;
+  function upd(){bar.classList.toggle('show',!heroIn&&!gradesIn)}
+  new IntersectionObserver(function(e){heroIn=e[0].isIntersecting;upd()}).observe(hero);
+  new IntersectionObserver(function(e){gradesIn=e[0].isIntersecting;upd()},{threshold:.15}).observe(grades);
+})();
+</script>
+</body>
+</html>

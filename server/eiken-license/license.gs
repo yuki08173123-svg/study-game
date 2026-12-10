@@ -43,7 +43,12 @@ var GRADES = {
  */
 var PAYMENT_LINKS = {
   'plink_1UixiYFZJ2nn4tb3bBCeH7sh': 'eiken-3',  // 3級（テスト用・2026-12-04）
-  'plink_1Uj4kLFZJ2nn4tb38anRjHgh': 'eiken-3'   // 3級（本番・2026-12-05）
+  'plink_1Uj4kLFZJ2nn4tb38anRjHgh': 'eiken-3',  // 3級（本番・2026-12-05）
+  'plink_1UkapXFZJ2nn4tb3A24u1K3W': 'eiken-p2', // 準2級（本番・2026-12-09）
+  'plink_1UkaqWFZJ2nn4tb3GC09pCel': 'eiken-2',  // 2級（本番・2026-12-09）
+  'plink_1UkarTFZJ2nn4tb3C5OvghRG': 'eiken-4',  // 4級（本番・2026-12-09）
+  'plink_1UkasGFZJ2nn4tb3PDWm1I2x': 'eiken-5',  // 5級（本番・2026-12-09）
+  'plink_1Ukat3FZJ2nn4tb3o3dHbEZM': 'eiken-p1'  // 準1級（本番・2026-12-09）
 };
 
 /** 紛らわしい文字（0/O/1/I）を抜いた32文字。アプリ側（common/eiken-license.js）と必ず同じにする */

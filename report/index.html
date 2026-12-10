@@ -128,6 +128,10 @@ textarea{min-height:64px}
 .rate input[type=range]{flex:1;accent-color:var(--accent);border:0;background:none;padding:0}
 .rate b{min-width:56px;text-align:right;font-size:18px;font-weight:900}
 .rate.err{border:2px solid var(--warn);border-radius:12px;padding:4px 8px;background:var(--warn-soft)}
+.lbl .note{font-weight:600;font-size:12px;color:var(--muted)}
+.attempts{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+.attempts .chip.add{background:none;border:1.5px dashed var(--accent);color:var(--accent)}
+.note.pcalc{font-size:12.5px;color:var(--muted);margin:4px 2px}
 .stepper{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .stepper button{padding:6px 10px;border-radius:9px;background:var(--chip);font-weight:700;font-size:13px}
 
@@ -970,7 +974,7 @@ const HSync = (function(){
 })();
 /* HSYNC END */
 
-const VER = 18;
+const VER = 19;
 const KEY = 'studyreport-v1';
 const BK = 'studyreport-backup';
 const DEF_SUBJECTS = ['英語','数学','国語','理科','社会','その他'];
@@ -979,8 +983,8 @@ const LAPS = ['1周','2周','3周','5周','10周'];
 function todayStr(d){ d=d||new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function fmtMD(s){ if(!s) return ''; const [y,m,d]=s.split('-').map(Number); return `${m}/${d}`; }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
-function newTask(){ return {id:uid(), subj:'', book:'', range:'', prevRange:'', h:0, m:0, rate:'', review:'', golden:''}; }
-function newLong(){ return {id:uid(), subj:'', book:'', range:'', laps:'', due:'', done:false}; }
+function newTask(){ return {id:uid(), subj:'', book:'', range:'', prevRange:'', h:0, m:0, rate:'', rates:[], review:'', golden:''}; }
+function newLong(){ return {id:uid(), subj:'', book:'', range:'', laps:'', due:'', prog:'', pct:'', done:false}; }
 function emptyToday(tpl){
   const tasks=(tpl&&tpl.length)? tpl.map(x=>{ const t=newTask(); t.subj=x.subj||''; t.book=x.book||''; t.prevRange=x.range||''; if(x.fill) t.range=x.range||''; return t; }) : [newTask()];
   return { date: todayStr(), tqc:{t:'',q:'',c:''}, tqcReview:'', tasks, sysDone:{}, afterRes:{}, others:[], tManual:false, carried: !!(tpl&&tpl.length) };
@@ -1022,8 +1026,15 @@ function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('sho
 function autoGrow(ta){ ta.style.height='auto'; ta.style.height=(ta.scrollHeight+2)+'px'; }
 function markFilled(e){ e.classList.toggle('filled', String(e.value||'').trim()!==''); }
 function fmtTime(h,m){ h=+h||0; m=+m||0; if(h===0&&m===0) return ''; if(h===0) return `${m}m`; return m? `${h}h ${m}m` : `${h}h`; }
-function taskLine(t){ const parts=[t.subj, [t.book,t.range].filter(Boolean).join(''), fmtTime(t.h,t.m)].filter(Boolean); let s='・'+parts.join('　'); if(t.rate!=='' && t.rate!=null && t.rate!=='na') s+=`（${t.rate}%）`; return s; }   // v13：正答率「該当なし」(na) は書かない
-function longLine(t){ return [t.due?fmtMD(t.due)+'まで':'', t.subj, [t.book,t.range].filter(Boolean).join(''), t.laps].filter(Boolean).join('　'); }   // v12：日付を先頭に（ヒラの「長期のタスクの良い書き方例」と同じ形）
+function rateText(t){ if(t.rate==='' || t.rate==null || t.rate==='na') return ''; return [t.rate].concat((t.rates||[]).filter(v=>v!=='' && v!=null)).map(v=>v+'%').join('→'); }   // v19：1回目→2回目…（例：60%→100%）
+function taskLine(t){ const parts=[t.subj, [t.book,t.range].filter(Boolean).join(''), fmtTime(t.h,t.m)].filter(Boolean); let s='・'+parts.join('　'); const r=rateText(t); if(r) s+=`（${r}）`; return s; }   // v13：正答率「該当なし」(na) は書かない   // v13：正答率「該当なし」(na) は書かない
+function longLine(t){ const s=[t.due?fmtMD(t.due)+'まで':'', t.subj, [t.book,t.range].filter(Boolean).join(''), t.laps].filter(Boolean).join('　'); const p=t.done?null:longPct(t); return s && p!=null ? s+`（達成率${p}%）` : s; }
+/* v19：長期のタスクの達成率。「ページ・個数」の範囲と「どこまで終わったか」から自動で計算する */
+function half(x){ return String(x==null?'':x).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)); }
+function rangeNums(r){ const h=half(r); const m=h.match(/(\d+)\s*[〜~～\-－ー–—]\s*(\d+)/); if(m){ const a=+m[1], b=+m[2]; return b>a? [a,b] : null; } const n=h.match(/\d+/); return n && +n[0]>0 ? [1,+n[0]] : null; }
+function lastNum(x){ const m=half(x).match(/\d+/g); return m? +m[m.length-1] : null; }
+function autoPct(t){ const r=rangeNums(t.range), p=lastNum(t.prog); if(!r || p==null) return null; const len=r[1]-r[0]+1; const done = p<r[0] ? p : p-r[0]+1; return Math.max(0, Math.min(100, Math.round(done/len*100))); }
+function longPct(t){ const a=autoPct(t); if(a!=null) return a; return (t.pct==='' || t.pct==null)? null : +t.pct; }   // v12：日付を先頭に（ヒラの「長期のタスクの良い書き方例」と同じ形）
 function totalHours(){ let mins=0; for(const t of S.today.tasks) mins+=(+t.h||0)*60+(+t.m||0); return Math.round(mins/60*10)/10; }
 
 /* 音声入力
@@ -1243,6 +1254,29 @@ function renderLong(){
     [['1週間後',7],['2週間後',14],['1ヶ月後',30],['2ヶ月後',60],['3ヶ月後',90]].forEach(p=>quick.append(el('button',{onclick:()=>{ const d=new Date(); d.setDate(d.getDate()+p[1]); t.due=todayStr(d); due.value=t.due; markFilled(due); due.classList.remove('err'); save(); upd(); resortLong(t); }},p[0])));
     card.append(quick);
 
+    // v19：今の達成率（どこまで終わったかを入れると自動で計算・つまみで直接も入れられる）
+    card.append(el('div',{class:'lbl'},'今の達成率 ',el('span',{class:'note'},'わかるときだけでOK')));
+    const prog=el('input',{type:'text',inputmode:'numeric',placeholder:'どこまで終わった？（例：600）','data-k':'long-'+t.id+'-prog'}); prog.value=t.prog||''; markFilled(prog);
+    const how=el('div',{class:'note pcalc'});
+    const pB=el('b',{});
+    const pBox=el('div',{class:'rate'});
+    const prng=el('input',{type:'range',min:0,max:100,step:5});
+    const showP=()=>{ const p=longPct(t); pB.textContent = p==null? '—' : p+'%'; prng.value = p==null? 0 : p; prng.style.opacity = p==null? .35 : 1;
+      const r=rangeNums(t.range), a=autoPct(t);
+      how.textContent = a!=null ? `自動で計算：${r[0]}〜${r[1]} のうち ${lastNum(t.prog)}${lastNum(t.prog)<r[0]?' 個ぶん':' まで'} → ${a}%`
+        : t.prog && !r ? '「ページ・個数」に 1〜1500 のように範囲を入れると、自動で計算します'
+        : '↑ ここに終わったページや番号を入れると、自動で計算します（下のつまみで直接えらんでもOK）'; };
+    prog.oninput=()=>{ t.prog=prog.value; markFilled(prog); save(); showP(); upd(); };
+    prng.oninput=()=>{ t.pct=+prng.value; if(t.prog){ t.prog=''; prog.value=''; markFilled(prog); } save(); showP(); upd(); };
+    range.addEventListener('input',()=>{ showP(); upd(); });
+    pBox.append(prng,pB);
+    const pst=el('div',{class:'stepper'}, ...[0,25,50,75,100].map(v=>el('button',{onclick:()=>{ t.pct=v; t.prog=''; prog.value=''; markFilled(prog); save(); showP(); upd(); }},v+'%')));
+    const bk=(t.book||'').trim().toLowerCase();
+    const fromToday = bk ? S.today.tasks.filter(x=>(x.book||'').trim().toLowerCase()===bk && lastNum(x.range)!=null).map(x=>lastNum(x.range)) : [];
+    if(fromToday.length){ const mx=Math.max(...fromToday); pst.append(el('button',{onclick:()=>{ t.prog=String(mx); prog.value=t.prog; markFilled(prog); save(); showP(); upd(); }},'📘 今日のタスク（'+mx+'まで）から入れる')); }
+    if(t.pct!=='' || t.prog) pst.append(el('button',{onclick:()=>{ t.pct=''; t.prog=''; prog.value=''; markFilled(prog); save(); showP(); upd(); }},'消す'));
+    card.append(prog, how, pBox, pst); showP();
+
     card.append(pv); upd();
     box.append(card);
   });
@@ -1267,6 +1301,7 @@ tqcTa.oninput=()=>{ S.today.tqcReview=tqcTa.value; markFilled(tqcTa); tqcTa.clas
 function autoT(){ if(S.today.tManual) return; const h=totalHours(); if(h>0){ S.today.tqc.t=String(h); $('todT').value=h; tqcCheck(); } }
 
 /* 今日のタスク */
+const rateSel={};
 function renderTasks(){
   const box=$('taskList'); box.innerHTML='';
   const dl = el('datalist',{id:'bookList'}); S.books.forEach(b=>dl.append(el('option',{value:b}))); box.append(dl);
@@ -1307,15 +1342,28 @@ function renderTasks(){
     card.append(timeBox);
     card.append(el('div',{class:'stepper'}, mk('+5分',()=>{ t.m=(+t.m||0)+5; }), mk('+15分',()=>{ t.m=(+t.m||0)+15; }), mk('+30分',()=>{ t.m=(+t.m||0)+30; }), mk('+1時間',()=>{ t.h=(+t.h||0)+1; }), mk('0にもどす',()=>{ t.h=0; t.m=0; })));
 
-    card.append(el('div',{class:'lbl'},'正答率 ',el('span',{class:'req'},'必ず選ぶ')));
-    const rateB=el('b',{}, t.rate===''?'—':t.rate==='na'?'なし':t.rate+'%');
+    card.append(el('div',{class:'lbl'},'正答率 ',el('span',{class:'req'},'必ず選ぶ'),el('span',{class:'note'},'　解き直したら「＋ 2回目」で足せます')));
+    if(!Array.isArray(t.rates)) t.rates=[];
+    const cur=Math.min(rateSel[t.id]||0, t.rates.length);   // v19：いま動かしているのは何回目か
+    const getV=k=>k===0? t.rate : t.rates[k-1];
+    const fmtV=v=>(v===''||v==null)?'—':v==='na'?'なし':v+'%';
+    const rateB=el('b',{}, fmtV(getV(cur)));
     const rateBox=el('div',{class:'rate'+(t.rate==='na'?' na':''),'data-k':'task-'+t.id+'-rate'});
-    const rng=el('input',{type:'range',min:0,max:100,step:1}); rng.value=((t.rate===''||t.rate==='na')?80:t.rate);
-    const naB=el('button',{class:t.rate==='na'?'on':'',onclick:()=>{ t.rate=(t.rate==='na'?'':'na'); save(); renderTasks(); }},'該当なし（正答率が出ない）');
-    const setRate=v=>{ t.rate=+v; rateB.textContent=t.rate+'%'; rng.value=v; rateBox.classList.remove('err','na'); naB.classList.remove('on'); save(); upd(); };
+    const rng=el('input',{type:'range',min:0,max:100,step:1}); const v0=getV(cur); rng.value=((v0===''||v0==null||v0==='na')?80:v0);
+    const naB=el('button',{class:t.rate==='na'?'on':'',onclick:()=>{ t.rate=(t.rate==='na'?'':'na'); rateSel[t.id]=0; save(); renderTasks(); }},'該当なし（正答率が出ない）');
+    const tabs=el('div',{class:'attempts'}); const tabBtns=[];
+    if(t.rate!=='na'){
+      [t.rate].concat(t.rates).forEach((v,k)=>{ const b=el('button',{class:'chip'+(k===cur?' on':''),onclick:()=>{ rateSel[t.id]=k; renderTasks(); }}, (k+1)+'回目 '+fmtV(v)); tabBtns.push(b); tabs.append(b); });
+      tabs.append(el('button',{class:'chip add',onclick:()=>{ t.rates.push(''); rateSel[t.id]=t.rates.length; save(); renderTasks(); }}, '＋ '+(t.rates.length+2)+'回目'));
+      card.append(tabs);
+    }
+    const setRate=v=>{ v=+v; if(cur===0) t.rate=v; else t.rates[cur-1]=v; rateB.textContent=v+'%'; rng.value=v; if(tabBtns[cur]) tabBtns[cur].textContent=(cur+1)+'回目 '+v+'%'; rateBox.classList.remove('err','na'); naB.classList.remove('on'); save(); upd(); };
     rng.oninput=()=>setRate(rng.value);
     rateBox.append(rng,rateB); card.append(rateBox);
-    card.append(el('div',{class:'stepper'}, ...[50,60,70,80,90,100].map(v=>el('button',{onclick:()=>setRate(v)},v+'%')), naB));
+    const st=el('div',{class:'stepper'}, ...[50,60,70,80,90,100].map(v=>el('button',{onclick:()=>setRate(v)},v+'%')));
+    if(cur===0) st.append(naB);
+    else st.append(el('button',{onclick:()=>{ t.rates.splice(cur-1,1); rateSel[t.id]=cur-1; save(); renderTasks(); }}, (cur+1)+'回目を消す'));
+    card.append(st);
 
     card.append(pv); upd();
     box.append(card);
@@ -1806,6 +1854,8 @@ function looksLikeItem(l){ return /^[・･✅☑✓☐□■⭕◯○❌×✕]/
 
 function parseLongLine(str, done){
   const t=newLong(); t.done=done;
+  const mp=str.match(/[（(]\s*(?:達成率)?\s*([0-9]{1,3})\s*[%％]\s*[）)]\s*$/);
+  if(mp){ t.pct=Math.min(100,+mp[1]); str=str.slice(0, mp.index).trim(); }
   const parts=str.split(/[　\s]+/).filter(Boolean);
   const rest=[];
   parts.forEach(p=>{
@@ -1822,8 +1872,8 @@ function parseLongLine(str, done){
 function parseTaskLine(line){
   const t=newTask();
   let s=line.replace(/^[・･]\s*/,'').trim();
-  const mr=s.match(/[（(]\s*([0-9]{1,3})\s*[%％]\s*[）)]\s*$/);
-  if(mr){ t.rate=+mr[1]; s=s.slice(0, mr.index).trim(); }
+  const mr=s.match(/[（(]\s*([0-9]{1,3}\s*[%％](?:\s*(?:→|->|⇒|＞|>)\s*[0-9]{1,3}\s*[%％])*)\s*[）)]\s*$/);
+  if(mr){ const ns=mr[1].match(/[0-9]{1,3}/g).map(Number); t.rate=ns[0]; t.rates=ns.slice(1); s=s.slice(0, mr.index).trim(); }
   let parts=s.split(/　+/).filter(Boolean);
   if(parts.length<2) parts=s.split(/\s+/).filter(Boolean);
   const rest=[];

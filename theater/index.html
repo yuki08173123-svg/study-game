@@ -660,7 +660,7 @@ select{background:var(--surf2);border:1px solid var(--line2);border-radius:10px;
 <script>
 'use strict';
 /* ===================== 定数 ===================== */
-const VER = 66;
+const VER = 67;
 const K_PROG='th_prog', K_FAV='th_fav', K_CFG='th_cfg', K_CACHE='th_cache', K_ADM='th_adm',
       K_FOLD='th_folders', K_OUT='th_out', K_CHAP='th_chap', K_MAN='th_man', K_MYCH='th_mych',
       K_TOK='th_tok', K_OKAT='th_okat', K_AT='th_at', K_DAY='th_day', K_DGOAL='th_dgoal',
@@ -2976,12 +2976,14 @@ function askLoomStart(id, after){
 
 /* ===================== マイチャンネル =====================
    Theater に入っていない ヒラ先生の動画（個別の手元動画レビューなど）を、自分用に足せる。
-   **ヒラ先生のチャンネル（@hirastudy）の動画だけ。** ほかの人の動画は足せない。
+   **ヒラ先生のチャンネル（@hira_juku ／ 英検の @zukai_eiken）の動画だけ。** ほかの人の動画は足せない。
    理由：Theater は「YouTubeのおすすめに流されない」ためのアプリなので、
    何でも入れられると Theater の中に また「もう1本だけ」が生まれてしまう。
    確認は YouTube の oEmbed（誰のチャンネルの動画か）を使う。github.io からそのまま呼べる。
    ※ 見た回数はつくが、レベル（EXP）には入れない。塾の動画で比べられるようにするため */
-const HIRA_CH = ['@hirastudy'];
+/* ヒラ先生のチャンネル。ハンドル（@〜）が変わっても足せなくならないよう、チャンネル名でも見る */
+const HIRA_CH   = ['@hira_juku', '@zukai_eiken'];
+const HIRA_NAME = ['塾講師ヒラ', '図でわかる英検単語'];
 const MAX_MYCH = 100;
 
 async function checkHiraVideo(id){
@@ -2994,8 +2996,11 @@ async function checkHiraVideo(id){
   if(!r.ok) return { ok:false, why:'notfound' };
   let j = null; try{ j = await r.json(); }catch(e){}
   if(!j) return { ok:false, why:'notfound' };
-  const au = String(j.author_url || '');
-  if(!HIRA_CH.some(h => au.indexOf(h) >= 0)) return { ok:false, why:'other', who:j.author_name || '' };
+  const au = String(j.author_url || '').toLowerCase().replace(/\/+$/, '');
+  const hd = au.slice(au.lastIndexOf('/') + 1);          /* 末尾の @ハンドル だけ取り出す */
+  const nm = String(j.author_name || '').trim();
+  const ok = HIRA_CH.some(h => hd === h.toLowerCase()) || HIRA_NAME.some(n => nm === n);
+  if(!ok) return { ok:false, why:'other', who:j.author_name || '' };
   return { ok:true, t:j.title || 'ヒラ先生の動画' };
 }
 

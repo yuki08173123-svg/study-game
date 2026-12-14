@@ -768,6 +768,8 @@ html[data-theme="light"] .tg::after{background:#fff;}
      ② siblingCode で、兄弟（hs.essence…）のコードはすすめない
      ③ code()・_call・_deriveFor を外に出す … 写真を1枚ずつ預ける／受けとるのに使う（写真は HSYNC の外で運ぶ）
      ④ 記録は1つのキー（S まるごと）なので、C.mergeKey（essMerge）で問題ごとに合わせる
+     ⑤ C.alias（v46・2026-12-14）… 2人目以降の保存名（miss_p〜）を、預け先では1人目と同じ名前（miss_v1）にそろえる。
+        人の id は端末ごとにちがうので、そろえないと2台の2人目どうしが同期できなかった（英検の6級と同じ直し）
 
    預け先は計画マップと同じ Google Apps Script（plan/gas/Sync.gs）。サーバー側は変えていない。
    ・同期コードは全アプリで1つ。計画マップのコードをそのまま入れればよい。
@@ -796,6 +798,14 @@ const HSync = (function(){
 
   /* ---------- 小道具 ---------- */
   const now = () => Date.now();
+  /* 預け先での名前（v46）：使う人ごとの保存名（miss_p〜）を、共通の名前にそろえる。端末ごとに人の id がちがっても、同じ名前で預けて受けとるため */
+  const nm = k => (C && C.alias) ? C.alias(k) : k;
+  /* 受けとった中身の名前もそろえる（v45 までに2人目以降が預けた分も読めるように） */
+  function inKeys(rem){
+    if(!rem || !rem.keys || !C.alias) return rem;
+    const ks = {}; Object.keys(rem.keys).forEach(k => { ks[C.alias(k)] = rem.keys[k]; }); rem.keys = ks;
+    return rem;
+  }
   const metaKey = () => 'hs.' + (C.metaApp || C.app), tombKey = () => 'hs.' + (C.metaApp || C.app) + '.tomb';
   function loadMeta(){
     try{ M = JSON.parse(_get.call(ls, metaKey()) || 'null') || {}; }catch(e){ M = {}; }
@@ -830,7 +840,7 @@ const HSync = (function(){
   /* ---------- 中身の出し入れ ---------- */
   function collect(){
     const keys = {};
-    C.keys.forEach(k => { const v = _get.call(ls, k); if(v !== null) keys[k] = v; });
+    C.keys.forEach(k => { const v = _get.call(ls, k); if(v !== null) keys[nm(k)] = v; });
     pruneTomb();
     return { app: C.app, v: 1, keys, tomb: T, who: whoNow() };
   }
@@ -864,13 +874,13 @@ const HSync = (function(){
     })));
     out.tomb = tb;
     C.keys.forEach(k => {
-      const lv = loc.keys[k], rv = rem.keys[k];
+      const lv = loc.keys[nm(k)], rv = rem.keys[nm(k)];
       const spec = C.lists && C.lists[k];
       if(!spec){
         let v;
         if(C.mergeKey && lv !== undefined && rv !== undefined && lv !== rv){ try{ v = C.mergeKey(k, lv, rv, remNewer); }catch(e){ v = undefined; } }
         if(v === undefined) v = remNewer ? (rv !== undefined ? rv : lv) : (lv !== undefined ? lv : rv);
-        if(v !== undefined) out.keys[k] = v;
+        if(v !== undefined) out.keys[nm(k)] = v;
         return;
       }
       let la = [], ra = [];
@@ -887,7 +897,7 @@ const HSync = (function(){
       const dead = tb[k] || {};
       let arr = order.filter(id => !(dead[id] && !(spec.t && (Number(map[id][spec.t]) || 0) > dead[id]))).map(id => map[id]);
       if(spec.sort) arr.sort(spec.sort);
-      out.keys[k] = JSON.stringify(arr);
+      out.keys[nm(k)] = JSON.stringify(arr);
     });
     return out;
   }
@@ -902,7 +912,7 @@ const HSync = (function(){
     applying = true;
     try{
       C.keys.forEach(k => {
-        if(obj.keys && obj.keys[k] !== undefined) _set.call(ls, k, obj.keys[k]);
+        if(obj.keys && obj.keys[nm(k)] !== undefined) _set.call(ls, k, obj.keys[nm(k)]);
         else _rm.call(ls, k);
       });
       T = obj.tomb || {};
@@ -997,8 +1007,8 @@ const HSync = (function(){
   function sameKeys(a, b){
     const ka = a.keys || {}, kb = b.keys || {};
     return C.keys.every(k => {
-      if(ka[k] === kb[k]) return true;
-      try{ return canon(JSON.parse(ka[k])) === canon(JSON.parse(kb[k])); }catch(e){ return false; }
+      if(ka[nm(k)] === kb[nm(k)]) return true;
+      try{ return canon(JSON.parse(ka[nm(k)])) === canon(JSON.parse(kb[nm(k)])); }catch(e){ return false; }
     });
   }
   /* 閉じるとき。書いた直後に閉じても届くように */
@@ -1011,7 +1021,7 @@ const HSync = (function(){
 
   /* 預かりのほうが新しかったとき */
   async function onRemote(r){
-    let rem = null; try{ rem = JSON.parse(r.data || 'null'); }catch(e){}
+    let rem = null; try{ rem = inKeys(JSON.parse(r.data || 'null')); }catch(e){}
     if(!rem || rem.app !== C.app || !rem.keys){ M.err = 'このコードの中身が読めません'; return; }
     M.stale = false;
     /* 合わせ方がわかるアプリ（mergeKey）は、送りそこねがなくても、いつも合わせて入れる。
@@ -1102,7 +1112,7 @@ const HSync = (function(){
       const r = await call({ action:'get', code:derive(code) });
       if(!r || !r.ok){ say((r && r.err) || 'つながりませんでした'); return; }
       if(r.found){
-        let rem = null; try{ rem = JSON.parse(r.data || 'null'); }catch(e){}
+        let rem = null; try{ rem = inKeys(JSON.parse(r.data || 'null')); }catch(e){}
         if(!rem || rem.app !== C.app || !rem.keys){ say('このコードの中身が読めません'); return; }
         const me = whoNow();
         if(rem.who && me && rem.who !== me &&
@@ -1205,7 +1215,7 @@ const HSync = (function(){
 
 
 /* ===================== 基本 ===================== */
-const VER = 45;
+const VER = 46;
 /* アプリの名前（ここだけ変えれば、画面の中の名前がそろう。Discord の部屋の名前「#ミスマップ」とは別） */
 const APP_NAME = 'Essence';
 /* 使う人（兄弟で1台を使うとき）。計画マップと同じしくみ。
@@ -3992,6 +4002,7 @@ HSync.init({
   app: 'essence', label: 'Essence',
   metaApp: 'essence' + (PID === '0' ? '' : '.' + PID),
   keys: [KEY],
+  alias: k => (k !== 'miss_profiles' && /^miss_p[0-9a-z]+$/.test(k)) ? 'miss_v1' : k,   // 使う人ごとの保存名を、預け先では共通の名前に
   mergeKey: essMerge,
   hasData: () => S.items.length > 0,
   busy: () => !!($('#pgSolve') || $('#pgBatch') || $('#pgPrint') || document.querySelector('.sheet-bg') || document.querySelector('.cropper') || document.querySelector('.gal')),

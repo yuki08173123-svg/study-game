@@ -64,6 +64,8 @@ section > h2{font-family:var(--mincho);font-size:19px;margin:22px 2px 10px;font-
 .hero .range{font-size:15px;opacity:.95}
 .hero .st{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
 .hero .st.late{background:#F2C4BA;color:#6E1D10}
+.hero .rsb{display:inline-block;margin:8px 0 0 6px;font:700 13px 'BIZ UDPGothic',sans-serif;padding:3px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;cursor:pointer}
+#hsBox .hs-code{margin-top:4px} #hsBox p.dim{margin:10px 0 0}
 .steps{display:grid;gap:8px;margin-top:14px;position:relative;z-index:1}
 .step{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:14px;padding:11px 14px;text-align:left;color:#fff;width:100%}
 .step .n{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ai);display:grid;place-items:center;font-weight:700;flex:none}
@@ -461,7 +463,440 @@ body.timing .ov{top:var(--sbh,52px);padding-top:8px}
 <script src="words.js?v=12"></script>
 <script>
 'use strict';
-const VER = 33;
+/* HSYNC BEGIN ─────────────────────────────────────────────
+   同期（iPad・スマホ・パソコンで同じにする）。古文単語350 v34（2026-12-14 Vczz（Takuto）「同期ができるアプリとできないアプリがあるので、すべて実装して」）。
+   ※ 理科の一問一答の HSYNC（共通版）をそのまま持ってきたもの。違いは init の設定だけ。
+   預け先は計画マップと同じ Google Apps Script（plan/gas/Sync.gs）。サーバー側は変えていない。
+   ・同期コードは全アプリで1つ。サーバーには、そのコードから作った「アプリごとのコード」で預ける。
+   ・預けるのは config.keys の localStorage だけ。記録は1つのキーなので、C.mergeKey（kobunMerge）で単語ごとに合わせる。
+   ※ 共通版（2026-10-31）：理科の一問一答・高校ルート・Essence・勉強報告・ほかと同じ中身。直すときは全部（とヒラボイス）同じように直す。
+   ─────────────────────────────────────────────────────────── */
+const HSync = (function(){
+  /* 手元（localhost）で試すときだけ、まねの預け先を使える（本物に書きこまないため・公開ページでは使わない） */
+  const URL = (location.hostname === 'localhost' && sessionStorage.getItem('hs.testurl')) ||
+    'https://script.google.com/macros/s/AKfycbztk0Zk4YnnAjKcOgsVU690-gAn_FfN5xGILx5u_YUj6syG5xk80sV6Biqa1WOce-uQ/exec';
+  const SECRET = 'hiramap-2026';
+  const CH = 'abcdefghjkmnpqrstuvwxyz23456789';      // 0/o/1/l/i は使わない（計画マップと同じ）
+  const TOMB_DAYS = 90;
+
+  let C = null;                 // 設定（init で受けとる）
+  let M = null;                 // この端末の同期の記録 { code, mt, at, dirty, err }
+  let T = {};                   // 消したしるし { key: { id: 時刻 } }
+  let applying = false, reloading = false, busy = false, seq = 0, timer = null, pending = null;
+  const ls = window.localStorage;
+  const _set = Storage.prototype.setItem, _get = Storage.prototype.getItem, _rm = Storage.prototype.removeItem;
+
+  /* ---------- 小道具 ---------- */
+  const now = () => Date.now();
+  const metaKey = () => 'hs.' + (C.metaApp || C.app), tombKey = () => 'hs.' + (C.metaApp || C.app) + '.tomb';
+  function loadMeta(){
+    try{ M = JSON.parse(_get.call(ls, metaKey()) || 'null') || {}; }catch(e){ M = {}; }
+    try{ T = JSON.parse(_get.call(ls, tombKey()) || 'null') || {}; }catch(e){ T = {}; }
+  }
+  function saveMeta(){ try{ _set.call(ls, metaKey(), JSON.stringify(M)); _set.call(ls, tombKey(), JSON.stringify(T)); }catch(e){} }
+  function norm(v){
+    const a = String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    return a.length === 8 ? a.slice(0, 4) + '-' + a.slice(4) : '';
+  }
+  /* コード X から、このアプリ用のコードを作る（どの端末でも同じになる） */
+  function h32(s, seed){ let h = seed >>> 0; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; }
+  function derive(master){ return deriveWith(master, C.app); }
+  function deriveWith(master, app){
+    let a = h32(master + '|' + app, 2166136261), b = h32(app + '|' + master, 0x9747b28c), s = '';
+    for(let i = 0; i < 8; i++){
+      if(i === 4) s += '-';
+      if(i < 4){ s += CH[a % 31]; a = Math.floor(a / 31); } else { s += CH[b % 31]; b = Math.floor(b / 31); }
+    }
+    return s;
+  }
+  async function call(p){
+    const r = await fetch(URL, { method:'POST', body: JSON.stringify(Object.assign({ secret:SECRET }, p)) });
+    return r.json();
+  }
+  const say = (m) => { try{ C.toast && C.toast(m); }catch(e){} };
+  /* 入力と確認。C.ask / C.yes があればアプリの画面で聞く（iPhoneのホーム画面アプリでは prompt/confirm が出ないことがあるため） */
+  const ask = (msg) => C.ask ? C.ask(msg) : Promise.resolve(prompt(msg));
+  const yes = (msg) => C.yes ? C.yes(msg) : Promise.resolve(confirm(msg));
+  const fmt = (t) => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+  /* ---------- 中身の出し入れ ---------- */
+  function collect(){
+    const keys = {};
+    C.keys.forEach(k => { const v = _get.call(ls, k); if(v !== null) keys[k] = v; });
+    pruneTomb();
+    return { app: C.app, v: 1, keys, tomb: T, who: whoNow() };
+  }
+  /* 兄弟で1台を使うときの「いまの人」の名前（ヒラボイス v13 で追加・ほかの人のコードを入れたら止めるため） */
+  function whoNow(){ try{ return C.who ? (C.who() || '') : ''; }catch(e){ return ''; } }
+  function hasLocal(){ return C.hasData ? !!C.hasData() : C.keys.some(k => _get.call(ls, k) !== null); }
+  function pruneTomb(){
+    const lim = now() - TOMB_DAYS * 864e5;
+    Object.keys(T).forEach(k => { Object.keys(T[k] || {}).forEach(id => { if(T[k][id] < lim) delete T[k][id]; }); });
+  }
+  const idOf = (spec, x) => (x && x[spec.id] !== undefined) ? String(x[spec.id]) : null;
+
+  /* 消したものを覚える（lists のキーだけ） */
+  function tombDiff(k, oldRaw, newRaw){
+    const spec = C.lists && C.lists[k]; if(!spec) return;
+    let a = [], b = [];
+    try{ a = JSON.parse(oldRaw || '[]') || []; }catch(e){}
+    try{ b = JSON.parse(newRaw || '[]') || []; }catch(e){}
+    if(!Array.isArray(a) || !Array.isArray(b)) return;
+    const keep = {}; b.forEach(x => { const id = idOf(spec, x); if(id) keep[id] = 1; });
+    a.forEach(x => { const id = idOf(spec, x); if(id && !keep[id]){ (T[k] = T[k] || {})[id] = now(); } });
+    b.forEach(x => { const id = idOf(spec, x); if(id && T[k] && T[k][id]) delete T[k][id]; });   // 戻したものは消さない
+  }
+
+  /* 2台の中身を合わせる。lists は id ごとに足し合わせ、ほかは新しいほうの値 */
+  function merge(loc, rem, remNewer){
+    const out = { app: C.app, v: 1, keys: {}, tomb: {}, who: whoNow() || rem.who || loc.who || '' };
+    const tb = {};
+    [loc.tomb || {}, rem.tomb || {}].forEach(t => Object.keys(t).forEach(k => Object.keys(t[k] || {}).forEach(id => {
+      tb[k] = tb[k] || {}; tb[k][id] = Math.max(tb[k][id] || 0, t[k][id]);
+    })));
+    out.tomb = tb;
+    C.keys.forEach(k => {
+      const lv = loc.keys[k], rv = rem.keys[k];
+      const spec = C.lists && C.lists[k];
+      if(!spec){
+        let v;
+        if(C.mergeKey && lv !== undefined && rv !== undefined && lv !== rv){ try{ v = C.mergeKey(k, lv, rv, remNewer); }catch(e){ v = undefined; } }
+        if(v === undefined) v = remNewer ? (rv !== undefined ? rv : lv) : (lv !== undefined ? lv : rv);
+        if(v !== undefined) out.keys[k] = v;
+        return;
+      }
+      let la = [], ra = [];
+      try{ la = JSON.parse(lv || '[]') || []; }catch(e){}
+      try{ ra = JSON.parse(rv || '[]') || []; }catch(e){}
+      const first = remNewer ? ra : la, second = remNewer ? la : ra;   // 同じ id は新しい側を優先
+      const map = {}, order = [];
+      first.concat(second).forEach(x => {
+        const id = idOf(spec, x); if(!id) return;
+        const cur = map[id];
+        if(!cur){ map[id] = x; order.push(id); return; }
+        if(spec.t && (Number(x[spec.t]) || 0) > (Number(cur[spec.t]) || 0)) map[id] = x;
+      });
+      const dead = tb[k] || {};
+      let arr = order.filter(id => !(dead[id] && !(spec.t && (Number(map[id][spec.t]) || 0) > dead[id]))).map(id => map[id]);
+      if(spec.sort) arr.sort(spec.sort);
+      out.keys[k] = JSON.stringify(arr);
+    });
+    return out;
+  }
+
+  /* 預かっていた中身をこの端末に入れて、画面を読みなおす */
+  function applyAndReload(obj, msg){
+    if(isBusy()){
+      if(!pending) setTimeout(retryPending, 5000);
+      pending = { obj, msg, seq: pending ? pending.seq : seq };
+      return;
+    }
+    applying = true;
+    try{
+      C.keys.forEach(k => {
+        if(obj.keys && obj.keys[k] !== undefined) _set.call(ls, k, obj.keys[k]);
+        else _rm.call(ls, k);
+      });
+      T = obj.tomb || {};
+    }catch(e){}
+    applying = false;
+    saveMeta();
+    try{ sessionStorage.setItem('hs.msg', msg || '同期しました'); }catch(e){}
+    reloading = true;            // このあとアプリが閉じぎわに古い中身を保存しても、書きもどさない
+    location.reload();
+  }
+  function retryPending(){
+    if(!pending) return;
+    if(isBusy()){ setTimeout(retryPending, 5000); return; }
+    const p = pending; pending = null;
+    // 待っている間にこの端末でも書いた → 2つを合わせて入れ、合わせたものを預けなおす
+    if(seq !== p.seq){
+      const merged = merge(collect(), p.obj, false);
+      M.mt = Math.max(now(), (M.mt || 0) + 1); M.dirty = true; saveMeta();
+      applyAndReload(merged, '2台の記録を合わせました');
+      return;
+    }
+    applyAndReload(p.obj, p.msg);
+  }
+  function isBusy(){
+    try{ if(C.busy && C.busy()) return true; }catch(e){}
+    const a = document.activeElement;
+    return !!(a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /text|search|number|time|date/.test(a.type || 'text'))));
+  }
+
+  /* ---------- 変わったら送る ---------- */
+  function touch(){
+    if(!M.code) return;
+    seq++;
+    M.mt = Math.max(now(), (M.mt || 0) + 1);   // 端末の時計が多少ずれていても前に進む
+    M.dirty = true; saveMeta();
+    clearTimeout(timer);
+    timer = setTimeout(push, C.delay || 3000);
+  }
+  /* localStorage への書きこみを見張る。アプリ側のコードは直さなくてよい */
+  Storage.prototype.setItem = function(k, v){
+    if(this === ls && C && !applying && C.keys.indexOf(k) >= 0){
+      if(reloading) return;
+      const old = _get.call(this, k);
+      _set.call(this, k, v);
+      if(old !== String(v)){ tombDiff(k, old, String(v)); touch(); }
+      return;
+    }
+    return _set.call(this, k, v);
+  };
+  Storage.prototype.removeItem = function(k){
+    if(this === ls && C && !applying && C.keys.indexOf(k) >= 0){
+      if(reloading) return;
+      const old = _get.call(this, k);
+      _rm.call(this, k);
+      if(old !== null){ tombDiff(k, old, '[]'); touch(); }
+      return;
+    }
+    return _rm.call(this, k);
+  };
+
+  async function push(){
+    if(!M.code) return;
+    if(M.stale && !pending) return pull(true);   // まだ受けとっていない分があるときは、先に受けとって合わせる（この端末の古い中身で上書きしない）
+    if(busy){ clearTimeout(timer); timer = setTimeout(push, 1500); return; }
+    busy = true;
+    const mySeq = seq;
+    try{
+      const r = await call({ action:'put', code:derive(M.code), mt:M.mt || 0, name:C.label, data:JSON.stringify(outgoing()) });
+      if(r && r.ok && r.stale) await onRemote(r);
+      else if(r && r.ok){ M.at = now(); M.err = ''; if(seq === mySeq) M.dirty = false; }
+      else M.err = (r && r.err) || '送れませんでした';
+    }catch(e){ M.err = 'つながりませんでした'; }
+    busy = false; saveMeta(); render();
+    if(M.err){ clearTimeout(timer); timer = setTimeout(push, 30000); }
+    else if(M.dirty && seq !== mySeq){ clearTimeout(timer); timer = setTimeout(push, C.delay || 3000); }
+  }
+  /* 送る中身。受けとった記録を（カードの最中などで）まだ入れていないときは、それと合わせてから送る。
+     2026-10-31 ヒラボイス v14 で見つけた穴：合わせずに送ると、もう1台の記録を上書きして消していた */
+  function outgoing(){
+    if(!pending) return collect();
+    const m = merge(collect(), pending.obj, false);
+    pending.obj = m;
+    M.stale = true; saveMeta();   // 預け先には合わせたものを送るが、この端末にはまだ入っていない → 次に開いたら必ず受けとる
+    return m;
+  }
+  /* 2つの中身が同じか（キーの順番がちがっても同じとみる） */
+  function canon(v){
+    if(Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+    if(v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+    return JSON.stringify(v);
+  }
+  function sameKeys(a, b){
+    const ka = a.keys || {}, kb = b.keys || {};
+    return C.keys.every(k => {
+      if(ka[k] === kb[k]) return true;
+      try{ return canon(JSON.parse(ka[k])) === canon(JSON.parse(kb[k])); }catch(e){ return false; }
+    });
+  }
+  /* 閉じるとき。書いた直後に閉じても届くように */
+  function flush(){
+    if(!M || !M.code || !M.dirty || reloading) return;
+    const body = JSON.stringify({ secret:SECRET, action:'put', code:derive(M.code), mt:M.mt || 0, name:C.label, data:JSON.stringify(outgoing()) });
+    if(body.length > 60000) return;            // keepalive で送れる大きさをこえたら、次に開いたときに送る
+    try{ fetch(URL, { method:'POST', body, keepalive:true }); }catch(e){}
+  }
+
+  /* 預かりのほうが新しかったとき */
+  async function onRemote(r){
+    let rem = null; try{ rem = JSON.parse(r.data || 'null'); }catch(e){}
+    if(!rem || rem.app !== C.app || !rem.keys){ M.err = 'このコードの中身が読めません'; return; }
+    M.stale = false;
+    /* 合わせ方がわかるアプリ（mergeKey）は、送りそこねがなくても、いつも合わせて入れる。
+       この端末にだけある記録（送る前に上書きされた分など）も消さずに残し、預けなおす（v14 の直し） */
+    if(C.mergeKey){
+      const loc = collect(), merged = merge(loc, rem, true);
+      const toRemote = !sameKeys(merged, rem), toLocal = !sameKeys(merged, loc);
+      M.mt = toRemote ? Math.max(now(), (r.mt || 0) + 1) : (r.mt || M.mt); M.at = now(); M.err = '';
+      if(toRemote) M.dirty = true;
+      saveMeta();
+      if(toLocal){ applyAndReload(merged, toRemote ? '2台の記録を合わせました' : 'ほかの端末の記録を受けとりました'); return; }
+      if(toRemote){ clearTimeout(timer); timer = setTimeout(push, 300); }
+      return;
+    }
+    if(!M.dirty){
+      M.mt = r.mt || M.mt; M.at = now(); M.err = ''; saveMeta();
+      applyAndReload(rem, 'ほかの端末の記録を受けとりました');
+      return;
+    }
+    // この端末にもまだ送っていない書きこみがある → 合わせて、合わせたものを預けなおす
+    const merged = merge(collect(), rem, true);
+    M.mt = Math.max(now(), (r.mt || 0) + 1); M.dirty = true; M.at = now(); M.err = ''; saveMeta();
+    applyAndReload(merged, '2台の記録を合わせました');
+  }
+
+  async function pull(quiet){
+    if(!M.code) return;
+    if(busy) return;
+    busy = true;
+    try{
+      const r = await call({ action:'get', code:derive(M.code) });
+      busy = false;
+      if(r && r.ok && r.found){
+        if((r.mt || 0) > (M.mt || 0) || M.stale){ await onRemote(r); }
+        else if((r.mt || 0) < (M.mt || 0) || M.dirty){ await push(); return; }
+        else { M.at = now(); M.err = ''; if(!quiet) say('同期ずみです'); }
+      }else if(r && r.ok){ await push(); return; }
+      else M.err = (r && r.err) || '受けとれませんでした';
+    }catch(e){ busy = false; M.err = 'つながりませんでした'; }
+    saveMeta(); render();
+  }
+
+  /* ---------- ボタン ---------- */
+  async function start(){
+    say('コードを作っています…');
+    try{
+      const r = await call({ action:'new' });
+      if(!r || !r.ok){ say((r && r.err) || 'つながりませんでした'); return; }
+      M = { code:r.code, mt:now(), dirty:true, at:0, err:'' }; saveMeta(); render();
+      await push();
+      say(M.err ? M.err : '同期をはじめました');
+    }catch(e){ say('つながりませんでした'); }
+  }
+  async function join(){
+    const v = await ask('同期コード（8文字）を入れてください。\n計画マップなど、ほかのアプリで使っているコードと同じでOKです。');
+    if(v === null) return;
+    const code = norm(v);
+    if(!code){ say('コードは8文字です（例 abcd-2345）'); return; }
+    try{
+      const r = await call({ action:'get', code:derive(code) });
+      if(r && r.ok && !r.found &&
+         !(await yes('コード「' + code + '」の' + C.label + 'の記録は、まだ預けられていません。\nこの端末の記録を、このコードで預けはじめますか？\n\n計画マップなどで使っているコードなら、このままで大丈夫です。打ちまちがいがないかだけ確認してください。'))) return;
+    }catch(e){}
+    joinWith(code);
+  }
+  async function stop(){
+    if(!(await yes('この端末の同期をやめます。記録はこの端末に残り、預けたぶんも消えません。よろしいですか？'))) return;
+    M = {}; saveMeta(); render(); say('同期をやめました');
+  }
+  /* 同じサイトのほかのアプリが同期コードを持っていれば、それを使える（パソコン・Android。
+     iPhoneのホーム画面アプリはアプリごとに保存場所が別なので、たいてい見つからない） */
+  function siblingCode(){
+    const tries = [];
+    try{
+      for(let i = 0; i < ls.length; i++){
+        const k = ls.key(i); let o = null;
+        if(/^planmap_(v1|p.+)$/.test(k)){ try{ o = JSON.parse(_get.call(ls, k) || '{}'); }catch(e){} if(o && o.syncCode) tries.push(['計画マップ', o.syncCode]); }
+        else if(k === 'mn_sync'){ try{ o = JSON.parse(_get.call(ls, k) || '{}'); }catch(e){} if(o && o.code) tries.push(['ReNote', o.code]); }
+        else if(/^hs\.[a-z]+$/.test(k) && k !== metaKey() && k.indexOf('hs.' + C.app) !== 0){ try{ o = JSON.parse(_get.call(ls, k) || '{}'); }catch(e){} if(o && o.code) tries.push(['ほかのアプリ', o.code]); }
+      }
+    }catch(e){}
+    for(const t of tries){ const c = norm(t[1]); if(c) return { from:t[0], code:c }; }
+    return null;
+  }
+  async function joinWith(code){
+    say('さがしています…');
+    try{
+      const r = await call({ action:'get', code:derive(code) });
+      if(!r || !r.ok){ say((r && r.err) || 'つながりませんでした'); return; }
+      if(r.found){
+        let rem = null; try{ rem = JSON.parse(r.data || 'null'); }catch(e){}
+        if(!rem || rem.app !== C.app || !rem.keys){ say('このコードの中身が読めません'); return; }
+        const me = whoNow();
+        if(rem.who && me && rem.who !== me &&
+           !(await yes('このコードは「' + rem.who + '」の記録です。\nいまの使う人は「' + me + '」です。\n\n兄弟は、人ごとに別の同期コードにしてください。もう1台でも、先に「使う人」を同じ人に切りかえてから入れます。\n\nこのまま「' + me + '」に入れますか？'))) return;
+        if((C.lists || C.mergeKey) && hasLocal()){
+          if(!(await yes('この端末の記録と、コード「' + code + '」に預けてある記録を合わせます。\nどちらの記録も残ります。よろしいですか？'))) return;
+          const merged = merge(collect(), rem, true);
+          M = { code, mt:Math.max(now(), (r.mt || 0) + 1), dirty:true, at:now(), err:'' }; saveMeta();
+          applyAndReload(merged, '2台の記録を合わせました');
+          return;
+        }
+        if(hasLocal() && !(await yes('この端末のいまの記録は、コード「' + code + '」の記録に入れかわります。よろしいですか？\n（この端末にだけある記録は消えます）'))) return;
+        M = { code, mt:r.mt || 0, dirty:false, at:now(), err:'' }; saveMeta();
+        applyAndReload(rem, '同じ記録になりました');
+        return;
+      }
+      M = { code, mt:now(), dirty:true, at:0, err:'' }; saveMeta(); render();
+      await push();
+      say(M.err ? M.err : '同期をはじめました');
+    }catch(e){ say('つながりませんでした'); }
+  }
+  async function copy(){
+    try{ await navigator.clipboard.writeText(M.code); say('コピーしました'); }
+    catch(e){ say('長押しでコピーしてください'); }
+  }
+
+  /* ---------- 画面 ---------- */
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  function render(){
+    const el = C && document.querySelector(C.mount); if(!el) return;
+    const k = C.cls || {};
+    if(!M.code){
+      const sib = siblingCode();
+      el.innerHTML =
+        '<div class="hs-btns">' +
+          (sib ? '<button class="' + (k.btn || '') + '" data-hs="sib" data-code="' + sib.code + '">' + sib.from + 'と同じコード（' + sib.code + '）で同期する</button>' : '') +
+          '<button class="' + (sib ? (k.ghost || k.btn || '') : (k.btn || '')) + '" data-hs="start">同期をはじめる（この端末の記録をあずける）</button>' +
+          '<button class="' + (k.ghost || k.btn || '') + '" data-hs="join">ほかの端末・アプリのコードを入れる</button>' +
+        '</div>' +
+        '<p class="' + (k.dim || '') + '">1台目で「同期をはじめる」を押すと、<b>同期コード</b>（8文字）が出ます。2台目でそのコードを入れると同じ記録になり、そのあとは<b>書くたびに自動で同期</b>します。<br>' +
+        '<b>計画マップで同期している人は、そのコードをここに入れればOK</b>です（コードは全アプリ共通）。<br>' +
+        (C.note ? C.note + '<br>' : '') +
+        '記録は、ヒラのGoogleドライブに預けます。コードを知っている人は中身を見られるので、コードは人に見せないでください。</p>';
+    }else{
+      const st = M.err
+        ? '<span class="hs-dot bad"></span>' + esc(M.err) + '。つながったら自動でもう一度送ります。'
+        : '<span class="hs-dot"></span>さいごの同期：' + (M.at ? fmt(M.at) : 'まだ');
+      el.innerHTML =
+        '<div class="hs-code"><span>同期コード</span><b>' + esc(M.code) + '</b><button data-hs="copy">コピー</button></div>' +
+        '<p class="' + (k.dim || '') + '">' + st + '<br>ほかの端末でも、このコードを入れてください。計画マップなど、ほかのアプリも同じコードで同期できます。' +
+        (C.note ? '<br>' + C.note : '') + '</p>' +
+        '<div class="hs-btns">' +
+          '<button class="' + (k.btn || '') + '" data-hs="now">いま同期する</button>' +
+          '<button class="' + (k.ghost || k.btn || '') + '" data-hs="stop">同期をやめる（この端末だけ）</button>' +
+        '</div>';
+    }
+  }
+  function onClick(e){
+    const b = e.target.closest && e.target.closest('[data-hs]'); if(!b) return;
+    const a = b.getAttribute('data-hs');
+    if(a === 'start') start();
+    else if(a === 'join') join();
+    else if(a === 'stop') stop();
+    else if(a === 'copy') copy();
+    else if(a === 'sib') joinWith(b.getAttribute('data-code'));
+    else if(a === 'now'){ say('同期しています…'); pull(false); }
+  }
+
+  function init(cfg){
+    C = cfg;
+    loadMeta();
+    const st = document.createElement('style');
+    st.textContent =
+      '.hs-btns{display:flex;flex-direction:column;gap:0;margin:8px 0 0}' +
+      '.hs-code{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin:8px 0;' +
+        'background:' + (C.codeBg || 'rgba(127,127,127,.12)') + '}' +
+      '.hs-code span{font-size:11px;opacity:.7;flex:none}' +
+      '.hs-code b{flex:1;font-size:20px;letter-spacing:.08em;font-family:ui-monospace,Menlo,monospace;user-select:all;-webkit-user-select:all}' +
+      '.hs-code button{flex:none;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700;' +
+        'border:1px solid currentColor;background:transparent;color:inherit;opacity:.85}' +
+      '.hs-dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:#35b37e;margin-right:6px;vertical-align:middle}' +
+      '.hs-dot.bad{background:#e0762a}';
+    document.head.appendChild(st);
+    document.addEventListener('click', onClick);
+    render();
+    try{ const m = sessionStorage.getItem('hs.msg'); if(m){ sessionStorage.removeItem('hs.msg'); setTimeout(() => say(m), 600); } }catch(e){}
+    if(M.code){
+      setTimeout(() => { if(M.dirty && !M.stale) push(); else pull(true); }, 1200);
+    }
+    let lastPull = 0;
+    const wake = () => { if(M.code && !document.hidden && now() - lastPull > 20000){ lastPull = now(); pull(true); } };
+    document.addEventListener('visibilitychange', () => { if(document.hidden) flush(); else { wake(); retryPending(); } });
+    addEventListener('focus', wake);
+    addEventListener('pagehide', flush);
+  }
+  return { init, render, pull, push, _derive: m => derive(m), _merge: merge, _collect: collect,
+    code: () => (M && M.code) || '', _call: call, _deriveFor: (m, app) => deriveWith(m, app) };
+})();
+/* HSYNC END */
+
+
+const VER = 34;
 const W = (window.KOBUN_WORDS || []).map((x, i) => ({ ...x, i, s: x.s || [] }));
 const N = W.length;
 const PER = 50;                          // 1日の語数
@@ -496,6 +931,7 @@ function load(){
   if(S.cfg.rate === 1) S.cfg.rate = 1.05; if(S.cfg.rate === .85) S.cfg.rate = .9;   // v1 の値から
   S.study = S.study || []; S.timer = S.timer || null;
   S.w = S.w || {}; S.days = S.days || {}; S.tests = S.tests || []; S.start = S.start || b.start;
+  S.resume = Array.isArray(S.resume) ? S.resume : [];
   S.xpDay = S.xpDay || {};
   if(S.xp == null){   // v5 より前のデータ：これまでの記録から XP をさかのぼって計算
     S.xp = S.tests.reduce((a,t) => a + t.ok * (t.type === 'remind' ? 3 : 2), 0) + Object.keys(S.days).length * 20 + S.study.reduce((a,x) => a + Math.floor(x.secs/60), 0);
@@ -515,7 +951,45 @@ function plan(n){
   const lap = Math.floor(n / DAYS) + 1, d = n % DAYS + 1;
   const from = (d-1) * PER, to = Math.min(N, d * PER);
   const ids = range(from, to).filter(i => !isEx(i));
-  return { n, lap, d, from, to, date: addDays(S.start, n), ids, exN: to - from - ids.length };
+  return { n, lap, d, from, to, date: dateOf(n), ids, exN: to - from - ids.length };
+}
+/* 再開する日（v34・Vczz（Takuto）の声）：日が空いたとき、まだやっていない日から先の予定を「再開する日」からにずらす。
+   S.resume = [{ n: その日から, date: 'YYYY-MM-DD' }]（n の小さい順）。n より前の日は、開始日からの予定のまま */
+function dateOf(n){
+  let base = S.start, b0 = 0;
+  (S.resume || []).forEach(r => { if(r.n <= n){ base = r.date; b0 = r.n; } });
+  return addDays(base, n - b0);
+}
+function lastResume(){ const r = S.resume || []; return r.length ? r[r.length - 1] : null; }
+function setResume(date){
+  const n = curN(); if(n >= TOTAL || !date) return;
+  S.resume = (S.resume || []).filter(r => r.n < n);
+  if(dateOf(n) !== date) S.resume.push({ n, date });   // 予定どおりの日なら、ずらすものはない
+  save(); renderAll(); if(curTab() === 'set') renderSet();
+  toast(`${n + 1}日目を ${md(date)}(${wd(date)}) から再開します`);
+}
+function undoResume(){
+  const r = lastResume(); if(!r) return;
+  S.resume.pop(); save(); renderAll(); if(curTab() === 'set') renderSet();
+  toast('再開する日を取り消しました');
+}
+function openResume(){
+  const n = curN(); if(n >= TOTAL) return;
+  const p = plan(n), t = today(), r = lastResume();
+  const bg = sheet(`<h2>再開する日</h2>
+    <p class="dim">日が空いてしまったときに。まだやっていない <b>${n + 1}日目（第${p.lap}周 Day${p.d}）</b> から先の予定を、決めた日から始め直します。これまでの記録はそのまま残ります。</p>
+    <p>いまの予定日：<b>${md(p.date)}(${wd(p.date)})</b></p>
+    <label class="dim" style="display:block;margin-top:10px">再開する日</label>
+    <input type="date" id="rsDate" value="${t}" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px">
+    <p class="dim" id="rsEnd" style="margin:8px 0 0"></p>
+    <button class="btn" id="rsOk" style="margin-top:12px">この日から再開する</button>
+    ${r ? `<button class="btn sub" id="rsUndo">さいごに決めた再開（${r.n + 1}日目を ${md(r.date)} から）を取り消す</button>` : ''}`);
+  const inp = bg.querySelector('#rsDate');
+  const paint = () => { const v = inp.value; if(!v){ bg.querySelector('#rsEnd').textContent = ''; return; }
+    const end = addDays(v, TOTAL - 1 - n); bg.querySelector('#rsEnd').innerHTML = `この日から再開すると、完走予定は <b>${md(end)}(${wd(end)})</b> です。`; };
+  inp.oninput = paint; paint();
+  bg.querySelector('#rsOk').onclick = () => { if(!inp.value){ toast('日付を選んでください'); return; } bg.remove(); setResume(inp.value); };
+  if(bg.querySelector('#rsUndo')) bg.querySelector('#rsUndo').onclick = () => { bg.remove(); undoResume(); };
 }
 function range(a, b){ const r = []; for(let i=a;i<b;i++) r.push(i); return r; }
 function curN(){ for(let n=0;n<TOTAL;n++) if(!S.days[n]) return n; return TOTAL; }
@@ -655,7 +1129,7 @@ function renderToday(){
       <div class="lap">第${p.lap}周 ／ 全${LAPS}周　・　${n+1}日目 / ${TOTAL}日</div>
       <div class="big">${doneToday ? '次は ' : ''}Day ${p.d}</div>
       <div class="range">No.${p.from+1} 〜 ${p.to}（${cntText(p)}）　予定日 ${md(p.date)}(${wd(p.date)})</div>
-      <span class="st ${st.late ? 'late' : ''}">${st.t}</span>
+      <span class="st ${st.late ? 'late' : ''}">${st.t}</span>${st.late ? '<button class="rsb" id="stResume">📅 再開する日を決める</button>' : ''}
       <div class="steps">
         <button class="step ${studied ? 'done' : ''}" id="stStudy"><span class="n">${studied ? '✓' : '1'}</span><span class="t">覚える時間　⏱ ${S.timer ? 'のこり時間は上に' : S.cfg.studyMin + '分'}<small>時間を自分で決めて、単語カード・一覧・1分解説で覚える</small></span></button>
         <button class="step main" id="stTest"><span class="n">2</span><span class="t">テスト ${p.ids.length}問<small>時間と正答率は自動で記録されます</small></span></button>
@@ -678,6 +1152,7 @@ function renderToday(){
     $('#stList').onclick = () => openList(p.ids, `第${p.lap}周 Day${p.d} の一覧`);
     $('#stLessons').onclick = () => openLessonPicker(p.ids, `Day${p.d} の1分解説`);
     $('#stTest').onclick = () => testOrStudy(n);
+    if($('#stResume')) $('#stResume').onclick = openResume;
   }
   if($('#goRemind')) $('#goRemind').onclick = startRemind;
   if($('#goSort')) $('#goSort').onclick = () => startSort(unsortedIds().slice(0, PER), '仕分け');
@@ -1383,13 +1858,20 @@ function renderLog(){
 
 /* ===================== 設定 ===================== */
 function renderSet(){
-  const el = $('#tab-set'), end = addDays(S.start, TOTAL - 1);
-  el.innerHTML = `<div data-users-card></div><div class="card"><h3>使い方</h3>
+  const el = $('#tab-set'), end = dateOf(TOTAL - 1), rs = lastResume(), cn = curN();
+  el.innerHTML = `<div data-users-card></div>
+    <div class="card"><h3>同期（iPad・スマホ・パソコンで同じにする）</h3><div id="hsBox"></div></div>
+    <div class="card"><h3>使い方</h3>
       <div class="gset">${guideSlides().map((g, k) => `<button data-g="${k}"><div class="num">${k+1}</div><b>${g.t}</b><span>${g.p[0].replace(/<[^>]+>/g, '')}</span></button>`).join('')}</div>
       <button class="btn line" id="sGuide" style="margin-top:6px">使い方をはじめから見る</button></div>
     <div class="card set">
       <label>開始日</label><input type="date" id="sStart" value="${S.start}">
-      <p class="dim" style="margin:6px 0 0">1日50語 × 7日 = 1周。8周で <b>${TOTAL}日</b>（約2か月）。この日から始めると、完走予定は <b>${md(end)}(${wd(end)})</b> です。</p></div>
+      <p class="dim" style="margin:6px 0 0">1日50語 × 7日 = 1周。8周で <b>${TOTAL}日</b>（約2か月）。${rs ? '' : 'この日から始めると、'}完走予定は <b>${md(end)}(${wd(end)})</b> です。</p>
+      <label style="margin-top:14px">再開する日</label>
+      ${rs ? `<p style="margin:4px 0 0"><b>${rs.n + 1}日目</b>を <b>${md(rs.date)}(${wd(rs.date)})</b> から再開しています。</p>` : ''}
+      <p class="dim" style="margin:6px 0 0">日が空いてしまったときは、まだやっていない日（${cn < TOTAL ? `いまは <b>${cn + 1}日目</b>` : '完走ずみ'}）から先の予定を、決めた日から始め直せます。これまでの記録はそのまま残ります。</p>
+      ${cn < TOTAL ? '<button class="btn line" id="sResume" style="margin-top:8px">📅 再開する日を決める</button>' : ''}
+      ${rs ? '<button class="btn sub" id="sResumeUndo">さいごに決めた再開を取り消す</button><p class="dim" style="margin:6px 0 0">開始日を変えると、再開する日は消えます。</p>' : ''}</div>
     <div class="card set"><label>カード・一覧・1分解説のタイマー</label>
       <div class="seg" id="sCtm"><button class="${S.cfg.ctm!=='off'?'on':''}" data-v="up">カウントアップを出す</button><button class="${S.cfg.ctm==='off'?'on':''}" data-v="off">出さない</button></div>
       <p class="dim" style="margin:8px 0 0">画面の上の ⏱ を押すと、カウントダウンにもできます。</p></div>
@@ -1423,7 +1905,9 @@ function renderSet(){
     <div class="card"><h3>最初からやり直す</h3><p class="dim">記録をすべて消します（元に戻せません）。</p><button class="btn shu" id="sReset">記録を消す</button></div>`;
   $$('.gset button').forEach(b => b.onclick = () => openGuide(+b.dataset.g));
   $('#sGuide').onclick = () => openGuide(0);
-  $('#sStart').onchange = e => { if(e.target.value){ S.start = e.target.value; save(); renderAll(); renderSet(); toast('開始日を変えました'); } };
+  $('#sStart').onchange = e => { if(e.target.value){ S.start = e.target.value; S.resume = []; save(); renderAll(); renderSet(); toast('開始日を変えました'); } };
+  if($('#sResume')) $('#sResume').onclick = openResume;
+  if($('#sResumeUndo')) $('#sResumeUndo').onclick = undoResume;
   $$('#sVoice button').forEach(b => b.onclick = () => { S.cfg.voice = b.dataset.v === '1'; save(); renderSet(); });
   $$('#sRate button').forEach(b => b.onclick = () => { S.cfg.rate = +b.dataset.r; save(); renderSet(); });
   $$('#sPitch button').forEach(b => b.onclick = () => { S.cfg.pitch = +b.dataset.r; save(); renderSet(); });
@@ -1455,10 +1939,11 @@ function renderSet(){
     try{ const j = JSON.parse(await f.text()); if(j.app !== 'kobun350') throw 0; delete j.app; localStorage.setItem(KEY, JSON.stringify(j)); load(); renderAll(); toast('読みこみました'); }
     catch(err){ toast('このファイルは読みこめませんでした'); }
   };
-  $('#sReset').onclick = () => { if(confirm('記録をすべて消します。よろしいですか？')){ S = blank(); save(); renderAll(); renderSet(); toast('消しました'); } };
+  $('#sReset').onclick = () => { if(confirm('記録をすべて消します。よろしいですか？')){ S = blank(); S.resetAt = Date.now(); save(); renderAll(); renderSet(); toast('消しました'); } };
   $('#btnUpdate').onclick = doUpdate;
   $('#btnCheckUpd').onclick = () => checkUpdate(false);
   if(newVer > VER){ $('#btnUpdate').classList.remove('hidden'); $('#updVer').textContent = 'v' + VER + ' → v' + newVer; }
+  HSync.render();
 }
 
 /* ===================== 覚える時間（自分で決めたタイマー。のこり時間は画面の上） ===================== */
@@ -1890,6 +2375,78 @@ if('serviceWorker' in navigator){ window.addEventListener('load', () => { naviga
 if('speechSynthesis' in window) try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { if(curTab() === 'set' && document.activeElement?.id !== 'sVoiceName') renderSet(); }; }catch(e){}
 if(S.timer) showBar();
 if(!S.guideSeen) setTimeout(() => openGuide(0), 300);
+
+/* ===================== 同期（v34・Vczz（Takuto）の声「すべてのアプリで同期できるように」） =====================
+   2台で別々に進めたときに合わせる：単語ごとは「答えた回数が多いほう」・テストと覚えた時間の記録はどちらも残す・
+   Day の記録は先にやったほう（いちばん良かった回は大きいほう）・XP は大きいほう・開始日・再開する日・設定は新しいほう */
+function kobunMerge(k, lr, rr, remNewer){
+  const a = JSON.parse(lr), b = JSON.parse(rr);
+  // 「記録を消す」をした側があれば、あとで消したほうをそのまま使う（合わせると、消した記録がもどってしまうため）
+  if((a.resetAt || 0) !== (b.resetAt || 0)) return JSON.stringify((a.resetAt || 0) > (b.resetAt || 0) ? a : b);
+  const nw = remNewer ? b : a, od = remNewer ? a : b;
+  const out = { ...od, ...nw };
+  const cnt = x => x ? (x.c || 0) + (x.x || 0) + (x.ex ? .5 : 0) + (x.srt ? .5 : 0) : -1;
+  const nwW = nw.w || {}, odW = od.w || {};
+  out.w = {};
+  new Set([...Object.keys(odW), ...Object.keys(nwW)]).forEach(i => { out.w[i] = cnt(odW[i]) > cnt(nwW[i]) ? odW[i] : nwW[i]; });
+  out.days = { ...(nw.days || {}) };
+  Object.entries(od.days || {}).forEach(([n, r]) => {
+    const c = out.days[n];
+    if(!c){ out.days[n] = r; return; }
+    const first = String(r.d || '') < String(c.d || '') ? r : c;
+    out.days[n] = { ...first, best: Math.max(r.best ?? r.ok ?? 0, c.best ?? c.ok ?? 0) };
+  });
+  const both = (x, y) => { const seen = new Set(), arr = [];
+    [...(x || []), ...(y || [])].forEach(e => { const id = (e.at || '') + '|' + (e.label || '') + '|' + (e.secs || 0); if(!seen.has(id)){ seen.add(id); arr.push(e); } });
+    return arr.sort((p, q) => String(p.at).localeCompare(String(q.at))); };
+  out.tests = both(od.tests, nw.tests);
+  out.study = both(od.study, nw.study);
+  out.xp = Math.max(nw.xp || 0, od.xp || 0);
+  out.xpDay = { ...(od.xpDay || {}) }; Object.entries(nw.xpDay || {}).forEach(([d, v]) => { out.xpDay[d] = Math.max(out.xpDay[d] || 0, v); });
+  out.guideSeen = !!(nw.guideSeen || od.guideSeen);
+  return JSON.stringify(out);
+}
+function hsAsk(msg){
+  return new Promise(res => {
+    const bg = sheet(`<h2>同期コード</h2><p class="dim" style="white-space:pre-line">${esc(msg)}</p>
+      <input id="hsIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="abcd-2345"
+        style="width:100%;box-sizing:border-box;padding:13px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;letter-spacing:.08em;font-family:ui-monospace,Menlo,monospace">
+      <div class="row" style="margin-top:12px"><button class="btn sub" id="hsNo">やめる</button><button class="btn" id="hsOk">入れる</button></div>`);
+    let fin = false;
+    const done = v => { if(fin) return; fin = true; bg.remove(); res(v); };
+    bg.querySelector('#hsOk').onclick = () => done(bg.querySelector('#hsIn').value);
+    bg.querySelector('#hsNo').onclick = () => done(null);
+    bg.querySelector('.close').onclick = () => done(null);
+    bg.addEventListener('click', e => { if(e.target === bg) done(null); });
+    setTimeout(() => { try{ bg.querySelector('#hsIn').focus(); }catch(e){} }, 80);
+  });
+}
+function hsYes(msg){
+  return new Promise(res => {
+    const bg = sheet(`<h2>確認</h2><p class="dim" style="white-space:pre-line">${esc(msg)}</p>
+      <div class="row" style="margin-top:12px"><button class="btn sub" id="hsNo">やめる</button><button class="btn" id="hsOk">はい</button></div>`);
+    let fin = false;
+    const done = v => { if(fin) return; fin = true; bg.remove(); res(v); };
+    bg.querySelector('#hsOk').onclick = () => done(true);
+    bg.querySelector('#hsNo').onclick = () => done(false);
+    bg.querySelector('.close').onclick = () => done(false);
+    bg.addEventListener('click', e => { if(e.target === bg) done(false); });
+  });
+}
+HSync.init({
+  app: 'kobun', label: '古文単語350',
+  keys: [KEY],
+  mergeKey: kobunMerge,
+  hasData: () => Object.keys(S.w).length > 0 || S.tests.length > 0 || Object.keys(S.days).length > 0,
+  busy: () => !!T || !!document.querySelector('.ov, .sheet-bg'),      // テスト・カード・解説の最中や、シートを開いているときは読みなおさない
+  mount: '#hsBox', cls: { btn: 'btn', ghost: 'btn sub', dim: 'dim' },
+  note: (window.SGUsers && SGUsers.many()
+    ? '<b>いまは「' + esc(SGUsers.name()) + '」の同期です。</b>兄弟は、人ごとに別の同期コードにしてください。もう1台でも、先に上の「使う人」を同じ人に切りかえてから、その人のコードを入れます。<br>'
+    : '') + '単語ごとの記録・テストの記録・計画（開始日・再開する日）・レベル・設定が同期されます。',
+  who: () => (window.SGUsers && SGUsers.many()) ? SGUsers.name() : '',
+  delay: 3000,
+  toast: toast, ask: hsAsk, yes: hsYes
+});
 </script>
 </body>
 </html>

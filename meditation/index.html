@@ -1109,6 +1109,8 @@ body.hide-memo .memo-write{display:none}
         <p class="g-dim">Androidの人は、上の「カレンダーに入れる」（Googleカレンダーが開きます）がおすすめです。それも難しいときは、時計アプリのアラームに「Mindrest」と名前をつけて鳴らすのがいちばん簡単です。アラームを止めたら、そのままアプリを開いてください。</p>
       </section>
 
+      <div data-ai-card></div>
+
       <section class="gcard" id="syncCard">
         <h3>スマホとパソコンで同じにする（同期）</h3>
         <div id="hsBox"></div>
@@ -1589,7 +1591,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 'use strict';
-const VER = 57;
+const VER = 58;
 const KEY = 'med.log.v1';
 const KEY_PICK = 'med.pick.v1';
 const $ = id => document.getElementById(id);
@@ -4825,6 +4827,18 @@ HSync.init({
   delay: 3000,
   toast: toast
 });
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+/* AIに共有（v58・けいさんの声）。画面と送り方は common/ai-share.js。ここは「どの記録を文章にするか」だけ */
+AIShare.init({ name: 'Mindrest', about: '瞑想を続けるためのアプリです。', build: o => {
+  const a = log.filter(r => o.hasMs(r.at)); if(!a.length) return [];
+  const by = {}; a.forEach(r => { const k = dayKey(r.at); (by[k] = by[k] || []).push(r); });
+  return [
+    ['まとめ（この期間）', [Object.keys(by).length + '日・' + a.length + '回・合計 ' + Math.round(a.reduce((x, r) => x + r.min, 0)) + '分']],
+    ['日ごとの記録', Object.keys(by).sort().reverse().map(k => '・' + k + '　' + by[k].slice().sort((x, y) => x.at - y.at).map(r => { const d = new Date(r.at); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + (Math.round(r.min * 10) / 10) + '分' + (r.p ? '（とちゅうまで）' : '') + (r.memo || r.note ? '「' + (r.memo || r.note) + '」' : ''); }).join('、'))],
+  ];
+} });
 </script>
 </body>
 </html>

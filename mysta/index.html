@@ -381,6 +381,7 @@ textarea.field{min-height:120px;}
   <!-- 設定 -->
   <section id="vSet" class="hidden">
     <div data-users-card></div>
+    <div data-ai-card></div>
     <div class="card">
       <h3>同期（iPad・スマホ・パソコンで同じにする）</h3>
       <div id="hsBox"></div>
@@ -895,7 +896,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 
-const VER = 12;
+const VER = 13;
 const KEY = 'mysta_v1', BK = 'mysta_backup';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -1656,6 +1657,19 @@ HSync.init({
   delay: 3000,
   toast: toast, ask: m => hsDlg('同期コード', m, true), yes: m => hsDlg('確認', m, false)
 });
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+/* AIに共有（v13・けいさんの声）。画面と送り方は common/ai-share.js。ここは「どの記録を文章にするか」だけ */
+AIShare.init({ name: 'マイスタ', about: '「極めたこと」と「どうやって極めたか」をためて、自分に合う勉強法を見つけるアプリです。', build: o => {
+  const rs = S.recs.filter(r => o.has(r.created)); if(!rs.length) return [];
+  return [
+    ['自分に合う方法（これまで全部・3回で確立、5回でマイスタ）', tagStats().map(t => '・' + t.name + '：' + t.n + '回' + (lvlName(t.n) ? '（' + lvlName(t.n) + '）' : ''))],
+    ['極めた記録', rs.slice().sort((a, b) => b.no - a.no).map(r => 'No.' + r.no + '（' + String(r.created).slice(0, 10) + '）' + r.subj + '　' + r.what
+      + (r.proof ? '\n　確かめ方：' + r.proof + (r.proofNote ? '　' + r.proofNote : '') : '') + '\n　方法：' + [r.tags.join('・'), r.how].filter(Boolean).join('　')
+      + (r.key ? '\n　いちばん効いたこと：' + r.key : '') + (r.dur ? '\n　かかった期間：' + r.dur : ''))],
+  ];
+} });
 </script>
 </body>
 </html>

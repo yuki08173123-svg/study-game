@@ -649,7 +649,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 /* ===================== 基本 ===================== */
-const VER = 23;
+const VER = 24;
 const KEY = 'wake_v1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1522,6 +1522,8 @@ function renderHome(){
       </table>
     </div>` : ''}
 
+    <div data-ai-card style="margin:12px 0"></div>
+
     <div class="card"><h2>同期（iPad・スマホで同じにする）</h2><div id="hsBox"></div></div>
 
     <div class="card">
@@ -1738,6 +1740,20 @@ if(new URLSearchParams(location.search).has('wake')){
   openTalk();
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+/* AIに共有（v24・けいさんの声）。画面と送り方は common/ai-share.js。ここは「どの記録を文章にするか」だけ */
+AIShare.init({ name: 'ヒラボイス', about: '朝に「今日いつ・何時間・何をやるか」を約束して、次の日に守れたかを振り返るアプリです。', build: o => {
+  const ks = Object.keys(S.days).filter(k => o.has(k)).sort().reverse(), g = goal(), n = daysLeft();
+  if(!ks.length && !g.text && n === null) return [];
+  const rv = v => ks.filter(k => S.days[k].review === v).length;
+  return [
+    ['目標', [g.text ? 'ゴール：' + g.text + '（' + streak() + '日続けて宣言）' : '', n !== null && n >= 0 ? (S.test.name || 'テスト') + 'まで：' + (n ? 'あと' + n + '日' : '今日') : ''].filter(Boolean)],
+    ['約束を守れたか（この期間）', ks.length ? ['できた ' + rv('できた') + '日・半分 ' + rv('半分') + '日・できなかった ' + rv('できなかった') + '日'] : []],
+    ['日ごとの約束', ks.map(k => { const d = S.days[k]; return '・' + mdw(k) + (d.woke ? '　' + d.woke + ' 起床' : d.back ? '　' + d.back + ' 帰宅' : '') + promises(d).map(p => '\n　' + p.start + 'から' + hLabel(p.hours) + '・' + p.first).join('') + tasksOf(d).map(x => '\n　' + (TK[x.k] || TK.do).tag + '：' + x.t).join('') + (d.review ? '\n　振り返り：' + d.review : ''); })],
+  ];
+} });
 </script>
 </body>
 </html>

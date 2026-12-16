@@ -666,6 +666,8 @@ html[data-theme="light"] .tg::after{background:#fff;}
       <div class="dim">字を大きく、言葉をやさしくして、使う機能をしぼります（ランダム・間隔の設定・届く日・部屋に出す をかくします）。ミスの種類は6つから選びます。いまの使う人だけに効くので、兄弟で「兄はいつもの、弟はかんたん」にできます。</div>
     </div>
 
+    <div data-ai-card></div>
+
     <div class="card" id="syncCard">
       <h3><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.7 5.7"/><path d="M4 12a8 8 0 0 1 13.7-5.7"/><path d="M17.7 3v3.3h-3.3"/><path d="M6.3 21v-3.3h3.3"/></svg>同期（iPad・スマホで同じにする）</h3>
       <div id="hsBox"></div>
@@ -1215,7 +1217,7 @@ const HSync = (function(){
 
 
 /* ===================== 基本 ===================== */
-const VER = 46;
+const VER = 47;
 /* アプリの名前（ここだけ変えれば、画面の中の名前がそろう。Discord の部屋の名前「#ミスマップ」とは別） */
 const APP_NAME = 'Essence';
 /* 使う人（兄弟で1台を使うとき）。計画マップと同じしくみ。
@@ -4015,6 +4017,23 @@ HSync.init({
 });
 setTimeout(pushImgs, 6000);
 setInterval(pushImgs, 90000);
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+/* AIに共有（v47・けいさんの声）。画面と送り方は common/ai-share.js。ここは「どの記録を文章にするか」だけ */
+AIShare.init({ name: 'Essence', about: '間違えた問題と、その理由・改善点をためて、間隔をあけて解き直すアプリです。', build: o => {
+  const its = S.items.filter(i => o.has(i.created) || i.log.some(l => o.has(l.d)));
+  if(!its.length && !todayList().length) return [];
+  const cnt = {}; its.forEach(i => { if(i.tag) cnt[i.tag] = (cnt[i.tag] || 0) + 1; });
+  const one = i => '・' + [i.subj, i.book].filter(Boolean).join('　') + '（' + i.created + '）' + (i.text ? ' ' + i.text : i.imgs.length ? ' ※問題は写真' : '')
+    + (i.tag ? '\n　ミスの種類：' + i.tag : '') + (i.why ? '\n　間違えた理由：' + i.why : '') + (i.fix ? '\n　改善点：' + i.fix : '')
+    + '\n　' + (i.done ? '極めた（' + i.doneAt + '）' : '次に解く日：' + i.due) + (i.log.length ? '　解き直し：' + i.log.map(l => l.ok ? '○' : '×').join('') : '');
+  return [
+    ['いまの数', ['登録した問題 ' + S.items.length + '問・極めた ' + mastered().length + '問・今日解き直す ' + todayList().length + '問']],
+    ['ミスの種類（この期間）', Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, n]) => '・' + k + '：' + n + '問')],
+    ['問題ごとの記録', its.map(one)],
+  ];
+} });
 </script>
 </body>
 </html>

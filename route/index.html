@@ -838,7 +838,7 @@ const HSync = (function(){
 })();
 /* HSYNC END */
 
-const VER = 45;
+const VER = 46;
 const KEY = 'route.v1';
 const SUBJ_CLASS = {'英語':'eng','数学':'math','国語':'jpn','理科':'sci'};
 const EXTRA_MATH = ['kisomon_ia','kichart_ia_s','nyumon_iib','kisomon_iib','kichart_iib_s','nyumon_ia','kichart_ia','kichart_iib'];   // これまでのルート（基礎問題精講）
@@ -1279,6 +1279,7 @@ function viewSet(){
   h += '<a class="setrow" href="https://docs.google.com/spreadsheets/d/17o7_aitaIZ9ufh5w5Ox7gxaqnwveaHVix4uHpL7BjmI/edit" target="_blank" rel="noopener"><span class="tx"><b>元のスプレッドシート</b><span>写真や図はこちらで見られます</span></span><span class="val">開く</span></a>';
   h += '<button class="setrow" onclick="clearMarks()"><span class="tx"><b>「いまここ」の印をぜんぶ消す</b><span>すごろくの印をリセットします</span></span><span class="val" style="color:var(--red)">消す</span></button>';
   h += '</div>';
+  h += '<div data-ai-card style="margin-top:14px"></div>';
   h += '<div class="sec-title">同期（スマホとパソコンで同じにする）</div><div class="card"><div id="hsBox"></div></div>';
   h += '<div class="sec-title">このアプリについて</div><div class="card"><div class="lead" style="padding:0">'
     + '高校ルート（全体計画・日ごとの計画表・鉄則）を、そのまま見られるようにしたものです。<br><br>'
@@ -1960,6 +1961,19 @@ HSync.init({
   delay: 3000,
   toast: toast, ask: hsAsk, yes: hsYes
 });
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+/* AIに共有（v46・けいさんの声）。画面と送り方は common/ai-share.js。ここは「どの記録を文章にするか」だけ */
+AIShare.init({ name: '高校ルート', about: '高校の勉強の全体計画（どの問題集をどの順に進めるか）を見るアプリです。日付の記録はないので、いまの進みを送ります。', build: o => {
+  const ids = Object.keys(S.mark).filter(id => S.mark[id] && bookOf(id)), C = S.consult;
+  if(!ids.length && !C.notes && !C.ask) return [];
+  return [
+    ['問題集の進み', ids.map(id => { const tot = totalDays(variantOf(bookOf(id), S.vari[id] || 0)), m = Math.min(S.mark[id], tot || S.mark[id]); return '・' + bookOf(id).title + '：' + m + '日目まで終わった' + (tot ? '（全' + tot + '日・' + Math.round(m / tot * 100) + '%）' : '') + (C.target[id] ? '　いつまでに：' + C.target[id] : '') + (C.goal[id] ? '　どこまで：' + C.goal[id] : ''); })],
+    ['進める上での課題', C.notes ? [C.notes] : []],
+    ['相談したいこと', C.ask ? [C.ask] : []],
+  ];
+} });
 </script>
 </body>
 </html>

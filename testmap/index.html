@@ -326,6 +326,7 @@ table.wk th.cur{background:var(--accent);color:var(--accent-ink)}
   <div class="panel">
     <div class="ph"><h3>設定</h3><button class="x" data-close>✕</button></div>
     <div data-users-card></div>
+    <div data-ai-card></div>
     <div class="card">
       <h3>同期（iPad・スマホ・パソコンで同じにする）</h3>
       <div id="hsBox"></div>
@@ -784,7 +785,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 
-const VER = 4;
+const VER = 5;
 const KEY = 'testmap-v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1462,6 +1463,21 @@ HSync.init({
   delay: 3000,
   toast: toast, ask: m => hsDlg('同期コード', m, true), yes: m => hsDlg('確認', m, false)
 });
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+/* AIに共有（v5・けいさんの声）。画面と送り方は common/ai-share.js。ここは「どの記録を文章にするか」だけ */
+AIShare.init({ name: 'テストマップ', about: 'テストに向けたタスク・目標・ミス対策と、テスト前の最終チェックをまとめるアプリです。', build: o => {
+  return S.maps.filter(m => !m.date || m.date >= today() || o.has(m.date)).sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(m => {
+    const p = prog(m), d = left(m), sc = lastScore(m), a = anPct(m), L = [];
+    L.push((m.date ? 'テスト日：' + m.date + (d > 0 ? '（あと' + d + '日）' : d === 0 ? '（今日）' : '（終わった）') + '　' : '') + '教科：' + m.subj.join('・'));
+    L.push('タスクの達成率：' + p.done + '/' + p.all + '（' + p.pct + '%）' + (sc ? '　最終チェック：' + sc.n + '/8' : '') + (a !== null ? '　前回の分析マップの達成度：' + a + '%' : ''));
+    tasksOf(m).forEach(t => L.push((t.done ? '✓ ' : '・ ') + (t.subj ? t.subj + '　' : '') + t.text + '　' + t.laps.filter(x => x.ok).length + '周した'));
+    m.plans.filter(x => x.prev || x.goal || x.neg).forEach(x => L.push('〈' + x.subj + '〉前回 ' + (x.prev || '—') + ' → 目標 ' + (x.goal || '—') + (x.neg ? '\n　心配なこと：' + x.neg : '') + x.acts.filter(y => (y.t || '').trim()).map(y => '\n　対策' + (y.ok ? '✓' : '') + '：' + y.t).join('')));
+    m.miss.filter(x => (x.t || '').trim()).forEach(x => L.push('ミス対策' + (x.ok ? '✓' : '') + '：' + x.t));
+    return [m.title || '（テスト名なし）', L];
+  });
+} });
 </script>
 </body>
 </html>

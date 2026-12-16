@@ -819,6 +819,7 @@ table.ytbl{border-collapse:separate; border-spacing:0; font-size:12.5px; line-he
       <div class="sec-label">アプリ</div>
       <button class="subbtn" id="btnCheckUpd" style="margin-top:4px">更新があるか調べる</button>
     </div>
+    <div data-ai-card style="margin-top:12px"></div>
     <div class="card hidden" style="margin-top:12px" id="syncCard">
       <div class="sec-label">同期（スマホとパソコンで同じにする）</div>
       <div id="syncOff">
@@ -867,7 +868,7 @@ table.ytbl{border-collapse:separate; border-spacing:0; font-size:12.5px; line-he
 
 <script>
 'use strict';
-const VER = 68;
+const VER = 69;
 const PROF_KEY = 'planmap_profiles', CUR_KEY = 'planmap_cur';
 const PID = localStorage.getItem(CUR_KEY) || '0';
 const KEY = PID === '0' ? 'planmap_v1' : 'planmap_p' + PID;
@@ -3961,6 +3962,25 @@ boot();
 checkUpdate(true);
 syncPull(true);
 if('serviceWorker' in navigator){ window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+/* AIに共有（v69・けいさんの声）。画面と送り方は common/ai-share.js。ここは「どの記録を文章にするか」だけ */
+AIShare.init({ name: '計画マップ', about: '1週間ごとに、やること（予定の時間・できたか）と目標を書いているアプリです。★は「極めた」の印です。', build: o => {
+  const out = [], t0 = iso(new Date()), lim = iso(addDays(new Date(), 7)), done = [], next = [], wk = {};
+  const line = t => (t.done ? '✓ ' : '・ ') + (t.time ? t.time + ' ' : '') + t.text + (t.evt ? '（予定）' : '（' + fmtHM(t.done ? actMin(t) : t.min) + '）') + (t.star ? ' ★' : '') + (t.note ? '　メモ：' + t.note : '');
+  eachDay((d, dk, k) => {
+    if(!d || !((d.tasks && d.tasks.length) || d.memo)) return;
+    if(dk > t0){ if(dk <= lim) next.push([dk, d]); } else if(o.has(dk)){ done.push([dk, d]); wk[k] = 1; }
+  });
+  const show = a => a.sort((x, y) => x[0] < y[0] ? -1 : 1).flatMap(([dk, d]) => ['【' + md(parseISO(dk)) + '（' + WD[(parseISO(dk).getDay() + 6) % 7] + '）】' + (d.memo ? ' ' + d.memo : ''), ...(d.tasks || []).map(line)]);
+  const wks = Object.keys(wk).sort().reverse().map(k => { const r = tqcOf(k), g = weekGoalText(k); return md(parseISO(k)) + 'からの週：勉強時間 ' + fmtH(r.T) + '時間・極めた数 ' + r.Q + '・達成率 ' + r.C + '%（' + r.done + '/' + r.all + '）' + (g ? '　目標：' + g : ''); });
+  out.push(['週ごとのまとめ', wks]);
+  out.push(['今日までのやること（✓＝できた）', show(done)]);
+  out.push(['明日から7日間の予定', show(next)]);
+  goalsSorted().forEach(g => out.push(['長い目標：' + (g.name || '') + (g.aim ? '（' + g.aim + '）' : '') + '　' + goalRangeText(g), (g.items || []).map(x => (x.done ? '✓ ' : '・ ') + (x.subj ? x.subj + '　' : '') + x.text).concat(g.items && g.items.length ? [] : ['（中身はまだ）'])]));
+  return out;
+} });
 </script>
 </body>
 </html>

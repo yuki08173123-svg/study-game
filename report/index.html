@@ -501,6 +501,7 @@ textarea{min-height:64px}
     </div>
     <div data-users-card></div>
     <p><button class="btn block" id="helpSet">📖 使い方を見る（スライド）</button></p>
+    <div data-ai-card></div>
     <div class="synccard" id="syncCard">
       <div class="lbl">🔄 同期（スマホ・iPad・パソコンで同じにする）</div>
       <div id="hsBox"></div>
@@ -974,7 +975,7 @@ const HSync = (function(){
 })();
 /* HSYNC END */
 
-const VER = 19;
+const VER = 20;
 const KEY = 'studyreport-v1';
 const BK = 'studyreport-backup';
 const DEF_SUBJECTS = ['英語','数学','国語','理科','社会','その他'];
@@ -2592,6 +2593,22 @@ HSync.init({
   delay: 3000,
   toast: toast, ask: m => dlg('同期コード', m, true), yes: m => dlg('確認', m, false)
 });
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+/* AIに共有（v20・けいさんの声）。画面と送り方は common/ai-share.js。ここは「どの記録を文章にするか」だけ */
+AIShare.init({ name: '勉強報告', about: '毎日の勉強報告（やったこと・時間・正答率・振り返り）を書いているアプリです。', build: o => {
+  const t = S.today, has = o.has(t.date) && !S.history.some(h => h.date === t.date);
+  const tk = t.tasks.filter(x => x.subj || x.book || x.range || x.review);
+  const q = ['t', 'q', 'c'].filter(k => t.tqc[k] !== '').map(k => k.toUpperCase() + ' ' + t.tqc[k]).join('・');
+  return [
+    ['目標', S.goal.trim() ? [S.goal.trim()] : []],
+    ['長期のタスク', S.longTasks.map(x => (x.done ? '✓ ' : '・ ') + longLine(x)).filter(x => x.length > 2)],
+    ['続けている仕組み', S.systems.filter(x => x.text).map(x => '・' + x.text)],
+    ['今日（まだ報告していない分）', has ? tk.map(x => taskLine(x) + (x.review ? '\n　振り返り：' + x.review : '')).concat(q ? ['TQC：' + q] : [], t.tqcReview ? ['TQCの振り返り：' + t.tqcReview] : []) : []],
+    ['これまでの報告', S.history.filter(h => o.has(h.date)).map(h => '【' + h.date + '】\n' + h.text.trim())],
+  ];
+} });
 </script>
 </body>
 </html>

@@ -660,7 +660,7 @@ select{background:var(--surf2);border:1px solid var(--line2);border-radius:10px;
 <script>
 'use strict';
 /* ===================== 定数 ===================== */
-const VER = 67;
+const VER = 68;
 const K_PROG='th_prog', K_FAV='th_fav', K_CFG='th_cfg', K_CACHE='th_cache', K_ADM='th_adm',
       K_FOLD='th_folders', K_OUT='th_out', K_CHAP='th_chap', K_MAN='th_man', K_MYCH='th_mych',
       K_TOK='th_tok', K_OKAT='th_okat', K_AT='th_at', K_DAY='th_day', K_DGOAL='th_dgoal',
@@ -2153,6 +2153,8 @@ function vSet(){
       データはヒラの管理する場所にあずかります（Discord に出しているものと同じ種類の内容です）。
       アウトプットの写真だけは、この端末の中に残ります。</div>
 
+    <div class="sec"><h2>AIに共有</h2></div>
+    <div data-ai-card></div>
     <div class="sec"><h2>記録の持ち出し</h2></div>
     <div class="group">
       <button class="item" id="expo"><div class="nm">記録を書き出す</div>
@@ -4098,6 +4100,22 @@ async function boot(){
   await startAuth();
 }
 boot();
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+/* AIに共有（v68・けいさんの声）。画面と送り方は common/ai-share.js。ここは「どの記録を文章にするか」だけ */
+AIShare.init({ name: 'Theater', about: '塾のヒラ先生の動画を見て、気づいたこと（アウトプット）を書くアプリです。', build: o => {
+  const seen = DATA.videos.filter(v => prog[v.id] && o.hasMs(prog[v.id].last)).sort((a, b) => prog[b.id].last - prog[a.id].last);
+  const os = Object.keys(outs).flatMap(id => outs[id].map(x => ({ id, x }))).filter(y => o.hasMs(y.x.at)).sort((a, b) => b.x.at - a.x.at);
+  const ds = Object.keys(day).filter(k => o.has(k) && day[k] >= 60).sort().reverse();
+  if(!seen.length && !os.length && !ds.length) return [];
+  return [
+    ['これまで全部', ['最後まで見た動画 ' + DATA.videos.filter(isDone).length + '本・のべ ' + totalViews() + '回・アウトプット ' + totalOuts() + '件']],
+    ['見た時間（日ごと）', ds.map(k => '・' + k + '　' + Math.floor(day[k] / 60) + '分')],
+    ['見た動画（この期間）', seen.map(v => '・' + v.t + (isDone(v) ? '（最後まで ' + seenN(v.id) + '回）' : '（とちゅう）'))],
+    ['書いたアウトプット（この期間）', os.map(y => { const v = vid(y.id); return '・' + (v ? v.t : '（動画の名前なし）') + '（' + new Date(y.x.at).toLocaleDateString('ja-JP') + '）\n　' + y.x.t; })],
+  ];
+} });
 </script>
 </body>
 </html>

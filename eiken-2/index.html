@@ -917,7 +917,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 
-const VER = 19;
+const VER = 20;
 /* ===================== 使う人（兄弟で1台） =====================
    1人目は今までの保存場所のまま（記録はそのまま残る）。2人目からは保存の名前のうしろに「__id」をつけて分ける。
    切りかえたらページを読みなおす。レベル・仕分け・計画・記録・タイマーはすべて人ごと。 */
@@ -2081,6 +2081,7 @@ function renderSet(){
       <div class="gset">${guideSlides().map((g, k) => `<button data-g="${k}"><div class="num">${k+1}</div><b>${g.t}</b><span>${g.p[0].replace(/<[^>]+>/g, '')}</span></button>`).join('')}</div>
       <button class="btn line" id="sGuide" style="margin-top:6px">使い方をはじめから見る</button></div>
     ${usersCardHTML()}
+    <div data-ai-card></div>
     <div class="card"><h3>同期（iPad・スマホ・パソコンで同じにする）</h3><div id="hsBox"></div></div>
     <div class="card set"><label>いま進めているもの</label>
       <div class="seg" id="sBook"><button class="${!IDIOM?'on':''}" data-b="w">英単語 1400</button><button class="${IDIOM?'on':''}" data-b="i">英熟語 400</button></div>
@@ -2693,6 +2694,22 @@ EIKEN_LIC.install({ grade:'eiken-2', name:'英検2級 単熟語', free:{ w:200, 
   const _word = openWord; openWord = function(i, list){ if(!EIKEN_LIC.unlocked() && i >= EIKEN_LIC.freeN(BOOK)){ EIKEN_LIC.showBuy(); return; } return _word.call(this, i, list); };
   const _set = renderSet; renderSet = function(){ const r = _set.apply(this, arguments); const el = $('#tab-set'); const h = EIKEN_LIC.settingsHTML(); if(el && h){ const d = document.createElement('div'); d.innerHTML = h; el.appendChild(d.firstChild); } return r; };
 })();
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+/* AIに共有（v20・けいさんの声）。画面と送り方は common/ai-share.js。ここは「どの記録を文章にするか」だけ */
+AIShare.init({ name: '英検2級 ' + BNAME, about: '英検2級の英単語・英熟語を、何周もして覚えるアプリです。いまは' + BNAME + 'の記録です。', build: o => {
+  const n = curN(), ts = S.tests.filter(t => o.has(t.d)), st = S.study.filter(t => o.has(t.d));
+  if(!ts.length && !st.length && !Object.keys(S.days).length) return [];
+  const weak = W.filter(w => !isEx(w.i) && isWeak(w.i)).sort((a, b) => S.w[b.i].x - S.w[a.i].x);
+  const sec = st.reduce((a, x) => a + x.secs, 0);
+  return [
+    ['いまの進み', [(n >= TOTAL ? LAPS + '周ぜんぶ終わった' : 'いま：第' + plan(n).lap + '周 Day' + plan(n).d + '（' + TOTAL + '日のうち' + n + '日終わった・' + statusText().t + '）'), '定着した：' + masteredCount() + '/' + N + UNIT + '　苦手：' + weak.length + UNIT + '' + (exCount() ? '　完璧に知っていて外した：' + exCount() + UNIT + '' : '')]],
+    ['覚えた時間（この期間）', sec ? [fmtSec(sec)] : []],
+    ['テスト（この期間）', ts.slice().reverse().map(t => '・' + t.d + '　' + (t.label || 'テスト') + '　' + t.ok + '/' + t.n + '問正解（' + (t.n ? Math.round(t.ok / t.n * 100) : 0) + '%）' + fmtSec(t.secs))],
+    ['苦手な' + BNAME + '（間違えた回数の多い順）', weak.map(w => '・' + w.w + '：' + w.m + '（' + S.w[w.i].x + '回）')],
+  ];
+} });
 </script>
 </body>
 </html>

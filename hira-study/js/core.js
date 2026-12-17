@@ -1,12 +1,14 @@
 // 計算だけを置く場所。画面・保存・通信のことは書かない（tests/core.test.js で確かめる）。
 
-// 解き直しの間隔（日）。「できた」が GAPS.length 回続いたら「極まった」。
-// まだ → 段階0に戻り GAPS[0] 日後／できた → 段階が1つ上がり GAPS[段階] 日後。
-// study-game/redo（解き直しマップ）と同じ規則。変えるときは docs/METHODS.md も直す。
-export const GAPS = [1, 3, 7, 30];
-export const MASTER = GAPS.length;
-// はじめての問題が全部「できた」だったとき、極まるまでにかかる日数（3+7+30）
-export const DAYS_TO_MASTER = GAPS.slice(1).reduce((a, b) => a + b, 0);
+// 解き直しの間隔（日）。2026-12-17 ヒラさんが決定。変えるときは docs/METHODS.md も直す。
+// できた → 段階が1つ上がり、次は GAPS[段階-1] 日後（1日→3日→7日→14日→30日）。
+// はじめての回も「できた」1回に数え、30日後の解き直しも「できた」なら「極まった」。
+// まだ → 段階0に戻り、MISS_GAP 日後（翌日）。
+export const GAPS = [1, 3, 7, 14, 30];
+export const MISS_GAP = 1;
+export const MASTER = GAPS.length + 1;
+// はじめての問題が全部「できた」だったとき、極まるまでにかかる日数（1+3+7+14+30）
+export const DAYS_TO_MASTER = GAPS.reduce((a, b) => a + b, 0);
 
 const pad = n => String(n).padStart(2, '0');
 export const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -17,9 +19,9 @@ export const weekday = key => new Date(utc(key)).getUTCDay();
 
 // item = { s: 段階 0〜MASTER, d: 次に解く日（極まったら ''） }
 export function applyResult(item, ok, today) {
-  if (!ok) return { s: 0, d: addDays(today, GAPS[0]) };
+  if (!ok) return { s: 0, d: addDays(today, MISS_GAP) };
   const s = Math.min(MASTER, (item ? item.s : 0) + 1);
-  return s >= MASTER ? { s, d: '' } : { s, d: addDays(today, GAPS[s]) };
+  return s >= MASTER ? { s, d: '' } : { s, d: addDays(today, GAPS[s - 1]) };
 }
 
 export const masteredCount = items => Object.values(items || {}).filter(i => i.s >= MASTER).length;

@@ -30,7 +30,7 @@ function grid(b, { mark = [], pop = [] } = {}) {
   const cols = cs.length <= 12 ? cs.length : cs.length <= 40 ? 10 : 14;
   return `<div class="grid wide" style="--cols:${cols}" role="img" aria-label="${b.total}のうち${C.masteredCount(S().items[b.id])}が極まった">${
     cs.map(c => `<i class="s${c.s}${has(mark, c) ? ' today' : ''}${has(pop, c) ? ' pop' : ''}"></i>`).join('')}</div>
-  <div class="legend"><span>まだ</span>${[0, 1, 2, 3, 4].map(n => `<i style="background:var(--s${n})"></i>`).join('')}<span>極まった</span>${
+  <div class="legend"><span>まだ</span>${Array.from({ length: C.MASTER + 1 }, (_, n) => n).map(n => `<i style="background:var(--s${n})"></i>`).join('')}<span>極まった</span>${
     mark.length ? '<span class="r"><i style="box-shadow:inset 0 0 0 1.5px var(--ink)"></i>今日やる所</span>' : ''}</div>
   ${cs.length < b.total ? `<p class="mute">1マスは${cs[0].b - cs[0].a + 1}${esc(b.unit)}分です。</p>` : ''}`;
 }
@@ -207,7 +207,7 @@ function paceHint() {
   const total = num($('#total').value), dueOn = $('#dueOn').value, editing = ui.name === 'edit';
   const mast = editing ? null : C.parseRange($('#mast').value, total);
   if (!total) { el.textContent = ''; return; }
-  const items = editing ? S().items[ui.id] : Object.fromEntries((mast || []).map(n => [n, { s: 4, d: '' }]));
+  const items = editing ? S().items[ui.id] : Object.fromEntries((mast || []).map(n => [n, { s: C.MASTER, d: '' }]));
   const p = C.pace({ total, dueOn }, items, today()), u = $('#unit').value;
   el.textContent = !dueOn ? `期限がないときは、1日${p.perDay}${u}ずつ新しく進めます。` : p.late ? `はじめて解いてから極まるまで、早くて${C.DAYS_TO_MASTER}日かかります。もう少し先の日にしてください。` : p.perDay ? `1日に新しく${p.perDay}${u}ずつ。これに解き直しが加わります。` : '';
 }

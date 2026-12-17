@@ -1,5 +1,5 @@
 // 記録の保存と同期。画面はここの関数だけを使い、localStorage や通信を直接さわらない。
-import { applyResult } from './core.js';
+import { applyResult, MASTER } from './core.js';
 
 export const emptyState = () => ({
   v: 1, profile: null, mst: { weekday: 180, holiday: 300 },
@@ -62,7 +62,7 @@ export function createStore({ storage, key = 'hira-study:local', remote = null, 
       const active = s.books.some(x => x.subject === b.subject && x.status === 'now');
       s.books.push({ doneOn: '', dueOn: '', ...b, id, status: active ? 'next' : 'now' });
       mark('books', id);
-      for (const n of masteredNs) { (s.items[id] ||= {})[n] = { s: 4, d: '' }; mark('items', `${id}|${n}`); }
+      for (const n of masteredNs) { (s.items[id] ||= {})[n] = { s: MASTER, d: '' }; mark('items', `${id}|${n}`); }
       commit(); return id;
     },
     updateBook(id, patch) { Object.assign(s.books.find(b => b.id === id), patch); mark('books', id); commit(); },

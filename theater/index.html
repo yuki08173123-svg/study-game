@@ -1487,7 +1487,9 @@ function normalize(j){
   videos.forEach((v,i) => v._i = i);
   /* 新しいものが上。日付がなければ書いた順を保つ */
   videos.sort((a,b) => (b.date || '').localeCompare(a.date || ''));
-  return { cats, videos, genreOrder: Array.isArray(j.genreOrder) ? j.genreOrder : [] };
+  /* ヒラ先生が「マイチャンネルに足してよい」と許可した、ほかの人の動画（videos.json の okIds） */
+  const okIds = (Array.isArray(j.okIds) ? j.okIds : []).map(o => ytId(typeof o === 'string' ? o : (o && o.id) || '')).filter(Boolean);
+  return { cats, videos, genreOrder: Array.isArray(j.genreOrder) ? j.genreOrder : [], okIds };
 }
 
 /* ===================== 画面のふりわけ ===================== */
@@ -3001,7 +3003,8 @@ async function checkHiraVideo(id){
   const au = String(j.author_url || '').toLowerCase().replace(/\/+$/, '');
   const hd = au.slice(au.lastIndexOf('/') + 1);          /* 末尾の @ハンドル だけ取り出す */
   const nm = String(j.author_name || '').trim();
-  const ok = HIRA_CH.some(h => hd === h.toLowerCase()) || HIRA_NAME.some(n => nm === n);
+  const ok = HIRA_CH.some(h => hd === h.toLowerCase()) || HIRA_NAME.some(n => nm === n)
+          || (DATA.okIds || []).includes(id);   /* ヒラ先生が許可した動画 */
   if(!ok) return { ok:false, why:'other', who:j.author_name || '' };
   return { ok:true, t:j.title || 'ヒラ先生の動画' };
 }
@@ -3036,7 +3039,7 @@ function askAddMych(after){
       <button class="btn pri" id="myOk">足す</button>
     </div>
     <div class="lead" style="margin-top:12px;font-size:.74rem">
-      YouTube は、ヒラ先生のチャンネルの動画だけ足せます（理由は「マイチャンネルとは？」に書いています）。</div>`, () => {
+      YouTube は、ヒラ先生のチャンネルの動画と、ヒラ先生が許可した動画だけ足せます（理由は「マイチャンネルとは？」に書いています）。</div>`, () => {
     const msg = t => { $('#myMsg').innerHTML = t; };
     $('#myNo').onclick = closeSheet;
     $('#myOk').onclick = async () => {
@@ -3049,7 +3052,7 @@ function askAddMych(after){
       const c = isLoom(id) ? await checkLoomVideo(id) : await checkHiraVideo(id);
       if(!c.ok){
         return msg(({
-          other:   `この動画は <b>${esc(c.who) || 'ほかの人'}</b> さんのチャンネルの動画なので、足せません。<br>マイチャンネルには ヒラ先生の動画だけ足せます。`,
+          other:   `この動画は <b>${esc(c.who) || 'ほかの人'}</b> さんのチャンネルの動画なので、足せません。<br>マイチャンネルには ヒラ先生の動画と、ヒラ先生が許可した動画だけ足せます。<br>どうしても入れたい動画があれば、ヒラ先生に相談してください。`,
           private: 'この動画は非公開のため、確かめられませんでした。',
           notfound:'動画が見つかりませんでした。URL をもう一度確かめてください。',
           net:     'つながりませんでした。電波のよいところで、もう一度お試しください。'
@@ -3074,6 +3077,9 @@ function mychAbout(){
     'せっかく YouTube から離れたのに、その誘惑を自分のアプリに持ちこむことになります。<br><br>' +
     'また、ご家族にも「Theater には塾の動画しか入っていない」と安心してもらえていることが、' +
     'このアプリを使い続けられる理由のひとつです。そこを守りたいので、ヒラ先生の動画だけにしています。<br><br>' +
+    '<b>ヒラ先生が許可した動画</b><br>' +
+    'ほかの人の動画でも、ヒラ先生が「これは見てほしい」と許可したものだけは足せます。' +
+    '入れたい動画があれば、ヒラ先生に相談してください。<br><br>' +
     '<b>Loom の動画について</b><br>' +
     'Loom は説明を録画して共有するための道具で、おすすめ欄も娯楽の動画もありません。' +
     'Theater の中に「もう1本だけ」が生まれる心配がないので、Loom の URL はそのまま足せます。<br><br>' +

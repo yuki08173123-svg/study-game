@@ -1,7 +1,7 @@
 // 画面。計算は core.js、保存は store.js、通信は remote.js。
 import * as C from './core.js';
 import { createStore } from './store.js';
-import { CATALOG, SUBJECTS, GRADES } from './catalog.js';
+import { SUBJECTS, GRADES } from './catalog.js';
 import * as R from './remote.js';
 
 const $ = (q, el = document) => el.querySelector(q);
@@ -64,14 +64,14 @@ const views = {
       ${field('nick', 'ニックネーム', `<input id="nick" name="nick" required maxlength="20" value="${esc(p.nick)}">`)}
       ${field('grade', '学年', `<select id="grade" name="grade">${options(GRADES, p.grade || '高1')}</select>`)}
       ${mstFields()}
-      <button class="cta"><span>次へ</span><small>問題集をえらぶ</small></button></form>`;
+      <button class="cta"><span>次へ</span><small>問題集を入れる</small></button></form>`;
   },
 
   today() {
     const d = today(), bs = nowBooks(), rv = S().reviews[d], last = rv || C.lastReviewBefore(S().reviews, d);
     const prom = last ? `<div class="promise"><span class="mute">${rv ? '明日やると決めたこと' : last.day === C.addDays(d, -1) ? '昨日の自分が決めたこと' : `${md(last.day)}の自分が決めたこと`}</span><b>${esc(last.next)}</b></div>` : '';
     const warn = store.saveError ? '<div class="note" role="alert">この端末に記録を保存できません。空き容量と、プライベートブラウズでないかを確かめてください。</div>' : '';
-    if (!bs.length) return `${warn}${prom}<section><h1>いまやる問題集がありません</h1><p class="mute" style="margin-top:8px">教科ごとに1冊だけえらびます。</p><button type="button" class="cta" data-go="${S().books.length ? 'route' : 'add'}"><span>問題集をえらぶ</span></button></section>${mstBlock()}`;
+    if (!bs.length) return `${warn}${prom}<section><h1>いまやる問題集がありません</h1><p class="mute" style="margin-top:8px">教科ごとに1冊だけえらびます。</p><button type="button" class="cta" data-go="${S().books.length ? 'route' : 'add'}"><span>${S().books.length ? '問題集をえらぶ' : '問題集を入れる'}</span></button></section>${mstBlock()}`;
     const b = bs.find(x => x.id === ui.book) || bs[0];
     const qs = new Map(bs.map(x => [x.id, C.queue(x, S().items[x.id], S().attempts, d, more[x.id])]));
     const q = qs.get(b.id), n = q.redo.length + q.fresh.length;
@@ -148,9 +148,7 @@ const views = {
   },
 
   add() {
-    if (!ui.form) return `<section><h1>どの問題集を極める？</h1><p class="mute" style="margin:8px 0 18px">ない場合は、自分で入力できます。</p>
-      <div class="stack">${CATALOG.map((c, i) => `<button type="button" class="ghost" style="text-align:left" data-act="cat" data-i="${i}"><b>${esc(c.title)}</b><br><span class="mute">${c.subject}・${c.total}${c.unit}</span></button>`).join('')}
-      <button type="button" class="cta" data-act="cat" data-i="-1"><span>自分で入力する</span></button></div><button type="button" class="quit" data-go="route">戻る</button></section>`;
+    ui.form ??= { subject: '英語', title: '', unit: '問題', total: '' };
     return bookForm(ui.form, false);
   },
   edit() { return bookForm(book(ui.id), true); },
@@ -193,9 +191,10 @@ function bookForm(b, editing) {
   const lock = editing ? ' disabled' : '';
   return `<form data-form="${editing ? 'edit' : 'add'}"><section><h1>${editing ? '問題集を直す' : 'この1冊を極める'}</h1></section><section>
     ${field('subject', '教科', `<select id="subject" name="subject"${lock}>${options(SUBJECTS, b.subject)}</select>`)}
-    ${field('title', '問題集の名前', `<input id="title" name="title" required maxlength="60" value="${esc(b.title)}">`)}
+    ${field('title', '問題集の名前', `<input id="title" name="title" required maxlength="60" placeholder="例：学校で使っている問題集" value="${esc(b.title)}">`)}
     ${field('unit', '数え方（例題、問題、単語など）', `<input id="unit" name="unit" required maxlength="10" value="${esc(b.unit)}">`)}
     ${field('total', '全部でいくつ', `<input class="short" id="total" name="total" inputmode="numeric" required value="${b.total || ''}"${lock}>`)}
+    ${editing ? '' : '<p class="mute" style="margin-top:-6px">目次や最後のページで、問題の数を確かめてください。</p>'}
     ${field('dueOn', 'いつまでに極める', `<input id="dueOn" name="dueOn" type="date" min="${today()}" value="${b.dueOn || ''}">`)}
     <p class="mute" id="pace" style="margin-top:8px" aria-live="polite"></p>
     ${editing ? '' : field('mast', 'もう極まっている番号（なければ空のまま）', '<input id="mast" name="mast" placeholder="例：1-31、40" autocomplete="off">')}
@@ -271,7 +270,6 @@ const acts = {
   pick: b => { ui.pick = Number(b.v); view.querySelectorAll('.ten button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === b.v)); $('#whyl').textContent = whyLabel(ui.pick); },
   now: b => { store.setNow(b.id); show('route'); },
   edit: b => show('edit', { id: b.id }),
-  cat: b => { const c = CATALOG[b.i]; show('add', { form: c ? { ...c } : { subject: '英語', title: '', unit: '問題', total: '' } }); },
   askdel: () => ask('この問題集の進み具合が消えます。勉強時間の記録は残ります。', 'del', 'この問題集を消す'),
   del: () => { store.removeBook(ui.id); show('route'); },
   all: () => { ui.all = true; render(); },

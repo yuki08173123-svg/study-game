@@ -88,6 +88,7 @@ section > h2{font-family:var(--mincho);font-size:19px;margin:22px 2px 10px;font-
 .remind{display:flex;align-items:center;gap:12px}
 .remind .num{font-family:var(--mincho);font-size:34px;font-weight:900;color:var(--shu);line-height:1}
 .remind .num small{font-size:14px}
+.ptc{flex-wrap:wrap}.ptc .ptb{display:flex;gap:6px;width:100%}.ptc .ptb .btn{flex:1;margin:0;padding:10px 8px}
 
 /* 8周×7日 の表 */
 .grid{display:grid;grid-template-columns:34px repeat(7,minmax(0,1fr));gap:4px;font-size:12px}
@@ -896,7 +897,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 
-const VER = 35;
+const VER = 36;
 const W = (window.KOBUN_WORDS || []).map((x, i) => ({ ...x, i, s: x.s || [] }));
 const N = W.length;
 const PER = 50;                          // 1日の語数
@@ -1144,7 +1145,7 @@ function renderToday(){
   const sortCard = uns ? `<div class="card remind"><div class="num" style="color:var(--ai)">${uns}<small>語</small></div>
     <div style="flex:1"><h3>仕分け</h3><div class="dim">完璧に知っている単語を外すと、覚える単語だけになります。${exn ? `<br>外した単語 ${exn}語` : ''}</div></div>
     <button class="btn" style="width:auto;padding:12px 16px" id="goSort">仕分け</button></div>` : '';
-  el.innerHTML = hero + sortCard + lvCardHTML() + remind + `<h2>2か月の計画（1日50語 × 7日 × 8周）</h2><div class="card">${gridHTML()}</div>`;
+  el.innerHTML = hero + ptCardHTML() + sortCard + lvCardHTML() + remind + `<h2>2か月の計画（1日50語 × 7日 × 8周）</h2><div class="card">${gridHTML()}</div>`;
   if(n < TOTAL){
     const p = plan(n);
     $('#stStudy').onclick = () => openStudy(n);
@@ -1157,6 +1158,7 @@ function renderToday(){
   if($('#goRemind')) $('#goRemind').onclick = startRemind;
   if($('#goSort')) $('#goSort').onclick = () => startSort(unsortedIds().slice(0, PER), '仕分け');
   $('#lvCard').onclick = openLevel;
+  bindPt(el);
   bindGrid(el);
 }
 function rateColor(r){ return r >= .9 ? '#2E7A57' : r >= .7 ? '#6E9A5C' : r >= .5 ? '#C9953A' : '#B63E2B'; }
@@ -1182,10 +1184,12 @@ function bindGrid(root){
 /* その日（日付 d）の報告文：覚えた時間の合計＋その日のテストすべて */
 function reportFor(d){
   const list = S.tests.filter(x => x.d === d), sts = S.study.filter(x => x.d === d);
-  if(!list.length && !sts.length) return '';
+  const pt = S.ptest && S.ptest.d === d ? S.ptest : null;
+  if(!list.length && !sts.length && !pt) return '';
   const x0 = lvInfo(S.xp);
   return '【古文単語 ' + md(d) + '】\n' + (sts.length ? `・覚える時間 ${fmtSec(sts.reduce((a,x) => a + x.secs, 0))}\n` : '')
     + list.map(x => `・${x.label} ${x.n}問　${Math.round(x.ok/x.n*100)}%（${x.ok}/${x.n}）　${fmtSec(x.secs)}`).join('\n')
+    + (pt ? (list.length ? '\n' : '') + `・${pt.label} 途中（${pt.k}/${pt.order.length}問まで）　正解 ${pt.ok}問　${fmtSec(pt.secs || 0)}` : '')
     + `\n正解した語 ${correctCount()}/${N}語　定着 ${masteredCount()}/${N}語` + (lvOff() ? '' : `　Lv.${x0.lv}（${rankOf(x0.lv)}）` + (d === today() ? `　今日 +${todayXP()} XP` : ''));
 }
 function openDaySheet(n){
@@ -1588,13 +1592,66 @@ function startRemind(){
   startTest({ ids, type:'remind', label:'リマインド' });
 }
 function startTest(o){
+  if(S.ptest){ askPaused(() => startTest(o)); return; }
   if(S.timer) endStudy(true);
   closeOv();
   const dir = S.cfg.dir === 'mix' ? null : S.cfg.dir;
-  T = { ...o, order: shuffle(o.ids), k:0, ok:0, wrong:[], t0: Date.now(), dir, answered:false, timer:null, xp:0, xp0: S.xp };
+  T = { ...o, order: shuffle(o.ids), k:0, ok:0, wrong:[], acc:0, t0: Date.now(), dir, answered:false, timer:null, xp:0, xp0: S.xp };
+  runTest();
+}
+function runTest(){
   makeOv();
-  T.timer = setInterval(() => { const e = $('.ov .tm'); if(e && T) e.textContent = clock((Date.now() - T.t0) / 1000); }, 500);
+  T.timer = setInterval(() => { const e = $('.ov .tm'); if(e && T) e.textContent = clock(tSecs()); }, 500);
   drawQ();
+}
+/* ---- テストの途中を保存して、続きから再開する（塾生Vczzの声：すきま時間に少しずつ進めたい） ----
+   1問答えるたびに S.ptest に保存。アプリを閉じても、×で中断しても、続きから。
+   時間はアプリを開いているあいだだけ数える（裏にしたら止まる）。 */
+function tSecs(){ return T ? T.acc + (T.t0 ? (Date.now() - T.t0) / 1000 : 0) : 0; }
+function tPause(){ if(T && T.t0){ T.acc += (Date.now() - T.t0) / 1000; T.t0 = 0; ptSave(); } }
+function tResume(){ if(T && !T.t0) T.t0 = Date.now(); }
+function ptDone(){ return T ? T.k + (T.answered ? 1 : 0) : 0; }
+function ptSave(){
+  if(!T) return;
+  const k = ptDone();
+  if(!k || k >= T.order.length) return;
+  S.ptest = { type: T.type, plan: T.plan, label: T.label, ids: T.ids, order: T.order, k, ok: T.ok, wrong: T.wrong, secs: Math.round(tSecs()), dir: T.dir, xp: S.xp - T.xp0, at: new Date().toISOString(), d: today() };
+  save();
+}
+function resumeTest(){
+  const p = S.ptest; if(!p) return;
+  if(S.timer) endStudy(true);
+  closeOv();
+  T = { type: p.type, plan: p.plan, label: p.label, ids: p.ids, order: p.order, k: p.k, ok: p.ok, wrong: p.wrong || [], acc: p.secs || 0, t0: Date.now(), dir: p.dir, answered:false, timer:null, xp:0, xp0: S.xp - (p.xp || 0) };
+  if(T.k >= T.order.length){ finishTest(); return; }
+  runTest();
+}
+/* 途中のテストを、ここまでの分だけで終える（Day の1回目の記録にはしない） */
+function endPaused(quiet){
+  const p = S.ptest; if(!p) return;
+  S.tests.push({ at: new Date().toISOString(), d: today(), type: p.type, label: p.label + '（途中まで）', n: p.k, ok: p.ok, secs: p.secs || 0 });
+  delete S.ptest; save(); renderAll();
+  if(!quiet) toast(`途中まで（${p.k}問）を記録しました`);
+}
+function askPaused(then){
+  const p = S.ptest;
+  const bg = sheet(`<h2>途中のテストがあります</h2>
+    <p>${esc(p.label)}　<b>${p.k} / ${p.order.length}問</b> まで（正解 ${p.ok}問）</p>
+    <button class="btn" data-a="go">続きから再開する</button>
+    <button class="btn sub" data-a="end">途中のテストはここまでで記録して、新しくはじめる</button>`);
+  bg.querySelector('[data-a=go]').onclick = () => { bg.remove(); resumeTest(); };
+  bg.querySelector('[data-a=end]').onclick = () => { bg.remove(); endPaused(true); then(); };
+}
+function ptCardHTML(){
+  const p = S.ptest; if(!p) return '';
+  return `<div class="card remind ptc"><div class="num">${p.k}<small>/${p.order.length}</small></div>
+    <div style="flex:1"><h3>途中のテスト</h3><div class="dim">${esc(p.label)}<br>${p.k}問まで・正解 ${p.ok}問・${fmtSec(p.secs || 0)}（記録ずみ）</div></div>
+    <div class="ptb"><button class="btn" data-pt="go">続きから</button><button class="btn sub" data-pt="end">ここで終える</button></div></div>`;
+}
+function bindPt(el){
+  const g = el.querySelector('[data-pt=go]'), e = el.querySelector('[data-pt=end]');
+  if(g) g.onclick = resumeTest;
+  if(e) e.onclick = () => { if(confirm('途中のテストを、ここまでの分で記録して終えますか？（あとから続きはできなくなります）')) endPaused(); };
 }
 /* 意味のまとまり（いちばん大事な意味＋ほかの意味を「・／、」で区切ったもの）。
    4択のまちがいの選択肢に、正解の単語の「ほかの意味」が出ないようにするため（塾生Vczzの声：たより＝手紙 なのに×になった） */
@@ -1655,7 +1712,7 @@ function drawQ(){
   else if(dir === 'm2w') qh = `<span class="p">この意味の古語は？</span><div class="w mean">${esc(w.m)}</div><div class="k"></div>`;
   else if(dir === 'type') qh = `<span class="p">この意味の古語を書こう（${esc(pname(w.p))}）</span><div class="w mean">${esc(w.m)}</div><div class="k"></div>`;
   else qh = `<span class="p">（　）に入る古語を書こう</span><div class="clz">${clozeHTML(w)}</div><div class="clzt">→ ${ftHTML(w)}</div>`;
-  ov.innerHTML = `<div class="ovbar"><button class="x" data-a="x">×</button><div class="ttl">${esc(T.label)}　${T.k+1} / ${T.order.length}</div><div class="tm">${clock((Date.now()-T.t0)/1000)}</div></div>
+  ov.innerHTML = `<div class="ovbar"><button class="x" data-a="x">×</button><div class="ttl">${esc(T.label)}　${T.k+1} / ${T.order.length}</div><div class="tm">${clock(tSecs())}</div></div>
     <div class="pbar"><i style="width:${T.k / T.order.length * 100}%"></i></div>
     <div class="ovbody">${flash}
       <div class="q ${typed ? 'qt' : ''}">${qh}</div>
@@ -1666,8 +1723,12 @@ function drawQ(){
       <div id="fb"></div>
     </div>`;
   ov.querySelector('[data-a=x]').onclick = () => {
-    if(!confirm('テストを中断しますか？（ここまでの結果は記録されません）')) return;
-    clearInterval(T.timer); T = null; closeOv();
+    const k = ptDone();
+    if(!k){ if(!confirm('テストを中断しますか？（まだ1問も答えていません）')) return; }
+    else if(!confirm(`テストを中断しますか？\n\nここまでの ${k}問は記録しました。\n続きは、今日の画面かテストの画面の「続きから」で再開できます。`)) return;
+    tPause(); ptSave();
+    clearInterval(T.timer); T = null; closeOv(); renderAll();
+    if(k) toast(`${k}問まで保存しました。続きからできます`);
     if(lvQueue){ const q = lvQueue; lvQueue = null; celebrate(q.from, q.to); }
   };
   if(typed){
@@ -1693,6 +1754,7 @@ function recordAnswer(ok, i){
     T.wrong.push(i);
   }
   save();
+  ptSave();
 }
 function wrongFB(w, pre){
   return `<div class="fb">${pre || ''}<span class="fw">${esc(w.w)}</span>${w.k ? `<span class="dim">（${esc(w.k)}）</span>` : ''}　<span class="fm">${esc(w.m)}</span>${w.s.length ? `<div class="dim">ほかに：${w.s.map(esc).join('／')}</div>` : ''}<div style="margin-top:6px">${esc(w.tip)}</div>${goroHTML(w)}</div>
@@ -1741,7 +1803,8 @@ function next(){
 }
 function finishTest(){
   clearInterval(T.timer);
-  const secs = Math.round((Date.now() - T.t0) / 1000), n = T.order.length, rate = T.ok / n;
+  delete S.ptest;
+  const secs = Math.round(tSecs()), n = T.order.length, rate = T.ok / n;
   const rec = { at: new Date().toISOString(), d: today(), type: T.type, label: T.label, n, ok: T.ok, secs };
   S.tests.push(rec);
   let bonus = [];
@@ -1796,7 +1859,7 @@ function renderTest(){
   const el = $('#tab-test'), cur = curN(), due = dueList();
   const learnedTo = Math.min(N, cur >= DAYS ? N : cur * PER);
   const weak = W.filter(w => isWeak(w.i) && !isEx(w.i)).map(w => w.i);
-  el.innerHTML = `
+  el.innerHTML = ptCardHTML() + `
     ${cur < TOTAL ? `<div class="card"><h3>${lagOf(cur) < 0 ? '次の日のテスト（先取り）' : '今日のテスト'}</h3><div class="dim">第${plan(cur).lap}周 Day${plan(cur).d}（No.${plan(cur).from+1}〜${plan(cur).to}）</div><button class="btn" id="tDay" style="margin-top:10px">${plan(cur).ids.length}問 はじめる</button></div>` : ''}
     <div class="card"><h3>リマインドテスト　<span style="color:var(--shu)">${due.length}語</span></h3><div class="dim">まちがえた単語が、翌日 → 3日後 → 1週間後 にもどってきます。3回つづけて正解で卒業。</div>
       <button class="btn shu" id="tRem" style="margin-top:10px" ${due.length ? '' : 'disabled'}>${due.length ? due.length + '問 はじめる' : '今日はありません'}</button></div>
@@ -1812,6 +1875,7 @@ function renderTest(){
       ${S.cfg.dir === 'type' || S.cfg.dir === 'cloze' ? '<p class="dim" style="margin:6px 0 0">ひらがなで書いて答えます。旧かな（をかし）で書けたら完璧、現代の読み（おかし）でも正解です。4択より勘が効かないので、しっかり覚えたか確かめられます。</p>' : ''}</div>`;
   if($('#tDay')) $('#tDay').onclick = () => testOrStudy(cur);
   $('#tRem').onclick = startRemind;
+  bindPt(el);
   $$('#tScope button').forEach(b => b.onclick = () => { tf.scope = b.dataset.k; renderTest(); });
   $$('#tDayPick button').forEach(b => b.onclick = () => { tf.day = +b.dataset.d; renderTest(); });
   $$('#tCnt button').forEach(b => b.onclick = () => { tf.cnt = +b.dataset.c; renderTest(); });
@@ -2013,7 +2077,7 @@ function chime(){
 }
 function startTimer(n, min){
   unlockAudio();
-  S.timer = { n, total: min * 60, end: Date.now() + min * 60000, left: null };
+  S.timer = { n, total: min * 60, end: Date.now() + min * 60000, left: null, rec: 0 }; beat();
   save(); showBar(); renderAll();
 }
 function leftSec(){ const t = S.timer; if(!t) return 0; return t.left != null ? t.left : Math.max(0, (t.end - Date.now()) / 1000); }
@@ -2029,13 +2093,13 @@ function showBar(){
     b.querySelector('[data-a=menu]').onclick = openTimerMenu;
     b.querySelector('[data-a=pause]').onclick = () => {
       const t = S.timer; if(!t) return;
-      if(t.left == null){ t.left = leftSec(); } else { t.end = Date.now() + t.left * 1000; t.left = null; }
-      save(); updBar();
+      if(t.left == null) timerPause(); else timerResume();
+      updBar();
     };
     b.querySelector('[data-a=end]').onclick = () => endStudy();
   }
   const t = S.timer, p = t.n != null && t.n < TOTAL ? plan(t.n) : null;
-  b.querySelector('small').textContent = '覚える時間' + (p ? `　第${p.lap}周 Day${p.d}` : '') + '　（押すとメニュー）';
+  b.querySelector('small').dataset.base = '覚える時間' + (p ? `　第${p.lap}周 Day${p.d}` : '');
   document.body.classList.add('timing');
   document.documentElement.style.setProperty('--sbh', b.offsetHeight + 'px');
   tick = setInterval(updBar, 250);
@@ -2049,7 +2113,35 @@ function updBar(){
   b.classList.toggle('low', l <= 60);
   b.classList.toggle('paused', t.left != null);
   b.querySelector('[data-a=pause]').textContent = t.left != null ? '再開' : '一時停止';
+  const sm = b.querySelector('small'); sm.textContent = sm.dataset.base + (t.left != null ? '　止めています（ここまで記録ずみ）' : '　（押すとメニュー）');
+  if(t.left == null) beat();
   if(l <= 0 && t.left == null) timeUp();
+}
+/* 止めたとき・アプリを裏にしたときに、そこまで覚えた時間をすぐ記録する（塾生Vczzの声：すきま時間に少しずつ。途中でやめても記録され、続きから） */
+function flushStudy(){
+  const t = S.timer; if(!t) return;
+  const used = t.total - leftSec(), seg = used - (t.rec || 0);
+  if(seg >= 5){ recordStudy(seg); t.rec = used; }
+}
+function timerPause(at){
+  const t = S.timer; if(!t || t.left != null) return;
+  t.left = at ? Math.min(t.total, Math.max(0, (t.end - at) / 1000)) : leftSec();
+  flushStudy(); save();
+}
+function timerResume(){
+  const t = S.timer; if(!t || t.left == null) return;
+  t.end = Date.now() + t.left * 1000; t.left = null; t.auto = 0; beat(); save();
+}
+/* 動いている印（同期しない別のキー。数秒ごとに書くので、同期の記録には入れない） */
+let lastBeat = 0;
+function beat(){ const now = Date.now(); if(now - lastBeat < 5000) return; lastBeat = now; try{ localStorage.setItem(KEY + '_beat', String(now)); }catch(e){} }
+/* アプリを閉じていたあとに開いたとき：覚える時間は、閉じたところで止めておく */
+function timerCheckClosed(){
+  const t = S.timer; if(!t) return;
+  const msg = '覚える時間は、アプリを閉じたところで止めてあります。「再開」で続きから';
+  if(t.left != null){ if(t.auto){ t.auto = 0; save(); toast(msg); } return; }
+  let b = 0; try{ b = +localStorage.getItem(KEY + '_beat') || 0; }catch(e){}
+  if(b && Date.now() - b > 60000){ timerPause(Math.min(t.end, b)); toast(msg); }
 }
 function recordStudy(secs){
   const t = S.timer, p = t.n != null && t.n < TOTAL ? plan(t.n) : null;
@@ -2059,14 +2151,14 @@ function recordStudy(secs){
 function endStudy(quiet){
   const t = S.timer; if(!t) return;
   const used = t.total - leftSec();
-  recordStudy(used);
+  recordStudy(used - (t.rec || 0));
   S.timer = null; save(); showBar(); renderAll();
   sessContinue();
   if(!quiet) toast('覚える時間 ' + fmtSec(used) + ' を記録しました');
 }
 function timeUp(){
   const t = S.timer; if(!t) return;
-  recordStudy(t.total);
+  recordStudy(t.total - (t.rec || 0));
   const n = t.n, total = t.total;
   S.timer = null; save(); showBar(); renderAll();
   sessContinue();
@@ -2094,6 +2186,15 @@ function sessStart(kind, ids){
 }
 function sessPause(){ if(SESS && SESS.t0){ SESS.secs += Math.min(1800, (Date.now() - SESS.t0) / 1000); SESS.t0 = 0; } }
 function sessResume(){ if(SESS && !SESS.t0 && $('.ov')) SESS.t0 = Date.now(); }
+function sessFlush(){
+  if(!SESS) return;
+  sessPause();
+  if(SESS.secs < 10) return;
+  const x = SESS, p = x.n != null ? plan(x.n) : null;
+  S.study.push({ at: new Date().toISOString(), d: today(), n: x.n, kind: x.kind, label: p ? `第${p.lap}周 Day${p.d}（${p.from+1}〜${p.to}）` : '', secs: Math.round(x.secs) });
+  if(x.secs >= 60) gainXP(Math.floor(x.secs / 60), '覚えた時間');
+  x.secs = 0;
+}
 function sessEnd(){
   if(!SESS) return;
   sessPause();
@@ -2260,7 +2361,7 @@ function guideSlides(){
       v:`<div style="background:#1F2A4D;color:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px"><b style="font-size:24px">9:42</b><small style="opacity:.8">覚える時間</small><span style="margin-left:auto;font-size:12px;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px">一時停止</span></div><div class="minicard">単語カード　／　一覧（意味をかくせる）　／　1分解説</div>` },
     { t:'1分解説', p:['音声で、1語を約1分で解説します。上のスライドに見出し語と意味、下に覚え方・語呂・例文。<b>読んでいる所が光ります</b>。','覚えにくい単語だけ見ればOK。単語タブから、どの単語でも見られます。'],
       v:`<div class="minicard" style="flex-direction:column;align-items:flex-start"><b style="font-size:22px">こころもとなし</b><span style="color:var(--shu);font-weight:700;border:1.5px solid var(--shu);border-radius:8px;padding:2px 8px">じれったい</span><span class="dim" style="font-size:12.5px">覚え方：心が「もと（本来の位置）」になく落ち着かない…</span></div>` },
-    { t:'② テスト', p:['50問の4択テスト。<b>時間と正答率は自動で記録</b>されます。','まちがえた単語だけ、すぐにもう一度。「報告用にコピー」で、勉強報告にそのまま貼れます。','慣れてきたら、テストタブの「出題の形式」で<b>書いて答える</b>・<b>例文の穴埋め</b>にも変えられます。'],
+    { t:'② テスト', p:['50問の4択テスト。<b>時間と正答率は自動で記録</b>されます。','まちがえた単語だけ、すぐにもう一度。「報告用にコピー」で、勉強報告にそのまま貼れます。','すきま時間に少しずつでもOK。<b>途中でやめても、そこまでは記録</b>されて、今日の画面の「続きから」で再開できます。覚える時間も、止めたところまで記録されます。','慣れてきたら、テストタブの「出題の形式」で<b>書いて答える</b>・<b>例文の穴埋め</b>にも変えられます。'],
       v:`<div style="text-align:center"><div style="font-family:var(--mincho);font-weight:900;font-size:44px;color:#2E7A57;line-height:1.1">92<small style="font-size:18px">%</small></div><div class="dim">50問中 46問 正解　・　時間 6分12秒</div></div>` },
     { t:'リマインドテスト', p:['まちがえた単語は、<b>翌日 → 3日後 → 1週間後</b>にもどってきます。','3回つづけて正解したら卒業。苦手な単語ほど何度も出るので、自然に覚えきれます。'],
       v:`<div class="minicard"><b style="color:var(--shu)">✕</b> まちがえた</div><div class="minicard">翌日 → 3日後 → 1週間後 にもう一度</div><div class="minicard"><b style="color:#2E7A57">◯◯◯</b> 3回つづけて正解で卒業</div>` },
@@ -2363,8 +2464,20 @@ async function doUpdate(){
   }catch(e){}
   location.replace(location.pathname + '?u=' + Date.now());
 }
-document.addEventListener('visibilitychange', () => { if(!document.hidden){ checkUpdate(true); checkDayChange(); if(S.timer) updBar(); sessResume(); } else { sessPause(); save(); if(L && L.playing) lessonStop(); } });
-window.addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => {
+  if(!document.hidden){
+    checkUpdate(true); checkDayChange();
+    const t = S.timer;
+    if(t && t.auto){ if(Date.now() - t.auto < 60000) timerResume(); else { t.auto = 0; save(); toast('覚える時間は止めてあります。「再開」で続きから'); } }
+    if(S.timer) updBar();
+    sessResume(); tResume();
+  }else{
+    sessFlush(); tPause();
+    const t = S.timer; if(t && t.left == null){ timerPause(); t.auto = Date.now(); }
+    save(); if(L && L.playing) lessonStop();
+  }
+});
+window.addEventListener('pagehide', () => { sessFlush(); tPause(); const t = S.timer; if(t && t.left == null){ timerPause(); t.auto = Date.now(); } save(); });
 
 /* 起動 */
 renderLv();
@@ -2374,7 +2487,7 @@ checkUpdate(true);
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
 if('serviceWorker' in navigator){ window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
 if('speechSynthesis' in window) try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { if(curTab() === 'set' && document.activeElement?.id !== 'sVoiceName') renderSet(); }; }catch(e){}
-if(S.timer) showBar();
+if(S.timer){ timerCheckClosed(); showBar(); }
 if(!S.guideSeen) setTimeout(() => openGuide(0), 300);
 
 /* ===================== 同期（v34・Vczz（Takuto）の声「すべてのアプリで同期できるように」） =====================

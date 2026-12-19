@@ -1,0 +1,149 @@
+{"k": "道・通り・方法", "w": ["92:way", "142:road", "132:street", "120:idea"]}
+{"k": "町・市・村・地域", "w": ["87:city", "140:town", "407:village", "107:area", "568:neighborhood", "97:place", "105:country", "631:hometown", "141:field"]}
+{"k": "国・世界・地球", "w": ["105:country", "93:world", "371:earth"]}
+{"k": "地球・惑星・地面", "w": ["371:earth", "434:planet", "159:ground", "93:world"]}
+{"k": "地面・野原・運動場", "w": ["159:ground", "141:field", "641:playground", "165:stadium", "371:earth", "588:grass", "107:area"]}
+{"k": "競技場・球場", "w": ["165:stadium", "141:field", "159:ground"]}
+{"k": "場所・地域・空間", "w": ["97:place", "107:area", "95:part", "152:center", "408:seat"]}
+{"k": "近所・となりの人", "w": ["568:neighborhood", "610:neighbor"]}
+{"k": "計画・予定・企画・考え", "w": ["61:plan", "148:project", "438:schedule", "120:idea", "373:goal", "147:date"]}
+{"k": "休み・休日・休暇・週末", "w": ["67:rest", "542:holiday", "586:vacation", "391:weekend"]}
+{"k": "残り・部分", "w": ["67:rest", "95:part"]}
+{"k": "昼・夜の12時、真ん中", "w": ["68:noon", "591:midnight", "156:middle"]}
+{"k": "真ん中・中心・心", "w": ["156:middle", "152:center", "125:heart"]}
+{"k": "人・人々・国民", "w": ["91:people", "103:person", "412:adult", "154:member"]}
+{"k": "家族・妻・夫・親", "w": ["99:family", "557:parent", "658:grandparent"]}
+{"k": "夫・妻・王妃", "w": ["144:wife", "380:husband", "404:queen"]}
+{"k": "息子・娘・子ども", "w": ["133:son", "367:daughter", "126:child", "383:kid"]}
+{"k": "命・生活・心", "w": ["94:life", "125:heart", "110:health"]}
+{"k": "体・健康", "w": ["117:body", "110:health"]}
+{"k": "部分・一切れ・半分", "w": ["95:part", "374:piece", "114:half", "107:area"]}
+{"k": "部分・役・俳優", "w": ["95:part", "545:actor"]}
+{"k": "もの・こと・出来事", "w": ["96:thing", "153:event", "374:piece", "428:accident", "388:subject"]}
+{"k": "チーム・グループ・クラブ・バンド", "w": ["98:team", "102:group", "149:club", "393:band", "99:family", "154:member", "633:chorus"]}
+{"k": "一組・集団・セット", "w": ["426:pair", "102:group"]}
+{"k": "数・大きさ・量", "w": ["101:number", "161:size", "414:grade"]}
+{"k": "番号・住所・電話", "w": ["101:number", "395:address", "127:phone"]}
+{"k": "日付・約束・予定", "w": ["147:date", "438:schedule", "101:number"]}
+{"k": "仕事・働く人", "w": ["104:job", "148:project", "582:worker"]}
+{"k": "物語・小説・歴史", "w": ["108:story", "546:novel", "118:history", "583:comic", "598:poem"]}
+{"k": "物語・話・冗談・報道", "w": ["108:story", "436:joke", "111:news", "405:speech", "123:report", "139:word"]}
+{"k": "ニュース・情報・知らせ・伝言", "w": ["111:news", "113:information", "381:message", "123:report", "139:word"]}
+{"k": "新聞・雑誌・紙", "w": ["369:paper", "548:newspaper", "421:magazine", "111:news"]}
+{"k": "レポート・紙・発表", "w": ["123:report", "369:paper", "592:presentation", "405:speech"]}
+{"k": "スピーチ・発表・会話", "w": ["405:speech", "592:presentation", "368:voice", "164:language", "139:word"]}
+{"k": "伝言・メール・はがき", "w": ["381:message", "433:email", "651:postcard"]}
+{"k": "動画・映画館", "w": ["112:video", "589:theater"]}
+{"k": "事務所・会社・署・局", "w": ["115:office", "377:station", "152:center", "130:building"]}
+{"k": "問題・困ったこと・質問", "w": ["116:problem", "121:question", "416:trouble", "639:quiz", "388:subject", "428:accident"]}
+{"k": "困難・危険・心配", "w": ["416:trouble", "553:danger", "116:problem"]}
+{"k": "試験・テスト・クイズ", "w": ["151:test", "596:exam", "639:quiz", "121:question", "369:paper"]}
+{"k": "過去・歴史・記憶", "w": ["119:past", "118:history", "411:memory"]}
+{"k": "考え・理由・意味", "w": ["120:idea", "124:reason", "401:meaning", "373:goal"]}
+{"k": "例・見本・形", "w": ["136:example", "425:shape"]}
+{"k": "将来・過去以外の時（現在）", "w": ["155:present", "143:moment", "147:date"]}
+{"k": "プレゼント・贈り物・おみやげ・賞", "w": ["155:present", "417:gift", "653:souvenir", "551:prize"]}
+{"k": "賞・メダル", "w": ["551:prize", "587:medal", "157:gold"]}
+{"k": "才能・贈り物・運", "w": ["417:gift", "396:luck", "138:chance"]}
+{"k": "機会・運・時", "w": ["138:chance", "396:luck", "143:moment"]}
+{"k": "経験・冒険・思い出", "w": ["137:experience", "576:adventure", "411:memory", "153:event"]}
+{"k": "電話・スマートフォン", "w": ["127:phone", "618:smartphone"]}
+{"k": "楽しみ・幸せ・冗談", "w": ["128:fun", "580:happiness", "436:joke"]}
+{"k": "火・熱", "w": ["129:fire", "603:fever"]}
+{"k": "建物・塔・会館・城", "w": ["130:building", "569:tower", "399:hall", "577:castle"]}
+{"k": "ホール・劇場・コンサート会場・スタジアム", "w": ["399:hall", "589:theater", "165:stadium", "427:museum", "561:concert"]}
+{"k": "美術・絵・芸術家の作品", "w": ["131:art", "550:painting", "556:drawing", "607:poster"]}
+{"k": "美術館・水族館・図書館などの施設", "w": ["427:museum", "303:aquarium", "402:library", "152:center", "399:hall"]}
+{"k": "芸術家・作家・音楽家・俳優", "w": ["413:artist", "431:writer", "624:musician", "545:actor", "150:player"]}
+{"k": "前・地面の向き（正面・端）", "w": ["134:front", "420:corner", "23:end"]}
+{"k": "終わり・目標・先", "w": ["23:end", "373:goal", "420:corner"]}
+{"k": "一覧・予定表・メニュー", "w": ["135:list", "597:menu", "438:schedule"]}
+{"k": "単語・ことば・言語・文", "w": ["139:word", "164:language", "555:sentence"]}
+{"k": "辞書・ことば・図書館", "w": ["622:dictionary", "139:word"]}
+{"k": "短い時間・秒", "w": ["143:moment", "147:date"]}
+{"k": "値段・お金・特売", "w": ["145:price", "384:sale", "552:dollar", "606:coin", "645:yen"]}
+{"k": "お金の単位", "w": ["552:dollar", "645:yen", "606:coin"]}
+{"k": "大学・学校・学年", "w": ["146:college", "414:grade", "149:club"]}
+{"k": "選手・演奏者・一員", "w": ["150:player", "154:member", "624:musician", "545:actor"]}
+{"k": "行事・祭り・コンサート", "w": ["153:event", "423:festival", "561:concert", "542:holiday"]}
+{"k": "試合・大会・コンテスト", "w": ["160:match", "559:tournament", "565:contest", "153:event"]}
+{"k": "金・黄色い硬貨", "w": ["157:gold", "606:coin"]}
+{"k": "王・女王・指導者", "w": ["158:king", "404:queen", "389:leader", "398:captain"]}
+{"k": "リーダー・監督・キャプテン", "w": ["389:leader", "387:coach", "398:captain", "158:king", "566:pilot"]}
+{"k": "主人役・指導者・給仕", "w": ["419:host", "647:waiter", "389:leader"]}
+{"k": "かぎ・手がかり・大事な点", "w": ["163:key", "125:heart"]}
+{"k": "科学・科学者", "w": ["162:science", "604:scientist"]}
+{"k": "自然・世界・性質", "w": ["386:nature", "93:world", "371:earth"]}
+{"k": "教科・授業・科目", "w": ["388:subject", "573:lesson", "162:science", "118:history"]}
+{"k": "声・音・騒音", "w": ["368:voice", "564:noise", "405:speech"]}
+{"k": "海・大洋", "w": ["370:sea", "430:ocean"]}
+{"k": "川・橋・海", "w": ["375:river", "365:bridge"]}
+{"k": "山・丘", "w": ["422:mountain", "409:hill"]}
+{"k": "森・木材・自然", "w": ["429:forest", "418:wood", "386:nature"]}
+{"k": "石・岩・氷", "w": ["415:stone", "382:ice"]}
+{"k": "草・葉・植物", "w": ["588:grass", "602:leaf", "629:vegetable"]}
+{"k": "野原・草地", "w": ["588:grass", "141:field"]}
+{"k": "目標・計画・理由", "w": ["373:goal", "61:plan", "124:reason"]}
+{"k": "文化・芸術・教養", "w": ["376:culture", "131:art", "164:language", "118:history"]}
+{"k": "駅・空港・乗り場", "w": ["377:station", "406:airport", "572:gate"]}
+{"k": "空の旅・旅行・ツアー・観光", "w": ["397:trip", "385:tour", "403:flight", "657:sightseeing", "576:adventure"]}
+{"k": "旅行者・観光客・訪問者・客", "w": ["605:tourist", "649:traveler", "623:visitor", "554:guest", "547:customer"]}
+{"k": "もてなし・ホームステイ・客", "w": ["419:host", "554:guest", "660:homestay"]}
+{"k": "観客・ファン", "w": ["392:fan", "554:guest", "623:visitor"]}
+{"k": "買い物・販売・モール", "w": ["435:shopping", "384:sale", "593:mall"]}
+{"k": "店員・ウェイター・働く人", "w": ["625:clerk", "647:waiter", "582:worker", "595:volunteer"]}
+{"k": "料理人・料理", "w": ["601:chef", "579:cooking"]}
+{"k": "料理・食事・料理（皿）", "w": ["579:cooking", "570:meal", "563:plate"]}
+{"k": "食事・おやつ・デザート", "w": ["570:meal", "632:snack", "637:dessert", "640:picnic"]}
+{"k": "レストラン・食堂・カフェ", "w": ["432:restaurant", "650:cafeteria", "613:cafe", "646:bakery"]}
+{"k": "規則・方法", "w": ["390:rule", "92:way"]}
+{"k": "秘密・かぎ", "w": ["394:secret", "163:key"]}
+{"k": "座席・席・場所", "w": ["408:seat", "97:place"]}
+{"k": "天気・季節・嵐", "w": ["400:weather", "106:season"]}
+{"k": "嵐・台風・地震", "w": ["543:storm", "648:typhoon", "609:earthquake"]}
+{"k": "事故・まちがい・災害", "w": ["428:accident", "439:mistake", "416:trouble", "129:fire", "609:earthquake"]}
+{"k": "まちがい・問題", "w": ["439:mistake", "116:problem", "416:trouble"]}
+{"k": "形・大きさ・図", "w": ["425:shape", "161:size", "117:body"]}
+{"k": "服・セーター・制服", "w": ["424:clothes", "44:sweater", "590:uniform"]}
+{"k": "さいふ・リュック・ポケット", "w": ["608:wallet", "642:backpack", "571:pocket"]}
+{"k": "大人・親", "w": ["412:adult", "557:parent"]}
+{"k": "英雄・主人公・有名な人", "w": ["437:hero", "389:leader", "545:actor"]}
+{"k": "医者・歯医者・科学者", "w": ["509:doctor", "635:dentist", "604:scientist"]}
+{"k": "病院・医者", "w": ["366:hospital", "509:doctor"]}
+{"k": "成績・学年・点", "w": ["414:grade", "373:goal", "101:number"]}
+{"k": "けが・病気・頭痛・歯痛・熱", "w": ["627:headache", "659:toothache", "603:fever", "584:stomach"]}
+{"k": "切符・切手・旅券", "w": ["50:ticket", "611:stamp", "619:passport"]}
+{"k": "びん・皿・入れ物", "w": ["558:bottle", "563:plate"]}
+{"k": "道具・かぎ・機械", "w": ["560:tool", "163:key", "600:robot"]}
+{"k": "門・入口・角", "w": ["572:gate", "420:corner", "134:front"]}
+{"k": "寺・神社・城", "w": ["578:temple", "644:shrine", "577:castle"]}
+{"k": "漫画・冗談・雑誌", "w": ["583:comic", "436:joke", "421:magazine"]}
+{"k": "音楽会・バンド・合唱・ミュージカル", "w": ["561:concert", "567:musical", "633:chorus", "393:band"]}
+{"k": "劇場・ミュージカル・劇", "w": ["589:theater", "567:musical"]}
+{"k": "日記・歴史・記録", "w": ["612:diary", "118:history", "123:report"]}
+{"k": "ボランティア・手伝う人", "w": ["595:volunteer", "582:worker", "154:member"]}
+{"k": "インターネット・ラジオ・ニュース", "w": ["372:internet", "379:radio", "111:news"]}
+{"k": "ポスター・知らせ・絵", "w": ["607:poster", "550:painting", "556:drawing"]}
+{"k": "キャンプ・テント・ハイキング・ピクニック", "w": ["626:camping", "620:tent", "634:hiking", "640:picnic"]}
+{"k": "山歩き・旅行", "w": ["634:hiking", "397:trip", "576:adventure"]}
+{"k": "スポーツ（水泳・スキー・釣り）", "w": ["581:swimming", "636:skiing", "574:fishing", "634:hiking", "626:camping"]}
+{"k": "日の入り・日の出", "w": ["621:sunset", "638:sunrise"]}
+{"k": "夕方・真夜中・時刻", "w": ["621:sunset", "591:midnight", "68:noon"]}
+{"k": "毛布・タオル", "w": ["617:blanket", "630:towel"]}
+{"k": "動物・虫", "w": ["410:animal", "643:insect"]}
+{"k": "故郷・国", "w": ["631:hometown", "105:country"]}
+{"k": "同級生・仲間", "w": ["654:classmate", "154:member", "98:team"]}
+{"k": "島・国・陸地", "w": ["378:island", "105:country", "107:area"]}
+{"k": "ごみ・紙くず", "w": ["585:trash", "369:paper"]}
+{"k": "平日・週末・日", "w": ["655:weekday", "391:weekend", "542:holiday"]}
+{"k": "長さの単位", "w": ["614:meter", "656:kilometer"]}
+{"k": "公園・遊び場・モール", "w": ["641:playground", "593:mall", "159:ground"]}
+{"k": "肉・料理", "w": ["594:beef", "570:meal"]}
+{"k": "おなか・体", "w": ["584:stomach", "117:body"]}
+{"k": "仕事・商売・活動（クラブ）", "w": ["149:club", "148:project", "153:event"]}
+{"k": "授業・練習・教訓", "w": ["573:lesson", "137:experience", "136:example"]}
+{"k": "幸運・幸せ", "w": ["396:luck", "580:happiness"]}
+{"k": "思い出・記念品", "w": ["411:memory", "653:souvenir"]}
+{"k": "旅行・休暇", "w": ["397:trip", "586:vacation", "542:holiday"]}
+{"k": "残り・終わり", "w": ["67:rest", "23:end"]}
+{"k": "課題・問題・授業", "w": ["148:project", "116:problem", "388:subject", "573:lesson"]}

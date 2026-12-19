@@ -1,0 +1,283 @@
+{"k": "汚す・汚染", "w": ["1:pollute", "1104:stain", "622:infect"]}
+{"k": "調査・検査・調べる", "w": ["2:investigate", "638:examine", "79:inspect", "623:inquire", "566:screen", "45:analyze", "50:consult", "44:review", "31:monitor", "1081:observe"]}
+{"k": "握る・つかむ・捕らえる", "w": ["3:grip", "1005:grasp", "631:seize", "573:capture", "1084:embrace", "1135:hook"]}
+{"k": "禁止する", "w": ["4:prohibit", "74:forbid", "106:restrict", "634:suppress", "144:abolish"]}
+{"k": "思う・思い込む・仮定・推定", "w": ["5:assume", "37:suppose", "76:suspect", "19:estimate", "148:anticipate", "6:conclude", "1044:regard", "1077:predict"]}
+{"k": "みなす・連想・せいにする", "w": ["1044:regard", "151:attribute", "602:associate", "1070:credit", "83:interpret"]}
+{"k": "引き受ける・負う", "w": ["5:assume", "589:undertake", "1053:bear"]}
+{"k": "結論・決定・決心", "w": ["6:conclude", "10:determine", "105:resolve"]}
+{"k": "終える・やめる・終わる", "w": ["6:conclude", "1062:cease", "1006:halt", "507:expire", "143:abandon", "103:resign", "1068:retire", "144:abolish", "580:suspend"]}
+{"k": "延期・延長・長引く", "w": ["7:postpone", "545:prolong", "643:extend", "580:suspend", "35:drag"]}
+{"k": "行う・実行・実施", "w": ["8:conduct", "519:implement", "673:execute", "589:undertake", "613:enforce", "75:fulfill", "599:accomplish", "1008:engage"]}
+{"k": "指揮・監督・管理・統治", "w": ["8:conduct", "576:supervise", "1004:govern", "1065:command", "100:regulate", "607:coordinate", "31:monitor", "611:dominate"]}
+{"k": "貢献・寄付・与える", "w": ["9:contribute", "77:grant", "54:dedicate", "59:devote", "120:sponsor", "550:afford", "73:finance"]}
+{"k": "突き止める・特定・見つける", "w": ["10:determine", "1091:identify", "57:detect", "130:trace", "608:diagnose", "137:verify", "502:distinguish", "116:specify"]}
+{"k": "配る・割り当てる・流通", "w": ["11:distribute", "667:assign", "1034:scatter"]}
+{"k": "治す・直す・修復・回復", "w": ["12:cure", "99:restore", "86:recover", "101:renovate", "562:revive", "1027:regain", "551:reconstruct", "1023:rebuild"]}
+{"k": "取り除く・除外・省く", "w": ["13:eliminate", "1033:rid", "506:exclude", "1018:omit", "618:extract", "1107:strip", "664:dismiss", "144:abolish", "1036:shed", "1038:subtract", "548:purify", "90:reject"]}
+{"k": "消す・消える・薄れる", "w": ["674:extinguish", "1058:vanish", "510:fade", "617:evaporate", "13:eliminate", "666:dissolve"]}
+{"k": "可能にする・余裕・資格", "w": ["14:enable", "550:afford", "97:qualify"]}
+{"k": "出くわす・直面・経験", "w": ["15:encounter", "658:confront", "641:undergo", "140:witness"]}
+{"k": "拡大・広がる", "w": ["16:expand", "153:broaden", "595:widen", "670:enlarge", "643:extend", "1043:unfold", "1108:swell", "1034:scatter"]}
+{"k": "確実にする・保証", "w": ["17:ensure", "24:guarantee", "1051:assure", "1010:insure", "596:confirm", "1022:reassure"]}
+{"k": "確認・証明・裏づけ", "w": ["596:confirm", "137:verify", "55:demonstrate", "1091:identify", "87:justify", "17:ensure"]}
+{"k": "設立・創設・始める", "w": ["18:establish", "1137:launch", "589:undertake"]}
+{"k": "見積もる・評価・計算", "w": ["19:estimate", "20:evaluate", "149:assess", "569:calculate", "1097:quote", "44:review"]}
+{"k": "過大・過小評価", "w": ["538:overestimate", "586:underestimate", "68:exaggerate", "531:minimize", "1132:overlook"]}
+{"k": "反応・答える", "w": ["21:react", "34:respond", "1012:interact", "661:correspond"]}
+{"k": "展示・示す・見せる", "w": ["22:exhibit", "25:indicate", "55:demonstrate", "72:reveal", "71:expose", "1100:represent", "516:illustrate", "1043:unfold"]}
+{"k": "指し示す・言及・指定", "w": ["25:indicate", "1040:refer", "116:specify", "1074:designate", "642:state"]}
+{"k": "生み出す・引き起こす", "w": ["23:generate", "142:yield", "133:trigger", "1096:provoke", "547:prompt", "632:spark", "1094:pose", "655:arise", "121:stimulate", "102:reproduce", "9:contribute"]}
+{"k": "製造・組み立て・作る", "w": ["28:manufacture", "48:construct", "651:assemble", "23:generate", "1126:craft", "18:establish", "159:compose", "582:tailor", "551:reconstruct"]}
+{"k": "起こる・現れる・生じる", "w": ["1086:occur", "655:arise", "62:emerge", "1114:exist", "1043:unfold"]}
+{"k": "謝る・告白・認める", "w": ["26:apologize", "1067:confess", "541:admit", "145:acknowledge", "77:grant", "606:declare", "555:approve"]}
+{"k": "不足・奪う", "w": ["27:lack", "663:deprive", "1107:strip", "631:seize", "573:capture"]}
+{"k": "修正・変更・改訂", "w": ["29:modify", "111:revise", "147:alter", "536:adjust", "40:transform", "51:convert", "41:vary", "532:adapt", "563:rewrite", "558:reshape", "1020:rearrange", "552:redesign", "1025:refine", "1024:reconsider"]}
+{"k": "変える・変形・作り変える", "w": ["40:transform", "51:convert", "558:reshape", "147:alter", "29:modify", "66:evolve", "560:restructure", "556:reorganize", "110:reverse", "534:modernize", "532:adapt"]}
+{"k": "近代化・革新・進歩", "w": ["534:modernize", "521:innovate", "66:evolve", "654:advance", "134:upgrade", "1025:refine", "101:renovate", "1015:mature"]}
+{"k": "改良・高める・豊かにする", "w": ["134:upgrade", "64:enhance", "1025:refine", "152:boost", "614:enrich", "1093:polish", "122:strengthen", "1026:promote", "1011:intensify"]}
+{"k": "強化・強める", "w": ["122:strengthen", "553:reinforce", "64:enhance", "1011:intensify", "152:boost", "577:supplement", "1042:tighten", "169:deepen", "125:sustain"]}
+{"k": "育てる・養う・教育", "w": ["30:educate", "165:foster", "1019:nurture", "52:cultivate", "537:nourish", "43:adopt", "1129:discipline", "524:instruct", "585:tutor", "1026:promote"]}
+{"k": "教える・指示・命令", "w": ["524:instruct", "30:educate", "585:tutor", "1065:command", "1125:counsel", "667:assign", "576:supervise", "94:prescribe"]}
+{"k": "監視・見る・観察", "w": ["31:monitor", "1081:observe", "140:witness", "514:glance", "576:supervise", "1060:browse", "1132:overlook"]}
+{"k": "手に入れる・取り戻す", "w": ["32:obtain", "42:acquire", "1027:regain", "86:recover", "170:purchase", "631:seize", "1087:fetch", "78:inherit"]}
+{"k": "習得・理解", "w": ["42:acquire", "529:master", "161:comprehend", "1005:grasp", "500:digest", "83:interpret", "533:misunderstand"]}
+{"k": "追う・求める・探す", "w": ["33:pursue", "513:seek", "130:trace", "624:demand", "578:claim", "564:attempt"]}
+{"k": "引きずる・引く・引き出す", "w": ["35:drag", "139:withdraw", "618:extract", "1038:subtract"]}
+{"k": "専門・従事・専念", "w": ["36:specialize", "1008:engage", "46:commit", "59:devote", "54:dedicate", "1021:occupy"]}
+{"k": "ささげる・犠牲", "w": ["54:dedicate", "59:devote", "112:sacrifice", "46:commit"]}
+{"k": "傾向・つもり", "w": ["38:tend", "652:intend", "513:seek"]}
+{"k": "泣く・流す・こぼす", "w": ["39:weep", "1036:shed", "117:spill", "1034:scatter"]}
+{"k": "異なる・さまざま・対比", "w": ["41:vary", "60:differ", "162:contrast", "502:distinguish", "660:contradict"]}
+{"k": "区別・分類・差別", "w": ["502:distinguish", "158:classify", "156:categorize", "609:discriminate", "566:screen", "512:filter"]}
+{"k": "採用・雇う・募集", "w": ["43:adopt", "98:recruit", "1118:employ", "656:appoint", "633:enroll"]}
+{"k": "任命・指定・割り当て", "w": ["656:appoint", "1074:designate", "667:assign", "1092:nominate", "116:specify"]}
+{"k": "見直す・考え直す・再検討", "w": ["44:review", "1024:reconsider", "561:revisit", "111:revise", "174:reflect", "110:reverse"]}
+{"k": "罪を犯す・違反・侵害", "w": ["46:commit", "92:offend", "138:violate", "84:invade"]}
+{"k": "保護・保存・守る", "w": ["47:conserve", "63:preserve", "619:defend", "141:maintain", "108:retain", "125:sustain"]}
+{"k": "維持・続く・残る", "w": ["141:maintain", "125:sustain", "108:retain", "627:persist", "63:preserve", "107:resume", "96:proceed", "1109:remain", "612:endure", "545:prolong"]}
+{"k": "建設・再建", "w": ["48:construct", "1023:rebuild", "551:reconstruct", "18:establish", "560:restructure", "651:assemble"]}
+{"k": "再編・再構築・並べかえ", "w": ["556:reorganize", "560:restructure", "558:reshape", "1020:rearrange", "1023:rebuild", "551:reconstruct", "552:redesign", "557:reset", "101:renovate"]}
+{"k": "消費・使い果たす・食べる", "w": ["49:consume", "672:exhaust", "669:drain", "500:digest", "1049:starve", "540:overuse"]}
+{"k": "使う・利用・活用", "w": ["591:utilize", "508:exploit", "1118:employ", "540:overuse", "644:abuse", "1110:tap", "530:maximize", "1099:resort"]}
+{"k": "使いすぎ・乱用・虐待", "w": ["540:overuse", "644:abuse", "508:exploit", "542:overwork", "645:bully"]}
+{"k": "働きすぎ・疲れさせる・負担", "w": ["542:overwork", "672:exhaust", "1106:strain", "669:drain"]}
+{"k": "相談・助言・勧める", "w": ["50:consult", "1125:counsel", "135:urge", "160:propose", "547:prompt", "1040:refer", "1117:caution"]}
+{"k": "説得・納得", "w": ["104:convince", "1072:persuade", "135:urge", "584:tempt", "509:satisfy", "1051:assure"]}
+{"k": "促す・刺激・やる気", "w": ["135:urge", "547:prompt", "121:stimulate", "1017:motivate", "647:inspire", "1026:promote", "1096:provoke", "584:tempt", "133:trigger"]}
+{"k": "栽培・耕す・肥料", "w": ["52:cultivate", "511:fertilize", "537:nourish"]}
+{"k": "減る・減らす・下げる", "w": ["53:decline", "610:decrease", "526:lessen", "1014:lower", "114:shrink", "567:shorten", "531:minimize", "594:weaken", "1113:trim", "1127:dip", "1073:descend", "510:fade", "172:depress"]}
+{"k": "断る・拒否・否定", "w": ["53:decline", "90:reject", "1123:deny", "664:dismiss", "506:exclude", "146:oppose"]}
+{"k": "預ける・蓄える・たまる", "w": ["56:deposit", "600:accumulate", "1140:stock"]}
+{"k": "強調", "w": ["58:emphasize", "515:highlight", "588:underline", "68:exaggerate", "123:insist"]}
+{"k": "誇張・自慢", "w": ["68:exaggerate", "1057:boast"]}
+{"k": "思いとどまらせる・落胆", "w": ["61:discourage", "172:depress", "1002:frustrate", "173:devastate"]}
+{"k": "明らかにする・暴露", "w": ["72:reveal", "157:clarify", "71:expose", "1043:unfold", "116:specify", "1055:betray", "62:emerge", "1067:confess", "1105:release"]}
+{"k": "備え付ける・取りつける", "w": ["65:equip", "1138:mount", "523:insert"]}
+{"k": "発展・進化・進む", "w": ["66:evolve", "654:advance", "96:proceed", "620:flourish", "1043:unfold", "1015:mature"]}
+{"k": "似ている・まねる・複製", "w": ["67:resemble", "568:simulate", "102:reproduce", "1130:echo", "1100:represent"]}
+{"k": "超える・上回る・勝る", "w": ["69:exceed", "579:surpass", "539:overtake", "650:outnumber", "649:excel", "150:overcome", "611:dominate"]}
+{"k": "優れる・目立つ", "w": ["649:excel", "579:surpass", "502:distinguish"]}
+{"k": "爆発・急増", "w": ["70:explode", "1016:multiply", "1108:swell"]}
+{"k": "増える・増やす", "w": ["1016:multiply", "1138:mount", "152:boost", "1108:swell", "600:accumulate", "16:expand", "670:enlarge", "640:accelerate", "1011:intensify"]}
+{"k": "さらす・危険", "w": ["71:expose", "1128:endanger", "1115:venture", "81:threaten", "605:compromise", "612:endure"]}
+{"k": "資金・後援・援助", "w": ["73:finance", "120:sponsor", "559:assist", "577:supplement", "77:grant", "132:invest"]}
+{"k": "投資・つぎ込む・注入", "w": ["132:invest", "1009:inject", "1061:cast"]}
+{"k": "果たす・達成・満たす", "w": ["75:fulfill", "599:accomplish", "509:satisfy", "673:execute", "519:implement", "604:comply"]}
+{"k": "疑う・異議・反論", "w": ["76:suspect", "501:dispute", "660:contradict", "1123:deny", "1031:protest"]}
+{"k": "反対・抗議・抵抗", "w": ["146:oppose", "1031:protest", "95:resist", "501:dispute", "660:contradict", "658:confront", "21:react", "1054:struggle"]}
+{"k": "認める・承認・同意・許す", "w": ["555:approve", "541:admit", "77:grant", "145:acknowledge", "659:consent", "129:tolerate", "1084:embrace", "604:comply", "1067:confess"]}
+{"k": "受け継ぐ", "w": ["78:inherit", "1073:descend"]}
+{"k": "侮辱・傷つける・怒らせる", "w": ["80:insult", "92:offend", "1096:provoke", "1013:irritate", "1045:wound", "645:bully", "1083:embarrass", "644:abuse"]}
+{"k": "いらいら・うんざり", "w": ["1013:irritate", "1002:frustrate", "1079:disgust", "1059:bore", "92:offend", "629:disturb", "1096:provoke"]}
+{"k": "脅す・警告", "w": ["81:threaten", "1048:alert", "1117:caution", "646:notify", "645:bully", "658:confront"]}
+{"k": "妨げ・邪魔・中断", "w": ["82:interfere", "127:interrupt", "629:disturb", "665:disrupt", "668:distract", "61:discourage", "1030:restrain", "580:suspend", "1006:halt", "1002:frustrate"]}
+{"k": "解釈・説明", "w": ["83:interpret", "516:illustrate", "157:clarify", "628:portray", "171:depict", "648:characterize", "55:demonstrate", "116:specify"]}
+{"k": "侵入・征服・占領", "w": ["84:invade", "1069:conquer", "1021:occupy", "611:dominate", "615:defeat", "539:overtake", "631:seize"]}
+{"k": "打ち負かす・克服", "w": ["615:defeat", "1069:conquer", "150:overcome", "626:overwhelm", "1071:crush", "579:surpass", "128:tackle"]}
+{"k": "孤立・分離・隔離", "w": ["85:isolate", "506:exclude", "616:evacuate"]}
+{"k": "正当化・弁護", "w": ["87:justify", "619:defend", "123:insist", "578:claim"]}
+{"k": "移住・移転・移す", "w": ["88:migrate", "1007:emigrate", "554:relocate", "522:transfer", "616:evacuate", "636:transplant", "527:transport", "587:commute"]}
+{"k": "運ぶ・送る・伝える", "w": ["527:transport", "131:transmit", "163:convey", "522:transfer", "1134:forward", "1087:fetch", "11:distribute", "518:submit"]}
+{"k": "伝える・知らせる・述べる", "w": ["163:convey", "131:transmit", "646:notify", "642:state", "606:declare", "1098:remark", "1097:quote", "1040:refer", "145:acknowledge", "1067:confess"]}
+{"k": "交渉・妥協・議論", "w": ["89:negotiate", "605:compromise", "501:dispute", "607:coordinate"]}
+{"k": "おろそか・見落とす・大目に見る", "w": ["91:neglect", "1132:overlook", "1018:omit", "129:tolerate", "143:abandon"]}
+{"k": "所有・保持・占める", "w": ["93:possess", "108:retain", "1021:occupy", "141:maintain"]}
+{"k": "処方・規定・命令", "w": ["94:prescribe", "1065:command", "100:regulate", "621:impose"]}
+{"k": "我慢・耐える", "w": ["95:resist", "129:tolerate", "612:endure", "1053:bear", "125:sustain", "641:undergo", "627:persist", "1030:restrain", "634:suppress"]}
+{"k": "進む・前進・先行", "w": ["96:proceed", "654:advance", "543:precede", "1139:march", "640:accelerate", "539:overtake", "1134:forward"]}
+{"k": "続ける・再開", "w": ["96:proceed", "107:resume", "627:persist", "562:revive", "99:restore"]}
+{"k": "登録・入学・参加", "w": ["504:register", "633:enroll", "574:subscribe", "155:participate", "136:involve", "541:admit", "1008:engage", "98:recruit"]}
+{"k": "規制・制限・抑える", "w": ["100:regulate", "106:restrict", "1030:restrain", "634:suppress", "1004:govern", "613:enforce", "1042:tighten", "1006:halt"]}
+{"k": "調整・適応・合わせる", "w": ["100:regulate", "536:adjust", "532:adapt", "607:coordinate", "29:modify", "582:tailor", "1116:accommodate", "557:reset"]}
+{"k": "改装・修理", "w": ["101:renovate", "99:restore", "1023:rebuild", "1025:refine", "534:modernize", "551:reconstruct"]}
+{"k": "再現・再建", "w": ["102:reproduce", "551:reconstruct", "99:restore", "568:simulate", "562:revive"]}
+{"k": "繁殖・受精・産む", "w": ["102:reproduce", "511:fertilize", "1016:multiply", "1053:bear", "142:yield"]}
+{"k": "辞職・引退・撤退", "w": ["103:resign", "1068:retire", "139:withdraw", "1032:retreat", "1039:surrender", "664:dismiss", "143:abandon"]}
+{"k": "解決・対処・取り組む", "w": ["105:resolve", "166:cope", "128:tackle", "1116:accommodate", "658:confront", "1054:struggle", "150:overcome", "564:attempt", "589:undertake"]}
+{"k": "批判・非難・罰する", "w": ["109:criticize", "1046:accuse", "164:punish", "664:dismiss", "1031:protest", "151:attribute", "1129:discipline"]}
+{"k": "罰・処刑・取り締まる", "w": ["164:punish", "673:execute", "613:enforce", "1129:discipline"]}
+{"k": "逆・ひっくり返す・回転", "w": ["110:reverse", "1133:flip", "565:rotate", "1103:spin", "51:convert"]}
+{"k": "値する・相当する", "w": ["113:deserve", "661:correspond", "1100:represent", "87:justify", "97:qualify"]}
+{"k": "簡単・短く・要約", "w": ["115:simplify", "567:shorten", "575:summarize", "1113:trim", "570:sketch"]}
+{"k": "まとめる・統合・合併", "w": ["575:summarize", "525:integrate", "657:unite", "625:merge", "583:combine", "607:coordinate", "1056:blend", "651:assemble", "572:standardize"]}
+{"k": "具体的に述べる・詳しく", "w": ["116:specify", "157:clarify", "642:state", "648:characterize", "516:illustrate"]}
+{"k": "ためらう・とどまる", "w": ["118:hesitate", "1063:wander", "1006:halt"]}
+{"k": "台無し・壊す・崩壊", "w": ["119:spoil", "173:devastate", "1102:smash", "1071:crush", "671:collapse", "1136:level", "665:disrupt", "167:decay", "1045:wound", "70:explode"]}
+{"k": "腐る・衰える", "w": ["167:decay", "119:spoil", "510:fade", "53:decline", "594:weaken", "597:worsen", "671:collapse"]}
+{"k": "主張・言い張る・要求", "w": ["123:insist", "578:claim", "141:maintain", "624:demand", "1031:protest", "606:declare", "642:state", "627:persist", "5:assume"]}
+{"k": "代わり・交換", "w": ["124:substitute", "1041:swap", "565:rotate", "522:transfer", "577:supplement", "51:convert"]}
+{"k": "象徴・表す・代表", "w": ["126:symbolize", "1100:represent", "25:indicate", "174:reflect", "517:imply", "648:characterize"]}
+{"k": "跡をたどる・追跡", "w": ["130:trace", "33:pursue"]}
+{"k": "含む・巻き込む・構成", "w": ["136:involve", "159:compose", "1003:consist", "525:integrate", "1116:accommodate", "1008:engage"]}
+{"k": "影響・心を動かす", "w": ["546:affect", "136:involve", "592:concern", "647:inspire", "622:infect", "121:stimulate", "1004:govern"]}
+{"k": "関係・結びつく・つなぐ", "w": ["592:concern", "602:associate", "583:combine", "657:unite", "661:correspond", "1135:hook", "525:integrate", "136:involve"]}
+{"k": "取り消す・元に戻す", "w": ["139:withdraw", "110:reverse", "144:abolish", "557:reset", "1075:disable", "1123:deny", "580:suspend"]}
+{"k": "捨てる・処分", "w": ["143:abandon", "1076:discard", "1082:dump", "1033:rid", "1036:shed", "13:eliminate", "91:neglect", "664:dismiss"]}
+{"k": "廃止・やめる・無効", "w": ["144:abolish", "1075:disable", "1062:cease", "13:eliminate", "580:suspend"]}
+{"k": "感謝・ほめる・報いる", "w": ["145:acknowledge", "1122:compliment", "1070:credit", "1029:repay", "1066:compensate"]}
+{"k": "予想・待つ・楽しみ", "w": ["148:anticipate", "1052:await", "1077:predict", "76:suspect", "569:calculate", "593:visualize"]}
+{"k": "功績・特性・特徴", "w": ["151:attribute", "1070:credit", "648:characterize"]}
+{"k": "参加・協力・交流", "w": ["155:participate", "601:cooperate", "603:collaborate", "1012:interact", "657:unite", "559:assist", "1008:engage", "602:associate"]}
+{"k": "協力・調和・団結", "w": ["601:cooperate", "603:collaborate", "607:coordinate", "657:unite", "625:merge"]}
+{"k": "作曲・書く・下書き", "w": ["159:compose", "503:draft", "563:rewrite", "570:sketch", "171:depict", "574:subscribe"]}
+{"k": "描く・スケッチ・演じる", "w": ["171:depict", "628:portray", "570:sketch", "516:illustrate", "1100:represent", "593:visualize", "648:characterize"]}
+{"k": "提案・勧める・候補", "w": ["160:propose", "1092:nominate", "135:urge", "1089:hint", "518:submit"]}
+{"k": "だます・裏切る・隠す", "w": ["168:deceive", "1055:betray", "1078:disguise", "584:tempt", "533:misunderstand"]}
+{"k": "深める・激しくなる", "w": ["169:deepen", "1011:intensify", "122:strengthen", "597:worsen", "153:broaden"]}
+{"k": "購入・手に入れる", "w": ["170:purchase", "42:acquire", "32:obtain"]}
+{"k": "落ち込む・圧倒・打ちのめす", "w": ["172:depress", "173:devastate", "626:overwhelm", "1071:crush", "615:defeat", "61:discourage"]}
+{"k": "反射・反響・光る", "w": ["174:reflect", "1130:echo", "1131:flash", "1101:roar", "632:spark", "639:emit"]}
+{"k": "よく考える・思い出す", "w": ["174:reflect", "1035:recall", "1024:reconsider", "1044:regard", "1064:cherish", "593:visualize", "1086:occur"]}
+{"k": "議論・論争・衝突", "w": ["501:dispute", "1119:clash", "89:negotiate", "1054:struggle", "660:contradict", "658:confront"]}
+{"k": "和らげる・安心・慰める", "w": ["505:ease", "1028:relieve", "526:lessen", "1022:reassure", "1124:console", "1121:comfort", "581:sympathize", "1051:assure", "528:loosen", "594:weaken"]}
+{"k": "不安・困惑・心配", "w": ["629:disturb", "592:concern", "626:overwhelm", "1083:embarrass", "668:distract", "1013:irritate", "1002:frustrate", "665:disrupt"]}
+{"k": "締め出す・除外", "w": ["506:exclude", "90:reject", "664:dismiss", "85:isolate", "609:discriminate", "1018:omit"]}
+{"k": "満足・喜ばせる", "w": ["509:satisfy", "1111:thrill", "1121:comfort", "75:fulfill"]}
+{"k": "ろ過・浄化・精製", "w": ["512:filter", "548:purify", "1025:refine", "1093:polish"]}
+{"k": "ちらっと見る・閲覧・検討", "w": ["514:glance", "1060:browse", "44:review", "638:examine"]}
+{"k": "ほのめかす・意味する", "w": ["517:imply", "1089:hint", "25:indicate", "1100:represent", "652:intend"]}
+{"k": "従う・屈する・降伏", "w": ["518:submit", "142:yield", "604:comply", "1039:surrender", "1032:retreat", "1081:observe", "605:compromise"]}
+{"k": "提出・渡す", "w": ["518:submit", "1039:surrender", "160:propose", "1134:forward"]}
+{"k": "応じる・対応", "w": ["604:comply", "34:respond", "1116:accommodate", "21:react", "659:consent", "509:satisfy"]}
+{"k": "住む・生息・宿泊", "w": ["520:inhabit", "630:reside", "1021:occupy", "1116:accommodate", "1114:exist"]}
+{"k": "差し込む・注入・組み込む", "w": ["523:insert", "1009:inject", "525:integrate", "1138:mount", "1127:dip"]}
+{"k": "ゆるめる・解放", "w": ["528:loosen", "1105:release", "1028:relieve", "666:dissolve", "505:ease", "1033:rid"]}
+{"k": "締める・平らにする・固定", "w": ["1042:tighten", "1136:level", "571:stabilize", "572:standardize", "1135:hook"]}
+{"k": "最大・最小・活用", "w": ["530:maximize", "591:utilize", "508:exploit", "152:boost"]}
+{"k": "操縦・導く・航海", "w": ["535:navigate", "1037:steer", "1004:govern", "1065:command"]}
+{"k": "追い越す・襲う", "w": ["539:overtake", "631:seize", "84:invade", "543:precede"]}
+{"k": "先行・優先", "w": ["543:precede", "544:prioritize", "58:emphasize"]}
+{"k": "重視・優先・大切にする", "w": ["544:prioritize", "58:emphasize", "1064:cherish", "515:highlight", "588:underline"]}
+{"k": "充電・回復・元気", "w": ["549:recharge", "86:recover", "1027:regain", "562:revive", "99:restore", "121:stimulate", "1047:activate"]}
+{"k": "活性化・作動・始める", "w": ["1047:activate", "121:stimulate", "1137:launch", "133:trigger", "640:accelerate", "14:enable", "547:prompt"]}
+{"k": "促進・加速", "w": ["1026:promote", "640:accelerate", "121:stimulate", "152:boost", "654:advance", "547:prompt"]}
+{"k": "設計・計画・意図", "w": ["552:redesign", "503:draft", "652:intend", "582:tailor", "160:propose"]}
+{"k": "手伝う・支える", "w": ["559:assist", "125:sustain", "601:cooperate", "585:tutor", "120:sponsor", "662:accompany", "603:collaborate"]}
+{"k": "試みる・努力・奮闘", "w": ["564:attempt", "1054:struggle", "513:seek", "589:undertake", "1115:venture", "128:tackle"]}
+{"k": "上映・公開・発売", "w": ["566:screen", "1105:release", "1137:launch", "71:expose", "22:exhibit", "590:upload"]}
+{"k": "模擬・演じる・まねる", "w": ["568:simulate", "628:portray", "5:assume", "1078:disguise", "102:reproduce"]}
+{"k": "安定・標準化・統一", "w": ["571:stabilize", "572:standardize", "657:unite", "1136:level", "125:sustain"]}
+{"k": "補う・埋め合わせ", "w": ["577:supplement", "1066:compensate", "1029:repay", "124:substitute", "614:enrich"]}
+{"k": "つるす・漂う・浮かぶ", "w": ["580:suspend", "1080:drift", "1086:occur"]}
+{"k": "同情・共感", "w": ["581:sympathize", "1091:identify", "1124:console"]}
+{"k": "誘惑・引きつける・夢中", "w": ["584:tempt", "1008:engage", "598:absorb", "573:capture", "668:distract", "647:inspire"]}
+{"k": "吸収・取り込む・消化", "w": ["598:absorb", "500:digest", "525:integrate", "49:consume", "625:merge"]}
+{"k": "溶ける・混ざる", "w": ["666:dissolve", "625:merge", "1056:blend", "583:combine", "525:integrate", "598:absorb"]}
+{"k": "弱める・悪化", "w": ["594:weaken", "597:worsen", "53:decline", "167:decay", "526:lessen", "622:infect"]}
+{"k": "集める・集まる", "w": ["651:assemble", "600:accumulate", "98:recruit", "657:unite", "1087:fetch"]}
+{"k": "従事・参加・雇う", "w": ["1008:engage", "1118:employ", "155:participate", "589:undertake"]}
+{"k": "宣言・断言・述べる", "w": ["606:declare", "642:state", "123:insist", "578:claim", "1051:assure", "1098:remark", "1081:observe"]}
+{"k": "公表・発表・放出", "w": ["1105:release", "639:emit", "606:declare", "72:reveal", "1036:shed"]}
+{"k": "支配・圧倒", "w": ["611:dominate", "1004:govern", "626:overwhelm", "1069:conquer", "1065:command"]}
+{"k": "避難・逃げる・退く", "w": ["616:evacuate", "1088:flee", "1032:retreat", "139:withdraw"]}
+{"k": "栄える・よく育つ", "w": ["620:flourish", "635:thrive", "649:excel", "1015:mature", "66:evolve"]}
+{"k": "課す・強制", "w": ["621:impose", "613:enforce", "624:demand"]}
+{"k": "尋ねる・質問", "w": ["623:inquire", "50:consult", "513:seek", "624:demand"]}
+{"k": "固執・続ける", "w": ["627:persist", "123:insist"]}
+{"k": "とらえる・押収・奪う", "w": ["631:seize", "573:capture", "663:deprive", "1107:strip", "84:invade"]}
+{"k": "接種・注射", "w": ["637:vaccinate", "1009:inject", "622:infect"]}
+{"k": "感謝・述べる・発言", "w": ["1098:remark", "1081:observe", "1097:quote", "1040:refer", "642:state"]}
+{"k": "奮い立たせる・わくわく・驚かせる", "w": ["647:inspire", "1111:thrill", "1017:motivate", "1050:amaze", "121:stimulate", "546:affect"]}
+{"k": "顔をしかめる・嫌悪", "w": ["653:frown", "1079:disgust"]}
+{"k": "矛盾・衝突", "w": ["660:contradict", "1119:clash", "146:oppose", "138:violate"]}
+{"k": "一致・調和・釣り合う", "w": ["661:correspond", "607:coordinate", "662:accompany", "659:consent"]}
+{"k": "同行・伴う・付き添う", "w": ["662:accompany", "136:involve"]}
+{"k": "解雇・解散・退ける", "w": ["664:dismiss", "666:dissolve", "90:reject", "139:withdraw"]}
+{"k": "排水・排出・流す", "w": ["669:drain", "639:emit", "1105:release", "1082:dump", "1036:shed", "117:spill"]}
+{"k": "崩壊・倒れる・降りる", "w": ["671:collapse", "1073:descend", "1014:lower", "615:defeat", "1127:dip"]}
+{"k": "挫折・邪魔", "w": ["1002:frustrate", "82:interfere", "665:disrupt", "615:defeat", "1030:restrain"]}
+{"k": "成り立つ・ある・存在する", "w": ["1003:consist", "1114:exist", "1109:remain", "630:reside", "159:compose"]}
+{"k": "移住（国外へ・国内へ）", "w": ["1007:emigrate", "88:migrate", "554:relocate", "630:reside"]}
+{"k": "刺激・いらだたせる", "w": ["1013:irritate", "121:stimulate", "1096:provoke"]}
+{"k": "散らばる・まき散らす・投げる", "w": ["1034:scatter", "1112:toss", "1061:cast", "117:spill", "11:distribute", "1082:dump"]}
+{"k": "思い出す・連想・心に抱く", "w": ["1035:recall", "602:associate", "1064:cherish"]}
+{"k": "回収・取り戻す・引き出す", "w": ["1035:recall", "139:withdraw", "1027:regain", "86:recover", "1087:fetch"]}
+{"k": "返済・補償", "w": ["1029:repay", "1066:compensate"]}
+{"k": "抱きしめる・受け入れる", "w": ["1084:embrace", "43:adopt", "1064:cherish", "1116:accommodate", "129:tolerate"]}
+{"k": "告発・非難・疑う", "w": ["1046:accuse", "76:suspect", "109:criticize"]}
+{"k": "飢える・苦しむ", "w": ["1049:starve", "1054:struggle", "612:endure", "641:undergo"]}
+{"k": "歩き回る・さまよう", "w": ["1063:wander", "1080:drift", "1060:browse", "1139:march", "88:migrate"]}
+{"k": "告白・漏らす", "w": ["1067:confess", "1055:betray", "72:reveal", "71:expose"]}
+{"k": "征服・砕く", "w": ["1071:crush", "1102:smash", "1069:conquer", "1136:level", "615:defeat"]}
+{"k": "降りる・下がる", "w": ["1073:descend", "1014:lower", "1127:dip", "53:decline", "610:decrease"]}
+{"k": "無効・障がい", "w": ["1075:disable", "1045:wound", "594:weaken"]}
+{"k": "変装・隠す", "w": ["1078:disguise", "5:assume"]}
+{"k": "うらやむ・欲しがる", "w": ["1085:envy", "624:demand", "513:seek"]}
+{"k": "跳ぶ・投げる・軽くたたく", "w": ["1090:leap", "1112:toss", "1110:tap", "1133:flip"]}
+{"k": "飛躍・急に増える", "w": ["1090:leap", "152:boost", "654:advance"]}
+{"k": "磨く・仕上げる・整える", "w": ["1093:polish", "1025:refine", "1113:trim", "1126:craft", "1136:level"]}
+{"k": "頼る・手段", "w": ["1095:rely", "1099:resort"]}
+{"k": "引用・繰り返す", "w": ["1097:quote", "1130:echo", "1040:refer"]}
+{"k": "ほえる・鳴る・とどろく", "w": ["1101:roar", "1130:echo", "1120:click", "70:explode"]}
+{"k": "ぶつかる・激突", "w": ["1119:clash", "1102:smash", "1071:crush"]}
+{"k": "回す・交代", "w": ["565:rotate", "1103:spin", "110:reverse", "1133:flip"]}
+{"k": "腫れる・痛める・傷", "w": ["1108:swell", "1106:strain", "1045:wound"]}
+{"k": "削る・切る・はぎ取る", "w": ["1113:trim", "1107:strip", "567:shorten", "618:extract", "1036:shed"]}
+{"k": "存在・生きる・残る", "w": ["1114:exist", "1109:remain", "627:persist", "612:endure", "630:reside"]}
+{"k": "警告・注意", "w": ["1117:caution", "1048:alert", "646:notify", "81:threaten"]}
+{"k": "慰める・ほめる", "w": ["1121:comfort", "1124:console", "1122:compliment", "1022:reassure"]}
+{"k": "拒む・与えない", "w": ["1123:deny", "663:deprive", "90:reject", "139:withdraw"]}
+{"k": "浸す・注ぐ", "w": ["1127:dip", "669:drain", "117:spill"]}
+{"k": "しつける・鍛える", "w": ["1129:discipline", "30:educate", "100:regulate", "164:punish", "165:foster"]}
+{"k": "見渡す・見落とす", "w": ["1132:overlook", "533:misunderstand", "91:neglect"]}
+{"k": "開始・着手", "w": ["1137:launch", "589:undertake", "107:resume", "1008:engage", "1047:activate"]}
+{"k": "開催・乗る・上がる", "w": ["1138:mount", "8:conduct", "1137:launch"]}
+{"k": "退屈・うんざり", "w": ["1059:bore", "1079:disgust", "672:exhaust"]}
+{"k": "義務・責任・約束", "w": ["46:commit", "1051:assure", "24:guarantee"]}
+{"k": "通訳・変換", "w": ["83:interpret", "51:convert"]}
+{"k": "耕す・開発", "w": ["52:cultivate", "508:exploit", "521:innovate"]}
+{"k": "フィルター・選別", "w": ["512:filter", "566:screen", "1092:nominate"]}
+{"k": "大げさ・言い張る", "w": ["68:exaggerate", "538:overestimate", "578:claim"]}
+{"k": "成長・成熟", "w": ["1015:mature", "66:evolve", "1108:swell", "620:flourish", "635:thrive"]}
+{"k": "感染・うつす・悪影響", "w": ["622:infect", "131:transmit", "1:pollute"]}
+{"k": "ほめる・自慢・誇る", "w": ["1057:boast", "1122:compliment", "1070:credit"]}
+{"k": "監督・警備・付き添い", "w": ["576:supervise", "1081:observe", "662:accompany", "38:tend"]}
+{"k": "世話をする", "w": ["38:tend", "1019:nurture", "165:foster", "537:nourish", "1116:accommodate"]}
+{"k": "蒸発・消滅・絶やす", "w": ["617:evaporate", "1058:vanish", "674:extinguish", "666:dissolve", "507:expire"]}
+{"k": "転送・アップロード", "w": ["1134:forward", "590:upload", "131:transmit", "522:transfer", "518:submit"]}
+{"k": "取り消し・中止・やめる", "w": ["1006:halt", "580:suspend", "127:interrupt", "1062:cease", "139:withdraw"]}
+{"k": "書き直す・やり直す", "w": ["563:rewrite", "111:revise", "552:redesign", "557:reset", "1023:rebuild", "503:draft"]}
+{"k": "要求・必要", "w": ["624:demand", "578:claim", "136:involve", "621:impose"]}
+{"k": "掛ける・引く・計算", "w": ["1016:multiply", "1038:subtract", "569:calculate"]}
+{"k": "通勤・移動", "w": ["587:commute", "522:transfer", "527:transport"]}
+{"k": "連れ戻す・復活", "w": ["562:revive", "99:restore", "107:resume", "1027:regain"]}
+{"k": "処分・片づける", "w": ["1033:rid", "1076:discard", "1082:dump", "13:eliminate", "664:dismiss"]}
+{"k": "強く求める", "w": ["135:urge", "624:demand", "123:insist", "1065:command", "578:claim", "621:impose"]}
+{"k": "解散・解放", "w": ["1105:release", "664:dismiss", "1028:relieve", "666:dissolve"]}
+{"k": "似ている・相当", "w": ["67:resemble", "661:correspond", "1100:represent"]}
+{"k": "分類・整理", "w": ["158:classify", "156:categorize", "556:reorganize", "1020:rearrange", "572:standardize", "607:coordinate"]}
+{"k": "あきらめる・手放す", "w": ["143:abandon", "1039:surrender", "142:yield", "103:resign", "139:withdraw", "112:sacrifice"]}
+{"k": "投げる・放つ", "w": ["1061:cast", "1112:toss", "1137:launch", "639:emit", "1105:release"]}
+{"k": "使いこなす", "w": ["1065:command", "529:master", "1069:conquer", "611:dominate"]}
+{"k": "改造", "w": ["51:convert", "101:renovate", "40:transform", "558:reshape", "134:upgrade", "552:redesign"]}
+{"k": "発する・起こす", "w": ["639:emit", "23:generate", "142:yield", "131:transmit"]}
+{"k": "害する・損なう", "w": ["1045:wound", "119:spoil", "92:offend", "622:infect", "1106:strain", "594:weaken", "1128:endanger", "605:compromise", "644:abuse", "1:pollute"]}
+{"k": "説得・動機づけ", "w": ["1072:persuade", "104:convince", "1017:motivate", "647:inspire", "547:prompt", "121:stimulate"]}
+{"k": "運ぶ・負う", "w": ["1053:bear", "163:convey", "527:transport", "131:transmit"]}
+{"k": "蓄える・保存", "w": ["1140:stock", "63:preserve", "47:conserve", "56:deposit", "600:accumulate", "108:retain"]}
+{"k": "デモ・抗議", "w": ["55:demonstrate", "1031:protest", "1139:march"]}
+{"k": "問題を出す", "w": ["1094:pose", "160:propose", "518:submit"]}
+{"k": "要約・消化", "w": ["500:digest", "575:summarize", "1113:trim"]}
+{"k": "画面", "w": ["566:screen", "31:monitor"]}
+{"k": "守る・維持（規則）", "w": ["1081:observe", "604:comply", "75:fulfill", "141:maintain"]}

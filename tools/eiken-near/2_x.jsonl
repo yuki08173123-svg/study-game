@@ -1,0 +1,218 @@
+{"k": "財政・経済・商業", "w": ["369:financial", "424:economic", "406:commercial", "1375:corporate", "383:industrial"]}
+{"k": "十分な", "w": ["370:sufficient", "422:adequate", "889:satisfactory", "423:abundant", "888:acceptable"]}
+{"k": "豊富・多い", "w": ["423:abundant", "457:numerous", "458:countless", "943:multiple", "390:massive", "874:excessive", "931:fertile", "378:substantial"]}
+{"k": "多様・さまざま", "w": ["455:diverse", "943:multiple", "457:numerous", "921:distinct"]}
+{"k": "数えきれない・無限", "w": ["458:countless", "1312:endless", "1313:eternal", "457:numerous", "380:vast"]}
+{"k": "上の・優れた・上級", "w": ["371:upper", "420:superior", "403:advanced", "1314:exceptional", "1372:chief"]}
+{"k": "正確な", "w": ["372:accurate", "404:precise", "1323:strict", "1311:specific", "962:reliable", "1361:valid", "885:punctual", "887:thorough", "886:detailed"]}
+{"k": "正確に・正しく", "w": ["1389:precisely", "1386:correctly", "1388:specifically", "989:definitely"]}
+{"k": "永久・終わりのない・絶え間ない", "w": ["373:permanent", "1313:eternal", "1312:endless", "418:constant", "467:chronic", "954:ongoing", "1328:lengthy"]}
+{"k": "安定・一定・一貫", "w": ["395:stable", "1317:steady", "418:constant", "456:consistent", "373:permanent", "426:sustainable"]}
+{"k": "重要な・重大な", "w": ["374:significant", "439:crucial", "438:critical", "440:vital", "460:essential", "387:primary", "875:fundamental", "907:prominent", "1372:chief", "901:meaningful", "1305:severe", "883:urgent"]}
+{"k": "不可欠・必要", "w": ["460:essential", "440:vital", "439:crucial", "875:fundamental", "438:critical"]}
+{"k": "かなりの・相当な・著しい", "w": ["374:significant", "378:substantial", "379:considerable", "443:remarkable", "909:notable", "441:dramatic", "390:massive", "448:enormous", "946:extensive"]}
+{"k": "意味のある・価値のある", "w": ["901:meaningful", "374:significant", "900:worthwhile", "1338:rewarding", "1341:valuable", "899:beneficial", "450:productive"]}
+{"k": "適切な・ふさわしい", "w": ["375:appropriate", "1329:suitable", "405:relevant", "422:adequate", "956:reasonable", "969:qualified", "1361:valid", "888:acceptable"]}
+{"k": "典型的・よくある・普通の", "w": ["376:typical", "926:ordinary", "1353:frequent", "947:conventional", "447:moderate"]}
+{"k": "特有・独特・特定の", "w": ["376:typical", "377:particular", "922:distinctive", "1311:specific", "921:distinct", "434:ethnic", "1314:exceptional"]}
+{"k": "特別な・並外れた", "w": ["377:particular", "444:extraordinary", "1314:exceptional", "443:remarkable", "922:distinctive", "420:superior", "909:notable"]}
+{"k": "広大・巨大・莫大", "w": ["380:vast", "390:massive", "448:enormous", "946:extensive", "966:overwhelming", "378:substantial", "379:considerable"]}
+{"k": "政治・民主・市民", "w": ["381:political", "916:democratic", "915:civil", "920:official"]}
+{"k": "人工の・偽の・仮想の", "w": ["382:artificial", "939:virtual", "1315:fictional"]}
+{"k": "産業・機械・技術", "w": ["383:industrial", "935:mechanical", "936:technical", "937:technological", "403:advanced"]}
+{"k": "機械的・自動的", "w": ["935:mechanical", "936:technical", "383:industrial", "1318:functional"]}
+{"k": "学問・教育・知的", "w": ["385:academic", "386:educational", "1296:intellectual", "1349:theoretical"]}
+{"k": "ためになる・有益・もうかる", "w": ["386:educational", "899:beneficial", "398:profitable", "1341:valuable", "450:productive", "1338:rewarding", "900:worthwhile", "901:meaningful"]}
+{"k": "主要な・最初の", "w": ["387:primary", "431:initial", "1372:chief", "1309:dominant", "875:fundamental", "460:essential", "878:former"]}
+{"k": "最初の・初期の・以前の", "w": ["431:initial", "387:primary", "944:previous", "878:former", "461:prehistoric"]}
+{"k": "毎年・季節の・定期的", "w": ["388:annual", "1342:seasonal"]}
+{"k": "複雑な", "w": ["389:complex", "412:complicated", "411:delicate", "1346:subtle"]}
+{"k": "わずかな・ささやか", "w": ["391:slight", "1354:minimal", "1346:subtle", "910:modest", "425:scarce", "432:partial"]}
+{"k": "時々の・まれな", "w": ["392:occasional", "425:scarce", "1342:seasonal", "1365:temporary"]}
+{"k": "徐々の・着実な", "w": ["393:gradual", "1317:steady", "418:constant"]}
+{"k": "不安な・心配", "w": ["394:anxious", "1373:concerned", "1326:insecure", "957:uncertain", "904:desperate"]}
+{"k": "切望・熱心な", "w": ["394:anxious", "1327:keen", "904:desperate", "879:ambitious", "1369:intense", "408:willing", "1376:determined"]}
+{"k": "手頃な・安い", "w": ["396:affordable", "956:reasonable", "942:accessible", "888:acceptable"]}
+{"k": "高価な・高すぎる", "w": ["397:costly", "938:precious", "1341:valuable", "1345:steep", "874:excessive"]}
+{"k": "貴重な・大切な", "w": ["938:precious", "1341:valuable", "1340:sacred", "460:essential", "440:vital"]}
+{"k": "有毒・有害・健康に悪い", "w": ["399:toxic", "890:harmful", "958:unhealthy", "1320:hazardous", "465:infectious"]}
+{"k": "危険な・冒険的", "w": ["401:risky", "1320:hazardous", "890:harmful", "399:toxic", "442:endangered", "438:critical", "893:vulnerable", "1326:insecure"]}
+{"k": "短い・簡潔・小型", "w": ["400:brief", "1306:compact", "1365:temporary", "970:instant"]}
+{"k": "長い・長引く", "w": ["1328:lengthy", "467:chronic", "1312:endless", "954:ongoing"]}
+{"k": "革新的・進歩した・現代の", "w": ["402:innovative", "403:advanced", "1364:contemporary", "951:evolutionary", "937:technological", "952:experimental"]}
+{"k": "関係のある", "w": ["405:relevant", "1373:concerned", "918:mutual"]}
+{"k": "意識・気づき", "w": ["407:conscious", "1373:concerned", "1299:sensitive"]}
+{"k": "無意識・気づかない", "w": ["963:unconscious", "1303:blind"]}
+{"k": "進んで・自発的・意欲的", "w": ["408:willing", "870:voluntary", "879:ambitious", "880:aggressive", "1327:keen", "1376:determined"]}
+{"k": "誠実・心からの・本物", "w": ["409:sincere", "891:genuine", "892:authentic"]}
+{"k": "本物・正式・信頼できる", "w": ["892:authentic", "891:genuine", "962:reliable", "1361:valid", "920:official"]}
+{"k": "もろい・弱い・傷つきやすい", "w": ["410:fragile", "411:delicate", "893:vulnerable", "1299:sensitive", "960:unstable", "1326:insecure", "1346:subtle"]}
+{"k": "繊細・微妙・かすか", "w": ["411:delicate", "1346:subtle", "391:slight", "1299:sensitive"]}
+{"k": "優雅な・見事な・魅力的", "w": ["1310:elegant", "411:delicate", "1359:impressive", "445:fascinating", "443:remarkable", "444:extraordinary", "441:dramatic"]}
+{"k": "遠い・離れた・孤立", "w": ["413:distant", "414:isolated", "902:independent"]}
+{"k": "別個・単独・別々", "w": ["921:distinct", "414:isolated", "902:independent", "994:separately"]}
+{"k": "形式ばらない・非公式", "w": ["415:informal", "926:ordinary"]}
+{"k": "明らかな・はっきりした", "w": ["416:apparent", "417:evident", "914:obvious", "921:distinct", "1350:transparent", "1311:specific", "907:prominent"]}
+{"k": "見かけ上・どうやら", "w": ["416:apparent", "480:apparently", "995:seemingly", "993:evidently", "997:supposedly", "996:presumably"]}
+{"k": "見えない・透明", "w": ["419:invisible", "1350:transparent", "1303:blind"]}
+{"k": "劣った・下位", "w": ["421:inferior", "1307:crude", "911:humble"]}
+{"k": "乏しい・不足", "w": ["425:scarce", "1354:minimal", "421:inferior"]}
+{"k": "持続可能・再生可能・環境", "w": ["426:sustainable", "1371:renewable", "949:ecological", "928:reusable", "932:organic"]}
+{"k": "生物・生態・遺伝・進化", "w": ["427:biological", "428:genetic", "932:organic", "949:ecological", "951:evolutionary"]}
+{"k": "効率的・有能・生産的", "w": ["430:efficient", "450:productive", "1347:capable", "1318:functional", "969:qualified", "451:competitive"]}
+{"k": "部分的な", "w": ["432:partial", "491:partly"]}
+{"k": "偏った・不公平", "w": ["432:partial", "1302:biased"]}
+{"k": "集団・共同・相互", "w": ["433:collective", "918:mutual", "1362:universal", "916:democratic"]}
+{"k": "民族・地域・文化", "w": ["434:ethnic", "953:regional", "968:rural"]}
+{"k": "宗教・神聖", "w": ["435:religious", "1340:sacred", "913:moral"]}
+{"k": "視覚・見える", "w": ["437:visual", "1350:transparent"]}
+{"k": "年配・時代遅れ・古い", "w": ["436:elderly", "965:outdated", "947:conventional", "461:prehistoric", "878:former"]}
+{"k": "劇的・急激・急速", "w": ["441:dramatic", "950:rapid", "1345:steep", "466:extreme", "883:urgent"]}
+{"k": "注目すべき・有名な・印象的", "w": ["443:remarkable", "909:notable", "907:prominent", "1359:impressive", "922:distinctive", "444:extraordinary", "1314:exceptional", "374:significant"]}
+{"k": "面白い・魅力的", "w": ["445:fascinating", "1359:impressive", "1338:rewarding", "1337:recreational"]}
+{"k": "厳しい・ひどい", "w": ["446:harsh", "1323:strict", "1305:severe", "898:hostile", "438:critical", "466:extreme", "1345:steep"]}
+{"k": "激しい・極端・強烈", "w": ["1369:intense", "1351:violent", "466:extreme", "1305:severe", "1319:furious", "446:harsh", "451:competitive", "441:dramatic", "880:aggressive", "874:excessive"]}
+{"k": "過度・不必要", "w": ["874:excessive", "466:extreme", "1363:unnecessary", "966:overwhelming"]}
+{"k": "適度・まずまず・妥当", "w": ["447:moderate", "956:reasonable", "910:modest", "888:acceptable", "422:adequate", "889:satisfactory"]}
+{"k": "密集・濃い・詰まった", "w": ["449:dense", "1306:compact", "1369:intense"]}
+{"k": "競争・攻撃・敵意", "w": ["451:competitive", "880:aggressive", "898:hostile", "1351:violent", "879:ambitious"]}
+{"k": "論理的・合理的・道理", "w": ["452:logical", "453:rational", "956:reasonable", "1361:valid", "456:consistent", "1358:realistic"]}
+{"k": "全体の・完全な・包括的", "w": ["454:entire", "945:comprehensive", "1298:absolute", "1362:universal", "887:thorough", "946:extensive", "1356:widespread"]}
+{"k": "完全な・徹底的・詳しい", "w": ["887:thorough", "1298:absolute", "454:entire", "945:comprehensive", "886:detailed", "1323:strict"]}
+{"k": "広範囲・広まった", "w": ["946:extensive", "1356:widespread", "945:comprehensive", "380:vast", "1362:universal"]}
+{"k": "一致・同一・似た", "w": ["919:identical", "456:consistent", "1334:parallel", "918:mutual"]}
+{"k": "絶滅・危機", "w": ["459:extinct", "442:endangered"]}
+{"k": "昔の・先史", "w": ["461:prehistoric", "413:distant", "878:former", "944:previous"]}
+{"k": "海の・沿岸の", "w": ["463:marine", "462:coastal"]}
+{"k": "感染・伝染・広まる", "w": ["465:infectious", "1356:widespread", "399:toxic"]}
+{"k": "慢性・続く", "w": ["467:chronic", "418:constant", "954:ongoing", "373:permanent"]}
+{"k": "心理・精神・知的", "w": ["468:psychological", "908:mental", "1296:intellectual"]}
+{"k": "匿名・わからない", "w": ["469:anonymous", "957:uncertain"]}
+{"k": "徐々に・着実に", "w": ["470:gradually", "973:steadily", "981:increasingly", "1384:slightly"]}
+{"k": "〜する一方で", "w": ["471:whereas", "485:meanwhile"]}
+{"k": "ひどく・著しく・かなり", "w": ["472:severely", "985:significantly", "986:considerably", "988:substantially", "987:dramatically", "1379:widely", "981:increasingly"]}
+{"k": "それにもかかわらず", "w": ["473:nevertheless", "484:nonetheless", "1393:despite", "1392:regardless", "471:whereas", "496:otherwise"]}
+{"k": "さらに・そのうえ・加えて", "w": ["474:moreover", "481:furthermore", "486:besides", "1400:plus", "981:increasingly"]}
+{"k": "したがって・その結果", "w": ["475:thus", "482:consequently", "483:hence", "487:therefore", "478:eventually", "980:ultimately"]}
+{"k": "単に・わずかに・かろうじて", "w": ["476:merely", "494:barely", "1384:slightly", "984:hardly", "495:scarcely", "1394:somewhat"]}
+{"k": "ほとんど〜ない", "w": ["494:barely", "495:scarcely", "984:hardly", "497:seldom"]}
+{"k": "およそ", "w": ["477:approximately", "1390:roughly", "982:relatively", "1394:somewhat", "490:largely"]}
+{"k": "比較的・いくぶん・かなり", "w": ["982:relatively", "983:comparatively", "1394:somewhat", "986:considerably", "1384:slightly", "491:partly"]}
+{"k": "最終的に・結局・根本的に", "w": ["478:eventually", "980:ultimately", "482:consequently"]}
+{"k": "すぐに・急速に", "w": ["479:immediately", "971:instantly", "972:rapidly"]}
+{"k": "即座の・緊急の・急速", "w": ["1370:immediate", "970:instant", "883:urgent", "950:rapid", "955:upcoming"]}
+{"k": "どうやら・おそらく・きっと", "w": ["480:apparently", "996:presumably", "997:supposedly", "995:seemingly", "993:evidently", "990:surely", "991:undoubtedly"]}
+{"k": "確かに・疑いなく", "w": ["989:definitely", "990:surely", "991:undoubtedly", "993:evidently", "1389:precisely", "492:entirely"]}
+{"k": "特に・具体的に", "w": ["488:particularly", "1388:specifically", "1391:primarily", "992:mainly"]}
+{"k": "主に・大部分は", "w": ["490:largely", "992:mainly", "1391:primarily", "1378:commonly", "1000:typically", "1379:widely"]}
+{"k": "一般的に・ふだんは・いつも", "w": ["1000:typically", "1377:normally", "1378:commonly", "975:frequently", "499:constantly", "490:largely", "1379:widely"]}
+{"k": "頻度（よく・時々・まれ）", "w": ["975:frequently", "499:constantly", "498:occasionally", "1378:commonly"]}
+{"k": "ときどき・まれに", "w": ["498:occasionally", "497:seldom"]}
+{"k": "頻繁・絶え間ない", "w": ["1353:frequent", "418:constant", "954:ongoing", "467:chronic"]}
+{"k": "完全に・十分に", "w": ["492:entirely", "493:fully", "1381:effectively", "989:definitely"]}
+{"k": "部分的に・ある程度", "w": ["491:partly", "1394:somewhat", "1384:slightly", "490:largely", "982:relatively"]}
+{"k": "ありがたいことに・意外にも・興味深い", "w": ["489:thankfully", "998:surprisingly", "999:interestingly"]}
+{"k": "違ったふうに・別々に", "w": ["496:otherwise", "994:separately"]}
+{"k": "その間に・現在は", "w": ["485:meanwhile", "974:currently"]}
+{"k": "以前に・かつて・もともと・最初は", "w": ["976:previously", "978:formerly", "1001:originally", "979:initially", "1391:primarily"]}
+{"k": "自発的・任意の・選択", "w": ["870:voluntary", "873:optional", "872:flexible", "902:independent"]}
+{"k": "義務・強制・必須", "w": ["871:compulsory", "1355:mandatory", "460:essential", "876:inevitable"]}
+{"k": "柔軟・寛容・適応", "w": ["872:flexible", "897:tolerant", "882:dynamic"]}
+{"k": "避けられない・確実", "w": ["876:inevitable", "1298:absolute"]}
+{"k": "気が進まない", "w": ["877:reluctant", "961:unwilling", "881:passive"]}
+{"k": "基本的・根本的・主要", "w": ["875:fundamental", "387:primary", "460:essential", "431:initial", "1298:absolute"]}
+{"k": "活動的・力強い・活気", "w": ["882:dynamic", "880:aggressive", "440:vital", "1369:intense"]}
+{"k": "消極的・控えめ・保守的", "w": ["881:passive", "910:modest", "948:conservative", "877:reluctant", "911:humble", "447:moderate"]}
+{"k": "感謝・幸運", "w": ["884:grateful", "1316:fortunate"]}
+{"k": "幸いにも・うまく", "w": ["489:thankfully", "1382:successfully", "1381:effectively"]}
+{"k": "受け入れられる・許容・認められた", "w": ["888:acceptable", "1361:valid", "897:tolerant", "889:satisfactory"]}
+{"k": "抵抗・耐性・免疫", "w": ["894:resistant", "895:immune", "897:tolerant", "877:reluctant", "898:hostile"]}
+{"k": "違法の・強制", "w": ["896:illegal", "1351:violent"]}
+{"k": "寛大・慈善", "w": ["897:tolerant", "1304:charitable", "870:voluntary"]}
+{"k": "独立・自由・自立", "w": ["902:independent", "870:voluntary", "916:democratic"]}
+{"k": "いらいら・怒り・不満", "w": ["903:frustrated", "1319:furious", "898:hostile", "394:anxious"]}
+{"k": "絶望・悲観", "w": ["904:desperate", "906:pessimistic", "903:frustrated"]}
+{"k": "楽観・希望", "w": ["905:optimistic", "408:willing"]}
+{"k": "混乱・困惑・圧倒", "w": ["1374:confused", "903:frustrated", "966:overwhelming", "957:uncertain"]}
+{"k": "目立つ・支配的・優勢", "w": ["907:prominent", "1309:dominant", "420:superior", "922:distinctive", "966:overwhelming", "1372:chief"]}
+{"k": "謙虚・質素・控えめ", "w": ["910:modest", "911:humble", "447:moderate"]}
+{"k": "倫理・道徳", "w": ["912:ethical", "913:moral", "948:conservative"]}
+{"k": "礼儀・上品", "w": ["915:civil", "1310:elegant"]}
+{"k": "国内の・内部の", "w": ["915:civil", "1367:internal"]}
+{"k": "住宅・家", "w": ["917:residential", "1348:suburban"]}
+{"k": "公式・公の・正式", "w": ["920:official", "915:civil", "381:political", "1361:valid"]}
+{"k": "失業・家のない", "w": ["923:unemployed", "1321:homeless"]}
+{"k": "医療・薬・臨床", "w": ["925:clinical", "927:pharmaceutical", "1308:dental"]}
+{"k": "消化・食べられる・体", "w": ["924:digestive", "930:edible", "1333:oral", "1367:internal"]}
+{"k": "再利用・再生・使い捨て", "w": ["928:reusable", "1371:renewable", "929:disposable"]}
+{"k": "肥えた・実り多い", "w": ["931:fertile", "450:productive", "423:abundant", "932:organic"]}
+{"k": "肥満・巨大", "w": ["1332:obese", "390:massive"]}
+{"k": "天然・有機・粗い", "w": ["932:organic", "1307:crude"]}
+{"k": "技術的・専門的・実用的", "w": ["936:technical", "937:technological", "1318:functional"]}
+{"k": "貴重・神聖", "w": ["938:precious", "1340:sacred"]}
+{"k": "事実上・実質的", "w": ["939:virtual", "378:substantial"]}
+{"k": "事実上・実質的に", "w": ["1381:effectively", "988:substantially"]}
+{"k": "統計・数", "w": ["940:statistical", "1349:theoretical", "424:economic"]}
+{"k": "地理・地域・国", "w": ["941:geographical", "953:regional", "462:coastal"]}
+{"k": "利用しやすい・分かりやすい", "w": ["942:accessible", "1350:transparent", "396:affordable", "872:flexible"]}
+{"k": "従来の・保守的・慣習的", "w": ["947:conventional", "948:conservative", "965:outdated", "926:ordinary", "376:typical"]}
+{"k": "臨時・一時的", "w": ["1365:temporary", "400:brief", "444:extraordinary", "392:occasional", "952:experimental"]}
+{"k": "実験・仮想・理論", "w": ["952:experimental", "1349:theoretical", "1297:abstract", "939:virtual", "1315:fictional"]}
+{"k": "進行中・今度の・当面の", "w": ["954:ongoing", "955:upcoming", "1364:contemporary", "1370:immediate"]}
+{"k": "不確か・予測できない・不安定", "w": ["957:uncertain", "959:unpredictable", "960:unstable", "1326:insecure", "1357:unexpected", "1360:random"]}
+{"k": "予想外・偶然・無作為", "w": ["1357:unexpected", "1300:accidental", "1360:random", "959:unpredictable", "963:unconscious"]}
+{"k": "信頼できる・確かな・安定", "w": ["962:reliable", "395:stable", "1317:steady", "1361:valid", "456:consistent"]}
+{"k": "無意識に・自動的に", "w": ["1380:automatically", "963:unconscious"]}
+{"k": "地下・下に", "w": ["964:underground", "977:underneath"]}
+{"k": "圧倒的・激しい", "w": ["966:overwhelming", "1309:dominant", "1369:intense", "1359:impressive"]}
+{"k": "誤解・間違い・混乱", "w": ["967:misleading", "1325:inaccurate", "1374:confused", "1302:biased"]}
+{"k": "田舎・郊外・農業", "w": ["968:rural", "1348:suburban", "384:agricultural", "953:regional"]}
+{"k": "都市・郊外", "w": ["1335:urban", "1331:metropolitan", "1348:suburban"]}
+{"k": "能力・資格・知的", "w": ["969:qualified", "1347:capable", "430:efficient", "1296:intellectual", "451:competitive"]}
+{"k": "ますます・急速に", "w": ["981:increasingly", "972:rapidly", "470:gradually", "987:dramatically"]}
+{"k": "大いに・広く・大幅に", "w": ["985:significantly", "1379:widely", "987:dramatically", "988:substantially", "490:largely"]}
+{"k": "抽象・理論・架空", "w": ["1297:abstract", "1349:theoretical", "1315:fictional"]}
+{"k": "敏感・アレルギー・反応", "w": ["1299:sensitive", "1301:allergic", "411:delicate", "893:vulnerable"]}
+{"k": "具体的・明確", "w": ["1311:specific", "377:particular", "921:distinct", "886:detailed", "404:precise"]}
+{"k": "粗い・下品・乱暴", "w": ["1307:crude", "446:harsh", "1351:violent", "1339:ridiculous"]}
+{"k": "わがまま・偏見", "w": ["1343:selfish", "1302:biased"]}
+{"k": "縦横・平行・険しい", "w": ["1322:horizontal", "1324:vertical", "1334:parallel", "1345:steep"]}
+{"k": "似た・平行・同様", "w": ["1334:parallel", "919:identical", "1385:similarly", "1383:equally"]}
+{"k": "同様に・等しく", "w": ["1385:similarly", "1383:equally", "1387:likewise"]}
+{"k": "自信がない・不安定", "w": ["1326:insecure", "960:unstable", "957:uncertain", "893:vulnerable"]}
+{"k": "言語・口頭", "w": ["1330:linguistic", "1333:oral"]}
+{"k": "娯楽・面白い", "w": ["1337:recreational", "445:fascinating"]}
+{"k": "ばかげた・でたらめ", "w": ["1339:ridiculous", "1360:random", "1307:crude"]}
+{"k": "浅い・表面的・単純", "w": ["1344:shallow", "1307:crude", "391:slight"]}
+{"k": "極地・北極・正反対", "w": ["1336:polar", "1352:arctic"]}
+{"k": "最小限・ごくわずか", "w": ["1354:minimal", "391:slight", "910:modest"]}
+{"k": "現実的・実用的・合理的", "w": ["1358:realistic", "1318:functional", "453:rational", "956:reasonable", "892:authentic"]}
+{"k": "見事な・満足", "w": ["1359:impressive", "1310:elegant", "889:satisfactory", "1314:exceptional", "444:extraordinary"]}
+{"k": "全世界・普遍・一般", "w": ["1362:universal", "1356:widespread", "454:entire", "1298:absolute", "1378:commonly"]}
+{"k": "不必要・余計・任意", "w": ["1363:unnecessary", "873:optional", "874:excessive"]}
+{"k": "現代・同時代・現在", "w": ["1364:contemporary", "974:currently", "954:ongoing"]}
+{"k": "論争・批判的", "w": ["1366:controversial", "438:critical"]}
+{"k": "関心・心配・熱心", "w": ["1373:concerned", "1327:keen", "394:anxious"]}
+{"k": "決心・断固・意欲", "w": ["1376:determined", "879:ambitious", "904:desperate", "880:aggressive"]}
+{"k": "企業・商業", "w": ["1375:corporate", "406:commercial", "383:industrial"]}
+{"k": "自動・正常に", "w": ["1380:automatically", "1377:normally"]}
+{"k": "うまく・効果的に・正しく", "w": ["1382:successfully", "1381:effectively", "1386:correctly"]}
+{"k": "関係なく・無視して", "w": ["1392:regardless", "1393:despite", "473:nevertheless", "484:nonetheless"]}
+{"k": "〜に関して・対して", "w": ["1395:regarding", "1396:towards", "1399:upon"]}
+{"k": "〜の方へ・経由・によって", "w": ["1396:towards", "1397:via", "1398:per", "1399:upon"]}
+{"k": "すぐに・〜するとすぐ", "w": ["479:immediately", "971:instantly", "1399:upon"]}
+{"k": "〜の上に・下に", "w": ["1399:upon", "977:underneath"]}
+{"k": "〜に加えて・以外に", "w": ["486:besides", "1400:plus", "496:otherwise"]}
+{"k": "孤独・よそよそしい・敵意", "w": ["413:distant", "414:isolated", "898:hostile"]}
+{"k": "原子力・無線・科学技術", "w": ["464:nuclear", "937:technological", "429:wireless"]}
+{"k": "時間・期限", "w": ["885:punctual", "1323:strict"]}
+{"k": "環境・生態", "w": ["949:ecological", "426:sustainable", "427:biological"]}
+{"k": "公平・等しい・共通", "w": ["918:mutual", "919:identical", "1383:equally", "433:collective"]}
+{"k": "質素・普通・平凡", "w": ["911:humble", "926:ordinary", "910:modest", "947:conventional"]}
+{"k": "創造・独創", "w": ["402:innovative", "1001:originally", "922:distinctive"]}
+{"k": "緊急・深刻・当面", "w": ["883:urgent", "438:critical", "1305:severe", "1370:immediate", "904:desperate"]}
+{"k": "同様に・そのうえ・このように", "w": ["1387:likewise", "1385:similarly", "475:thus", "474:moreover", "481:furthermore"]}
+{"k": "鋭い・敏感", "w": ["1327:keen", "1299:sensitive", "407:conscious"]}
+{"k": "生命の・生物の", "w": ["440:vital", "427:biological", "932:organic"]}
+{"k": "有効な・機能する", "w": ["1361:valid", "1318:functional", "450:productive"]}
+{"k": "精神的・道徳的", "w": ["908:mental", "913:moral", "468:psychological", "912:ethical"]}

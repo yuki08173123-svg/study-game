@@ -478,6 +478,7 @@ body.timing .ov{top:var(--sbh,52px);padding-top:8px}
 
 <script src="words.js?v=2"></script>
 <script src="idioms.js?v=2"></script>
+<script src="near.js?v=19"></script>
 <script>
 'use strict';
 /* HSYNC BEGIN ─────────────────────────────────────────────
@@ -917,7 +918,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 
-const VER = 18;
+const VER = 19;
 /* ===================== 使う人（兄弟で1台） =====================
    1人目は今までの保存場所のまま（記録はそのまま残る）。2人目からは保存の名前のうしろに「__id」をつけて分ける。
    切りかえたらページを読みなおす。レベル・仕分け・計画・記録・タイマーはすべて人ごと。 */
@@ -1807,10 +1808,14 @@ function kjOf(x){
   return r;
 }
 function kjNear(w, x){ const a = kjOf(w), b = kjOf(x); for(const c of b.m) if(a.all.has(c)) return true; for(const c of a.m) if(b.all.has(c)) return true; return false; }
+/* 意味が近く、どちらも正解に見える組（near.js・塾生の声：overuse〜を使いすぎる と abuse〜を乱用する）。同じ組の語は選択肢に一緒に出さない */
+const NEAR = new Map();
+((window.EIKEN_NEAR || {})[BOOK] || []).forEach(g => g.forEach(a => { if(!NEAR.has(a)) NEAR.set(a, new Set()); g.forEach(b => { if(b !== a) NEAR.get(a).add(b); }); }));
+function isNear(w, x){ const s = NEAR.get(w.w); return !!s && s.has(x.w); }
 function choicesFor(i, dir){
   const w = W[i], mine = mset(w), wk = mkey(w.m);
   const fp = p => (p || '').split('・')[0];
-  const ok = x => x.i !== i && !mine.has(mkey(x.m)) && !mset(x).has(wk) && !kjNear(w, x);
+  const ok = x => x.i !== i && !mine.has(mkey(x.m)) && !mset(x).has(wk) && !kjNear(w, x) && !isNear(w, x);
   const same = W.filter(x => ok(x) && fp(x.p) === fp(w.p));
   const pool = shuffle(same.length >= 3 ? same : W.filter(ok));
   const picked = [], seen = new Set([dir === 'm2w' ? w.w : wk]);

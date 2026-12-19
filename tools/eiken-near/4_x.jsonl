@@ -1,0 +1,147 @@
+{"k": "2番目・次の・別の", "w": ["100:second", "180:next", "179:another"]}
+{"k": "次に・それから・あとで", "w": ["180:next", "227:then", "245:later", "270:after"]}
+{"k": "親切な・やさしい・親しみやすい", "w": ["109:kind", "665:friendly", "681:helpful", "168:good", "481:warm", "691:polite", "474:lovely"]}
+{"k": "新しい・新鮮な・若い", "w": ["166:new", "463:fresh", "197:young"]}
+{"k": "古い・以前の", "w": ["177:old", "172:last", "276:before"]}
+{"k": "〜だけ・ただ・ひとり", "w": ["167:only", "225:just", "219:alone"]}
+{"k": "自分の・1人の・唯一の", "w": ["178:own", "167:only", "205:special"]}
+{"k": "よい・すばらしい・最高の", "w": ["168:good", "171:great", "223:amazing", "459:wonderful", "475:excellent", "482:fantastic", "216:perfect", "474:lovely", "220:cool", "215:beautiful", "170:right"]}
+{"k": "すてきな・美しい・かわいい", "w": ["215:beautiful", "474:lovely", "459:wonderful", "220:cool", "692:colorful", "454:sweet"]}
+{"k": "おいしい・甘い", "w": ["168:good", "684:delicious", "454:sweet"]}
+{"k": "上手に・よく・元気な", "w": ["229:well", "168:good", "466:healthy", "171:great"]}
+{"k": "元気な・健康な・強い", "w": ["466:healthy", "229:well", "214:strong", "168:good"]}
+{"k": "最初の・主な・いちばん", "w": ["169:first", "213:main", "450:favorite", "205:special"]}
+{"k": "最後の・ついに・この前の", "w": ["172:last", "260:finally"]}
+{"k": "正しい・本当の・確かな", "w": ["170:right", "199:true", "185:real", "182:sure", "216:perfect"]}
+{"k": "本当に・実は・とても", "w": ["233:really", "246:actually", "230:very", "231:much"]}
+{"k": "とても・ずっと・あまりに", "w": ["230:very", "231:much", "233:really", "234:too", "232:even", "258:especially"]}
+{"k": "ちょうど・まさに", "w": ["225:just", "170:right", "242:already"]}
+{"k": "大きい・偉大な", "w": ["183:big", "201:large", "171:great", "452:wide", "677:loud"]}
+{"k": "大切な・主な・必要な", "w": ["195:important", "213:main", "456:necessary", "205:special", "183:big"]}
+{"k": "広い・大きい・厚い", "w": ["452:wide", "201:large", "183:big", "679:thick"]}
+{"k": "小さい・とても小さい・低い・短い", "w": ["192:small", "668:tiny", "208:short", "209:low", "197:young"]}
+{"k": "少しの・短い・小さい", "w": ["186:few", "208:short", "192:small"]}
+{"k": "細い・薄い・弱い", "w": ["678:thin", "662:weak", "207:light", "192:small"]}
+{"k": "弱い・貧しい・へたな", "w": ["662:weak", "224:poor", "191:bad"]}
+{"k": "長い・遠い・深い", "w": ["173:long", "193:far", "445:deep", "176:high"]}
+{"k": "遠い・離れて", "w": ["193:far", "241:away", "697:abroad", "173:long"]}
+{"k": "同じ・両方の・〜も", "w": ["174:same", "175:both", "226:also", "234:too", "254:either"]}
+{"k": "〜もまた・〜さえ", "w": ["226:also", "234:too", "254:either", "232:even"]}
+{"k": "いつもの・ふつうの", "w": ["669:usual", "174:same", "442:popular"]}
+{"k": "両方・それぞれ・みんな", "w": ["175:both", "181:each", "292:everyone"]}
+{"k": "すべて・全体の・いっぱい", "w": ["194:whole", "290:everything", "188:full", "292:everyone"]}
+{"k": "もう1つ・ほかに・もう一度", "w": ["179:another", "252:else", "239:again", "226:also"]}
+{"k": "ちがう・別の・奇妙な", "w": ["187:different", "179:another", "666:strange", "200:wrong", "205:special"]}
+{"k": "まちがった・悪い", "w": ["200:wrong", "191:bad"]}
+{"k": "悪い・ひどい・恐ろしい", "w": ["191:bad", "480:terrible", "683:scary", "467:dangerous", "224:poor"]}
+{"k": "具合が悪い・病気の", "w": ["458:sick", "476:ill", "191:bad", "200:wrong", "480:terrible"]}
+{"k": "高い・高価な・深い", "w": ["176:high", "484:expensive", "300:above"]}
+{"k": "背が高い・大きい年（年をとった）", "w": ["176:high", "183:big", "177:old"]}
+{"k": "安い・低い", "w": ["479:cheap", "209:low", "224:poor", "662:weak"]}
+{"k": "ひまな・空いている・無料の", "w": ["184:free", "673:empty"]}
+{"k": "いっぱいの・混雑した・忙しい", "w": ["188:full", "690:crowded", "471:busy"]}
+{"k": "忙しい・にぎやかな・うるさい", "w": ["471:busy", "693:noisy", "677:loud", "690:crowded"]}
+{"k": "うるさい・大きな音の", "w": ["693:noisy", "677:loud", "183:big"]}
+{"k": "十分な・たくさん・いっぱい", "w": ["189:enough", "231:much", "188:full"]}
+{"k": "難しい・かたい・厳しい", "w": ["190:hard", "443:difficult", "214:strong"]}
+{"k": "かたい・厚い・重い", "w": ["190:hard", "679:thick", "451:heavy"]}
+{"k": "一生けんめい・とても・激しい", "w": ["190:hard", "214:strong", "451:heavy", "231:much"]}
+{"k": "簡単な・単純な・楽な", "w": ["210:easy", "441:simple", "207:light", "663:comfortable"]}
+{"k": "簡単に・すぐに・上手に", "w": ["490:easily", "489:quickly", "229:well"]}
+{"k": "地元の・近くの", "w": ["196:local", "211:near"]}
+{"k": "早い・速い・すばやい", "w": ["198:early", "222:fast", "449:quick", "489:quickly", "255:soon"]}
+{"k": "すぐに・急に・突然", "w": ["255:soon", "489:quickly", "496:suddenly", "222:fast", "198:early", "225:just", "242:already"]}
+{"k": "遅い・ゆっくり・遅れた", "w": ["206:late", "460:slow", "695:slowly", "245:later"]}
+{"k": "あとで・まもなく・いつか", "w": ["245:later", "255:soon", "698:someday", "270:after", "227:then", "240:ever"]}
+{"k": "外国の・国際的な", "w": ["440:foreign", "202:international", "697:abroad", "666:strange"]}
+{"k": "外国へ・遠くに", "w": ["697:abroad", "241:away", "257:outside"]}
+{"k": "可能な・たぶん・できる", "w": ["203:possible", "248:maybe", "262:perhaps", "253:probably", "275:may", "272:could"]}
+{"k": "たぶん・おそらく・きっと", "w": ["248:maybe", "262:perhaps", "253:probably", "182:sure", "275:may", "264:will"]}
+{"k": "うれしい・幸せな・わくわく", "w": ["204:happy", "457:glad", "472:excited", "470:lucky", "469:proud"]}
+{"k": "わくわくさせる・おもしろい", "w": ["675:exciting", "448:interesting", "447:funny", "223:amazing", "472:excited"]}
+{"k": "おもしろい・興味がある", "w": ["448:interesting", "453:interested", "472:excited"]}
+{"k": "おかしい・奇妙な", "w": ["447:funny", "666:strange"]}
+{"k": "人気のある・有名な・大好きな", "w": ["442:popular", "461:famous", "450:favorite", "171:great"]}
+{"k": "お気に入り・特別な", "w": ["450:favorite", "205:special", "442:popular"]}
+{"k": "軽い・明るい・うすい", "w": ["207:light", "670:bright", "662:weak", "678:thin"]}
+{"k": "明るい・頭のよい・かしこい", "w": ["670:bright", "464:smart"]}
+{"k": "明るい・色とりどり", "w": ["670:bright", "692:colorful", "207:light"]}
+{"k": "〜に近い・そば・まわり", "w": ["211:near", "237:around", "265:about", "293:along", "180:next"]}
+{"k": "ほぼ・約・もう少しで", "w": ["251:almost", "265:about", "237:around", "211:near"]}
+{"k": "準備ができた・もう", "w": ["212:ready", "242:already"]}
+{"k": "強い・健康な・勇敢な", "w": ["214:strong", "685:brave", "466:healthy"]}
+{"k": "完璧な・ちょうどよい", "w": ["216:perfect", "170:right", "475:excellent"]}
+{"k": "すまない・悲しい・かわいそう", "w": ["217:sorry", "462:sad", "224:poor", "667:worried"]}
+{"k": "さびしい・ひとり・悲しい", "w": ["686:lonely", "219:alone", "462:sad"]}
+{"k": "暑い・暖かい", "w": ["218:hot", "481:warm"]}
+{"k": "すずしい・新鮮な", "w": ["220:cool", "463:fresh"]}
+{"k": "まるい・まわり", "w": ["221:round", "237:around"]}
+{"k": "〜を回って・通り抜けて・横切って", "w": ["221:round", "237:around", "277:through", "298:across", "271:over", "293:along"]}
+{"k": "驚くべき・驚いた・わくわくした", "w": ["223:amazing", "486:surprised", "472:excited", "171:great"]}
+{"k": "豊かな・金持ちの・高価な", "w": ["455:rich", "484:expensive", "188:full"]}
+{"k": "そのとき・それなら・〜するとき", "w": ["227:then", "266:when", "263:if"]}
+{"k": "まだ・今でも・もう", "w": ["235:still", "243:yet", "242:already", "232:even"]}
+{"k": "それでも・とにかく・〜だけれども", "w": ["235:still", "492:anyway", "291:though", "232:even", "243:yet"]}
+{"k": "戻って・後ろ・再び", "w": ["228:back", "297:behind", "239:again"]}
+{"k": "決して〜ない・何もない", "w": ["236:never", "289:nothing", "499:nobody", "288:anything"]}
+{"k": "いつも・よく・ふつうは・ときどき", "w": ["238:always", "261:usually", "250:often", "256:sometimes", "669:usual"]}
+{"k": "もう一度・一度・2回", "w": ["239:again", "244:once", "493:twice", "179:another"]}
+{"k": "今までに・いつか・かつて", "w": ["240:ever", "244:once", "276:before", "698:someday", "249:ago", "242:already"]}
+{"k": "前に・以前に", "w": ["276:before", "249:ago", "244:once", "242:already"]}
+{"k": "一度も・今まで", "w": ["236:never", "240:ever"]}
+{"k": "いっしょに・両方", "w": ["247:together", "175:both", "174:same"]}
+{"k": "たいてい・ほとんど・主に", "w": ["261:usually", "251:almost", "250:often", "253:probably"]}
+{"k": "特に・とても", "w": ["258:especially", "205:special", "233:really", "230:very"]}
+{"k": "外に・中に", "w": ["257:outside", "241:away", "697:abroad"]}
+{"k": "中で・中へ・通って", "w": ["259:inside", "269:into", "277:through"]}
+{"k": "何か・何でも・すべて", "w": ["279:something", "288:anything", "290:everything"]}
+{"k": "だれか・だれでも・みんな", "w": ["286:someone", "294:anyone", "292:everyone", "499:nobody"]}
+{"k": "どこか・どこでも", "w": ["494:somewhere", "495:anywhere", "694:everywhere", "237:around"]}
+{"k": "〜だろう・〜しましょうか・すべき", "w": ["264:will", "498:shall", "274:should", "267:would", "275:may", "285:must"]}
+{"k": "〜すべき・しなければならない・必要な", "w": ["274:should", "285:must", "456:necessary", "498:shall"]}
+{"k": "〜してもよい・できた・〜でしょう", "w": ["275:may", "272:could", "267:would", "264:will", "274:should"]}
+{"k": "〜はいかが・〜しましょうか・〜してくれますか", "w": ["267:would", "272:could", "498:shall", "264:will", "275:may"]}
+{"k": "なぜなら・〜なので・〜以来", "w": ["273:because", "281:since"]}
+{"k": "〜する間に・〜の間・〜するとき", "w": ["278:while", "283:during", "266:when", "280:between", "277:through", "287:until"]}
+{"k": "〜だけれども・一方で", "w": ["291:though", "278:while"]}
+{"k": "〜以来・〜のあと・〜まで", "w": ["281:since", "270:after", "287:until"]}
+{"k": "あとで・後ろに", "w": ["270:after", "297:behind", "228:back", "245:later"]}
+{"k": "〜の上・上方・越えて", "w": ["271:over", "300:above", "298:across", "176:high", "699:upstairs"]}
+{"k": "〜より・〜以上", "w": ["268:than", "271:over", "300:above"]}
+{"k": "〜の下・下方・低い", "w": ["282:under", "497:below", "209:low", "700:downstairs"]}
+{"k": "上の階・下の階", "w": ["699:upstairs", "300:above"]}
+{"k": "もし・〜かどうか・〜のとき", "w": ["263:if", "266:when"]}
+{"k": "〜なしで・〜の外", "w": ["284:without", "257:outside"]}
+{"k": "自分で・ひとりで", "w": ["295:myself", "296:yourself", "299:himself", "500:herself", "178:own", "219:alone"]}
+{"k": "好き・興味・わくわく", "w": ["453:interested", "472:excited", "450:favorite"]}
+{"k": "怖い・心配な・緊張した", "w": ["483:afraid", "671:scared", "667:worried", "682:nervous", "683:scary", "217:sorry"]}
+{"k": "こわい・危険な・ひどい", "w": ["683:scary", "467:dangerous", "480:terrible"]}
+{"k": "安全な・注意深い・確かな", "w": ["444:safe", "672:careful", "182:sure"]}
+{"k": "注意深い・注意深く・ゆっくり", "w": ["672:careful", "696:carefully", "695:slowly"]}
+{"k": "ていねいな・ていねいに・親切な", "w": ["691:polite", "696:carefully", "672:careful", "109:kind"]}
+{"k": "暗い・深い・濃い", "w": ["446:dark", "445:deep", "679:thick"]}
+{"k": "つまらない・退屈した・疲れた", "w": ["680:boring", "687:bored", "478:tired"]}
+{"k": "疲れた・眠い・病気の", "w": ["478:tired", "458:sick", "662:weak", "476:ill"]}
+{"k": "役に立つ・便利な・助けになる", "w": ["477:useful", "689:convenient", "681:helpful", "210:easy", "168:good"]}
+{"k": "楽な・快適な・便利な", "w": ["663:comfortable", "689:convenient", "210:easy", "481:warm", "168:good"]}
+{"k": "やわらかい・静かな・穏やかな", "w": ["485:soft", "664:quiet", "207:light", "662:weak"]}
+{"k": "静かな・内気な・おとなしい", "w": ["664:quiet", "688:shy"]}
+{"k": "内気な・緊張した・こわがり", "w": ["688:shy", "682:nervous", "483:afraid"]}
+{"k": "乾いた・暑い", "w": ["473:dry", "218:hot"]}
+{"k": "ぬれた・雨の", "w": ["676:wet", "463:fresh"]}
+{"k": "野生の・激しい", "w": ["465:wild", "214:strong", "661:angry"]}
+{"k": "自由な・野生の", "w": ["184:free", "465:wild"]}
+{"k": "汚い・悪い", "w": ["674:dirty", "191:bad"]}
+{"k": "怒った・悪い気分・興奮した", "w": ["661:angry", "472:excited", "480:terrible"]}
+{"k": "不可能な・難しい", "w": ["468:impossible", "443:difficult", "190:hard"]}
+{"k": "運のよい・幸せな・特別", "w": ["470:lucky", "204:happy", "455:rich", "457:glad"]}
+{"k": "誇りに思う・うれしい", "w": ["469:proud", "204:happy", "457:glad"]}
+{"k": "自然な・本物の・新鮮な", "w": ["185:real", "463:fresh", "199:true"]}
+{"k": "明日・今夜・そのうち", "w": ["488:tomorrow", "487:tonight", "255:soon", "698:someday", "245:later"]}
+{"k": "昨日・この前・前に", "w": ["491:yesterday", "172:last", "249:ago", "276:before"]}
+{"k": "からの・何もない", "w": ["673:empty", "289:nothing"]}
+{"k": "友好的な・人気の・礼儀正しい", "w": ["665:friendly", "442:popular", "691:polite"]}
+{"k": "ほとんどない・少ない", "w": ["186:few", "251:almost", "224:poor"]}
+{"k": "偉大な・重要な・有名な", "w": ["171:great", "195:important", "461:famous"]}
+{"k": "〜じゅう・〜の間", "w": ["277:through", "283:during"]}
+{"k": "じっとした・静かな", "w": ["235:still", "664:quiet"]}

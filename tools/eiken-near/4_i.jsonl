@@ -1,0 +1,70 @@
+{"k": "見る・見回す・さがす", "w": ["2:look at ~", "11:look around ~", "1:look for ~", "3:look like ~"]}
+{"k": "世話をする・手伝う・親切", "w": ["5:look after ~", "9:take care of ~", "44:help A with B", "69:be kind to ~"]}
+{"k": "楽しみに待つ・待つ", "w": ["4:look forward to ~", "6:wait for ~", "68:be ready for ~", "63:be interested in ~"]}
+{"k": "聞く・うわさを聞く・便りがある", "w": ["7:listen to ~", "18:hear about ~", "43:hear from ~"]}
+{"k": "話す・話しかける", "w": ["8:talk to ~", "52:speak to ~", "53:say hello to ~", "59:make friends with ~"]}
+{"k": "伝える・連絡する・手紙を書く", "w": ["42:write to ~", "43:hear from ~", "53:say hello to ~", "8:talk to ~"]}
+{"k": "書く・メモする", "w": ["42:write to ~", "89:write down ~"]}
+{"k": "あいさつ・さよなら", "w": ["53:say hello to ~", "96:say goodbye to ~", "45:thank A for B"]}
+{"k": "休む・くつろぐ・中断", "w": ["13:take a break", "81:stop ~ing", "48:stay with ~"]}
+{"k": "散歩・歩いて・出かける", "w": ["12:take a walk", "111:on foot", "23:go out", "11:look around ~", "22:go on a trip"]}
+{"k": "出かける・旅行・買い物・海外", "w": ["23:go out", "22:go on a trip", "20:go shopping", "140:go abroad", "26:go away", "47:leave for ~"]}
+{"k": "集まる・会う・友だちになる", "w": ["14:get together", "59:make friends with ~", "48:stay with ~"]}
+{"k": "着く・戻る・来る", "w": ["15:get to ~", "46:arrive at ~", "25:come back", "24:go back", "27:come from ~"]}
+{"k": "乗る・降りる・入る", "w": ["16:get on ~", "15:get to ~"]}
+{"k": "戻る・帰る・帰り道", "w": ["24:go back", "25:come back", "110:on the way home"]}
+{"k": "立ち去る・出発する・さよなら", "w": ["26:go away", "47:leave for ~", "23:go out", "96:say goodbye to ~", "17:get off ~", "24:go back"]}
+{"k": "取り出す・捨てる・脱ぐ・外す", "w": ["19:take out ~", "41:throw away ~", "30:take off ~", "17:get off ~", "32:turn off ~"]}
+{"k": "拾う・迎えに行く・連れ出す", "w": ["33:pick up ~", "19:take out ~", "16:get on ~", "34:clean up ~"]}
+{"k": "離陸する・出発する", "w": ["30:take off ~", "47:leave for ~", "26:go away"]}
+{"k": "身につける・つける", "w": ["29:put on ~", "31:turn on ~", "16:get on ~"]}
+{"k": "始める・動かす", "w": ["31:turn on ~", "82:start ~ing", "147:Go ahead."]}
+{"k": "終わる・やめる・し終える", "w": ["21:be over", "80:finish ~ing", "81:stop ~ing", "38:give up", "100:at last"]}
+{"k": "やめる・消す・捨てる", "w": ["38:give up", "81:stop ~ing", "41:throw away ~", "32:turn off ~"]}
+{"k": "片づける・家事・捨てる", "w": ["34:clean up ~", "49:do the housework", "41:throw away ~"]}
+{"k": "目が覚める・起こす・成長する", "w": ["35:wake up", "37:grow up", "40:get well"]}
+{"k": "生まれる・出身・成長する", "w": ["118:be born", "27:come from ~", "37:grow up"]}
+{"k": "実現する・よくなる・できる", "w": ["39:come true", "40:get well", "70:be able to do"]}
+{"k": "急ぐ・今すぐ", "w": ["36:hurry up", "114:right now"]}
+{"k": "がんばる・しようとする", "w": ["61:do one's best", "76:try to do", "71:be going to do", "75:decide to do"]}
+{"k": "するつもり・決める・したい", "w": ["71:be going to do", "75:decide to do", "73:want to do", "74:would like to do", "78:like ~ing", "4:look forward to ~"]}
+{"k": "しなければならない・必要がある", "w": ["72:have to do", "77:need to do"]}
+{"k": "したい・必要・ほしい", "w": ["73:want to do", "77:need to do", "74:would like to do", "134:Would you like ~?"]}
+{"k": "好き・楽しむ・喜んで", "w": ["78:like ~ing", "79:enjoy ~ing", "133:be happy to do", "63:be interested in ~", "55:have fun", "54:have a good time", "73:want to do"]}
+{"k": "得意・できる・有名", "w": ["62:be good at ~", "70:be able to do", "66:be famous for ~", "63:be interested in ~", "78:like ~ing"]}
+{"k": "考える・心配する・思う", "w": ["50:think about ~", "108:think of ~", "51:worry about ~", "18:hear about ~"]}
+{"k": "心配・こわい・困っている", "w": ["51:worry about ~", "64:be afraid of ~", "106:have trouble with ~", "117:have a hard time"]}
+{"k": "苦労する・忙しい・困る", "w": ["106:have trouble with ~", "117:have a hard time", "28:be busy with ~"]}
+{"k": "かぜ・頭痛・体調", "w": ["56:have a cold", "57:catch a cold", "58:have a headache"]}
+{"k": "遅れる・時間どおり", "w": ["65:be late for ~", "21:be over"]}
+{"k": "いっぱい・忙しい", "w": ["67:be full of ~", "28:be busy with ~", "84:a lot of ~", "85:lots of ~"]}
+{"k": "準備ができている・するつもり", "w": ["68:be ready for ~", "71:be going to do", "70:be able to do"]}
+{"k": "宿題・家事", "w": ["60:do one's homework", "49:do the housework"]}
+{"k": "似ている・一種の", "w": ["3:look like ~", "91:a kind of ~"]}
+{"k": "たくさん・〜以上", "w": ["84:a lot of ~", "85:lots of ~", "126:more than ~"]}
+{"k": "少し・いくつか・1つ", "w": ["86:a little ~", "87:a few ~", "90:a piece of ~", "93:one of ~", "91:a kind of ~", "88:a cup of ~", "94:a pair of ~"]}
+{"k": "分け合う・両方・いっしょに", "w": ["92:share A with B", "124:both A and B", "120:each other", "97:at the same time", "14:get together", "123:between A and B", "48:stay with ~"]}
+{"k": "〜の間・〜から〜まで", "w": ["123:between A and B", "122:from A to B", "124:both A and B"]}
+{"k": "世界中・外国", "w": ["95:all over the world", "140:go abroad"]}
+{"k": "しばらく・長い間・ずっと前", "w": ["98:for a while", "102:for a long time", "119:a long time ago", "136:How long ~?"]}
+{"k": "最初・初めて", "w": ["99:at first", "103:for the first time"]}
+{"k": "ある日・先日・昔・最近", "w": ["116:one day", "149:the other day", "119:a long time ago", "115:these days"]}
+{"k": "今・最近・時間どおり", "w": ["114:right now", "115:these days", "112:on time", "97:at the same time"]}
+{"k": "将来・ある日（いつか）", "w": ["107:in the future", "116:one day"]}
+{"k": "ついに・やっと・終わり", "w": ["100:at last", "21:be over", "80:finish ~ing"]}
+{"k": "となり・前・向こう", "w": ["105:next to ~", "104:in front of ~", "113:over there"]}
+{"k": "遠い・向こう", "w": ["121:far from ~", "113:over there"]}
+{"k": "帰る途中・放課後", "w": ["110:on the way home", "109:after school"]}
+{"k": "まったく〜ない・やめる", "w": ["125:not ~ at all", "81:stop ~ing"]}
+{"k": "提案・〜しませんか・〜はいかが", "w": ["127:How about ~?", "128:Why don't we ~?", "130:Shall we ~?", "129:Shall I ~?", "134:Would you like ~?", "131:Will you ~?", "132:Could you ~?", "148:Why not?"]}
+{"k": "頼む・〜してくれませんか・手伝う", "w": ["131:Will you ~?", "132:Could you ~?", "129:Shall I ~?"]}
+{"k": "〜するつもり（ですか）・しましょうか", "w": ["131:Will you ~?", "71:be going to do", "130:Shall we ~?"]}
+{"k": "したいのですが・いかがですか", "w": ["74:would like to do", "134:Would you like ~?", "132:Could you ~?", "127:How about ~?"]}
+{"k": "たずねる（いくら・どのくらい・何回）", "w": ["135:How much ~?", "136:How long ~?", "137:How often ~?", "127:How about ~?"]}
+{"k": "どうやって・しかた", "w": ["83:how to do", "127:How about ~?", "137:How often ~?"]}
+{"k": "どうしたの・何か困った？", "w": ["138:What's wrong?", "146:What's the matter?", "106:have trouble with ~", "139:That's too bad."]}
+{"k": "いいね・いいですよ・よかったね", "w": ["141:Sounds good.", "142:Good idea.", "143:No problem.", "148:Why not?", "150:Good for you.", "147:Go ahead.", "139:That's too bad."]}
+{"k": "待って・しばらく・今すぐ", "w": ["144:Hold on.", "145:Just a minute.", "6:wait for ~", "98:for a while", "114:right now"]}
+{"k": "たとえば・一種の・〜はどう", "w": ["101:for example", "91:a kind of ~", "93:one of ~", "127:How about ~?"]}
+{"k": "感謝する・親切・喜んで", "w": ["45:thank A for B", "69:be kind to ~", "133:be happy to do", "143:No problem."]}
+{"k": "どう思う・どうですか", "w": ["108:think of ~", "127:How about ~?"]}

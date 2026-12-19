@@ -1,0 +1,41 @@
+{"k": "起きる・立ち上がる・目がさめる", "w": ["1:get up", "12:stand up", "40:wake up"]}
+{"k": "家に帰る・もどる", "w": ["4:go home", "5:come home", "14:come back"]}
+{"k": "家に・家に帰る", "w": ["4:go home", "5:come home", "41:at home"]}
+{"k": "入る・来る", "w": ["13:come in", "14:come back", "5:come home"]}
+{"k": "見る", "w": ["6:look at ~", "27:watch TV"]}
+{"k": "話す", "w": ["9:talk with ~", "10:talk about ~"]}
+{"k": "待つ", "w": ["8:wait for ~", "96:Just a minute."]}
+{"k": "ふろ・シャワー", "w": ["21:take a bath", "22:take a shower"]}
+{"k": "楽しい時・よい一日", "w": ["24:have a good time", "84:Have a nice day."]}
+{"k": "住んでいる・出身だ", "w": ["29:live in ~", "30:be from ~"]}
+{"k": "好き・〜したい", "w": ["33:like ~ing", "34:want to do", "35:like to do"]}
+{"k": "得意だ・好きだ", "w": ["31:be good at ~", "33:like ~ing", "35:like to do"]}
+{"k": "〜しよう・どうですか・さあ", "w": ["36:Let's ~.", "66:How about ~?", "99:Come on."]}
+{"k": "夜に・晩に", "w": ["43:at night", "46:in the evening"]}
+{"k": "夜・昨夜", "w": ["43:at night", "64:last night"]}
+{"k": "午後に・夕方に", "w": ["45:in the afternoon", "46:in the evening"]}
+{"k": "週末・日曜日", "w": ["47:on Sunday", "65:this weekend"]}
+{"k": "毎日・一日中", "w": ["48:every day", "56:all day"]}
+{"k": "たくさんの・とても", "w": ["51:a lot of ~", "55:lots of ~", "63:very much"]}
+{"k": "1杯の", "w": ["53:a cup of ~", "54:a glass of ~"]}
+{"k": "向こうに・となりに・前に", "w": ["57:over there", "59:next to ~", "60:in front of ~"]}
+{"k": "今すぐ・急いで・早く", "w": ["58:right now", "99:Come on.", "100:Hurry up."]}
+{"k": "ええと・ちょっと待って", "w": ["95:Let's see.", "96:Just a minute."]}
+{"k": "どうですか・いかが", "w": ["66:How about ~?", "82:How are you?"]}
+{"k": "何時・何曜日・何日", "w": ["67:What time ~?", "71:What day is it today?", "72:What's the date today?"]}
+{"k": "いくつ・いくら・どれくらい", "w": ["68:How many ~?", "69:How much ~?", "70:How old ~?"]}
+{"k": "何色・どんな種類", "w": ["73:What color ~?", "74:What kind of ~?"]}
+{"k": "〜してもいいですか・してくれますか", "w": ["76:Can I ~?", "77:Can you ~?", "78:May I ~?"]}
+{"k": "ようこそ・はじめまして・元気ですか", "w": ["80:Welcome to ~.", "81:Nice to meet you.", "82:How are you?"]}
+{"k": "またね・よい一日を", "w": ["83:See you.", "84:Have a nice day."]}
+{"k": "よい一日を・幸運を", "w": ["84:Have a nice day.", "94:Good luck."]}
+{"k": "すみません・ごめんなさい", "w": ["85:Excuse me.", "86:I'm sorry."]}
+{"k": "もちろん・いいですよ・その通り", "w": ["87:That's right.", "88:That's OK.", "91:Of course.", "93:Sure."]}
+{"k": "どういたしまして・だいじょうぶ・いいですよ", "w": ["88:That's OK.", "89:You're welcome.", "91:Of course.", "93:Sure."]}
+{"k": "はい、どうぞ・どういたしまして・いいですよ", "w": ["89:You're welcome.", "90:Here you are.", "93:Sure."]}
+{"k": "さあ・はいどうぞ", "w": ["90:Here you are.", "99:Come on."]}
+{"k": "その通り・そう思う・私も", "w": ["87:That's right.", "92:Me too.", "98:I think so."]}
+{"k": "なるほど・ええと・そうですね", "w": ["87:That's right.", "95:Let's see.", "97:I see."]}
+{"k": "なるほど・わかりました・いいですよ", "w": ["88:That's OK.", "93:Sure.", "97:I see."]}
+{"k": "がんばって", "w": ["94:Good luck.", "99:Come on."]}
+{"k": "外出する・出かける", "w": ["15:go out", "16:go shopping", "17:go fishing", "18:go swimming", "19:go camping"]}

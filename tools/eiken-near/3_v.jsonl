@@ -1,0 +1,153 @@
+{"k": "手に入れる・得る", "w": ["1:get", "425:receive", "22:win", "727:earn", "429:accept", "422:catch", "35:buy", "77:pick", "408:reach"]}
+{"k": "着く・届く", "w": ["1:get", "408:reach", "740:arrive", "49:land", "441:enter"]}
+{"k": "〜になる", "w": ["1:get", "20:become", "34:turn", "417:grow", "9:change"]}
+{"k": "作る・生み出す", "w": ["2:make", "90:create", "88:build", "776:invent", "59:design", "455:develop"]}
+{"k": "行く・進む・出発する", "w": ["3:go", "31:leave", "28:move", "96:travel", "712:attend", "86:pass"]}
+{"k": "続く・続ける", "w": ["4:last", "78:continue", "7:keep", "32:stay", "726:repeat"]}
+{"k": "見つける・気づく", "w": ["5:find", "738:discover", "418:notice", "434:realize", "749:explore"]}
+{"k": "分かる・理解する", "w": ["25:understand", "434:realize", "5:find", "1:get", "418:notice"]}
+{"k": "思う・信じる", "w": ["12:believe", "60:guess", "409:wonder", "5:find", "16:hope", "91:expect", "10:mean", "411:imagine", "79:seem"]}
+{"k": "推測・想像・予想", "w": ["60:guess", "411:imagine", "91:expect", "409:wonder", "416:dream"]}
+{"k": "保つ・持つ", "w": ["7:keep", "54:hold", "421:carry", "64:save", "32:stay"]}
+{"k": "変える・交換", "w": ["9:change", "427:exchange", "34:turn", "705:switch", "28:move"]}
+{"k": "動かす・ゆらす", "w": ["28:move", "748:shake", "476:wave", "438:push", "34:turn"]}
+{"k": "意味する・つもり", "w": ["10:mean", "38:plan", "24:matter"]}
+{"k": "重要である", "w": ["24:matter", "436:count"]}
+{"k": "支える・応援・励ます", "w": ["11:support", "767:cheer", "731:encourage", "54:hold"]}
+{"k": "願う・望む・祈る", "w": ["16:hope", "58:wish", "416:dream", "736:pray", "91:expect"]}
+{"k": "注文・買う", "w": ["13:order", "35:buy"]}
+{"k": "順番", "w": ["13:order", "34:turn"]}
+{"k": "命令・管理・導く", "w": ["13:order", "21:control", "715:manage", "53:lead", "454:guide"]}
+{"k": "送る・郵便・届ける", "w": ["17:post", "70:send", "94:text", "711:deliver", "100:contact"]}
+{"k": "気にする・心配", "w": ["18:mind", "431:worry", "409:wonder"]}
+{"k": "いやがる・嫌う", "w": ["18:mind", "72:hate", "739:refuse"]}
+{"k": "払う・お金がかかる・使う", "w": ["19:pay", "44:cost", "403:spend"]}
+{"k": "似合う・合う", "w": ["20:become", "406:fit", "402:agree"]}
+{"k": "抑える・経営する・扱う", "w": ["21:control", "715:manage", "457:treat"]}
+{"k": "勝つ・負かす・成功", "w": ["22:win", "93:beat", "752:succeed", "437:score", "86:pass"]}
+{"k": "覚えている・思い出す", "w": ["23:remember", "746:remind"]}
+{"k": "打つ・たたく・ける", "w": ["26:hit", "93:beat", "747:knock", "459:kick", "438:push", "415:touch"]}
+{"k": "閉める・かぎ・終える", "w": ["27:close", "719:lock", "414:finish"]}
+{"k": "開ける・始める", "w": ["15:open", "432:begin"]}
+{"k": "感動させる", "w": ["28:move", "415:touch", "773:impress", "452:surprise"]}
+{"k": "引き起こす・もたらす", "w": ["29:cause", "39:bring", "2:make"]}
+{"k": "置いていく・忘れる", "w": ["31:leave", "84:forget"]}
+{"k": "とどまる・滞在・立つ・待つ", "w": ["32:stay", "30:wait", "66:stand", "446:camp"]}
+{"k": "確認・調べる・見直す", "w": ["36:check", "69:review", "405:search", "749:explore"]}
+{"k": "復習・練習・くり返す", "w": ["69:review", "85:practice", "726:repeat", "464:exercise"]}
+{"k": "演じる・行動する", "w": ["37:act", "468:perform", "716:sing"]}
+{"k": "計画・準備・設計", "w": ["38:plan", "710:prepare", "59:design", "447:decide"]}
+{"k": "持ってくる・運ぶ・連れていく", "w": ["39:bring", "421:carry", "711:deliver", "67:drive", "1:get", "53:lead"]}
+{"k": "会う・迎える", "w": ["42:meet", "102:welcome", "754:gather", "100:contact", "95:join"]}
+{"k": "招く・歓迎・祝う", "w": ["750:invite", "102:welcome", "723:celebrate"]}
+{"k": "切る・こわす・傷つける", "w": ["45:cut", "57:break", "407:hurt", "717:burn"]}
+{"k": "戦う・けんか", "w": ["47:fight", "93:beat"]}
+{"k": "のがす・失う", "w": ["48:miss", "76:lose", "702:fail", "757:skip", "99:drop"]}
+{"k": "記録・写す・印刷", "w": ["50:record", "448:copy", "714:print", "465:download"]}
+{"k": "ふくむ・おおう", "w": ["51:include", "80:cover", "473:fill"]}
+{"k": "分ける・共有", "w": ["52:share", "427:exchange"]}
+{"k": "導く・案内・教える", "w": ["53:lead", "454:guide", "467:teach", "743:introduce", "419:explain"]}
+{"k": "帰る・返す・返事", "w": ["55:return", "720:reply", "61:answer"]}
+{"k": "起こる・現れる", "w": ["56:happen", "430:appear"]}
+{"k": "答える・解く", "w": ["61:answer", "732:solve", "720:reply"]}
+{"k": "〜のように見える・聞こえる", "w": ["79:seem", "63:sound", "430:appear", "724:smell", "458:taste"]}
+{"k": "鳴る・鳴く", "w": ["443:ring", "63:sound", "716:sing"]}
+{"k": "救う・守る", "w": ["64:save", "729:rescue", "410:protect", "7:keep"]}
+{"k": "たくわえる・集める・つむ", "w": ["64:save", "744:collect", "754:gather", "77:pick", "450:raise"]}
+{"k": "ついて行く・従う", "w": ["65:follow", "454:guide"]}
+{"k": "乗る・運転・飛ぶ", "w": ["426:ride", "67:drive", "453:fly"]}
+{"k": "信用・尊敬", "w": ["68:trust", "12:believe", "89:respect"]}
+{"k": "楽しむ・くつろぐ", "w": ["73:enjoy", "751:relax"]}
+{"k": "好む・選ぶ・決める", "w": ["709:prefer", "413:choose", "77:pick", "447:decide", "71:vote"]}
+{"k": "死ぬ・消える・かくれる", "w": ["83:die", "763:disappear", "713:hide", "86:pass"]}
+{"k": "殺す・狩る", "w": ["74:kill", "725:hunt"]}
+{"k": "加える・つなぐ・混ぜる", "w": ["75:add", "461:mix", "95:join", "742:connect"]}
+{"k": "増える・上がる・育つ", "w": ["81:increase", "442:rise", "450:raise", "417:grow", "455:develop", "75:add"]}
+{"k": "上げる・持ち上げる・拾う", "w": ["450:raise", "721:lift", "77:pick"]}
+{"k": "のぼる・登る", "w": ["442:rise", "756:climb", "772:hike"]}
+{"k": "育てる・えさをやる・植える", "w": ["450:raise", "417:grow", "466:feed", "420:plant"]}
+{"k": "練習・運動", "w": ["85:practice", "464:exercise"]}
+{"k": "申し出る・提案・引き受ける", "w": ["87:offer", "456:suggest", "753:volunteer"]}
+{"k": "出す・食べ物を与える・おごる", "w": ["428:serve", "87:offer", "466:feed", "457:treat"]}
+{"k": "すすめる", "w": ["731:encourage", "456:suggest"]}
+{"k": "許す・受け入れる・賛成", "w": ["92:allow", "429:accept", "402:agree"]}
+{"k": "加わる・出席・所属", "w": ["95:join", "712:attend", "441:enter", "741:belong"]}
+{"k": "旅行・ハイキング・探検", "w": ["96:travel", "772:hike", "446:camp", "749:explore"]}
+{"k": "渡る・通り過ぎる", "w": ["97:cross", "86:pass"]}
+{"k": "手渡す・渡す", "w": ["86:pass", "87:offer", "55:return"]}
+{"k": "落とす・落ちる", "w": ["99:drop", "702:fail"]}
+{"k": "投げる・落とす", "w": ["435:throw", "99:drop", "459:kick"]}
+{"k": "連絡・さわる・接触", "w": ["100:contact", "415:touch", "408:reach", "742:connect"]}
+{"k": "売る・貸す", "w": ["401:sell", "708:rent", "774:lend"]}
+{"k": "借りる", "w": ["769:borrow", "708:rent"]}
+{"k": "過ごす・時間をつぶす", "w": ["403:spend", "86:pass", "32:stay", "74:kill"]}
+{"k": "そうじ・取り除く", "w": ["404:clean", "462:remove"]}
+{"k": "みがく・きれいに", "w": ["404:clean", "760:shine"]}
+{"k": "さがす", "w": ["405:search", "725:hunt", "5:find"]}
+{"k": "痛む・やけど・動揺させる", "w": ["407:hurt", "717:burn", "703:upset"]}
+{"k": "身につける・着る", "w": ["412:wear", "421:carry"]}
+{"k": "終える・やめる・中止", "w": ["414:finish", "759:cancel", "27:close"]}
+{"k": "休む・抜かす", "w": ["757:skip", "48:miss"]}
+{"k": "夢・希望", "w": ["416:dream", "16:hope", "58:wish"]}
+{"k": "お知らせ・警告・注意", "w": ["418:notice", "768:warn", "746:remind"]}
+{"k": "説明・紹介・話す", "w": ["419:explain", "743:introduce", "470:discuss"]}
+{"k": "温める・焼く・溶かす", "w": ["423:heat", "717:burn", "775:bake", "771:melt"]}
+{"k": "驚かせる・怖がらせる・動揺させる", "w": ["452:surprise", "765:scare", "703:upset", "409:wonder", "748:shake"]}
+{"k": "質問・面接", "w": ["424:interview", "405:search"]}
+{"k": "うそ・横になる", "w": ["433:lie", "751:relax"]}
+{"k": "数える・量る・得点", "w": ["436:count", "770:weigh", "437:score"]}
+{"k": "くらべる・量る", "w": ["730:compare", "770:weigh"]}
+{"k": "引く・押す・取り除く", "w": ["439:pull", "444:draw", "438:push", "462:remove"]}
+{"k": "むだにする・使う", "w": ["440:waste", "403:spend", "76:lose", "435:throw"]}
+{"k": "描く・ぬる", "w": ["444:draw", "718:paint", "59:design", "448:copy"]}
+{"k": "よくなる・直す", "w": ["445:improve", "455:develop", "451:fix", "733:repair", "417:grow"]}
+{"k": "直す・解決・用意", "w": ["451:fix", "733:repair", "732:solve", "710:prepare"]}
+{"k": "発明・開発・発見", "w": ["776:invent", "90:create", "455:develop", "738:discover"]}
+{"k": "再利用・くり返す", "w": ["777:recycle", "726:repeat", "55:return"]}
+{"k": "起こす・目覚める", "w": ["449:wake", "450:raise", "442:rise"]}
+{"k": "跳ぶ・飛ぶ", "w": ["463:jump", "453:fly", "757:skip"]}
+{"k": "約束・決心", "w": ["460:promise", "447:decide", "402:agree"]}
+{"k": "ぬぐ・取る", "w": ["462:remove", "77:pick"]}
+{"k": "笑う・ほほえむ", "w": ["469:laugh", "472:smile", "767:cheer"]}
+{"k": "話し合う・言う・不満", "w": ["470:discuss", "755:complain"]}
+{"k": "さけぶ・泣く・声援", "w": ["706:cry", "766:shout", "767:cheer"]}
+{"k": "包む・詰める・荷造り", "w": ["758:wrap", "471:pack", "473:fill", "80:cover"]}
+{"k": "抱く", "w": ["764:hug", "54:hold"]}
+{"k": "逃げる・出る・かくれる", "w": ["474:escape", "31:leave", "713:hide"]}
+{"k": "展示・掲示・見せる", "w": ["475:display", "17:post", "743:introduce", "468:perform"]}
+{"k": "ふる・ゆれる", "w": ["476:wave", "748:shake"]}
+{"k": "掛ける・固定する", "w": ["704:hang", "451:fix", "742:connect"]}
+{"k": "経営・なんとかする", "w": ["715:manage", "752:succeed"]}
+{"k": "急ぐ", "w": ["728:rush", "762:hurry"]}
+{"k": "吹く・風・飛ぶ", "w": ["707:blow", "453:fly"]}
+{"k": "断る・取り消す・いやがる", "w": ["739:refuse", "759:cancel"]}
+{"k": "おくらせる・中止", "w": ["737:delay", "759:cancel"]}
+{"k": "盗む・取る・つかまえる", "w": ["734:steal", "422:catch", "1:get"]}
+{"k": "つかまえる・持つ", "w": ["422:catch", "54:hold"]}
+{"k": "燃える・輝く", "w": ["717:burn", "760:shine"]}
+{"k": "結婚・一緒になる", "w": ["735:marry", "95:join"]}
+{"k": "教える・かせぐ以外の学ぶ・卒業", "w": ["722:graduate", "414:finish", "86:pass"]}
+{"k": "におい・味", "w": ["724:smell", "458:taste"]}
+{"k": "残す・取っておく", "w": ["31:leave", "64:save", "7:keep"]}
+{"k": "（会を）開く・開ける", "w": ["54:hold", "15:open"]}
+{"k": "気にする・重要", "w": ["18:mind", "24:matter"]}
+{"k": "話について行く・分かる", "w": ["65:follow", "25:understand", "422:catch"]}
+{"k": "満たす", "w": ["42:meet", "473:fill"]}
+{"k": "休けい・休む", "w": ["57:break", "751:relax", "757:skip"]}
+{"k": "料理する・用意する", "w": ["451:fix", "775:bake", "2:make", "710:prepare", "423:heat"]}
+{"k": "養う・育てる", "w": ["11:support", "466:feed", "450:raise"]}
+{"k": "おごる・払う", "w": ["457:treat", "19:pay"]}
+{"k": "記録・得点", "w": ["50:record", "437:score"]}
+{"k": "投げる・渡す", "w": ["435:throw", "86:pass"]}
+{"k": "行う・なんとかする", "w": ["468:perform", "37:act", "715:manage", "54:hold"]}
+{"k": "打つ・サーブ", "w": ["428:serve", "26:hit"]}
+{"k": "集中・気にする", "w": ["98:focus", "18:mind"]}
+{"k": "現れる・入る・着く", "w": ["430:appear", "441:enter", "740:arrive"]}
+{"k": "つなぐ・加わる", "w": ["742:connect", "95:join"]}
+{"k": "言う・言い足す", "w": ["75:add", "419:explain"]}
+{"k": "打ち負かす・こわす", "w": ["93:beat", "57:break"]}
+{"k": "輝く・鳴る以外の燃える", "w": ["760:shine", "717:burn"]}
+{"k": "決める・固定する", "w": ["447:decide", "451:fix"]}
+{"k": "奪う・取り除く", "w": ["734:steal", "462:remove"]}
+{"k": "運ぶ・動かす", "w": ["421:carry", "28:move"]}
+{"k": "取り出す・引く", "w": ["444:draw", "439:pull"]}

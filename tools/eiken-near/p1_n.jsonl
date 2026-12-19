@@ -1,0 +1,340 @@
+{"k": "専門知識・熟達", "w": ["137:expertise", "604:proficiency", "1397:mastery", "182:credential"]}
+{"k": "適性・才能・素質", "w": ["153:aptitude", "225:endowment", "1448:instinct", "268:ingenuity", "1417:wit"]}
+{"k": "前提・必要条件", "w": ["138:prerequisite", "598:premise", "633:assumption", "1401:necessity", "611:provision", "993:parameter"]}
+{"k": "食い違い・不一致・格差", "w": ["139:discrepancy", "209:disparity", "652:inequality", "1382:imbalance", "200:deviation", "205:discord"]}
+{"k": "矛盾・逆説・板挟み", "w": ["577:paradox", "619:dilemma", "139:discrepancy", "149:ambiguity"]}
+{"k": "逆境・苦難・試練", "w": ["140:adversity", "251:hardship", "571:ordeal", "591:plight", "213:distress", "1400:misery", "651:setback", "1403:nightmare", "1011:rigor", "162:calamity"]}
+{"k": "苦悩・苦痛・絶望", "w": ["213:distress", "1053:anguish", "1400:misery", "1338:despair", "591:plight"]}
+{"k": "始まり・発足・到来", "w": ["141:inception", "569:onset", "1070:commencement", "1423:advent", "948:outbreak", "940:threshold", "1385:infancy"]}
+{"k": "残り・遺物・名残", "w": ["142:remnant", "634:residue", "1407:remainder", "1175:leftover", "626:relic", "671:surplus", "538:legacy"]}
+{"k": "残骸・がれき・破片", "w": ["957:wreckage", "1402:debris", "245:fragment", "142:remnant", "634:residue"]}
+{"k": "遺産・伝統", "w": ["223:heritage", "538:legacy", "626:relic", "1370:folklore", "1020:asset", "1025:testament"]}
+{"k": "骨董品・遺物", "w": ["1365:antique", "626:relic"]}
+{"k": "不足・欠乏・赤字", "w": ["143:deficit", "189:dearth", "193:deficiency", "647:scarcity", "941:shortage", "1041:drought"]}
+{"k": "欠点・欠陥・不利な点", "w": ["216:drawback", "1067:flaw", "193:deficiency", "542:liability", "1372:glitch", "1416:vice", "199:detriment"]}
+{"k": "損害・不利益", "w": ["199:detriment", "1024:toll", "252:havoc", "216:drawback", "1461:penalty"]}
+{"k": "観点・見方・考え方", "w": ["144:perspective", "1018:standpoint", "574:outlook", "985:mindset", "582:perception", "606:insight"]}
+{"k": "考え・概念・思想", "w": ["562:notion", "260:ideology", "582:perception", "650:sentiment", "215:doctrine", "985:mindset"]}
+{"k": "見通し・見込み・可能性", "w": ["1012:prospect", "574:outlook", "971:likelihood", "144:perspective", "238:feasibility", "1042:viability", "242:foresight"]}
+{"k": "検察官・弁護士", "w": ["145:prosecutor", "1436:attorney"]}
+{"k": "豊かさ・繁栄", "w": ["146:affluence", "609:prosperity", "1419:abundance", "1447:boom"]}
+{"k": "豊富さ・大量・余剰", "w": ["1419:abundance", "671:surplus", "1449:bulk", "1004:pile", "1005:redundancy", "1175:leftover", "146:affluence"]}
+{"k": "疑惑・申し立て・主張", "w": ["147:allegation", "155:assertion", "178:contention", "589:plea", "1442:suspicion"]}
+{"k": "疑い・懐疑", "w": ["1442:suspicion", "654:skepticism", "147:allegation"]}
+{"k": "同盟・連合・連帯", "w": ["148:alliance", "165:coalition", "655:solidarity", "1427:ally", "1446:bond", "1393:liaison"]}
+{"k": "統合・合併・融合", "w": ["549:merger", "976:integration", "1056:fusion", "165:coalition", "1422:acquisition", "148:alliance"]}
+{"k": "異常・例外・不調", "w": ["150:anomaly", "1466:disorder", "1372:glitch", "200:deviation"]}
+{"k": "義務・責任", "w": ["151:obligation", "542:liability", "639:commitment", "1420:accountability", "545:mandate"]}
+{"k": "約束・誓い", "w": ["639:commitment", "590:pledge", "566:oath", "1033:undertaking"]}
+{"k": "不安・緊張・動揺", "w": ["152:apprehension", "969:tension", "1034:unrest", "213:distress"]}
+{"k": "熱望・意欲・衝動", "w": ["154:aspiration", "265:inclination", "262:impulse", "1023:temptation", "1002:pursuit", "567:obsession"]}
+{"k": "亡命・避難・保護", "w": ["156:asylum", "623:refuge", "644:sanctuary", "1418:exile", "1361:evacuation"]}
+{"k": "難民・逃亡者・追放者", "w": ["1455:refugee", "248:fugitive", "1418:exile", "1242:outcast"]}
+{"k": "大量流出・避難・撤退", "w": ["234:exodus", "1361:evacuation", "614:removal"]}
+{"k": "自治・主権・支配", "w": ["158:autonomy", "656:sovereignty", "273:jurisdiction", "1350:dominance", "1397:mastery"]}
+{"k": "支配・優位・独占", "w": ["1350:dominance", "555:monopoly", "1397:mastery", "656:sovereignty", "1368:privilege"]}
+{"k": "圧政・抑圧", "w": ["1031:tyranny", "570:oppression", "624:regime"]}
+{"k": "政権・体制・王朝", "w": ["624:regime", "1354:dynasty", "255:hierarchy", "1450:cabinet"]}
+{"k": "君主・王朝", "w": ["785:monarch", "1354:dynasty"]}
+{"k": "反発・反乱・反抗", "w": ["159:backlash", "192:defiance", "618:rebellion", "773:revolt", "631:resentment"]}
+{"k": "反乱・暴動・騒乱", "w": ["618:rebellion", "773:revolt", "641:riot", "1034:unrest", "1037:uproar", "1029:turbulence", "945:turmoil", "947:upheaval"]}
+{"k": "反対・異議・反対意見", "w": ["212:dissent", "1404:objection", "192:defiance", "159:backlash"]}
+{"k": "違反・侵害・重罪", "w": ["160:breach", "267:infringement", "1367:felony"]}
+{"k": "官僚制・階層制・役所", "w": ["161:bureaucracy", "255:hierarchy", "553:bureau"]}
+{"k": "大災害・惨事・災い", "w": ["162:calamity", "163:catastrophe", "252:havoc", "1032:curse"]}
+{"k": "大混乱・無秩序・騒ぎ", "w": ["252:havoc", "1452:chaos", "945:turmoil", "909:anarchy", "1029:turbulence", "1466:disorder", "947:upheaval", "1037:uproar", "1034:unrest"]}
+{"k": "大変動・改革・転換", "w": ["947:upheaval", "552:reform", "943:transition", "1462:conversion", "625:breakthrough"]}
+{"k": "移行・変化・入れ替わり", "w": ["943:transition", "1462:conversion", "946:turnover"]}
+{"k": "におい・香り", "w": ["164:odor", "904:fragrance"]}
+{"k": "商品・必需品・財産", "w": ["166:commodity", "1401:necessity", "1020:asset"]}
+{"k": "思いやり・同情・慈悲・共感", "w": ["167:compassion", "1395:empathy", "1399:mercy", "244:generosity", "1009:courtesy"]}
+{"k": "慈悲・恩赦・免除", "w": ["1399:mercy", "1052:amnesty", "233:exemption", "1428:immunity"]}
+{"k": "慰め・安らぎ", "w": ["174:consolation", "167:compassion", "1022:sustenance"]}
+{"k": "順守・同調・服従", "w": ["168:compliance", "171:conformity", "1369:fidelity"]}
+{"k": "譲歩・妥協・合意・和解", "w": ["169:concession", "621:reconciliation", "586:consensus", "1028:truce", "1415:treaty"]}
+{"k": "仲裁・介入", "w": ["271:intervention", "621:reconciliation"]}
+{"k": "条約・協定・憲章・議定書", "w": ["1415:treaty", "1453:charter", "610:protocol", "590:pledge"]}
+{"k": "推測・仮説・仮定", "w": ["172:conjecture", "660:speculation", "572:hypothesis", "633:assumption", "562:notion", "598:premise"]}
+{"k": "直感・本能・衝動", "w": ["272:intuition", "1448:instinct", "1055:gut", "262:impulse", "606:insight"]}
+{"k": "洞察・先見・知恵", "w": ["606:insight", "242:foresight", "272:intuition", "1417:wit", "582:perception", "137:expertise"]}
+{"k": "良心・自責の念", "w": ["173:conscience", "627:remorse"]}
+{"k": "陰謀・たくらみ・策", "w": ["175:conspiracy", "240:scheme", "936:tactic"]}
+{"k": "計画・作戦・手順・議題", "w": ["240:scheme", "936:tactic", "610:protocol", "959:agenda", "1033:undertaking", "599:initiative"]}
+{"k": "取り組み・事業・努力", "w": ["599:initiative", "1033:undertaking", "222:endeavor", "1002:pursuit", "1445:bid"]}
+{"k": "軽蔑", "w": ["176:contempt", "208:disdain", "1230:scorn"]}
+{"k": "敵意・憎しみ・悪意", "w": ["258:hostility", "1377:hatred", "544:malice", "631:resentment"]}
+{"k": "怒り・憤り", "w": ["575:outrage", "1045:wrath", "631:resentment", "383:temper", "583:outburst", "1037:uproar"]}
+{"k": "不満・苦情", "w": ["249:grievance", "1344:discontent", "631:resentment", "1404:objection"]}
+{"k": "敵・脅威", "w": ["912:foe", "1398:menace", "980:predator"]}
+{"k": "論争・対立・不和", "w": ["178:contention", "578:controversy", "205:discord", "247:friction", "969:tension", "1010:rift", "642:rivalry", "212:dissent"]}
+{"k": "亀裂・割れ目・骨折", "w": ["1010:rift", "160:breach", "780:fracture"]}
+{"k": "圧力団体・支持者・擁護", "w": ["177:lobby", "1424:advocacy", "608:proponent", "224:endorsement"]}
+{"k": "支持者・後援者・味方", "w": ["608:proponent", "581:patron", "1427:ally", "1071:constituent", "999:protagonist"]}
+{"k": "支持・承認・認識", "w": ["224:endorsement", "241:recognition", "997:acceptance", "643:sanction", "1424:advocacy"]}
+{"k": "不測の事態・想定される事態・偶然", "w": ["179:contingency", "136:coincidence", "960:scenario", "559:phenomenon", "825:circumstance"]}
+{"k": "確信・信用・信頼性", "w": ["180:conviction", "185:credibility", "1058:authenticity", "269:integrity"]}
+{"k": "本物であること・正当性・妥当性", "w": ["1058:authenticity", "541:legitimacy", "949:validity", "185:credibility", "1006:relevance", "1390:justification"]}
+{"k": "評決・有罪判決・法令・命令", "w": ["950:verdict", "180:conviction", "190:decree", "1386:injunction", "1343:directive", "545:mandate"]}
+{"k": "法律・法令・条例", "w": ["664:statute", "665:legislation", "989:ordinance", "190:decree", "1456:clause", "540:legislature", "215:doctrine"]}
+{"k": "議会・内閣・委員会", "w": ["540:legislature", "1450:cabinet", "1459:commission", "1472:forum", "194:delegation"]}
+{"k": "条項・修正条項", "w": ["1456:clause", "611:provision", "1431:amendment"]}
+{"k": "修正・改革", "w": ["1431:amendment", "552:reform", "961:remedy"]}
+{"k": "権限・管轄権・主権", "w": ["545:mandate", "273:jurisdiction", "656:sovereignty", "207:discretion", "1459:commission"]}
+{"k": "訴訟", "w": ["536:lawsuit", "1396:litigation"]}
+{"k": "嘆願・請願", "w": ["589:plea", "587:petition"]}
+{"k": "相当するもの・類似・複製", "w": ["181:counterpart", "962:analogy", "630:replica", "1342:correlation", "1358:equity"]}
+{"k": "複製・偽造・詐欺", "w": ["630:replica", "243:forgery", "246:fraud", "1410:scam"]}
+{"k": "詐欺・偽善・誘惑", "w": ["246:fraud", "1410:scam", "259:hypocrisy", "1464:corruption"]}
+{"k": "基準・標準・指標・規範", "w": ["186:criterion", "1059:benchmark", "1362:norm", "993:parameter", "940:threshold", "215:doctrine"]}
+{"k": "固定観念・偏見・差別", "w": ["1355:stereotype", "231:prejudice", "1349:bias", "659:discrimination", "666:stigma", "1388:intolerance"]}
+{"k": "不平等・差別・格差", "w": ["652:inequality", "209:disparity", "659:discrimination", "1382:imbalance"]}
+{"k": "犯人・泥棒・受刑者", "w": ["187:culprit", "1186:burglar", "901:inmate", "248:fugitive", "980:predator"]}
+{"k": "強盗・襲撃・手入れ", "w": ["1409:robbery", "981:raid", "1186:burglar", "1412:terrorism"]}
+{"k": "拘留・監禁・隔離", "w": ["188:custody", "1062:captivity", "615:quarantine", "636:restraint"]}
+{"k": "捕らわれた人・捕らわれた状態", "w": ["901:inmate", "1062:captivity", "188:custody"]}
+{"k": "封鎖・閉鎖・隔離", "w": ["885:blockade", "1017:closure", "615:quarantine"]}
+{"k": "代表団・代弁者・連絡係", "w": ["194:delegation", "1016:spokesperson", "1393:liaison", "1436:attorney"]}
+{"k": "消滅・死・絶滅・没落", "w": ["195:demise", "967:extinction", "1351:downfall", "827:breakup", "557:mortality"]}
+{"k": "崩壊・分裂・離婚", "w": ["827:breakup", "597:divorce", "1351:downfall", "1010:rift"]}
+{"k": "没落・低下・衰退", "w": ["1351:downfall", "195:demise", "230:erosion", "210:recession", "1352:downturn", "651:setback"]}
+{"k": "景気後退・停滞", "w": ["210:recession", "1352:downturn", "662:stagnation", "965:austerity", "992:paralysis"]}
+{"k": "破産・没落", "w": ["1443:bankruptcy", "1351:downfall"]}
+{"k": "抑止・抑制・制限", "w": ["196:deterrent", "636:restraint", "592:precaution", "643:sanction"]}
+{"k": "妨げ・障害・摩擦", "w": ["256:hindrance", "612:obstacle", "651:setback", "196:deterrent", "247:friction", "216:drawback", "885:blockade", "1466:disorder"]}
+{"k": "迷惑・脅威・厄介", "w": ["564:nuisance", "1398:menace", "1064:chore", "256:hindrance"]}
+{"k": "危険・脅威・瀬戸際", "w": ["253:hazard", "584:peril", "1398:menace", "1060:brink"]}
+{"k": "図表・構造・概要", "w": ["197:diagram", "990:overview", "984:anatomy", "1429:portfolio"]}
+{"k": "回り道・逸脱", "w": ["198:detour", "200:deviation"]}
+{"k": "勤勉・厳密さ・努力", "w": ["201:diligence", "222:endeavor", "1011:rigor", "639:commitment"]}
+{"k": "勢い・活力・士気・体力", "w": ["554:momentum", "953:vigor", "556:morale", "663:stamina", "629:potency", "975:intensity"]}
+{"k": "回復力・持久力", "w": ["635:resilience", "663:stamina", "1054:longevity"]}
+{"k": "復活・回復・リハビリ", "w": ["1008:resurgence", "1406:rehabilitation", "635:resilience"]}
+{"k": "外交・裁量・慎重さ", "w": ["202:diplomacy", "207:discretion", "592:precaution", "1009:courtesy"]}
+{"k": "開示・暴露・さらされること", "w": ["203:disclosure", "638:revelation", "1470:exposure", "977:transparency", "1000:publicity"]}
+{"k": "宣伝・広報・報道", "w": ["1000:publicity", "605:propaganda", "1465:coverage"]}
+{"k": "世間の注目・うわさ・大評判", "w": ["1000:publicity", "1040:buzz", "1346:sensation", "1061:reputation", "628:celebrity"]}
+{"k": "症状・病気・症候群・障害", "w": ["204:symptom", "972:syndrome", "963:ailment", "1466:disorder", "184:diagnosis"]}
+{"k": "前兆・先駆け・前例", "w": ["595:precursor", "594:precedent", "596:predecessor", "204:symptom"]}
+{"k": "前任者・祖先", "w": ["596:predecessor", "994:ancestor", "595:precursor"]}
+{"k": "後継者・相続人・子孫", "w": ["669:successor", "254:heir", "568:offspring"]}
+{"k": "祖先・血統・家系", "w": ["994:ancestor", "1394:lineage", "1354:dynasty", "223:heritage", "1036:upbringing"]}
+{"k": "言説・物語・解説", "w": ["206:discourse", "588:narrative", "1458:commentary", "640:rhetoric"]}
+{"k": "雄弁・美辞麗句・機知", "w": ["220:eloquence", "640:rhetoric", "1417:wit", "206:discourse"]}
+{"k": "物語・民間伝承・続編・筋書き", "w": ["588:narrative", "1370:folklore", "1013:sequel", "960:scenario"]}
+{"k": "配当・収益・補助金・寄付金", "w": ["214:dividend", "1001:revenue", "668:subsidy", "225:endowment", "600:premium", "593:incentive"]}
+{"k": "支出・関税・通行料・料金", "w": ["1014:expenditure", "921:tariff", "1024:toll", "600:premium", "1459:commission"]}
+{"k": "収益・売上・利ざや・黒字", "w": ["1001:revenue", "946:turnover", "548:margin", "671:surplus", "214:dividend"]}
+{"k": "補償・罰金・身代金", "w": ["1035:compensation", "1461:penalty", "1405:ransom", "643:sanction"]}
+{"k": "罰・制裁・報復", "w": ["1461:penalty", "643:sanction", "637:retaliation"]}
+{"k": "財産・資産", "w": ["1020:asset", "225:endowment", "1358:equity", "1429:portfolio", "146:affluence"]}
+{"k": "教義・思想・主義", "w": ["215:doctrine", "260:ideology"]}
+{"k": "気質・性質・特徴・傾向", "w": ["211:disposition", "383:temper", "1074:trait", "585:makeup", "217:tendency", "265:inclination"]}
+{"k": "傾向・好み・偏り", "w": ["217:tendency", "265:inclination", "1349:bias", "211:disposition"]}
+{"k": "住居・生息地・避難所", "w": ["218:dwelling", "974:habitat", "623:refuge"]}
+{"k": "生息地・自然環境・生態系", "w": ["974:habitat", "1356:ecology", "1072:wilderness"]}
+{"k": "効き目・効力・有効性", "w": ["219:efficacy", "629:potency", "949:validity", "1042:viability"]}
+{"k": "健康・福祉・幸福・快適さ", "w": ["221:well-being", "1048:welfare", "964:amenity"]}
+{"k": "生計・最低限の生活・生命維持", "w": ["543:livelihood", "1021:subsistence", "1022:sustenance"]}
+{"k": "努力・試み", "w": ["222:endeavor", "1445:bid", "599:initiative"]}
+{"k": "均衡・平静・静けさ", "w": ["228:equilibrium", "942:tranquility", "646:proportion"]}
+{"k": "公平・平等", "w": ["1358:equity", "228:equilibrium", "269:integrity"]}
+{"k": "不安定・変動", "w": ["978:instability", "1043:volatility", "1029:turbulence", "947:upheaval", "1034:unrest"]}
+{"k": "否定・拒否・却下", "w": ["229:denial", "1404:objection", "1345:dismissal", "1386:injunction"]}
+{"k": "実体・生物", "w": ["227:entity", "988:organism", "232:essence"]}
+{"k": "微生物・細菌・寄生虫", "w": ["1588:microbe", "1212:germ", "579:parasite", "988:organism"]}
+{"k": "本質・構成", "w": ["232:essence", "585:makeup", "984:anatomy"]}
+{"k": "構成要素・部分・区画", "w": ["237:component", "1071:constituent", "649:segment", "245:fragment", "832:compartment", "585:makeup", "1456:clause"]}
+{"k": "範囲・領域・分野", "w": ["661:spectrum", "1348:domain", "1341:sphere", "993:parameter", "1434:arena", "966:niche", "1465:coverage", "273:jurisdiction"]}
+{"k": "免除・免疫・特権", "w": ["233:exemption", "1428:immunity", "1368:privilege"]}
+{"k": "搾取・抑圧", "w": ["235:exploitation", "570:oppression"]}
+{"k": "実現可能性", "w": ["238:feasibility", "1042:viability", "971:likelihood"]}
+{"k": "背景・状況", "w": ["239:context", "825:circumstance", "960:scenario", "591:plight"]}
+{"k": "評価・尊敬・賛辞", "w": ["241:recognition", "1347:esteem", "944:tribute", "1061:reputation", "601:prestige", "1440:awe"]}
+{"k": "名声・威信・有名人", "w": ["601:prestige", "1061:reputation", "628:celebrity", "1019:stature", "1381:dignity", "241:recognition"]}
+{"k": "尊厳・威厳・地位", "w": ["1381:dignity", "1019:stature", "601:prestige", "269:integrity", "1368:privilege"]}
+{"k": "感謝・敬意・賛辞", "w": ["1389:gratitude", "944:tribute", "1347:esteem", "1009:courtesy"]}
+{"k": "気前のよさ・寛大さ", "w": ["244:generosity", "167:compassion", "1399:mercy", "1009:courtesy"]}
+{"k": "創意工夫・目新しさ", "w": ["268:ingenuity", "563:novelty"]}
+{"k": "飛躍的進歩・画期的な出来事・偉業", "w": ["625:breakthrough", "550:milestone", "1366:feat", "1413:triumph"]}
+{"k": "大勝利・成功・繁栄", "w": ["1413:triumph", "609:prosperity", "1366:feat"]}
+{"k": "分子・イオン・元素", "w": ["250:molecule", "998:ion", "1063:hydrogen", "1460:compound"]}
+{"k": "影響・結果・余波・意味", "w": ["261:implication", "565:consequence", "1425:aftermath", "1013:sequel", "1024:toll"]}
+{"k": "刺激・動機・動機づけ", "w": ["667:stimulus", "593:incentive", "558:motive", "262:impulse", "1023:temptation"]}
+{"k": "理由・根拠・正当化・口実", "w": ["1003:rationale", "1390:justification", "558:motive", "602:pretext", "589:plea"]}
+{"k": "根拠・証拠・証言", "w": ["939:testimony", "1025:testament", "1003:rationale", "1383:citation"]}
+{"k": "証し・しるし", "w": ["1025:testament", "1378:token", "939:testimony", "944:tribute"]}
+{"k": "発生・発生率・普及", "w": ["264:incidence", "948:outbreak", "603:prevalence", "954:epidemic"]}
+{"k": "流行病・大流行・汚染", "w": ["954:epidemic", "948:outbreak", "1421:contamination", "603:prevalence"]}
+{"k": "流入・殺到・群れ", "w": ["266:influx", "928:swarm", "234:exodus"]}
+{"k": "群れ・集団・一団", "w": ["385:herd", "928:swarm", "1457:cluster", "937:batch", "1471:fleet", "887:procession"]}
+{"k": "束・山・まとまり・1回分", "w": ["1336:bundle", "937:batch", "1004:pile", "1457:cluster", "1449:bulk", "958:stroke", "236:session"]}
+{"k": "誠実さ・忠実さ", "w": ["269:integrity", "1369:fidelity", "1058:authenticity", "655:solidarity"]}
+{"k": "カビ・さび・腐敗", "w": ["397:mold", "400:rust", "1464:corruption", "230:erosion"]}
+{"k": "壁画・彫刻", "w": ["537:mural", "1340:sculpture"]}
+{"k": "廊下・柱・区画", "w": ["539:corridor", "832:compartment"]}
+{"k": "電気器具・器具・装置", "w": ["546:appliance", "1432:apparatus"]}
+{"k": "原稿・抜粋・引用・台本", "w": ["547:manuscript", "920:excerpt", "1383:citation"]}
+{"k": "記録・公文書館・作品集", "w": ["1433:archive", "1429:portfolio", "1371:footage", "547:manuscript"]}
+{"k": "差・余白・境界・縁", "w": ["548:margin", "1060:brink", "1375:boundary", "940:threshold"]}
+{"k": "境界・限界・境目", "w": ["1375:boundary", "940:threshold", "1060:brink", "1360:intersection"]}
+{"k": "死亡率・犠牲者数・発生率", "w": ["557:mortality", "1024:toll", "264:incidence"]}
+{"k": "現象・感覚・光景", "w": ["559:phenomenon", "1411:spectacle", "1346:sensation"]}
+{"k": "過失・見落とし・うっかりミス", "w": ["560:negligence", "576:oversight", "1392:lapse"]}
+{"k": "監督・監視・精査", "w": ["576:oversight", "673:surveillance", "648:scrutiny", "1438:audit"]}
+{"k": "調査・検査・点検", "w": ["1435:inquiry", "648:scrutiny", "1438:audit", "607:poll", "1451:census", "1289:checkup", "886:autopsy"]}
+{"k": "郷愁・感情・愛着", "w": ["561:nostalgia", "650:sentiment"]}
+{"k": "感情・感覚・認識", "w": ["650:sentiment", "1346:sensation", "582:perception", "272:intuition"]}
+{"k": "執着・固定観念", "w": ["567:obsession", "1355:stereotype", "262:impulse"]}
+{"k": "苦しい体験・悪夢", "w": ["571:ordeal", "1403:nightmare", "140:adversity"]}
+{"k": "爆発・噴火・炎", "w": ["583:outburst", "617:blast", "1359:eruption", "789:blaze", "1447:boom", "948:outbreak"]}
+{"k": "弾薬・爆発", "w": ["1051:ammunition", "617:blast"]}
+{"k": "はけ口・抜け穴・口実", "w": ["573:outlet", "983:loophole"]}
+{"k": "特許・著作権・所有権", "w": ["580:patent", "1463:copyright", "991:ownership", "1368:privilege"]}
+{"k": "世論調査・投票・国民投票", "w": ["607:poll", "622:referendum", "1441:ballot", "587:petition", "1451:census"]}
+{"k": "予防措置・予防接種・衛生", "w": ["592:precaution", "263:vaccination", "645:sanitation", "1468:hygiene"]}
+{"k": "免疫・予防接種", "w": ["1428:immunity", "263:vaccination"]}
+{"k": "治療法・回復・介入", "w": ["961:remedy", "1406:rehabilitation", "271:intervention"]}
+{"k": "供給・配給・配分・割り当て", "w": ["611:provision", "1221:ration", "616:quota", "1426:allocation", "214:dividend"]}
+{"k": "割合・比率・割り当て", "w": ["646:proportion", "616:quota", "649:segment", "264:incidence", "1426:allocation"]}
+{"k": "近さ・近所・親密さ", "w": ["613:proximity", "952:vicinity", "1387:intimacy"]}
+{"k": "きずな・親密さ・連帯", "w": ["1446:bond", "1387:intimacy", "655:solidarity", "148:alliance", "183:knot"]}
+{"k": "除去・解雇・追放", "w": ["614:removal", "1345:dismissal", "1418:exile", "1005:redundancy"]}
+{"k": "受取人・相続人・回答者", "w": ["620:recipient", "254:heir", "1240:respondent"]}
+{"k": "貯水池・湾・波止場", "w": ["632:reservoir", "226:bay", "1057:dock"]}
+{"k": "競争関係・対抗", "w": ["642:rivalry", "258:hostility", "178:contention"]}
+{"k": "公衆衛生・衛生・下水", "w": ["645:sanitation", "1468:hygiene", "894:sewage"]}
+{"k": "観客・傍観者", "w": ["658:spectator", "1250:bystander"]}
+{"k": "標本・見本", "w": ["657:specimen", "630:replica"]}
+{"k": "根気・忍耐・回復", "w": ["663:stamina", "635:resilience", "201:diligence"]}
+{"k": "汚名・烙印", "w": ["666:stigma", "231:prejudice", "1032:curse"]}
+{"k": "首脳会談・討論の場・会合", "w": ["670:summit", "1472:forum", "236:session"]}
+{"k": "社会基盤・設備", "w": ["672:infrastructure", "964:amenity", "1432:apparatus", "645:sanitation"]}
+{"k": "炎症・水ぶくれ・病気", "w": ["774:inflammation", "1267:blister", "963:ailment"]}
+{"k": "見習い・初心者・学生", "w": ["779:apprentice", "986:novice", "1374:undergraduate", "1068:bachelor"]}
+{"k": "千年間・在職期間・期間", "w": ["782:millennium", "938:tenure", "1353:duration"]}
+{"k": "継続期間・長寿", "w": ["1353:duration", "1054:longevity", "938:tenure"]}
+{"k": "期限切れ・終結・失効", "w": ["1364:expiration", "1017:closure", "1392:lapse"]}
+{"k": "出産・乳児期・思春期・少年", "w": ["794:maternity", "1385:infancy", "1047:adolescence", "982:juvenile"]}
+{"k": "幼少期・育ち", "w": ["1385:infancy", "1036:upbringing", "1047:adolescence"]}
+{"k": "農民・大農園", "w": ["852:peasant", "777:plantation"]}
+{"k": "裁判所・陪審", "w": ["868:courthouse", "1473:jury"]}
+{"k": "きょうだい・子孫", "w": ["882:sibling", "568:offspring"]}
+{"k": "検死・埋葬", "w": ["886:autopsy", "1357:burial"]}
+{"k": "小惑星・軌道", "w": ["889:asteroid", "1046:orbit"]}
+{"k": "引換券・しるし", "w": ["925:voucher", "1378:token"]}
+{"k": "離職率・入れ替わり・循環", "w": ["946:turnover", "1454:circulation"]}
+{"k": "循環・流通・普及", "w": ["1454:circulation", "603:prevalence", "1026:transit"]}
+{"k": "輸送・移動・小旅行", "w": ["1026:transit", "1363:excursion", "1439:aviation"]}
+{"k": "退役軍人・専門家・熟練者", "w": ["951:veteran", "996:practitioner"]}
+{"k": "美徳・道徳・長所", "w": ["955:virtue", "269:integrity", "1020:asset", "1379:humility"]}
+{"k": "悪徳・汚職・悪意", "w": ["1416:vice", "1464:corruption", "544:malice"]}
+{"k": "職業・天職・生計", "w": ["956:vocation", "543:livelihood", "1002:pursuit"]}
+{"k": "緊縮・厳しさ・不足", "w": ["965:austerity", "1011:rigor", "647:scarcity"]}
+{"k": "主流・規範・標準", "w": ["968:mainstream", "1362:norm"]}
+{"k": "タブー・禁止命令", "w": ["970:taboo", "1386:injunction"]}
+{"k": "強さ・激しさ・活力", "w": ["975:intensity", "953:vigor", "629:potency", "1011:rigor"]}
+{"k": "透明性・説明責任", "w": ["977:transparency", "1420:accountability"]}
+{"k": "捕食者・寄生虫", "w": ["980:predator", "579:parasite"]}
+{"k": "楽観・見通し", "w": ["987:optimism", "1012:prospect"]}
+{"k": "まひ・停滞", "w": ["992:paralysis", "662:stagnation"]}
+{"k": "開業医・弁護士(専門職)", "w": ["996:practitioner", "1436:attorney"]}
+{"k": "主人公・中心人物", "w": ["999:protagonist", "829:pillar"]}
+{"k": "追求・熱望", "w": ["1002:pursuit", "154:aspiration"]}
+{"k": "余分・重複・余剰", "w": ["1005:redundancy", "671:surplus"]}
+{"k": "関連性・相関関係", "w": ["1006:relevance", "1342:correlation", "261:implication", "1393:liaison"]}
+{"k": "起業家・先駆け", "w": ["1007:entrepreneur", "608:proponent"]}
+{"k": "礼儀・儀式・作法", "w": ["1009:courtesy", "1408:ritual", "610:protocol"]}
+{"k": "孤独・静けさ・のけ者", "w": ["1015:solitude", "942:tranquility"]}
+{"k": "身長・高度・上昇", "w": ["1019:stature", "1430:altitude", "1030:ascent", "670:summit"]}
+{"k": "栄養・摂取量・ごちそう", "w": ["1022:sustenance", "1066:intake", "1069:feast"]}
+{"k": "摂取・流入・受け入れ", "w": ["1066:intake", "266:influx", "997:acceptance"]}
+{"k": "誘惑・おとり", "w": ["1023:temptation", "1373:bait"]}
+{"k": "取引・入札・競売", "w": ["1027:transaction", "1445:bid", "1437:auction"]}
+{"k": "休戦・和解", "w": ["1028:truce", "621:reconciliation"]}
+{"k": "のろい・運命・災い", "w": ["1032:curse", "1339:destiny", "591:plight"]}
+{"k": "緊急性・急ぎ", "w": ["1038:urgency", "1376:haste", "1401:necessity"]}
+{"k": "空白・すき間", "w": ["1039:vacuum", "966:niche"]}
+{"k": "干ばつ・脱水", "w": ["1041:drought", "1192:dehydration"]}
+{"k": "福祉・補助金", "w": ["1048:welfare", "668:subsidy"]}
+{"k": "運動・鍛錬", "w": ["1050:workout", "793:rehearsal"]}
+{"k": "腸・肝臓・腎臓", "w": ["1055:gut", "995:liver", "1044:kidney"]}
+{"k": "雑用・用事", "w": ["1064:chore", "1247:errand", "1033:undertaking"]}
+{"k": "民間人・難民・有権者", "w": ["1065:civilian", "1071:constituent", "1455:refugee"]}
+{"k": "瞑想・洞察", "w": ["1073:meditation", "606:insight"]}
+{"k": "同僚・仲間", "w": ["1200:coworker", "1427:ally", "181:counterpart"]}
+{"k": "のけ者・追放", "w": ["1242:outcast", "1418:exile"]}
+{"k": "回答者・被告", "w": ["1240:respondent", "187:culprit"]}
+{"k": "しわ・小さな問題", "w": ["1238:wrinkle", "1372:glitch", "1392:lapse"]}
+{"k": "かすかな光・炎", "w": ["1337:gleam", "789:blaze"]}
+{"k": "運命・天職", "w": ["1339:destiny", "956:vocation"]}
+{"k": "領域・球体・軌道", "w": ["1341:sphere", "1046:orbit"]}
+{"k": "指令・命令", "w": ["1343:directive", "545:mandate", "190:decree", "1386:injunction", "1459:commission"]}
+{"k": "解雇・却下・解散", "w": ["1345:dismissal", "827:breakup", "229:denial"]}
+{"k": "大評判・大騒ぎ・壮観", "w": ["1346:sensation", "1037:uproar", "1411:spectacle", "1040:buzz"]}
+{"k": "議論・論争・討論", "w": ["578:controversy", "206:discourse", "1472:forum", "212:dissent"]}
+{"k": "謙虚さ・尊厳", "w": ["1379:humility", "1009:courtesy"]}
+{"k": "錯覚・幻想・虚栄", "w": ["1380:illusion", "1414:vanity", "582:perception"]}
+{"k": "無関心・軽蔑・無視", "w": ["1384:indifference", "176:contempt", "208:disdain", "560:negligence", "192:defiance"]}
+{"k": "埋め立て地・埋葬", "w": ["1391:landfill", "1357:burial"]}
+{"k": "儀式・習慣・慣例", "w": ["1408:ritual", "1362:norm", "1370:folklore"]}
+{"k": "獲得・買収", "w": ["1422:acquisition", "549:merger"]}
+{"k": "擁護・正当化", "w": ["1424:advocacy", "1390:justification"]}
+{"k": "直後・結果", "w": ["1425:aftermath", "565:consequence"]}
+{"k": "委員会・局・代表団", "w": ["1459:commission", "553:bureau", "194:delegation", "1473:jury"]}
+{"k": "会計監査・国勢調査", "w": ["1438:audit", "1451:census"]}
+{"k": "畏敬・不安・恐れ", "w": ["1440:awe", "152:apprehension"]}
+{"k": "戦場・競技場", "w": ["1444:battlefield", "1434:arena"]}
+{"k": "急成長・急増・繁栄", "w": ["1447:boom", "609:prosperity", "554:momentum", "1008:resurgence"]}
+{"k": "権利・特権・許可", "w": ["1368:privilege", "643:sanction", "1453:charter", "656:sovereignty"]}
+{"k": "化合物・混合・融合", "w": ["1460:compound", "1056:fusion", "976:integration"]}
+{"k": "エリート層・階層", "w": ["1467:elite", "255:hierarchy", "968:mainstream"]}
+{"k": "施行・取り締まり・順守", "w": ["1469:enforcement", "168:compliance", "643:sanction"]}
+{"k": "汚染・汚水・排出", "w": ["1421:contamination", "894:sewage", "257:emission", "1470:exposure"]}
+{"k": "意外な事実・発見", "w": ["638:revelation", "625:breakthrough", "203:disclosure"]}
+{"k": "あいまいさ・複雑さ", "w": ["149:ambiguity", "191:complexity"]}
+{"k": "侵食・さび・衰退", "w": ["230:erosion", "400:rust", "662:stagnation"]}
+{"k": "発生・噴火・ほとばしり", "w": ["948:outbreak", "1359:eruption", "583:outburst"]}
+{"k": "複雑さ・難問", "w": ["191:complexity", "619:dilemma", "612:obstacle"]}
+{"k": "まとめ・概要・抜粋", "w": ["990:overview", "920:excerpt"]}
+{"k": "逮捕・拘留", "w": ["152:apprehension", "188:custody", "1062:captivity"]}
+{"k": "委任・割り当て", "w": ["194:delegation", "1426:allocation", "1459:commission"]}
+{"k": "負債・赤字", "w": ["542:liability", "143:deficit", "1443:bankruptcy"]}
+{"k": "備え・用心・慎重さ", "w": ["611:provision", "592:precaution", "242:foresight", "179:contingency", "207:discretion", "636:restraint"]}
+{"k": "宝庫・蓄え・大量", "w": ["632:reservoir", "1419:abundance", "1433:archive"]}
+{"k": "証券・資産", "w": ["1446:bond", "1358:equity", "1429:portfolio", "1020:asset", "214:dividend"]}
+{"k": "戸棚・物入れ", "w": ["1450:cabinet", "832:compartment"]}
+{"k": "敷地・構内", "w": ["598:premise", "1460:compound"]}
+{"k": "腐敗・汚染", "w": ["1464:corruption", "1421:contamination"]}
+{"k": "献身・忠誠・熱心さ", "w": ["639:commitment", "1369:fidelity", "201:diligence", "567:obsession"]}
+{"k": "識別・分別・認識", "w": ["659:discrimination", "207:discretion", "241:recognition", "582:perception"]}
+{"k": "推進力・勢い・はずみ", "w": ["262:impulse", "554:momentum", "667:stimulus"]}
+{"k": "脳卒中・まひ・病気", "w": ["958:stroke", "992:paralysis", "963:ailment"]}
+{"k": "理由・前提", "w": ["1003:rationale", "598:premise", "633:assumption"]}
+{"k": "映像・報道", "w": ["1371:footage", "1465:coverage"]}
+{"k": "仮定・筋書き", "w": ["960:scenario", "572:hypothesis", "633:assumption"]}
+{"k": "信念・思想・教義", "w": ["180:conviction", "260:ideology", "215:doctrine", "650:sentiment"]}
+{"k": "意見・見解", "w": ["650:sentiment", "950:verdict", "574:outlook", "1018:standpoint", "1458:commentary"]}
+{"k": "意図・動機・目的", "w": ["558:motive", "959:agenda", "562:notion", "265:inclination", "154:aspiration"]}
+{"k": "原因の究明・調査", "w": ["184:diagnosis", "1435:inquiry", "886:autopsy", "1289:checkup"]}
+{"k": "行列・群れ・流出", "w": ["887:procession", "234:exodus", "385:herd", "928:swarm"]}
+{"k": "会合・会議・会期", "w": ["236:session", "670:summit", "1472:forum", "194:delegation"]}
+{"k": "状況・事情・境遇", "w": ["825:circumstance", "239:context", "591:plight", "624:regime"]}
+{"k": "苦難・困窮・不足", "w": ["251:hardship", "965:austerity", "213:distress", "1021:subsistence"]}
+{"k": "分裂・不和・別れ", "w": ["827:breakup", "1010:rift", "205:discord", "597:divorce", "247:friction"]}
+{"k": "現象・出来事・画期的な出来事", "w": ["559:phenomenon", "550:milestone", "136:coincidence"]}
+{"k": "疲労・不調・消耗", "w": ["157:fatigue", "963:ailment", "662:stagnation"]}
+{"k": "運命・偶然", "w": ["1339:destiny", "136:coincidence"]}
+{"k": "影響力・支配力", "w": ["629:potency", "1350:dominance", "261:implication"]}
+{"k": "見本・前例・基準", "w": ["594:precedent", "1059:benchmark", "657:specimen", "186:criterion"]}
+{"k": "変わり目・節目・転換点", "w": ["550:milestone", "943:transition", "940:threshold"]}
+{"k": "治療・介入・予防", "w": ["961:remedy", "263:vaccination", "1406:rehabilitation"]}
+{"k": "侵入・襲撃・侵害", "w": ["981:raid", "160:breach", "267:infringement", "1409:robbery"]}
+{"k": "要求・主張・請願", "w": ["587:petition", "178:contention", "155:assertion", "589:plea", "177:lobby"]}
+{"k": "許可・承認・認可", "w": ["643:sanction", "997:acceptance", "224:endorsement", "1453:charter"]}
+{"k": "区分・階層・層", "w": ["649:segment", "255:hierarchy", "832:compartment"]}
+{"k": "自制・節度・緊縮", "w": ["636:restraint", "965:austerity", "207:discretion"]}
+{"k": "義務・約束・事業", "w": ["151:obligation", "1033:undertaking", "590:pledge", "566:oath"]}
+{"k": "反対者・反対運動", "w": ["912:foe", "212:dissent", "642:rivalry"]}
+{"k": "出現・目新しさ", "w": ["1423:advent", "563:novelty", "625:breakthrough"]}
+{"k": "一般市民・住民", "w": ["1065:civilian", "1071:constituent", "901:inmate"]}
+{"k": "大きさ・量・程度", "w": ["1449:bulk", "646:proportion", "975:intensity", "1019:stature"]}

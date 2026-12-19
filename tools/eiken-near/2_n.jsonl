@@ -1,0 +1,303 @@
+{"k": "負担・重圧・義務", "w": ["154:burden", "264:obligation", "822:responsibility", "785:pressure", "265:commitment", "300:debt"]}
+{"k": "責任・義務", "w": ["822:responsibility", "264:obligation", "265:commitment", "686:fault", "735:guilt", "754:mission"]}
+{"k": "要因・要素・成分", "w": ["175:factor", "850:component", "717:ingredient", "252:aspect", "806:formula"]}
+{"k": "排出・放射", "w": ["176:emission", "1245:radiation", "801:withdrawal"]}
+{"k": "汚染・汚染物質・毒", "w": ["362:contamination", "363:pollutant", "775:toxin", "176:emission"]}
+{"k": "毒・農薬・化学物質", "w": ["775:toxin", "214:pesticide", "250:chemical", "363:pollutant"]}
+{"k": "不安・恐れ・パニック", "w": ["177:anxiety", "738:panic", "1142:threat", "1192:crisis", "1236:suspicion"]}
+{"k": "不安・いら立ち・落ち込み", "w": ["177:anxiety", "719:frustration", "715:depression", "737:grief", "716:loneliness"]}
+{"k": "悲しみ・落ち込み", "w": ["737:grief", "715:depression", "716:loneliness", "728:sympathy"]}
+{"k": "保証・保険", "w": ["178:warranty", "1229:insurance", "1171:compensation", "286:certificate"]}
+{"k": "研究者・学者・専門家", "w": ["179:researcher", "852:scholar", "851:specialist", "325:philosopher", "1157:historian", "1221:economist", "1179:authority", "227:archaeologist"]}
+{"k": "専門家・相談役・助言者", "w": ["851:specialist", "856:consultant", "827:counselor", "825:mentor", "1207:therapist", "1179:authority"]}
+{"k": "指導者・上司・監督者", "w": ["825:mentor", "320:supervisor", "319:executive", "827:counselor", "866:representative"]}
+{"k": "技術者・修理工", "w": ["854:technician", "855:mechanic", "1159:operator", "851:specialist"]}
+{"k": "医師・医療の専門家", "w": ["199:physician", "200:surgeon", "851:specialist", "1207:therapist"]}
+{"k": "手術・治療・療法", "w": ["198:therapy", "1148:treatment", "1196:remedy", "847:surgery", "197:medication", "257:procedure", "1188:consultation"]}
+{"k": "薬・処方", "w": ["197:medication", "202:prescription", "302:antibiotic", "1196:remedy", "1235:vaccine", "1148:treatment"]}
+{"k": "注射・予防接種", "w": ["1235:vaccine", "1197:vaccination", "1200:injection"]}
+{"k": "免疫・耐性", "w": ["301:immunity", "727:tolerance", "1197:vaccination"]}
+{"k": "感染・流行病・発生", "w": ["192:infection", "1189:epidemic", "1190:pandemic", "1191:outbreak", "193:virus"]}
+{"k": "細菌・ウイルス・微生物", "w": ["1185:bacteria", "193:virus", "206:organism"]}
+{"k": "病気・症状", "w": ["713:diabetes", "714:cancer", "192:infection", "859:symptom", "196:allergy", "745:disability", "715:depression"]}
+{"k": "症状・兆候・診断", "w": ["859:symptom", "1194:diagnosis"]}
+{"k": "現象・出来事", "w": ["180:phenomenon", "1169:episode", "185:reality"]}
+{"k": "提案・計画・取り組み", "w": ["181:proposal", "862:initiative", "830:strategy", "232:campaign"]}
+{"k": "戦略・方針・政策", "w": ["830:strategy", "778:policy", "251:principle", "280:guideline", "246:philosophy"]}
+{"k": "結論・結果・影響", "w": ["182:conclusion", "261:consequence", "263:outcome", "860:output", "711:influence"]}
+{"k": "成果・業績・進歩", "w": ["189:achievement", "1162:accomplishment", "1163:breakthrough", "263:outcome", "860:output", "834:contribution"]}
+{"k": "革新・進歩・進化", "w": ["345:innovation", "1163:breakthrough", "1205:evolution", "1269:revolution", "269:creativity"]}
+{"k": "結論・決定・判断・決意", "w": ["182:conclusion", "840:judgment", "725:determination", "693:agreement"]}
+{"k": "物質・材料・粒子", "w": ["183:substance", "848:particle", "849:molecule", "1220:tissue", "717:ingredient", "250:chemical", "205:mineral"]}
+{"k": "粒子・小片・破片", "w": ["848:particle", "1240:fraction", "776:debris", "849:molecule"]}
+{"k": "混合物・化合", "w": ["226:mixture", "934:liquid", "806:formula"]}
+{"k": "声明・発表・通知", "w": ["184:statement", "786:notification", "1164:publication", "1166:headline", "787:reminder"]}
+{"k": "発言・意見・観察", "w": ["184:statement", "701:observation", "287:feedback", "695:criticism", "696:perspective"]}
+{"k": "現実・存在・証拠", "w": ["185:reality", "290:existence", "291:presence", "1295:identity"]}
+{"k": "存在・生存・生き残り", "w": ["290:existence", "291:presence", "853:survival", "1204:longevity"]}
+{"k": "障害・障壁・妨げ", "w": ["186:obstacle", "187:barrier", "745:disability", "154:burden", "1150:dilemma"]}
+{"k": "障壁・境界", "w": ["187:barrier", "763:boundary", "764:frontier"]}
+{"k": "境界・国境・地平線・限界", "w": ["763:boundary", "764:frontier", "1257:horizon", "765:outskirts"]}
+{"k": "本社・会社・組織", "w": ["188:headquarters", "310:firm", "311:corporation", "309:enterprise", "313:agency"]}
+{"k": "会社・企業・事業", "w": ["310:firm", "311:corporation", "309:enterprise", "313:agency", "191:manufacturer", "863:partnership"]}
+{"k": "応募者・候補者・参加者", "w": ["190:applicant", "238:candidate", "1182:participant", "314:competitor"]}
+{"k": "競争相手・敵・反対", "w": ["314:competitor", "1292:opposition", "239:conflict"]}
+{"k": "製造業者・供給業者・小売業者", "w": ["191:manufacturer", "317:supplier", "316:retailer", "1158:developer"]}
+{"k": "起業家・投資家・経営者", "w": ["308:entrepreneur", "305:investor", "319:executive", "1159:operator", "832:management", "1158:developer"]}
+{"k": "開発者・先駆者", "w": ["1158:developer", "228:pioneer", "308:entrepreneur"]}
+{"k": "先駆者・探検家", "w": ["228:pioneer", "229:explorer", "230:expedition", "1223:immigrant"]}
+{"k": "分析・調査・検査", "w": ["195:analysis", "702:investigation", "703:inspection", "1238:examination", "789:inquiry", "704:assessment", "701:observation"]}
+{"k": "調査・アンケート・質問", "w": ["1183:questionnaire", "789:inquiry", "702:investigation", "1184:marketing", "1238:examination"]}
+{"k": "評価・査定・判断", "w": ["704:assessment", "706:evaluation", "840:judgment", "707:measurement", "195:analysis", "287:feedback", "1194:diagnosis"]}
+{"k": "測定・計算・見積もり", "w": ["707:measurement", "1239:calculation", "704:assessment", "706:evaluation", "1242:dimension"]}
+{"k": "統計・確率・数値", "w": ["708:statistics", "709:percentage", "811:probability", "1239:calculation"]}
+{"k": "割合・比率・部分", "w": ["260:proportion", "709:percentage", "808:ratio", "712:portion", "1240:fraction", "1246:frequency"]}
+{"k": "部分・一部・1回分", "w": ["712:portion", "1240:fraction", "850:component", "861:sector", "334:installment", "1169:episode"]}
+{"k": "量・容量・密度", "w": ["710:quantity", "836:capacity", "1243:density", "272:concentration", "712:portion", "260:proportion"]}
+{"k": "農業・土・かんがい", "w": ["201:agriculture", "1208:irrigation", "835:soil"]}
+{"k": "肥料・養分", "w": ["215:fertilizer", "203:nutrient", "1290:nutrition", "835:soil"]}
+{"k": "栄養・食事", "w": ["203:nutrient", "1290:nutrition", "312:diet", "204:protein", "205:mineral"]}
+{"k": "生物・動物・種", "w": ["206:organism", "211:mammal", "1247:species", "212:livestock", "761:inhabitant", "209:predator"]}
+{"k": "捕食動物・獲物", "w": ["209:predator", "210:prey"]}
+{"k": "家畜・群れ", "w": ["212:livestock", "211:mammal", "1212:troop", "221:colony"]}
+{"k": "害虫・雑草", "w": ["773:pest", "774:weed", "214:pesticide"]}
+{"k": "祖先・起源・遺産", "w": ["207:ancestor", "760:origin", "698:heritage"]}
+{"k": "生態系・生息地・環境", "w": ["208:ecosystem", "1217:habitat", "360:biodiversity"]}
+{"k": "多様性", "w": ["1198:diversity", "360:biodiversity"]}
+{"k": "大気・雰囲気", "w": ["213:atmosphere", "780:scent", "297:humidity"]}
+{"k": "文明・社会・国", "w": ["216:civilization", "217:empire", "220:kingdom", "221:colony"]}
+{"k": "皇帝・統治者", "w": ["218:emperor", "1288:governor", "1287:minister", "869:ambassador"]}
+{"k": "大臣・大使・代表者", "w": ["1287:minister", "869:ambassador", "866:representative", "1288:governor", "868:embassy"]}
+{"k": "態度・考え方・観点", "w": ["219:attitude", "696:perspective", "246:philosophy", "699:belief", "252:aspect"]}
+{"k": "観点・側面・次元", "w": ["252:aspect", "696:perspective", "1242:dimension", "839:insight"]}
+{"k": "植民地・入植地・領土", "w": ["221:colony", "231:settlement", "293:territory", "1291:province", "764:frontier"]}
+{"k": "領土・地域・区域・州", "w": ["293:territory", "1272:region", "1216:zone", "1291:province", "861:sector", "764:frontier", "1232:estate"]}
+{"k": "時代・段階・世代", "w": ["222:era", "258:phase", "692:generation", "1169:episode"]}
+{"k": "遺跡・遺物・がれき", "w": ["223:ruins", "224:artifact", "776:debris", "698:heritage"]}
+{"k": "恩恵・利益・利点", "w": ["225:benefit", "1260:profit", "689:asset", "747:privilege"]}
+{"k": "収益・利益・収入", "w": ["304:revenue", "1260:profit", "1284:income", "225:benefit", "326:salary", "1167:wage"]}
+{"k": "給料・手当・報酬", "w": ["326:salary", "1167:wage", "1284:income", "1174:allowance", "327:bonus", "1171:compensation", "323:pension", "1172:incentive"]}
+{"k": "特典・奨励・動機", "w": ["1172:incentive", "267:motivation", "327:bonus", "1143:inspiration", "747:privilege"]}
+{"k": "移住・移民・難民", "w": ["677:migration", "678:immigration", "1223:immigrant", "676:refugee", "231:settlement"]}
+{"k": "住民・入居者", "w": ["816:resident", "761:inhabitant", "341:tenant", "1223:immigrant", "231:settlement"]}
+{"k": "住居・宿泊施設・避難所", "w": ["845:residence", "338:accommodation", "828:shelter", "846:household", "1217:habitat", "1232:estate"]}
+{"k": "家主・入居者", "w": ["340:landlord", "341:tenant"]}
+{"k": "解決・和解・合意", "w": ["231:settlement", "693:agreement", "691:consensus", "241:treaty", "690:negotiation"]}
+{"k": "合意・条約・契約・約束", "w": ["693:agreement", "241:treaty", "274:contract", "265:commitment", "691:consensus", "1199:convention", "683:transaction", "231:settlement"]}
+{"k": "運動・活動", "w": ["232:campaign", "862:initiative", "1184:marketing"]}
+{"k": "民主主義・政治", "w": ["233:democracy", "331:election", "1289:administration"]}
+{"k": "規制・規則・法律", "w": ["234:regulation", "1210:legislation", "280:guideline", "1293:constitution", "778:policy", "251:principle", "753:norm"]}
+{"k": "原則・規範・基準・倫理", "w": ["251:principle", "753:norm", "1170:standard", "1231:ethics", "280:guideline", "749:justice"]}
+{"k": "指針・説明書・指導", "w": ["280:guideline", "282:manual", "1201:guidance", "806:formula"]}
+{"k": "差別・偏見・固定観念", "w": ["235:discrimination", "236:prejudice", "752:bias", "751:stereotype", "697:assumption"]}
+{"k": "差別・不平等・格差", "w": ["235:discrimination", "675:inequality", "814:distinction"]}
+{"k": "区別・差・分類", "w": ["814:distinction", "235:discrimination", "817:classification", "815:category"]}
+{"k": "分類・区分・種類", "w": ["815:category", "817:classification", "1247:species", "861:sector", "750:gender"]}
+{"k": "平等・正義・公正", "w": ["237:equality", "749:justice"]}
+{"k": "対立・戦い・論争", "w": ["239:conflict", "240:battle", "694:controversy", "1292:opposition", "695:criticism"]}
+{"k": "暴力・侵略・戦い", "w": ["1161:violence", "1271:invasion", "240:battle", "239:conflict"]}
+{"k": "軍・軍隊", "w": ["1274:military", "1212:troop", "1273:navy"]}
+{"k": "儀式・慣習・礼儀", "w": ["242:ritual", "1199:convention", "755:etiquette", "698:heritage", "753:norm"]}
+{"k": "神話・伝説", "w": ["243:myth", "245:legend"]}
+{"k": "文学・伝記・歴史", "w": ["736:literature", "1213:biography", "245:legend"]}
+{"k": "慈善・寄付・福祉", "w": ["244:charity", "834:contribution", "365:welfare", "1230:donor", "858:funding", "757:generosity"]}
+{"k": "福祉・救援・年金", "w": ["365:welfare", "1275:relief", "323:pension", "244:charity"]}
+{"k": "概念・考え・理論・仮説", "w": ["249:concept", "865:theory", "700:hypothesis", "246:philosophy", "697:assumption", "251:principle", "1147:logic"]}
+{"k": "想定・仮説・推測", "w": ["697:assumption", "700:hypothesis", "865:theory", "266:expectation", "699:belief"]}
+{"k": "信念・信頼・信仰", "w": ["699:belief", "1234:faith", "1241:confidence", "680:loyalty", "697:assumption"]}
+{"k": "特徴・特性・性格", "w": ["253:characteristic", "805:trait", "772:personality", "1278:property", "1295:identity", "252:aspect"]}
+{"k": "特性・傾向・癖", "w": ["259:tendency", "805:trait", "253:characteristic", "752:bias", "842:preference"]}
+{"k": "個性・身元・個人", "w": ["1295:identity", "772:personality", "705:individual"]}
+{"k": "目的・目標・使命", "w": ["254:objective", "754:mission", "306:destination", "724:ambition"]}
+{"k": "野心・熱意・情熱", "w": ["724:ambition", "721:enthusiasm", "722:passion", "267:motivation", "725:determination", "265:commitment"]}
+{"k": "やる気・刺激・ひらめき", "w": ["267:motivation", "1143:inspiration", "1172:incentive", "721:enthusiasm"]}
+{"k": "優先・好み", "w": ["255:priority", "842:preference"]}
+{"k": "好奇心・関心・熱意", "w": ["288:curiosity", "721:enthusiasm", "722:passion"]}
+{"k": "同僚・仲間・従業員", "w": ["256:colleague", "826:peer", "1178:personnel", "1176:workforce"]}
+{"k": "手順・方式・過程", "w": ["257:procedure", "806:formula", "1225:algorithm", "336:itinerary", "830:strategy"]}
+{"k": "処理・処分・取引", "w": ["771:disposal", "1148:treatment", "257:procedure", "683:transaction"]}
+{"k": "委員会・議会・会議", "w": ["262:committee", "1282:council", "1283:assembly", "1285:parliament", "1286:congress", "1199:convention", "1281:association"]}
+{"k": "集会・大会・セミナー", "w": ["1199:convention", "1283:assembly", "351:seminar", "1286:congress"]}
+{"k": "議会・政府・行政", "w": ["1285:parliament", "1286:congress", "1282:council", "1289:administration", "312:diet", "1283:assembly"]}
+{"k": "期待・予想・可能性・確率", "w": ["266:expectation", "811:probability", "837:potential", "696:perspective"]}
+{"k": "消費者・消費", "w": ["268:consumer", "681:consumption"]}
+{"k": "創造力・想像力・ひらめき", "w": ["269:creativity", "270:imagination", "1143:inspiration", "345:innovation"]}
+{"k": "知能・知恵・洞察・知識", "w": ["271:intelligence", "1146:wisdom", "839:insight", "1144:expertise", "353:literacy", "838:awareness"]}
+{"k": "論理・理屈・哲学", "w": ["1147:logic", "246:philosophy", "865:theory"]}
+{"k": "能力・潜在能力・資格", "w": ["1145:capability", "836:capacity", "837:potential", "285:qualification", "353:literacy", "1144:expertise", "1227:faculty", "271:intelligence", "740:flexibility"]}
+{"k": "専門知識・技術", "w": ["1144:expertise", "353:literacy", "322:profession", "285:qualification"]}
+{"k": "効率・生産性・生産高", "w": ["273:efficiency", "276:productivity", "860:output"]}
+{"k": "集中・意識・注意", "w": ["272:concentration", "838:awareness", "721:enthusiasm"]}
+{"k": "意識・認識・理解", "w": ["838:awareness", "839:insight", "1146:wisdom", "699:belief"]}
+{"k": "がけ・地形・景色", "w": ["275:cliff", "729:landscape", "1257:horizon"]}
+{"k": "選択肢・代わり・例外", "w": ["277:alternative", "278:exception", "842:preference"]}
+{"k": "拡大・膨張・増加", "w": ["279:expansion", "687:inflation"]}
+{"k": "犯罪・罪・暴力", "w": ["281:crime", "735:guilt", "1161:violence", "686:fault"]}
+{"k": "罰・罰金", "w": ["803:punishment", "1294:penalty"]}
+{"k": "承認・許可・賛成", "w": ["283:approval", "766:permission", "354:admission", "788:confirmation", "691:consensus", "693:agreement", "1179:authority"]}
+{"k": "必要条件・資格・条件", "w": ["284:requirement", "285:qualification", "1170:standard", "264:obligation"]}
+{"k": "証明書・資格・卒業証書", "w": ["286:certificate", "285:qualification", "352:diploma", "788:confirmation", "797:proof"]}
+{"k": "証拠・証明・手がかり", "w": ["349:evidence", "797:proof", "1237:clue", "788:confirmation", "867:demonstration"]}
+{"k": "反応・意見・評価", "w": ["287:feedback", "289:reaction", "695:criticism", "706:evaluation"]}
+{"k": "出席・その場にいること", "w": ["1202:attendance", "291:presence"]}
+{"k": "不足・欠如・欠席", "w": ["292:absence", "1266:shortage", "339:vacancy", "1254:poverty", "364:famine"]}
+{"k": "不足・飢饉・干ばつ", "w": ["1266:shortage", "364:famine", "318:drought"]}
+{"k": "田舎・郊外・地方", "w": ["295:countryside", "765:outskirts", "1272:region", "1291:province"]}
+{"k": "湿度・水分", "w": ["297:humidity", "934:liquid"]}
+{"k": "筋肉・臓器・体の組織", "w": ["298:muscle", "299:organ", "1220:tissue", "1219:lung", "1259:vessel", "1218:skeleton"]}
+{"k": "骨格・構造・基礎", "w": ["1218:skeleton", "841:structure", "1262:infrastructure", "1276:foundation"]}
+{"k": "借金・ローン・請求", "w": ["300:debt", "1222:mortgage", "334:installment", "330:invoice"]}
+{"k": "疲労・けが・損害", "w": ["303:fatigue", "723:injury"]}
+{"k": "投資・出資・資金", "w": ["307:investment", "858:funding", "834:contribution", "857:savings", "689:asset"]}
+{"k": "目的地・旅程", "w": ["306:destination", "336:itinerary"]}
+{"k": "代理店・機関・施設", "w": ["313:agency", "1277:institution", "1279:institute", "367:facility", "1281:association", "1276:foundation"]}
+{"k": "大学・学院・研究所", "w": ["1280:academy", "1279:institute", "1277:institution", "1227:faculty"]}
+{"k": "協会・組織・団体", "w": ["1281:association", "1277:institution", "1276:foundation", "244:charity", "841:structure", "1280:academy", "863:partnership"]}
+{"k": "商品・在庫・積み荷", "w": ["315:merchandise", "328:inventory", "329:shipment", "1261:cargo"]}
+{"k": "保管・倉庫・在庫", "w": ["1160:storage", "800:warehouse", "328:inventory"]}
+{"k": "容器・包装", "w": ["1187:container", "1186:packaging", "1259:vessel"]}
+{"k": "船・航空機・乗り物", "w": ["1259:vessel", "1153:aircraft"]}
+{"k": "ドローン・航空機", "w": ["348:drone", "1153:aircraft"]}
+{"k": "職業・仕事・雇用", "w": ["321:occupation", "322:profession", "368:employment", "1177:labor", "1176:workforce"]}
+{"k": "労働・残業・就業体験", "w": ["1177:labor", "1175:overtime", "1180:internship", "368:employment"]}
+{"k": "労働力・職員・従業員", "w": ["1176:workforce", "1178:personnel", "1177:labor", "1227:faculty", "832:management"]}
+{"k": "経営・管理・行政", "w": ["832:management", "1289:administration", "833:leadership", "320:supervisor"]}
+{"k": "指導・指導力・授業", "w": ["1201:guidance", "833:leadership", "1155:tuition", "320:supervisor", "825:mentor"]}
+{"k": "教育課程・授業料・講習", "w": ["350:curriculum", "1155:tuition", "351:seminar"]}
+{"k": "経済・商業・産業", "w": ["324:economy", "248:economics", "769:commerce", "1184:marketing", "683:transaction", "309:enterprise"]}
+{"k": "不況・インフレ", "w": ["688:recession", "715:depression", "687:inflation"]}
+{"k": "節約・貯金・経済", "w": ["857:savings", "324:economy", "357:conservation"]}
+{"k": "支出・費用・経費", "w": ["355:expense", "684:expenditure", "681:consumption", "1155:tuition"]}
+{"k": "請求書・送り状・明細書", "w": ["330:invoice", "184:statement", "787:reminder"]}
+{"k": "発送・流通・分配", "w": ["329:shipment", "682:distribution", "1261:cargo"]}
+{"k": "選挙・運動", "w": ["331:election", "232:campaign"]}
+{"k": "取り消し・撤退", "w": ["332:cancellation", "801:withdrawal", "771:disposal"]}
+{"k": "登録・加入・入学", "w": ["1181:registration", "1228:enrollment", "333:subscription", "354:admission"]}
+{"k": "通知・届け出・登録", "w": ["786:notification", "1181:registration", "787:reminder", "788:confirmation"]}
+{"k": "通勤者・歩行者", "w": ["335:commuter", "1151:pedestrian"]}
+{"k": "緊急事態・危機・脅威", "w": ["337:emergency", "1192:crisis", "1142:threat", "1150:dilemma"]}
+{"k": "空室・空き・不在", "w": ["339:vacancy", "292:absence"]}
+{"k": "電化製品・機器・設備", "w": ["342:appliance", "1224:hardware", "367:facility", "1154:generator"]}
+{"k": "感情・情熱・心理", "w": ["343:emotion", "722:passion", "247:psychology"]}
+{"k": "同情・共感・思いやり", "w": ["728:sympathy", "731:empathy", "758:humanity", "757:generosity"]}
+{"k": "寛容・忍耐・寛大さ", "w": ["727:tolerance", "726:patience", "757:generosity", "740:flexibility"]}
+{"k": "もてなし・娯楽", "w": ["756:hospitality", "843:entertainment", "757:generosity"]}
+{"k": "ソフトウェア・アルゴリズム・データ", "w": ["344:software", "1225:algorithm", "1226:database"]}
+{"k": "自動化・機械", "w": ["346:automation", "347:sensor", "348:drone"]}
+{"k": "森林破壊・都市化・環境破壊", "w": ["356:deforestation", "767:urbanization"]}
+{"k": "都市化・国際化・拡大", "w": ["767:urbanization", "768:globalization", "279:expansion"]}
+{"k": "保護・保存・維持", "w": ["357:conservation", "358:preservation", "844:maintenance", "828:shelter", "1160:storage", "359:sustainability"]}
+{"k": "持続・安定・長寿", "w": ["359:sustainability", "744:stability", "1204:longevity", "844:maintenance"]}
+{"k": "整備・修復・改装", "w": ["844:maintenance", "1156:renovation", "1195:recovery"]}
+{"k": "回復・安心・救援", "w": ["1195:recovery", "1275:relief", "1196:remedy"]}
+{"k": "実験・試験・模擬実験", "w": ["361:experiment", "818:simulation", "1238:examination", "867:demonstration"]}
+{"k": "実演・説明・図", "w": ["867:demonstration", "809:diagram", "818:simulation"]}
+{"k": "試作品・原型・模型", "w": ["819:prototype", "760:origin", "818:simulation"]}
+{"k": "失敗・故障・欠陥", "w": ["679:failure", "820:malfunction", "824:breakdown", "821:defect", "823:flaw", "686:fault"]}
+{"k": "失業・雇用", "w": ["366:unemployment", "688:recession"]}
+{"k": "孤独・孤立・独立", "w": ["716:loneliness", "718:isolation", "791:privacy"]}
+{"k": "独立・自由", "w": ["1270:independence", "1149:liberty", "747:privilege"]}
+{"k": "交渉・相談・協議", "w": ["690:negotiation", "1188:consultation", "694:controversy", "1201:guidance"]}
+{"k": "通貨・富・財産", "w": ["685:currency", "1173:wealth", "689:asset", "1278:property", "1232:estate", "857:savings"]}
+{"k": "資産・不動産・住居", "w": ["689:asset", "1278:property", "1232:estate", "845:residence"]}
+{"k": "富・貧困・不平等", "w": ["1254:poverty", "675:inequality"]}
+{"k": "影響・権限・圧力", "w": ["711:influence", "1179:authority", "785:pressure", "833:leadership"]}
+{"k": "影響・貢献", "w": ["711:influence", "834:contribution", "261:consequence"]}
+{"k": "満足・誇り・自信", "w": ["720:satisfaction", "734:pride", "1241:confidence", "733:dignity"]}
+{"k": "誇り・尊厳・名誉", "w": ["734:pride", "733:dignity", "747:privilege", "810:reputation"]}
+{"k": "決意・忍耐・やる気", "w": ["725:determination", "726:patience", "267:motivation", "265:commitment"]}
+{"k": "無知・偏見", "w": ["730:ignorance", "236:prejudice"]}
+{"k": "感謝・謝罪", "w": ["732:gratitude", "790:apology"]}
+{"k": "忠誠心・献身", "w": ["680:loyalty", "265:commitment", "1234:faith"]}
+{"k": "正確さ・精度・複雑さ", "w": ["739:accuracy", "743:complexity", "273:efficiency"]}
+{"k": "人気・評判・地位", "w": ["741:popularity", "810:reputation", "746:status"]}
+{"k": "地位・状況・身元", "w": ["746:status", "1295:identity", "258:phase", "1179:authority"]}
+{"k": "大多数・少数派", "w": ["742:majority", "748:minority"]}
+{"k": "少数民族・部族", "w": ["748:minority", "762:tribe", "221:colony"]}
+{"k": "人類・人間性", "w": ["758:humanity", "759:mankind"]}
+{"k": "礼儀・もてなし", "w": ["755:etiquette", "756:hospitality"]}
+{"k": "起源・基礎・生まれ", "w": ["760:origin", "1276:foundation"]}
+{"k": "ごみ・がれき・処分", "w": ["770:litter", "776:debris", "771:disposal"]}
+{"k": "におい・香り", "w": ["777:odor", "780:scent"]}
+{"k": "手ざわり・質感", "w": ["781:texture", "183:substance"]}
+{"k": "飲み物・液体", "w": ["782:beverage", "934:liquid"]}
+{"k": "パンフレット・カタログ・説明書", "w": ["783:brochure", "784:catalog", "282:manual", "1164:publication"]}
+{"k": "目録・在庫目録", "w": ["784:catalog", "328:inventory", "1181:registration"]}
+{"k": "宝くじ・抽選", "w": ["792:lottery", "331:election"]}
+{"k": "会場・講堂・施設", "w": ["793:venue", "794:auditorium", "367:facility"]}
+{"k": "廊下・ロビー・戸口", "w": ["796:corridor", "795:lobby", "1248:doorway"]}
+{"k": "地下室・倉庫", "w": ["798:basement", "800:warehouse", "1160:storage"]}
+{"k": "突然変異・進化・適応", "w": ["802:mutation", "1205:evolution", "804:adaptation"]}
+{"k": "公式・方程式", "w": ["806:formula", "807:equation", "1225:algorithm"]}
+{"k": "相関関係・関連・類似", "w": ["812:correlation", "813:similarity", "1281:association", "807:equation"]}
+{"k": "仲間・友人・協力関係", "w": ["826:peer", "863:partnership", "256:colleague"]}
+{"k": "協力・共同作業・提携", "w": ["831:cooperation", "864:collaboration", "863:partnership"]}
+{"k": "地球・惑星・銀河", "w": ["829:globe", "1258:galaxy"]}
+{"k": "天文学・化学・経済学・学問", "w": ["1214:chemistry", "1215:astronomy", "248:economics", "247:psychology", "246:philosophy", "1231:ethics"]}
+{"k": "経済学者・批評家・編集者", "w": ["1221:economist", "1233:critic", "1165:editor"]}
+{"k": "建造物・建設・構造", "w": ["841:structure", "1263:construction", "1262:infrastructure"]}
+{"k": "世帯・家族", "w": ["846:household", "692:generation"]}
+{"k": "主題・見出し・概念", "w": ["1141:theme", "1166:headline", "249:concept"]}
+{"k": "記録映画・番組の1回分", "w": ["1168:documentary", "1169:episode"]}
+{"k": "脅威・圧力", "w": ["1142:threat", "785:pressure"]}
+{"k": "自由・勝手・許可", "w": ["1149:liberty", "766:permission"]}
+{"k": "渋滞・混雑・密度", "w": ["1152:congestion", "1243:density"]}
+{"k": "飛躍的進歩・大発見・先駆", "w": ["1163:breakthrough", "345:innovation", "764:frontier"]}
+{"k": "大流行・流行性", "w": ["1189:epidemic", "1190:pandemic", "1191:outbreak", "711:influence"]}
+{"k": "衛生・清潔", "w": ["1193:hygiene", "755:etiquette"]}
+{"k": "妊娠・子育て・世代", "w": ["1206:pregnancy", "1203:parenting"]}
+{"k": "絶滅・消滅・不在", "w": ["1211:extinction", "292:absence", "771:disposal"]}
+{"k": "暴風・災害", "w": ["1209:hurricane", "318:drought", "337:emergency"]}
+{"k": "細胞・遺伝子・分子", "w": ["1250:gene", "1220:tissue", "849:molecule"]}
+{"k": "寄付者・投資家・供給者", "w": ["1230:donor", "305:investor", "317:supplier"]}
+{"k": "疑い・推測・不安", "w": ["1236:suspicion", "697:assumption", "700:hypothesis"]}
+{"k": "本能・直感・洞察", "w": ["1252:instinct", "839:insight", "1143:inspiration"]}
+{"k": "木材・材料", "w": ["1253:timber", "717:ingredient"]}
+{"k": "採掘・鉱物", "w": ["1255:mining", "205:mineral"]}
+{"k": "潮・流れ・傾向", "w": ["1256:tide", "259:tendency"]}
+{"k": "肖像画・描写・図", "w": ["1264:portrait", "809:diagram"]}
+{"k": "収集・集まり", "w": ["1265:collection", "1283:assembly"]}
+{"k": "奴隷・奴隷制度", "w": ["1267:slave", "1268:slavery"]}
+{"k": "革命・大変革", "w": ["1269:revolution", "1163:breakthrough", "345:innovation"]}
+{"k": "海軍・船", "w": ["1273:navy", "1259:vessel"]}
+{"k": "重大さ・重力・圧力", "w": ["1244:gravity", "785:pressure", "261:consequence"]}
+{"k": "回路・構造", "w": ["1249:circuit", "841:structure"]}
+{"k": "憲法・構成・構造", "w": ["1293:constitution", "841:structure", "850:component"]}
+{"k": "名声・伝説的人物・有名人", "w": ["245:legend", "810:reputation", "772:personality"]}
+{"k": "発電機・発生・生成", "w": ["1154:generator", "692:generation", "1191:outbreak"]}
+{"k": "特徴・違い・例外", "w": ["814:distinction", "253:characteristic"]}
+{"k": "専門職・資格", "w": ["322:profession", "851:specialist", "1144:expertise"]}
+{"k": "契約・購読・会費", "w": ["274:contract", "333:subscription"]}
+{"k": "不利益・欠点・弱さ", "w": ["1294:penalty", "823:flaw", "821:defect"]}
+{"k": "肥満・糖尿病", "w": ["194:obesity", "713:diabetes"]}
+{"k": "反対・批判・反発", "w": ["1292:opposition", "695:criticism", "289:reaction"]}
+{"k": "批評家・評価", "w": ["1233:critic", "695:criticism"]}
+{"k": "締め切り・期限", "w": ["294:deadline", "1204:longevity"]}
+{"k": "地平線・視野・見通し", "w": ["1257:horizon", "696:perspective"]}
+{"k": "専門店・商店", "w": ["316:retailer", "315:merchandise"]}
+{"k": "サンゴ・鉱物", "w": ["1251:coral", "205:mineral"]}
+{"k": "発見・考古学", "w": ["227:archaeologist", "229:explorer"]}
+{"k": "客席・講堂", "w": ["794:auditorium", "799:balcony"]}
+{"k": "入場料・会費・授業料", "w": ["354:admission", "1155:tuition", "333:subscription", "355:expense"]}
+{"k": "主導権・指導力", "w": ["862:initiative", "833:leadership", "832:management"]}
+{"k": "幹部・経営陣", "w": ["319:executive", "832:management", "320:supervisor", "1288:governor", "1179:authority"]}
+{"k": "描写・伝記・記録", "w": ["1264:portrait", "1213:biography", "1168:documentary", "1164:publication"]}
+{"k": "眺め・見通し・景色", "w": ["729:landscape", "696:perspective", "1257:horizon"]}
+{"k": "安心・満足", "w": ["1275:relief", "720:satisfaction", "1241:confidence"]}
+{"k": "分布・割合・分け前", "w": ["682:distribution", "260:proportion", "712:portion"]}
+{"k": "流通・供給・小売", "w": ["682:distribution", "317:supplier", "316:retailer", "769:commerce"]}
+{"k": "移民・難民・入植", "w": ["1223:immigrant", "676:refugee", "228:pioneer"]}
+{"k": "切望・野心・期待", "w": ["177:anxiety", "724:ambition", "266:expectation"]}
+{"k": "生産・生成・生産高", "w": ["860:output", "692:generation", "276:productivity", "1154:generator"]}
+{"k": "点検・確認・整備", "w": ["703:inspection", "844:maintenance", "788:confirmation", "1238:examination"]}
+{"k": "扱い・管理・処理", "w": ["1148:treatment", "832:management", "771:disposal"]}
+{"k": "脅し・暴力・権力", "w": ["1142:threat", "1161:violence", "1179:authority", "785:pressure"]}
+{"k": "協力・貢献・合意", "w": ["831:cooperation", "834:contribution", "691:consensus"]}
+{"k": "衰弱・崩壊・疲労", "w": ["824:breakdown", "303:fatigue", "715:depression", "688:recession"]}
+{"k": "根拠・理由・基礎", "w": ["349:evidence", "1276:foundation", "1147:logic"]}
+{"k": "習慣・傾向・癖", "w": ["1199:convention", "242:ritual", "259:tendency", "753:norm"]}
+{"k": "侵略・侵害・占領", "w": ["1271:invasion", "321:occupation"]}
+{"k": "普通・標準・固定観念", "w": ["1170:standard", "753:norm", "751:stereotype"]}
+{"k": "種類・型", "w": ["1247:species", "751:stereotype", "815:category", "819:prototype"]}
+{"k": "寸法・側面・測定", "w": ["1242:dimension", "707:measurement"]}
+{"k": "移住・入国", "w": ["678:immigration", "354:admission"]}

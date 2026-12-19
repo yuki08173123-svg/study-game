@@ -1,0 +1,162 @@
+{"k": "楽しみ・わくわく・楽しむ", "w": ["1:look forward to ~", "74:be excited about ~", "168:have a good time", "237:enjoy ~ing"]}
+{"k": "さがす・調べる・求める・見つける", "w": ["2:look for ~", "4:look up ~", "44:ask for ~", "191:find out ~", "288:check out"]}
+{"k": "世話をする・大事にする・気をつける", "w": ["3:look after ~", "7:take care of ~", "65:be careful of ~"]}
+{"k": "〜のように見える・似ている・同じ", "w": ["5:look like ~", "76:be similar to ~", "86:a kind of ~", "218:the same as ~", "119:such as ~"]}
+{"k": "見て回る・案内・観光", "w": ["6:look around ~", "42:show A around B", "290:go sightseeing"]}
+{"k": "見る・調べる", "w": ["208:take a look at ~", "4:look up ~", "6:look around ~", "288:check out", "2:look for ~"]}
+{"k": "参加する・所属する", "w": ["8:take part in ~", "267:participate in ~", "45:belong to ~"]}
+{"k": "出発する・飛び立つ・出かける", "w": ["9:take off ~", "24:go out", "210:leave for ~", "211:leave A for B", "192:run away"]}
+{"k": "旅行・外国・観光・外出", "w": ["25:go on a trip", "26:go abroad", "24:go out", "290:go sightseeing", "274:take a walk"]}
+{"k": "写真・メモ・記録・日記", "w": ["10:take a picture", "37:write down ~", "264:take notes", "178:keep a diary"]}
+{"k": "休けい・休暇", "w": ["11:take a break", "142:on vacation", "21:give up"]}
+{"k": "連れ出す・外食・持ち帰る", "w": ["12:take out ~", "24:go out", "268:eat out"]}
+{"k": "取り出す・捨てる・片づける", "w": ["12:take out ~", "31:put away ~", "43:throw away ~", "40:clean up ~"]}
+{"k": "起きる・目を覚ます・夜ふかし", "w": ["13:get up", "36:wake up", "193:stay up late"]}
+{"k": "乗る・乗りこむ", "w": ["14:get on ~", "227:get in ~", "188:change trains"]}
+{"k": "降りる・出る", "w": ["15:get off ~", "226:get out of ~", "29:come out"]}
+{"k": "着く・到着", "w": ["16:get to ~", "194:arrive at ~", "255:arrive in ~", "230:come over"]}
+{"k": "よくなる・回復・元気", "w": ["17:get better", "18:get well", "296:feel better", "41:cheer up"]}
+{"k": "上手・得意・うまくいく", "w": ["17:get better", "53:be good at ~", "175:do well", "278:get along with ~"]}
+{"k": "結婚・恋", "w": ["19:get married", "200:fall in love with ~"]}
+{"k": "集まる・会う・並ぶ", "w": ["20:get together", "198:line up", "275:spend time with ~"]}
+{"k": "あきらめる・やめる", "w": ["21:give up", "181:stop ~ing", "34:turn down ~"]}
+{"k": "返す・返事・かけ直す", "w": ["22:give back ~", "229:write back", "212:call A back"]}
+{"k": "手伝う・助ける", "w": ["23:give A a hand", "50:help A with B", "164:May I help you?"]}
+{"k": "いらっしゃいませ・伝言・手伝う申し出", "w": ["164:May I help you?", "165:Can I take a message?", "23:give A a hand"]}
+{"k": "卒業・出る・出発", "w": ["195:graduate from ~", "210:leave for ~", "226:get out of ~", "211:leave A for B"]}
+{"k": "実現する・成功・うまくいく", "w": ["27:come true", "175:do well", "174:do one's best"]}
+{"k": "出身・生まれる", "w": ["28:come from ~", "79:be born"]}
+{"k": "〜から作られる・できている", "w": ["60:be made of ~", "61:be made from ~"]}
+{"k": "出てくる・現れる・やって来る", "w": ["29:come out", "228:turn up ~", "230:come over", "28:come from ~"]}
+{"k": "着る・身につける・試着・着がえる", "w": ["30:put on ~", "182:try on ~", "273:get dressed"]}
+{"k": "つける・音を大きくする", "w": ["32:turn on ~", "228:turn up ~"]}
+{"k": "消す・音を小さくする", "w": ["33:turn off ~", "34:turn down ~"]}
+{"k": "拾う・迎えに行く・取り出す", "w": ["35:pick up ~", "12:take out ~"]}
+{"k": "書きとめる・メモ", "w": ["37:write down ~", "264:take notes", "178:keep a diary"]}
+{"k": "そうじ・皿洗い・片づけ・洗たく", "w": ["40:clean up ~", "31:put away ~", "176:do the dishes", "270:do the laundry"]}
+{"k": "食卓の用意・準備", "w": ["269:set the table", "66:be ready for ~", "197:prepare for ~"]}
+{"k": "落ち着く・速度を落とす", "w": ["38:slow down", "299:calm down"]}
+{"k": "大人になる・育つ", "w": ["39:grow up", "79:be born"]}
+{"k": "元気を出す・落ち着く", "w": ["41:cheer up", "299:calm down", "296:feel better"]}
+{"k": "連絡・便り・伝言", "w": ["46:hear from ~", "280:keep in touch with ~", "279:leave a message", "165:Can I take a message?", "229:write back", "212:call A back"]}
+{"k": "考える・思いつく・どう思う", "w": ["47:think of ~", "283:What do you think of ~?", "115:in my opinion"]}
+{"k": "覚えている・忘れずに・暗記", "w": ["184:remember ~ing", "235:remember to do", "266:learn ~ by heart"]}
+{"k": "笑う・楽しむ", "w": ["48:laugh at ~", "168:have a good time"]}
+{"k": "賛成・反対", "w": ["49:agree with ~", "282:disagree with ~"]}
+{"k": "感謝・おかげ", "w": ["51:thank A for B", "286:Thank you for ~.", "118:thanks to ~"]}
+{"k": "心配・こわがる", "w": ["52:worry about ~", "64:be worried about ~", "55:be afraid of ~", "85:be scared of ~", "162:I'm afraid ~"]}
+{"k": "気をつける・気にする", "w": ["65:be careful of ~", "52:worry about ~", "64:be worried about ~", "7:take care of ~"]}
+{"k": "興味・好き・気に入る", "w": ["54:be interested in ~", "77:be pleased with ~", "200:fall in love with ~", "75:be popular with ~"]}
+{"k": "満足・誇り", "w": ["77:be pleased with ~", "84:be satisfied with ~", "56:be proud of ~"]}
+{"k": "有名・知られている・人気", "w": ["57:be famous for ~", "71:be known as ~", "75:be popular with ~"]}
+{"k": "いっぱい・おおわれる・混雑", "w": ["58:be full of ~", "72:be filled with ~", "70:be covered with ~", "215:be crowded with ~"]}
+{"k": "ちがう", "w": ["59:be different from ~", "282:disagree with ~", "259:not as ~ as ..."]}
+{"k": "似ている・同じ・〜のような", "w": ["76:be similar to ~", "218:the same as ~", "5:look like ~", "119:such as ~", "86:a kind of ~"]}
+{"k": "遅れる・乗り遅れる", "w": ["62:be late for ~", "289:miss the bus"]}
+{"k": "休む・欠席・休暇", "w": ["63:be absent from ~", "142:on vacation", "11:take a break"]}
+{"k": "準備ができている・備える", "w": ["66:be ready for ~", "197:prepare for ~", "68:be about to do"]}
+{"k": "できる・機会がある", "w": ["67:be able to do", "209:have a chance to do"]}
+{"k": "まさに〜しようとしている・つもり", "w": ["68:be about to do", "232:be going to do"]}
+{"k": "したい・したい気がする・ほしい", "w": ["186:would like to do", "300:feel like ~ing", "152:Would you like ~?", "1:look forward to ~"]}
+{"k": "おどろく・わくわく", "w": ["69:be surprised at ~", "74:be excited about ~"]}
+{"k": "うんざり・あきる", "w": ["73:be tired of ~", "21:give up"]}
+{"k": "売り切れ・特売", "w": ["78:be sold out", "82:be on sale"]}
+{"k": "困っている・どうしたの・具合が悪い", "w": ["80:be in trouble", "153:What's wrong?", "154:What's the matter?", "295:feel sick"]}
+{"k": "急いでいる・すぐに", "w": ["81:be in a hurry", "145:right away", "96:at once", "144:right now"]}
+{"k": "遠い・はるばる・どのくらいの距離", "w": ["83:be far from ~", "93:all the way", "262:How far ~?"]}
+{"k": "1つの・1組の・一種の", "w": ["87:a piece of ~", "88:a pair of ~", "86:a kind of ~"]}
+{"k": "たくさんの・多くの・いくつかの", "w": ["89:a number of ~", "219:hundreds of ~", "220:thousands of ~", "256:plenty of ~", "130:more and more", "258:as many as ~"]}
+{"k": "十分な・足りる", "w": ["256:plenty of ~", "129:~ enough to do"]}
+{"k": "世界中・外国", "w": ["90:all over the world", "26:go abroad"]}
+{"k": "一日中・ずっと・いつも", "w": ["91:all day", "92:all the time", "105:for a long time", "93:all the way"]}
+{"k": "いつも・いつものように・たいてい", "w": ["92:all the time", "122:as usual", "247:most of the time"]}
+{"k": "最初は・まず・初めて・初めに", "w": ["94:at first", "204:first of all", "103:for the first time", "205:at the beginning of ~"]}
+{"k": "ついに・終わりに", "w": ["95:at last", "98:at the end of ~", "224:by the end of ~"]}
+{"k": "すぐに・今すぐ・まもなく", "w": ["96:at once", "145:right away", "144:right now", "245:before long", "121:as soon as ~", "102:at the moment", "239:just now"]}
+{"k": "今・たった今・今のところ", "w": ["102:at the moment", "144:right now", "239:just now", "240:so far", "96:at once"]}
+{"k": "同時に・一方で", "w": ["97:at the same time", "96:at once", "136:one ~ the other ..."]}
+{"k": "終わり・つきあたり・底", "w": ["98:at the end of ~", "224:by the end of ~", "253:at the bottom of ~"]}
+{"k": "〜歳・生まれる", "w": ["99:at the age of ~", "79:be born"]}
+{"k": "少なくとも・多くても", "w": ["100:at least", "257:at most"]}
+{"k": "そのとき・その当時・昔", "w": ["101:at that time", "114:in those days", "206:a long time ago", "233:used to do"]}
+{"k": "先日・おととい・ずっと前", "w": ["132:the other day", "243:the day before yesterday", "206:a long time ago", "114:in those days"]}
+{"k": "たとえば", "w": ["104:for example", "119:such as ~"]}
+{"k": "長い間・しばらく・どのくらいの間", "w": ["105:for a long time", "106:for a while", "201:after a while", "261:How long ~?", "206:a long time ago"]}
+{"k": "無料・自由に", "w": ["107:for free", "159:Help yourself."]}
+{"k": "実は・ところで", "w": ["108:in fact", "137:by the way"]}
+{"k": "〜の前に・向かい側に・となり", "w": ["109:in front of ~", "248:across from ~", "149:next to ~", "148:between A and B"]}
+{"k": "将来・これから・いつか", "w": ["110:in the future", "203:from now on", "131:one day", "245:before long"]}
+{"k": "あさって・ある日", "w": ["244:the day after tomorrow", "131:one day", "110:in the future"]}
+{"k": "間に合う・時間どおり", "w": ["111:in time", "112:on time", "238:be in time for ~"]}
+{"k": "真ん中・途中・間", "w": ["113:in the middle of ~", "148:between A and B", "140:on one's way to ~"]}
+{"k": "最中・途中", "w": ["113:in the middle of ~", "140:on one's way to ~", "141:on one's way home"]}
+{"k": "帰り道・〜へ行く途中", "w": ["140:on one's way to ~", "141:on one's way home", "93:all the way"]}
+{"k": "私の考えでは・残念ながら", "w": ["115:in my opinion", "162:I'm afraid ~"]}
+{"k": "代わりに・だけでなく", "w": ["116:instead of ~", "126:not only A but also B"]}
+{"k": "〜のために・おかげで・結果", "w": ["117:because of ~", "118:thanks to ~", "207:as a result"]}
+{"k": "結果・実は・ついに", "w": ["207:as a result", "95:at last", "108:in fact"]}
+{"k": "できるだけ・全力", "w": ["120:as ~ as possible", "174:do one's best"]}
+{"k": "〜もまた・両方・だけでなくBも", "w": ["123:as well", "124:both A and B", "126:not only A but also B"]}
+{"k": "どちらか・一方", "w": ["125:either A or B", "136:one ~ the other ...", "124:both A and B"]}
+{"k": "とても〜なので・すぎて・十分", "w": ["127:so ~ that ...", "128:too ~ to do", "129:~ enough to do"]}
+{"k": "だんだん・ますます・日ごとに", "w": ["130:more and more", "202:little by little", "223:day by day"]}
+{"k": "次々に・何度も・ときどき", "w": ["134:one after another", "225:over and over", "246:from time to time"]}
+{"k": "何度も・し続ける", "w": ["225:over and over", "177:keep ~ing"]}
+{"k": "ある日・いつか・先日", "w": ["131:one day", "132:the other day"]}
+{"k": "最近・このごろ・今", "w": ["133:these days", "102:at the moment", "239:just now", "132:the other day"]}
+{"k": "これまで・今までのところ・これから", "w": ["240:so far", "203:from now on"]}
+{"k": "おたがい・仲よく", "w": ["135:each other", "278:get along with ~", "170:make friends with ~", "280:keep in touch with ~"]}
+{"k": "友だち・仲よく・好き", "w": ["170:make friends with ~", "278:get along with ~", "200:fall in love with ~"]}
+{"k": "ひとりで・自分の", "w": ["138:by oneself", "277:introduce oneself"]}
+{"k": "歩いて・散歩", "w": ["139:on foot", "274:take a walk"]}
+{"k": "休暇・仕事で", "w": ["142:on vacation", "143:on business"]}
+{"k": "まったく〜ない・まだ・もう〜ない", "w": ["146:not ~ at all", "147:not ~ yet", "221:not ~ anymore", "222:no longer", "259:not as ~ as ..."]}
+{"k": "〜のとなり・近く・角", "w": ["149:next to ~", "251:around the corner", "250:at the corner of ~"]}
+{"k": "左側に・角に", "w": ["249:on the left", "250:at the corner of ~", "251:around the corner"]}
+{"k": "いちばん上・下", "w": ["252:at the top of ~", "253:at the bottom of ~"]}
+{"k": "〜はどうですか・〜したら・いかが", "w": ["150:How about ~?", "151:Why don't you ~?", "152:Would you like ~?", "283:What do you think of ~?", "163:Why not?"]}
+{"k": "〜してもよいですか・していただけますか", "w": ["285:May I ~?", "284:Could you ~?", "164:May I help you?", "152:Would you like ~?", "165:Can I take a message?"]}
+{"k": "〜すべき・しなければならない", "w": ["185:had better do", "234:have to do", "216:it takes A to do"]}
+{"k": "どうしたの・それはお気の毒に", "w": ["153:What's wrong?", "154:What's the matter?", "157:That's too bad."]}
+{"k": "はい、どうぞ・自由にどうぞ・お先に", "w": ["155:Here you are.", "159:Help yourself.", "160:Go ahead."]}
+{"k": "いいね・もちろん・どうぞ", "w": ["156:Sounds good.", "163:Why not?", "160:Go ahead."]}
+{"k": "ちょっと待って", "w": ["158:Just a minute.", "161:Hold on."]}
+{"k": "お気の毒・残念ながら", "w": ["157:That's too bad.", "162:I'm afraid ~"]}
+{"k": "かぜ・熱・頭痛・のど", "w": ["166:catch a cold", "167:have a cold", "169:have a fever", "293:have a headache", "294:have a sore throat", "295:feel sick"]}
+{"k": "治療・医者・薬", "w": ["297:see a doctor", "298:take medicine", "18:get well"]}
+{"k": "楽しく過ごす・時間を過ごす", "w": ["168:have a good time", "275:spend time with ~", "237:enjoy ~ing"]}
+{"k": "まちがえる・道に迷う", "w": ["171:make a mistake", "190:lose one's way", "213:get lost"]}
+{"k": "スピーチ・自己紹介・声に出す", "w": ["172:make a speech", "277:introduce oneself", "265:read aloud"]}
+{"k": "予約・チェックイン・約束", "w": ["173:make a reservation", "287:check in", "179:keep a promise"]}
+{"k": "約束を破る・忘れる", "w": ["180:break a promise", "183:forget to do"]}
+{"k": "し続ける・ずっと", "w": ["177:keep ~ing", "178:keep a diary", "92:all the time"]}
+{"k": "やめる・立ち止まる・もう〜ない", "w": ["181:stop ~ing", "236:stop to do", "221:not ~ anymore", "222:no longer"]}
+{"k": "忘れる・忘れ物", "w": ["183:forget to do", "180:break a promise"]}
+{"k": "思い出す・考える", "w": ["184:remember ~ing", "47:think of ~"]}
+{"k": "〜のしかた・行き方", "w": ["187:how to do", "291:How can I get to ~?"]}
+{"k": "握手・別れ", "w": ["189:shake hands with ~", "276:say goodbye to ~"]}
+{"k": "別れ・出発", "w": ["276:say goodbye to ~", "210:leave for ~", "211:leave A for B"]}
+{"k": "逃げる・出る", "w": ["192:run away", "226:get out of ~"]}
+{"k": "出かける・向かう", "w": ["210:leave for ~", "211:leave A for B", "24:go out", "140:on one's way to ~"]}
+{"k": "お金・時間を使う・払う・かかる", "w": ["196:spend A on B", "292:pay in cash", "216:it takes A to do", "275:spend time with ~"]}
+{"k": "眠る・夜ふかし", "w": ["199:fall asleep", "193:stay up late"]}
+{"k": "〜する機会・初めて", "w": ["209:have a chance to do", "103:for the first time"]}
+{"k": "変える・乗りかえる", "w": ["214:turn A into B", "188:change trains", "273:get dressed"]}
+{"k": "〜することは", "w": ["217:It is ~ for A to do", "216:it takes A to do"]}
+{"k": "週1回・1日おき・毎日・頻度", "w": ["242:once a week", "241:every other day", "223:day by day", "260:How often ~?", "246:from time to time"]}
+{"k": "ときどき・たいてい", "w": ["246:from time to time", "247:most of the time"]}
+{"k": "立ち寄る・遊びに来る・訪ねる", "w": ["231:drop by ~", "230:come over", "16:get to ~"]}
+{"k": "するつもり・以前は", "w": ["232:be going to do", "233:used to do"]}
+{"k": "通り抜ける・経験する", "w": ["254:go through ~", "226:get out of ~"]}
+{"k": "提出する・手渡す・返す", "w": ["263:hand in ~", "22:give back ~"]}
+{"k": "音読・暗記・ノート", "w": ["265:read aloud", "266:learn ~ by heart", "264:take notes"]}
+{"k": "歯みがき・シャワー・着がえ", "w": ["272:brush one's teeth", "271:take a shower", "273:get dressed"]}
+{"k": "謝る・感謝", "w": ["281:apologize for ~", "286:Thank you for ~.", "51:thank A for B"]}
+{"k": "どのくらい", "w": ["260:How often ~?", "261:How long ~?", "262:How far ~?"]}
+{"k": "よい成績・上手になる", "w": ["175:do well", "17:get better", "53:be good at ~"]}
+{"k": "消える・消す", "w": ["24:go out", "33:turn off ~"]}
+{"k": "〜したほうがよい・〜したら", "w": ["185:had better do", "151:Why don't you ~?"]}
+{"k": "しばらくして・まもなく・ついに", "w": ["201:after a while", "245:before long", "95:at last"]}
+{"k": "求める・したい", "w": ["44:ask for ~", "186:would like to do", "2:look for ~"]}
+{"k": "思いつく・見つけ出す", "w": ["47:think of ~", "191:find out ~"]}
+{"k": "終わりまでに・終わりに", "w": ["224:by the end of ~", "98:at the end of ~", "95:at last"]}

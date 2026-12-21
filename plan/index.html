@@ -999,7 +999,7 @@ table.ytbl{border-collapse:separate; border-spacing:0; font-size:12.5px; line-he
 
 <script>
 'use strict';
-const VER = 71;
+const VER = 72;
 const PROF_KEY = 'planmap_profiles', CUR_KEY = 'planmap_cur';
 const PID = localStorage.getItem(CUR_KEY) || '0';
 const KEY = PID === '0' ? 'planmap_v1' : 'planmap_p' + PID;
@@ -2239,7 +2239,7 @@ function ppItem(t, i, n){
   const cls = ['pp-item']; if(t.done) cls.push('did'); if(t.evt) cls.push('evt'); if(t.star) cls.push('star');
   return '<div class="'+cls.join(' ')+'"'+(p.c ? ' style="--sc:'+p.c+'"' : '')+'>'
     + (t.evt ? '<span class="pp-ev"></span>'
-             : '<button class="pp-ck" data-pp="ck" data-i="'+i+'" data-n="'+n+'" aria-label="できた"><i>'+(t.star ? '★' : t.done ? '✓' : '')+'</i></button>')
+             : '<button class="pp-ck" data-pp="ck" data-i="'+i+'" data-n="'+n+'" aria-label="'+(t.star ? '極まった' : t.done ? 'できた' : 'まだ')+'"><i>'+(t.star ? '★' : t.done ? '✓' : '')+'</i></button>')
     + '<button class="pp-body" data-pp="edit" data-i="'+i+'" data-n="'+n+'"><em>'+ppH(t.done && !t.evt ? actMin(t) : t.min)+'</em>'
     + (t.time ? '<small>'+esc(t.time)+'</small>' : '')
     + (p.s ? '<b>'+esc(p.s)+'</b>' : '') + (p.x ? '<span>'+esc(p.x)+'</span>' : '')
@@ -2292,7 +2292,7 @@ function renderPaper(){
     + '<div class="pp-goals">'+ppGoalHTML()+'</div>'
     + '<div class="pp-bar"><div class="pp-seg"><button data-pp="span" data-v="3" class="'+(ppSpan === '3' ? 'on' : '')+'">3日</button><button data-pp="span" data-v="7" class="'+(ppSpan === '7' ? 'on' : '')+'">1週間</button></div><span class="pp-tot">週の合計 '+tot+'</span></div>'
     + '<div class="pp-main'+(ppSpan === '7' ? ' s7' : '')+'"><div class="pp-scroll" id="ppScroll"><div class="pp-grid">'+g+'</div></div>'+wk+'</div>'
-    + '<p class="pp-hint"><span class="a3">横にすべらせると、ほかの日が見られます。<br></span>空いているところを押すと追加、予定を押すと直せます。左の◯を押すと「できた」になります。</p>';
+    + '<p class="pp-hint"><span class="a3">横にすべらせると、ほかの日が見られます。<br></span>空いているところを押すと追加、予定を押すと直せます。左の◯は、1回押すと「できた」、もう1回で「★極まった」、もう1回で空の◯にもどります。</p>';
 
   if(ppLeftWeek !== S.cur){ ppLeftWeek = S.cur; ppLeft = null; }
   const sc = $('#ppScroll');
@@ -2322,9 +2322,22 @@ $('#paper').onclick = e => {
   }
   const t = dayOf(S.cur, i).tasks[+b.dataset.n]; if(!t) return;
   if(a === 'edit'){ openPaperTask(i, t); return; }
-  if(a === 'ck') ppToggleDone(t);
+  if(a === 'ck') ppCycle(t);
 };
 function ppRefresh(){ renderDays(); renderDay(); renderTQC(); save(); }
+/* 表の◯：1回でできた → 2回で★極まった → 3回で空の◯（v72・Vczzさん）。★なしのものは、できた ⇔ 空の◯ */
+function ppCycle(t){
+  if(!t.done){ ppToggleDone(t); return; }
+  if(!t.star && !t.nostar){
+    t.star = true; ppRefresh();
+    toastBtn('★ 「'+t.text+'」極まった！', 'じっさいの時間', ()=>openActPicker(t)); return;
+  }
+  const star = t.star, act = t.act;
+  t.done = false; t.star = false; t.act = undefined; ppRefresh();
+  // じっさいの時間を入れてあったときは、押しすぎて消えても戻せるように
+  if(typeof act === 'number') toastUndo('◯にもどしました（じっさいの時間も消えました）', ()=>{ t.done = true; t.star = star; t.act = act; ppRefresh(); });
+  else toast('◯にもどしました');
+}
 function ppToggleDone(t){
   t.done = !t.done;
   if(!t.done){ t.star = false; t.act = undefined; }
@@ -4227,8 +4240,8 @@ const SLIDES = [
 <h3>空いているところを押すだけ</h3>
 <p>今週タブの上で<b>「紙と同じ表」</b>と<b>「1日ずつ」</b>を切りかえられます。どちらで書いても、中身は同じです。<br>
 <b>「紙と同じ表」</b>は、紙の計画マップと同じならびです。まず<b>月の目標</b>と<b>週目標</b>を決めます。<br>
-つぎに、表の<b>空いているところ</b>を押して、科目・勉強時間・勉強内容を入れます。<b>予定を押す</b>と、直したり★を付けたりできます。<br>
-左の<b>◯</b>を押すと「できた」になります。<br>
+つぎに、表の<b>空いているところ</b>を押して、科目・勉強時間・勉強内容を入れます。<b>予定を押す</b>と直せます。<br>
+左の<b>◯</b>は、1回押すと「できた」、もう1回で<b>「★極まった」</b>、もう1回で空の◯にもどります。<br>
 科目は、えらぶ欄のいちばん下の<b>「＋ 科目を足す・えらぶ」</b>で、自分の科目を足したり、使うものだけにしたりできます。<br>
 <b>「画像にする」</b>で、紙と同じ形の画像を提出できます。<br>
 このあとの①〜④は、「1日ずつ」の画面の使い方です。</p>`,

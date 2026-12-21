@@ -897,7 +897,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 
-const VER = 36;
+const VER = 37;
 const W = (window.KOBUN_WORDS || []).map((x, i) => ({ ...x, i, s: x.s || [] }));
 const N = W.length;
 const PER = 50;                          // 1日の語数
@@ -1187,10 +1187,12 @@ function reportFor(d){
   const pt = S.ptest && S.ptest.d === d ? S.ptest : null;
   if(!list.length && !sts.length && !pt) return '';
   const x0 = lvInfo(S.xp);
+  /* その日にかかった時間の合計（覚える時間＋テスト＋途中のテスト）。問題集マップに書き写す用（塾生Vczzの声） */
+  const total = sts.concat(list).reduce((a,x) => a + (x.secs || 0), 0) + (pt ? pt.secs || 0 : 0);
   return '【古文単語 ' + md(d) + '】\n' + (sts.length ? `・覚える時間 ${fmtSec(sts.reduce((a,x) => a + x.secs, 0))}\n` : '')
     + list.map(x => `・${x.label} ${x.n}問　${Math.round(x.ok/x.n*100)}%（${x.ok}/${x.n}）　${fmtSec(x.secs)}`).join('\n')
     + (pt ? (list.length ? '\n' : '') + `・${pt.label} 途中（${pt.k}/${pt.order.length}問まで）　正解 ${pt.ok}問　${fmtSec(pt.secs || 0)}` : '')
-    + `\n正解した語 ${correctCount()}/${N}語　定着 ${masteredCount()}/${N}語` + (lvOff() ? '' : `　Lv.${x0.lv}（${rankOf(x0.lv)}）` + (d === today() ? `　今日 +${todayXP()} XP` : ''));
+    + (list.length || pt ? '\n' : '') + `かかった時間 ${fmtSec(total)}　正解した語 ${correctCount()}/${N}語　定着 ${masteredCount()}/${N}語` + (lvOff() ? '' : `　Lv.${x0.lv}（${rankOf(x0.lv)}）` + (d === today() ? `　今日 +${todayXP()} XP` : ''));
 }
 function openDaySheet(n){
   const p = plan(n), r = S.days[n];

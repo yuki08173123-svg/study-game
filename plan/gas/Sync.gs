@@ -484,14 +484,33 @@ function rankChunks_(lines) {
 }
 function rankSend_(url, lines) {
   rankChunks_(lines).forEach(function (text) {
-    var res = UrlFetchApp.fetch(url, {
-      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      payload: JSON.stringify({ content: text, allowed_mentions: { parse: [] } })   // 名前に @everyone などがあっても通知しない
-    });
-    var code = res.getResponseCode();
-    if (code < 200 || code >= 300) throw new Error('Discordに送れませんでした（' + code + '）');
+    rankPostOne_(url, text);
     Utilities.sleep(600);
   });
+}
+/* 1通送る。Discordに「送りすぎ」（429）や一時的なエラー（5xx）で断られたら、少し待って送り直す（全部で5回まで） */
+var RANK_RETRY_WAITS = [5, 15, 30, 60];   // 送り直す前に待つ秒数（Discordが待ち時間を教えてくれたときは、そちらが長ければそちらに合わせる）
+function rankPostOne_(url, text) {
+  var payload = JSON.stringify({ content: text, allowed_mentions: { parse: [] } });   // 名前に @everyone などがあっても通知しない
+  for (var i = 0; ; i++) {
+    var res = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true, payload: payload });
+    var code = res.getResponseCode();
+    if (code >= 200 && code < 300) return;
+    var retry = (code === 429 || code >= 500) && i < RANK_RETRY_WAITS.length;
+    if (!retry) throw new Error('Discordに送れませんでした（' + code + '）' + (i ? '　送り直し ' + i + '回のあと' : ''));
+    var wait = RANK_RETRY_WAITS[i];
+    if (code === 429) wait = Math.max(wait, Math.min(60, Math.ceil(rankRetryAfter_(res))));
+    console.log('Discordに断られました（' + code + '）。' + wait + '秒待って送り直します（' + (i + 1) + '回目）');
+    Utilities.sleep(wait * 1000);
+  }
+}
+/* Discordが教えてくれた「あと何秒待てばいいか」。分からなければ 0 */
+function rankRetryAfter_(res) {
+  var h = res.getHeaders() || {};
+  var v = parseFloat(h['Retry-After'] || h['retry-after'] || '');
+  if (!isNaN(v)) return v;
+  try { v = parseFloat(JSON.parse(res.getContentText()).retry_after); } catch (e) { v = NaN; }
+  return isNaN(v) ? 0 : v;
 }
 
 /* 毎週月曜の朝に動く。前の週（月〜日）の結果を、本番の部屋に1回だけ出す */

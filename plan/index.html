@@ -141,7 +141,7 @@ textarea::placeholder, input::placeholder{color:var(--muted); opacity:.95;}
 .pp-d{grid-row:1; scroll-snap-align:start; text-align:center; background:var(--chip); padding:7px 2px 0; line-height:1.25;}
 .pp-d b{font-size:19px; font-weight:900; margin-right:4px;} .pp-d span{font-size:12.5px; font-weight:900;}
 .pp-t{grid-row:2; text-align:center; background:var(--chip); border-bottom:1px solid var(--line); padding:0 2px 6px; font-size:13px; line-height:1.35;}
-.pp-t b{font-weight:900;} .pp-t small{font-size:11px; margin-left:2px;} .pp-t .dn{display:block; margin:0; font-size:10.5px;}
+.pp-t b{font-weight:900;} .pp-t .dn{display:block; margin:0; font-size:10.5px;}
 .pp-d.sat{color:#3E80D8;} .pp-d.sun{color:var(--sun);}
 .pp-d.today, .pp-t.today{background:var(--accent-soft);} .pp-d.today{box-shadow:inset 0 3px 0 var(--accent);}
 .pp-d.today b{display:inline-block; min-width:29px; padding:2px 3px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-size:16px;}
@@ -156,12 +156,14 @@ textarea::placeholder, input::placeholder{color:var(--muted); opacity:.95;}
 .pp-item.star .pp-ck i{background:var(--star); border-color:var(--star);}
 .pp-ev{flex:none; width:4px; align-self:stretch; margin:8px 6px; border-radius:2px; background:var(--line);}
 .pp-body{flex:1; min-width:0; padding:8px 6px 8px 2px; font-size:12.5px; line-height:1.4; word-break:break-word; min-height:40px;}
-.pp-body em{float:right; font-style:normal; font-weight:900; font-size:12px; color:var(--muted); margin-left:5px;}
+.pp-body em{float:right; font-style:normal; font-weight:900; font-size:11.5px; color:var(--muted); margin-left:5px; text-align:right;}
+.pp-body small.ch{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;} .pp-body small.ch.m{color:var(--done);}
+.pp-body s{opacity:.55; font-weight:700; text-decoration-thickness:1.5px;} .pp-body small s{color:var(--muted);}
 .pp-body small{display:block; font-size:10.5px; color:var(--accent); font-weight:900; line-height:1.3;}
 .pp-body b{display:block; font-weight:900; font-size:13px;} .pp-body span{display:block;}
 .pp-item.did .pp-body b, .pp-item.did .pp-body span, .pp-item.evt .pp-body{color:var(--muted);}
 .pp-item.did .pp-body span, .pp-item.did .pp-body b{text-decoration:line-through; text-decoration-color:var(--line); text-decoration-thickness:2px;}
-.pp-week{display:none; border:1px solid var(--line); border-radius:13px; overflow:hidden; background:var(--card); grid-template-columns:46px minmax(0,1fr) minmax(0,.5fr) 52px;}
+.pp-week{display:none; border:1px solid var(--line); border-radius:13px; overflow:hidden; background:var(--card); grid-template-columns:46px minmax(0,1fr) minmax(0,.5fr) 70px;}
 .pp-main.s7 .pp-week{display:grid;} .pp-main.s7 .pp-scroll{display:none;}
 .pp-week .h{background:var(--chip); font-size:11px; font-weight:900; color:var(--muted); text-align:center; padding:5px 2px;}
 .pp-wr{display:contents;}
@@ -172,7 +174,7 @@ textarea::placeholder, input::placeholder{color:var(--muted); opacity:.95;}
 .pp-wr.sat .dd{color:#3E80D8;} .pp-wr.sun .dd{color:var(--sun);}
 .pp-wr .mm{flex-wrap:wrap; gap:2px 9px;} .pp-wr .mm em{font-style:normal; color:var(--accent); font-weight:900;}
 .pp-wr .k{font-weight:700; max-width:100%;} .pp-wr .k.did{color:var(--muted);} .pp-wr .k i{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--sc); margin-right:4px; vertical-align:2px;}
-.pp-wr .rr{font-size:11.5px; color:var(--muted);} .pp-wr .tt{justify-content:center; font-weight:900;}
+.pp-wr .rr{font-size:11.5px; color:var(--muted);} .pp-wr .tt{justify-content:center; font-weight:900; font-size:11.5px; text-align:center;}
 .pp-hint{font-size:12px; color:var(--muted); line-height:1.7; margin:8px 2px 2px;} .s7 + .pp-hint .a3{display:none;}
 .pps-2{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
 .pps select{width:100%; background:transparent; border:none; outline:none; font-size:16px; font-weight:900; padding:7px 0; color:var(--ink);} .pps select option{color:#16202F; background:#fff;}
@@ -999,7 +1001,7 @@ table.ytbl{border-collapse:separate; border-spacing:0; font-size:12.5px; line-he
 
 <script>
 'use strict';
-const VER = 72;
+const VER = 73;
 const PROF_KEY = 'planmap_profiles', CUR_KEY = 'planmap_cur';
 const PID = localStorage.getItem(CUR_KEY) || '0';
 const KEY = PID === '0' ? 'planmap_v1' : 'planmap_p' + PID;
@@ -1376,7 +1378,7 @@ function renderDay(){
           + '<div class="body" data-act="edit"><div class="meta">'
           + (t.evt ? '<span class="evt">予定</span>' : '')
           + (t.nostar ? '<span class="nos">★なし</span>' : '')
-          + (t.time ? '<span class="tm num">'+esc(t.time)+'</span>' : '')
+          + (t.time || actTimeSet(t) ? '<span class="tm num">'+(actTimeSet(t) ? (t.time ? '<s style="opacity:.55">'+esc(t.time)+'</s> ' : '')+esc(t.actTime)+'〜' : esc(t.time))+'</span>' : '')
           + '<button class="dur num'+(actSet(t)?' chg':'')+'" data-act="dur">'
             + (actSet(t) ? fmtHM(t.min)+'<i>→</i>'+fmtHM(t.act) : fmtHM(t.min))+'</button></div>'
           + '<div class="txt">'+esc(t.text)+'</div>'
@@ -2208,8 +2210,13 @@ function ppSplit(text){
   return { s:'', x:t, c:g ? g[1] : '' };
 }
 function ppJoin(s, x){ return (s ? s + (x ? ' ' : '') : '') + x; }
-function ppH(min){ const m = Number(min)||0; return m % 15 === 0 ? String(m/60) : m+'分'; }
-function ppTot(min){ return fmtH((Number(min)||0)/60); }
+/* 時間は、アプリのほかの所と同じ「◯時間◯分」（0のほうは書かない）にそろえる（v73・Vczzさん） */
+function ppH(min){ return fmtHM(min); }
+function ppTot(min){ return fmtHM(min); }
+/* じっさいの開始時刻（v73）。決めていなければ、よていの時こくのまま */
+function actTimeSet(t){ return !!(t.done && !t.evt && t.actTime && t.actTime !== t.time); }
+function ppTimeHTML(t){ return actTimeSet(t) ? (t.time ? '<s>'+esc(t.time)+'</s> ' : '')+esc(t.actTime)+'〜' : esc(t.time); }
+function ppMinHTML(t){ return (t.done && !t.evt && actSet(t)) ? '<s>'+fmtHM(t.min)+'</s> '+fmtHM(t.act) : fmtHM(t.min); }
 function ppDateLabel(i){ const d = addDays(parseISO(S.cur), i); return (d.getMonth()+1)+'月'+d.getDate()+'日（'+WD[i]+'）'; }
 function weekGoalLines(k){ return weekGoalText(k).split('\n').map(x=>x.trim()).filter(Boolean); }
 function weekGoalLine(k){ return weekGoalLines(k).join('／'); }
@@ -2240,8 +2247,11 @@ function ppItem(t, i, n){
   return '<div class="'+cls.join(' ')+'"'+(p.c ? ' style="--sc:'+p.c+'"' : '')+'>'
     + (t.evt ? '<span class="pp-ev"></span>'
              : '<button class="pp-ck" data-pp="ck" data-i="'+i+'" data-n="'+n+'" aria-label="'+(t.star ? '極まった' : t.done ? 'できた' : 'まだ')+'"><i>'+(t.star ? '★' : t.done ? '✓' : '')+'</i></button>')
-    + '<button class="pp-body" data-pp="edit" data-i="'+i+'" data-n="'+n+'"><em>'+ppH(t.done && !t.evt ? actMin(t) : t.min)+'</em>'
-    + (t.time ? '<small>'+esc(t.time)+'</small>' : '')
+    + '<button class="pp-body" data-pp="edit" data-i="'+i+'" data-n="'+n+'">'
+    // よていとじっさいがちがうときは、時刻と時間を1行ずつ（細い列でも折れないように）
+    + (actTimeSet(t) || (t.done && !t.evt && actSet(t))
+        ? (t.time || actTimeSet(t) ? '<small class="ch">'+ppTimeHTML(t)+'</small>' : '')+'<small class="ch m">'+ppMinHTML(t)+'</small>'
+        : '<em>'+ppMinHTML(t)+'</em>'+(t.time ? '<small>'+ppTimeHTML(t)+'</small>' : ''))
     + (p.s ? '<b>'+esc(p.s)+'</b>' : '') + (p.x ? '<span>'+esc(p.x)+'</span>' : '')
     + '</button></div>';
 }
@@ -2263,14 +2273,14 @@ function renderPaper(){
     return { i, w, d, s:sumDay(raw), main:all.filter(o=>!o.t.rev), rev:all.filter(o=>o.t.rev), cls:(iso(d) === today ? ' today' : '')+(i === 5 ? ' sat' : i === 6 ? ' sun' : '') };
   });
   const plan = days.reduce((a,x)=>a+x.s.plan,0), act = days.reduce((a,x)=>a+x.s.act,0);
-  const tot = '<b class="num">'+ppTot(plan)+'</b><small>h</small>'+(act ? '<span class="dn">できた '+ppTot(act)+'h</span>' : '');
+  const tot = '<b class="num">'+ppTot(plan)+'</b>'+(act ? '<span class="dn">できた '+ppTot(act)+'</span>' : '');
 
   let g = '<div class="pp-l" style="grid-row:1">日（曜日）</div><div class="pp-l" style="grid-row:2">勉強時間</div>'
     + '<div class="pp-l" style="grid-row:3">勉強内容<br>（h）</div><div class="pp-l" style="grid-row:5">復習・<br>解き直し</div>';
   days.forEach(x=>{
     const c = ' style="--c:'+(x.i+1)+'"';
     g += '<div class="pp-d'+x.cls+'"'+c+'><b class="num">'+x.d.getDate()+'</b><span>'+x.w+'</span></div>'
-      + '<div class="pp-t'+x.cls+'"'+c+'><b class="num">'+ppTot(x.s.plan)+'</b><small>h</small>'+(x.s.act ? '<span class="dn">できた '+ppTot(x.s.act)+'h</span>' : '')+'</div>'
+      + '<div class="pp-t'+x.cls+'"'+c+'><b class="num">'+ppTot(x.s.plan)+'</b>'+(x.s.act ? '<span class="dn">できた '+ppTot(x.s.act)+'</span>' : '')+'</div>'
       + '<div class="pp-c'+x.cls+'"'+c+' data-pp="add" data-i="'+x.i+'">'+x.main.map(o=>ppItem(o.t,x.i,o.n)).join('')
       + '<button class="pp-add'+(x.main.length ? '' : ' box')+'" data-pp="add" data-i="'+x.i+'">＋ '+(x.main.length ? '追加' : '予定を追加')+'</button></div>'
       + '<div class="pp-r'+x.cls+'"'+c+' data-pp="addrev" data-i="'+x.i+'">'+x.rev.map(o=>ppItem(o.t,x.i,o.n)).join('')
@@ -2285,7 +2295,7 @@ function renderPaper(){
         return '<button class="pp-wr'+x.cls+'" data-pp="open" data-i="'+x.i+'"><span class="dd"><b class="num">'+x.d.getDate()+'</b>'+x.w+'</span>'
           + '<span class="mm">'+(x.main.length ? x.main.map(lab).join('') : '<em>＋ 追加</em>')+'</span>'
           + '<span class="rr">'+x.rev.map(o=>{ const p = ppSplit(o.t.text); return esc(p.x || p.s); }).join('、')+'</span>'
-          + '<span class="tt num">'+ppTot(x.s.plan)+' h</span></button>'; }).join('') + '</div>';
+          + '<span class="tt num">'+ppTot(x.s.plan)+'</span></button>'; }).join('') + '</div>';
 
   box.innerHTML =
       '<button class="pp-month" data-pp="month"><svg viewBox="0 0 24 24"><path d="M5 21V4.5M5 5h13l-2.4 3.6L18 12.2H5"/></svg><b>'+wm.m+'月の目標</b><span'+(mg ? '' : ' class="non"')+'>'+(mg ? esc(mg) : '押して書く')+'</span></button>'
@@ -2332,15 +2342,15 @@ function ppCycle(t){
     t.star = true; ppRefresh();
     toastBtn('★ 「'+t.text+'」極まった！', 'じっさいの時間', ()=>openActPicker(t)); return;
   }
-  const star = t.star, act = t.act;
-  t.done = false; t.star = false; t.act = undefined; ppRefresh();
+  const star = t.star, act = t.act, at = t.actTime;
+  t.done = false; t.star = false; t.act = undefined; t.actTime = undefined; ppRefresh();
   // じっさいの時間を入れてあったときは、押しすぎて消えても戻せるように
-  if(typeof act === 'number') toastUndo('◯にもどしました（じっさいの時間も消えました）', ()=>{ t.done = true; t.star = star; t.act = act; ppRefresh(); });
+  if(typeof act === 'number' || at) toastUndo('◯にもどしました（じっさいの時刻・時間も消えました）', ()=>{ t.done = true; t.star = star; t.act = act; t.actTime = at; ppRefresh(); });
   else toast('◯にもどしました');
 }
 function ppToggleDone(t){
   t.done = !t.done;
-  if(!t.done){ t.star = false; t.act = undefined; }
+  if(!t.done){ t.star = false; t.act = undefined; t.actTime = undefined; }
   ppRefresh();
   if(t.done) toastBtn('「'+t.text+'」できた（よてい '+fmtHM(t.min)+'）', 'じっさいの時間', ()=>openActPicker(t));
 }
@@ -2400,6 +2410,9 @@ function openPaperTask(i, t, rev){
     + '<div class="field"><div class="lab">勉強内容</div><input type="text" id="psX" value="'+esc(p.x)+'" placeholder="例）数列 例題11〜15" enterkeyhint="done" autocomplete="off"></div>'
     + (isNew ? '<div class="sugg" id="psSg"></div>' : '')
     + '<div class="field"><div class="lab">はじめる時こく（なくてもOK）</div><button class="timebtn wide" id="psT" data-v=""></button></div>'
+    + (!isNew && t.done && !t.evt ? '<div class="field pps-act"><div class="lab">じっさい（よていとちがったとき）</div><div class="pps-2">'
+        + '<button class="subbtn" id="psAT"></button><button class="subbtn" id="psAM"></button></div>'
+        + '<p class="note">よていは消えずに、線を引いて残ります（例：<s>8:15</s> 8:25〜、<s>30分</s> 40分）。「できた」の時間とTの計算は、じっさいの時間でします。</p></div>' : '')
     + '<details class="pps-more"><summary>くわしく</summary>'
     + (isNew ? '<div class="field"><div class="lab">入れる曜日（いくつでも）</div><div class="mchips" id="psD">'+WD.map((w,j)=>'<button data-j="'+j+'">'+w+'</button>').join('')+'</div></div>' : '')
     + '<div class="field"><div class="lab">しゅるい</div><div class="mchips" id="psK"><button data-k="">★あり</button><button data-k="nostar">★なし</button><button data-k="evt">予定（勉強時間に入れない）</button></div></div>'
@@ -2412,6 +2425,15 @@ function openPaperTask(i, t, rev){
   const showK = ()=>sh.querySelectorAll('#psK button').forEach(x=>x.classList.toggle('on', x.dataset.k === kind));
   const showD = ()=>sh.querySelectorAll('#psD button').forEach(x=>x.classList.toggle('on', days[+x.dataset.j]));
   showMin(); showK(); showD(); setTimeBtn(tb, t ? (t.time||'') : ''); ppBindSubj(q('#psS'));
+  let aTime = t && t.actTime || '', aMin = t && typeof t.act === 'number' ? t.act : null;   // じっさいの開始時刻・かかった時間
+  const showAct = ()=>{ if(!q('#psAT')) return;
+    q('#psAT').innerHTML = '開始 '+(aTime ? aTime+'〜' : '<span style="color:var(--muted)">'+(tb.dataset.v ? tb.dataset.v+'（よていどおり）' : 'えらぶ')+'</span>');
+    q('#psAM').innerHTML = 'かかった '+(aMin !== null ? fmtHM(aMin) : '<span style="color:var(--muted)">'+fmtHM(min)+'（よていどおり）</span>'); };
+  showAct();
+  if(q('#psAT')){
+    q('#psAT').onclick = ()=>openTimePicker(aTime || tb.dataset.v, v=>{ aTime = v; showAct(); });
+    q('#psAM').onclick = ()=>openMinPicker((inp.value||'')+'（よてい '+fmtHM(min)+'）', aMin !== null ? aMin : min, v=>{ aMin = v; showAct(); });
+  }
   // 1時間までは10分ずつ、それより長いと30分ずつ
   q('#psPlus').onclick = ()=>{ const u = min < 60 ? 10 : 30; min = Math.min(539, Math.floor(min/u)*u + u); touched = true; showMin(); };
   q('#psMinus').onclick = ()=>{ const u = min <= 60 ? 10 : 30; min = Math.max(0, Math.ceil(min/u)*u - u); touched = true; showMin(); };
@@ -2451,6 +2473,7 @@ function openPaperTask(i, t, rev){
       if(to.length > 1) toast(to.length+'日ぶんに入れました');
     }else{
       t.text = text; t.time = time; t.min = min; t.rev = r || undefined;
+      if(q('#psAT')){ t.actTime = aTime && aTime !== time ? aTime : undefined; t.act = aMin !== null && aMin !== min ? aMin : undefined; }
       t.evt = kind === 'evt'; t.nostar = kind === 'nostar'; if(kind) t.star = false;
       sortTasks(dayOf(S.cur, i));
     }
@@ -2497,9 +2520,9 @@ function openWeekGoal(n){
 function drawPaper(light){
   const F = "'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif";
   const INK = '#16202F', MUT = '#69748A', DONE = '#12A06A', SOFT = light ? '#fff' : '#F2F5F9';
-  const W = 1500, PAD = 34, LBL = 92, HW = 62, CW = (W-PAD*2-LBL)/4, FS = 20, LH = 26, DH = 46, TH = 42, GAP = 22;
+  const W = 1500, PAD = 34, LBL = 92, HW = 100, CW = (W-PAD*2-LBL)/4, FS = 20, LH = 26, DH = 46, TH = 42, GAP = 22;
   const m = parseISO(S.cur), wm = weekMonth(S.cur), ms = mapCanvas(10,10).g; ms.font = '700 '+FS+'px '+F;
-  const cell = t => { const l = wrapText(ms, (t.star ? '★' : t.done ? '✓' : '')+(t.time ? t.time+' ' : '')+t.text, CW-HW-18, 4); return { t, l, h:l.length*LH+12 }; };
+  const cell = t => { const l = wrapText(ms, (t.star ? '★' : t.done ? '✓' : '')+(actTimeSet(t) ? (t.time ? t.time+'→' : '')+t.actTime+'〜 ' : t.time ? t.time+' ' : '')+t.text, CW-HW-18, 4); return { t, l, h:l.length*LH+12 }; };
   const days = WD.map((w,i)=>{ const r = dayRaw(S.cur,i), ts = (r && r.tasks)||[]; return { w, i, d:addDays(m,i), s:sumDay(r), a:ts.filter(t=>!t.rev).map(cell), b:ts.filter(t=>t.rev).map(cell) }; });
   const sum = a => a.reduce((n,x)=>n+x.h, 0);
   const wg = weekGoalLines(S.cur).map(x=>wrapText(ms, '・'+x, CW-24, 5)), wgH = wg.reduce((n,l)=>n+l.length*LH+8, 0);
@@ -2526,12 +2549,13 @@ function drawPaper(light){
     T.ds.forEach((d,j)=>{
       const x = x0+j*CW, xh = x+CW-HW;
       txt(d.d.getDate()+'（'+d.w+'）', x+CW/2, y0+32, '900 24px', d.i === 5 ? '#2C6FE4' : d.i === 6 ? '#D0463B' : INK, 'center');
-      txt(ppTot(d.s.plan)+' h'+(d.s.act ? '（できた '+ppTot(d.s.act)+' h）' : ''), x+CW/2, y1+29, '900 21px', INK, 'center');
+      txt(ppTot(d.s.plan)+(d.s.act ? '　できた '+ppTot(d.s.act) : ''), x+CW/2, y1+29, '900 '+(d.s.act ? 18 : 21)+'px', INK, 'center');
       const put = (arr, y)=>arr.forEach(c=>{
         if(!light && c.t.done && !c.t.evt){ g.fillStyle = 'rgba(18,160,106,.10)'; g.fillRect(x+1, y+1, CW-2, c.h-2); }
         const col = c.t.evt ? MUT : c.t.done ? DONE : INK;
         c.l.forEach((l,n)=>txt(l, x+9, y+27+n*LH, '700 '+FS+'px', col));
-        txt(ppH(c.t.done && !c.t.evt ? actMin(c.t) : c.t.min), xh+HW/2, y+27, '900 '+(String(ppH(c.t.min)).length > 3 ? 17 : 20)+'px', col, 'center');
+        const hm = (c.t.done && !c.t.evt && actSet(c.t)) ? fmtHM(c.t.min)+'→'+fmtHM(c.t.act) : fmtHM(c.t.min);
+        g.font = '900 17px '+F; txt(hm, xh+HW/2, y+27, '900 '+(g.measureText(hm).width > HW-8 ? 13 : 17)+'px', col, 'center');
         y += c.h; line(x, y, x+CW, y, 1, '#D5DCE6');
       });
       put(d.a, y2); put(d.b, y3);
@@ -2540,7 +2564,7 @@ function drawPaper(light){
     if(last){
       const x = x0+3*CW, tq = tqcOf(S.cur), pl = days.reduce((n,z)=>n+z.s.plan, 0);
       txt('合計', x+CW/2, y0+32, '900 22px', INK, 'center');
-      txt(ppTot(pl)+' h'+(tq.Tmin ? '（できた '+ppTot(tq.Tmin)+' h）' : ''), x+CW/2, y1+29, '900 21px', INK, 'center');
+      txt(ppTot(pl)+(tq.Tmin ? '　できた '+ppTot(tq.Tmin) : ''), x+CW/2, y1+29, '900 '+(tq.Tmin ? 18 : 21)+'px', INK, 'center');
       txt('週目標', x+CW/2, y2+30, '900 21px', INK, 'center');
       let y = y2+64; wg.forEach(ls=>{ ls.forEach(l=>{ txt(l, x+12, y, '700 '+FS+'px', INK); y += LH; }); y += 8; });
     }
@@ -3272,7 +3296,7 @@ $('#tasks').onclick = e => {
   const act = btn.dataset.act;
   if(act === 'done'){
     t.done = !t.done;
-    if(!t.done){ t.star = false; t.act = undefined; }
+    if(!t.done){ t.star = false; t.act = undefined; t.actTime = undefined; }
     else{
       renderDays(); renderDay(); renderTQC(); save();
       // 計画どおりでなかったときに、その場で直せるようにする

@@ -187,8 +187,8 @@ nav.tabs button.on{color:var(--ai)}
 .wrongs .wrow{background:var(--card)}
 
 /* 単語カード */
-.fc{flex:1;display:flex;flex-direction:column;justify-content:center;perspective:1200px;min-height:340px;margin:6px 0 14px}
-.fc-in{position:relative;width:100%;min-height:340px;transition:transform .45s;transform-style:preserve-3d}
+.fc{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;perspective:1200px;min-height:200px;margin:6px 0 14px}
+.fc-in{position:relative;width:100%;flex:1 0 auto;min-height:200px;transition:transform .45s;transform-style:preserve-3d}
 .fc-in.flip{transform:rotateY(180deg)}
 .fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(60,40,10,.07);overflow-y:auto}
 .fc-face.front{align-items:center;justify-content:center;text-align:center}
@@ -897,7 +897,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 
-const VER = 37;
+const VER = 38;
 const W = (window.KOBUN_WORDS || []).map((x, i) => ({ ...x, i, s: x.s || [] }));
 const N = W.length;
 const PER = 50;                          // 1日の語数
@@ -1300,7 +1300,7 @@ document.addEventListener('click', e => {
   e.stopPropagation(); e.preventDefault();   // 単語カードがうら返らないように
   f.classList.toggle('open');
   const sl = f.closest('.slide'); if(sl) fitSlide(sl.parentNode);
-  const fin = f.closest('.fc-in'); if(fin){ const back = fin.querySelector('.fc-face.back'); fin.style.minHeight = '0px'; fin.style.minHeight = Math.max(340, back.scrollHeight + 2) + 'px'; }
+  growCard(f);
 }, true);
 function ftText(w){ return w.ft ? w.ft.replace(/[\[\]]/g, '') : w.tr; }
 /* 語呂合わせ（words.js の g）。覚え方の下に1行だけ */
@@ -1311,7 +1311,14 @@ fetch('img/index.json?v=' + VER).then(r => r.ok ? r.json() : null).then(j => { i
 /* これだけ！（コアイメージ）とポイント！（身近な場面のたとえ）：words.js の ci / cp（塾生Vczzの参考カードから・文はオリジナル） */
 function coreHTML(w){ return w.ci ? `<div class="core"><div class="ci"><b>これだけ！</b>${esc(w.ci)}</div>${w.cp ? `<div class="cpt"><b>ポイント！</b>${esc(w.cp)}</div>` : ''}</div>` : ''; }
 function imgHTML(i){ const no = pad3(i + 1); return AIMG && AIMG.has(no) ? `<img class="cimg" src="img/${no}.jpg?v=${VER}" alt="${esc(W[i].w)} のイメージ" loading="lazy" onload="growCard(this)">` : ''; }
-function growCard(el){ const fin = el.closest('.fc-in'); if(!fin) return; const back = fin.querySelector('.fc-face.back'); fin.style.minHeight = '0px'; fin.style.minHeight = Math.max(340, back.scrollHeight + 2) + 'px'; }
+/* カードの高さ：おもては画面に収まる高さ（単語がすぐ見えるように。はるかの声）。うらのときだけ、中身の長さまでのばす */
+function growCard(el){
+  const fin = el.closest('.fc-in'); if(!fin) return;
+  fin.style.minHeight = '';
+  if(!fin.classList.contains('flip')) return;
+  const back = fin.querySelector('.fc-face.back');
+  if(back.scrollHeight > back.clientHeight) fin.style.minHeight = (back.scrollHeight + 2) + 'px';
+}
 function pname(p){ return ({'名':'名詞','動':'動詞','形':'形容詞','形動':'形容動詞','副':'副詞','連体':'連体詞','接':'接続詞','感':'感動詞','連語':'連語'})[p] || p || ''; }
 function openWord(i, list){
   const w = W[i], s = S.w[i] || { c:0, x:0, sk:0 };
@@ -1542,10 +1549,10 @@ function drawCard(){
       <button class="exlink" data-a="ex">完璧に知っているので、この単語を外す</button></div>
     </div>`;
   // うらの中身が長いときは、カードを中身の高さまでのばす（覚え方が下にかくれないように）
-  const fin = ov.querySelector('.fc-in'), back = ov.querySelector('.fc-face.back');
-  if(fin && back) fin.style.minHeight = Math.max(340, back.scrollHeight + 2) + 'px';
+  const fin = ov.querySelector('.fc-in');
+  growCard(fin); ov.scrollTop = 0;
   ov.querySelector('[data-a=x]').onclick = closeOv;
-  ov.querySelector('[data-a=flip]').onclick = () => { C.flip = !C.flip; ov.querySelector('.fc-in').classList.toggle('flip', C.flip); };
+  ov.querySelector('[data-a=flip]').onclick = () => { C.flip = !C.flip; fin.classList.toggle('flip', C.flip); growCard(fin); ov.scrollTop = 0; };
   ov.querySelector('[data-a=undo]').onclick = undoCard;
   ov.querySelector('[data-a=no]').onclick = () => { C.hist.push({ q: C.q.slice(), a:'no' }); C.q.push(C.q.shift()); C.flip = false; drawCard(); };
   ov.querySelector('[data-a=yes]').onclick = () => { C.hist.push({ q: C.q.slice(), a:'yes' }); C.q.shift(); C.flip = false; gainXP(1, '覚えた'); drawCard(); };

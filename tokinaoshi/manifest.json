@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "解き直しマップ",
+  "short_name": "解き直しマップ",
+  "description": "塾の解き直しマップを、紙と同じ形のまま書けるアプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E9E7E1",
+  "theme_color": "#E9E7E1",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

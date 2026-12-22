@@ -149,7 +149,15 @@ textarea::placeholder, input::placeholder{color:var(--muted); opacity:.95;}
 .pp-rl{grid-row:4; grid-column:1 / -1; background:var(--chip); border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:11.5px; font-weight:900; color:var(--muted); padding:4px 0;}
 .pp-rl span{position:sticky; left:10px;}
 .pp-l, .pp-sum, .pp-side{display:none;}
-.pp-item{display:flex; align-items:flex-start; border-bottom:1px solid var(--line);}
+.pp-item{display:flex; align-items:flex-start; border-bottom:1px solid var(--line); -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;}
+.pp-item.drag-src{opacity:.3;}
+.pp-ghost{position:fixed; z-index:95; pointer-events:none; background:var(--card); border:1.5px solid var(--accent); border-radius:10px; box-shadow:var(--shadow-lg); opacity:.95;}
+.pp-item.drop-before{box-shadow:inset 0 3px 0 var(--accent);}
+.drop-end > .pp-add:first-of-type{box-shadow:inset 0 3px 0 var(--accent);}
+.pp-c.drop-cell, .pp-r.drop-cell{background:var(--accent-soft);}
+.pp-body i.ax, .pp-wg i.ax{font-style:normal; color:var(--done); font-weight:700; display:inline; width:auto; height:auto; background:none; border-radius:0; transform:none;}
+.pp-wg s{opacity:.55;}
+.pps-ax{margin-top:9px; border-top:1px solid var(--line); padding-top:9px;}
 .pp-ck{flex:none; padding:9px 3px 9px 6px;}
 .pp-ck i{display:grid; place-items:center; width:19px; height:19px; border-radius:50%; border:2px solid var(--sc,var(--muted)); font-size:11px; font-style:normal; font-weight:900; line-height:1; color:#fff;}
 .pp-item.did .pp-ck i{background:var(--done); border-color:var(--done);}
@@ -1001,7 +1009,7 @@ table.ytbl{border-collapse:separate; border-spacing:0; font-size:12.5px; line-he
 
 <script>
 'use strict';
-const VER = 73;
+const VER = 74;
 const PROF_KEY = 'planmap_profiles', CUR_KEY = 'planmap_cur';
 const PID = localStorage.getItem(CUR_KEY) || '0';
 const KEY = PID === '0' ? 'planmap_v1' : 'planmap_p' + PID;
@@ -1066,13 +1074,18 @@ function load(){
   histBuild();
 }
 let saveT = null;
-function save(){ clearTimeout(saveT); saveT = setTimeout(()=>{
+function save(){ clearTimeout(saveT); saveT = setTimeout(saveNow, 200); }
+/* 書いてすぐアプリを閉じても消えないように、閉じるとき・裏に回るときは待たずに保存する（v74） */
+function saveFlush(){ if(saveT){ clearTimeout(saveT); saveNow(); } }
+window.addEventListener('pagehide', saveFlush);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) saveFlush(); });
+function saveNow(){ saveT = null;
   const sn = snap();
   // 端末の時計が少しずれていても、あとから書いたほうが必ず新しくなるようにする
   if(sn !== lastSnap){ lastSnap = sn; S.mt = Math.max(Date.now(), (S.mt||0)+1); syncSchedule(); rankSchedule(); }
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
   syncProfileName();
-}, 200); }
+}
 /* 「中身が変わったか」を見るための写し。時刻や同期の記録は含めない */
 /* 見ている週・曜日、入力中の設定など「画面の状態」も含めない。
    含めると、しばらく開いていなかった端末で曜日を押しただけで、その端末の古い中身が「いちばん新しい」ことになり、
@@ -1111,7 +1124,10 @@ function dayOf(k, i){
   if(!w.days[key].tasks) w.days[key].tasks = [];
   return w.days[key];
 }
-function sortTasks(d){ d.tasks.sort((a,b)=> a.time&&b.time ? (a.time<b.time?-1:a.time>b.time?1:0) : a.time?-1:b.time?1:0); }
+/* 時こく順。時こくのない予定は、つかんで置いた場所のめやす t.slot（上の予定の時こく）でならぶ（v74）。
+   めやすもないものは、これまでどおり下に。おなじ時こくどうしは、いまの順番のまま（安定ソート） */
+function sortKey(t){ return t.time || t.slot || ''; }
+function sortTasks(d){ d.tasks.sort((a,b)=>{ const x = sortKey(a), y = sortKey(b); return x && y ? (x < y ? -1 : x > y ? 1 : 0) : x ? -1 : y ? 1 : 0; }); }
 /* やることを、同じ週のべつの日へ移す（時こく・かかる時間・★などはそのまま） */
 function moveTask(srcI, idx, dstI){
   if(srcI === dstI) return null;
@@ -1262,20 +1278,25 @@ function setTimeBtn(el, v){
 }
 function openTimePicker(start, onOK){
   let h = null, m = 0;
-  if(/^\d\d:\d\d$/.test(start||'')){ h = +start.slice(0,2); m = +start.slice(3); m = Math.round(m/5)*5; if(m===60){ m=0; h=(h+1)%24; } }
+  if(/^\d\d:\d\d$/.test(start||'')){ h = +start.slice(0,2); m = +start.slice(3); }   // 1分きざみのまま（v74）
   const hours = [...Array(24).keys()].map(x=>(x+5)%24);           // 5時から並べる
   const mins = [0,5,10,15,20,25,30,35,40,45,50,55];
   const sh = openSheet('<div class="tpick"><h2>はじめる時こく</h2>'
     + '<div class="big" id="tpBig"></div>'
     + '<div class="lab">時</div><div class="grid" id="tpH">'+hours.map(x=>'<button data-h="'+x+'" class="'+(x<5?'dim':'')+'">'+x+'</button>').join('')+'</div>'
     + '<div class="lab">分（5分きざみ）</div><div class="grid" id="tpM">'+mins.map(x=>'<button data-m="'+x+'">'+String(x).padStart(2,'0')+'</button>').join('')+'</div>'
+    + '<div class="lab">1分きざみ（こまかく決めるとき）</div><div class="picker"><select id="tpHs"><option value="">－</option>'+hours.map(x=>'<option value="'+x+'">'+x+'</option>').join('')+'</select><span>時</span>'
+    + '<select id="tpMs">'+[...Array(60).keys()].map(x=>'<option value="'+x+'">'+String(x).padStart(2,'0')+'</option>').join('')+'</select><span>分</span></div>'
     + '<div class="row2" style="margin-top:14px; gap:8px"><button class="subbtn" id="tpNone" style="margin:0; flex:1">なし</button><button class="bigbtn" id="tpOK" style="margin:0; flex:2">きめる</button></div></div>');
   const val = ()=> h === null ? '' : String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
   const draw = ()=>{
     const b = sh.querySelector('#tpBig'); b.textContent = val() || 'なし'; b.classList.toggle('none', h === null);
     sh.querySelectorAll('#tpH button').forEach(x=>x.classList.toggle('on', +x.dataset.h === h));
     sh.querySelectorAll('#tpM button').forEach(x=>x.classList.toggle('on', h !== null && +x.dataset.m === m));
+    sh.querySelector('#tpHs').value = h === null ? '' : String(h); sh.querySelector('#tpMs').value = String(m);
   };
+  sh.querySelector('#tpHs').onchange = e => { h = e.target.value === '' ? null : +e.target.value; draw(); };
+  sh.querySelector('#tpMs').onchange = e => { if(h === null) h = new Date().getHours(); m = +e.target.value; draw(); };
   draw();
   sh.querySelector('#tpH').onclick = e => { const b = e.target.closest('button'); if(!b) return; h = +b.dataset.h; draw(); };
   sh.querySelector('#tpM').onclick = e => { const b = e.target.closest('button'); if(!b) return; if(h === null) h = new Date().getHours(); m = +b.dataset.m; draw(); onOK(val()); sh.remove(); };
@@ -1314,7 +1335,7 @@ $('#btnHist').onclick = openHistEditor;
 /* ---------- ほかの曜日からコピー ---------- */
 function copyTaskTo(t, i){
   const d = dayOf(S.cur, i);
-  const n = { time:t.time||'', text:t.text, min:Number(t.min)||S.defMin, done:false, star:false, nostar:!!t.nostar, evt:!!t.evt, note:'', rev:t.rev || undefined };
+  const n = { time:t.time||'', text:t.text, min:Number(t.min)||S.defMin, done:false, star:false, nostar:!!t.nostar, evt:!!t.evt, note:'', rev:t.rev || undefined, slot:t.slot || undefined };
   d.tasks.push(n); sortTasks(d);
   return n;
 }
@@ -1381,7 +1402,7 @@ function renderDay(){
           + (t.time || actTimeSet(t) ? '<span class="tm num">'+(actTimeSet(t) ? (t.time ? '<s style="opacity:.55">'+esc(t.time)+'</s> ' : '')+esc(t.actTime)+'〜' : esc(t.time))+'</span>' : '')
           + '<button class="dur num'+(actSet(t)?' chg':'')+'" data-act="dur">'
             + (actSet(t) ? fmtHM(t.min)+'<i>→</i>'+fmtHM(t.act) : fmtHM(t.min))+'</button></div>'
-          + '<div class="txt">'+esc(t.text)+'</div>'
+          + '<div class="txt">'+(actTextSet(t) ? '<s style="opacity:.55">'+esc(t.text)+'</s> '+esc(t.actText) : esc(t.text))+'</div>'
           + (t.note ? '<div class="note">'+esc(t.note)+'</div>' : '')
           + '</div>'
           + ((t.evt || t.nostar) ? '' : '<button class="star" data-act="star" aria-label="極まった"><svg viewBox="0 0 24 24"><path d="m12 3.3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.8l6.1-.9z"/></svg></button>')
@@ -2216,10 +2237,12 @@ function ppTot(min){ return fmtHM(min); }
 /* じっさいの開始時刻（v73）。決めていなければ、よていの時こくのまま */
 function actTimeSet(t){ return !!(t.done && !t.evt && t.actTime && t.actTime !== t.time); }
 function ppTimeHTML(t){ return actTimeSet(t) ? (t.time ? '<s>'+esc(t.time)+'</s> ' : '')+esc(t.actTime)+'〜' : esc(t.time); }
+function actTextSet(t){ return !!(t.done && !t.evt && t.actText); }
 function ppMinHTML(t){ return (t.done && !t.evt && actSet(t)) ? '<s>'+fmtHM(t.min)+'</s> '+fmtHM(t.act) : fmtHM(t.min); }
 function ppDateLabel(i){ const d = addDays(parseISO(S.cur), i); return (d.getMonth()+1)+'月'+d.getDate()+'日（'+WD[i]+'）'; }
 function weekGoalLines(k){ return weekGoalText(k).split('\n').map(x=>x.trim()).filter(Boolean); }
 function weekGoalLine(k){ return weekGoalLines(k).join('／'); }
+function weekGoalAct(k){ const w = S.weeks[k]; return (w && w.goalAct && typeof w.goalAct === 'object') ? w.goalAct : {}; }
 
 let pvMode = '';                 // 'table'＝紙と同じ表 ／ 'day'＝1日ずつ（端末ごとにおぼえる）
 let ppSpan = '3';                // スマホの表：'3'＝3日ずつ ／ '7'＝1週間
@@ -2252,14 +2275,17 @@ function ppItem(t, i, n){
     + (actTimeSet(t) || (t.done && !t.evt && actSet(t))
         ? (t.time || actTimeSet(t) ? '<small class="ch">'+ppTimeHTML(t)+'</small>' : '')+'<small class="ch m">'+ppMinHTML(t)+'</small>'
         : '<em>'+ppMinHTML(t)+'</em>'+(t.time ? '<small>'+ppTimeHTML(t)+'</small>' : ''))
-    + (p.s ? '<b>'+esc(p.s)+'</b>' : '') + (p.x ? '<span>'+esc(p.x)+'</span>' : '')
+    + (p.s ? '<b>'+esc(p.s)+'</b>' : '')
+    + (actTextSet(t) ? '<span>'+(p.x ? '<s>'+esc(p.x)+'</s> ' : '')+'<i class="ax">'+esc(t.actText)+'</i></span>' : p.x ? '<span>'+esc(p.x)+'</span>' : '')
     + '</button></div>';
 }
 function ppGoalHTML(){
   const ls = weekGoalLines(S.cur);
   return '<div class="pp-wgh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg>週目標</div>'
     + (ls.length ? ls.map((l,n)=>{ const p = ppSplit(l);
-        return '<button class="pp-wg" data-pp="wg" data-n="'+n+'"'+(p.c ? ' style="--sc:'+p.c+'"' : '')+'><i></i>'+(p.s ? '<b>'+esc(p.s)+'</b>' : '')+'<span>'+esc(p.x)+'</span></button>'; }).join('')
+        const a = weekGoalAct(S.cur)[l];
+        return '<button class="pp-wg" data-pp="wg" data-n="'+n+'"'+(p.c ? ' style="--sc:'+p.c+'"' : '')+'><i></i>'+(p.s ? '<b>'+esc(p.s)+'</b>' : '')
+          + '<span>'+(a ? (p.x ? '<s>'+esc(p.x)+'</s> ' : '')+'<i class="ax">'+esc(a)+'</i>' : esc(p.x))+'</span></button>'; }).join('')
       : '<p class="pp-wg0">まず、今週の目標から決めよう</p>')
     + '<button class="pp-add" data-pp="wgadd">＋ 週目標を追加</button>';
 }
@@ -2302,7 +2328,7 @@ function renderPaper(){
     + '<div class="pp-goals">'+ppGoalHTML()+'</div>'
     + '<div class="pp-bar"><div class="pp-seg"><button data-pp="span" data-v="3" class="'+(ppSpan === '3' ? 'on' : '')+'">3日</button><button data-pp="span" data-v="7" class="'+(ppSpan === '7' ? 'on' : '')+'">1週間</button></div><span class="pp-tot">週の合計 '+tot+'</span></div>'
     + '<div class="pp-main'+(ppSpan === '7' ? ' s7' : '')+'"><div class="pp-scroll" id="ppScroll"><div class="pp-grid">'+g+'</div></div>'+wk+'</div>'
-    + '<p class="pp-hint"><span class="a3">横にすべらせると、ほかの日が見られます。<br></span>空いているところを押すと追加、予定を押すと直せます。左の◯は、1回押すと「できた」、もう1回で「★極まった」、もう1回で空の◯にもどります。</p>';
+    + '<p class="pp-hint"><span class="a3">横にすべらせると、ほかの日が見られます。<br></span>空いているところを押すと追加、予定を押すと直せます。左の◯は、1回押すと「できた」、もう1回で「★極まった」、もう1回で空の◯にもどります。予定は、つかんで（スマホは長押しして）ほかの場所や日に動かせます。</p>';
 
   if(ppLeftWeek !== S.cur){ ppLeftWeek = S.cur; ppLeft = null; }
   const sc = $('#ppScroll');
@@ -2319,6 +2345,7 @@ function ppScrollTo(day){
 window.addEventListener('resize', ()=>{ if(pvMode === 'table'){ ppLeft = null; ppScrollTo(); } });
 
 $('#paper').onclick = e => {
+  if(Date.now() - (DRAG.dropAt||0) < 450) return;   // 動かしたあとの「押した」は数えない
   const b = e.target.closest('[data-pp]'); if(!b) return;
   const a = b.dataset.pp, i = +b.dataset.i;
   if(a === 'add' || a === 'addrev'){ openPaperTask(i, null, a === 'addrev'); return; }
@@ -2334,6 +2361,90 @@ $('#paper').onclick = e => {
   if(a === 'edit'){ openPaperTask(i, t); return; }
   if(a === 'ck') ppCycle(t);
 };
+/* 予定をつかんで動かす（v74・Vczzさん）。パソコンはそのまま動かす、スマホは長押ししてから動かす。
+   ほかの日や「復習・解き直し」の欄にも置ける。時こくのない予定は、置いた場所の上の予定の時こくを t.slot にして、その場所にならぶ */
+const DRAG = { on:false, dropAt:0 };
+document.addEventListener('touchmove', e=>{ if(DRAG.on) e.preventDefault(); }, { passive:false });
+$('#paper').addEventListener('contextmenu', e=>{ if(DRAG.on || DRAG.wait) e.preventDefault(); });
+$('#paper').addEventListener('pointerdown', e => {
+  const body = e.target.closest('.pp-body'); if(!body || e.button > 0 || $('#paper .pp-main.s7')) return;
+  const item = body.closest('.pp-item'), srcI = +body.dataset.i, t = dayOf(S.cur, srcI).tasks[+body.dataset.n]; if(!t) return;
+  const sx = e.clientX, sy = e.clientY, touch = e.pointerType !== 'mouse';
+  let ghost = null, timer = null, raf = 0, px = sx, py = sy, tgt = null;
+  const clear = ()=>document.querySelectorAll('#paper .drop-before, #paper .drop-end, #paper .drop-cell').forEach(x=>x.classList.remove('drop-before','drop-end','drop-cell'));
+  const start = ()=>{
+    DRAG.wait = false; DRAG.on = true;
+    const r = item.getBoundingClientRect();
+    ghost = item.cloneNode(true); ghost.className += ' pp-ghost';
+    Object.assign(ghost.style, { left:r.left+'px', top:r.top+'px', width:r.width+'px' });
+    document.body.appendChild(ghost); item.classList.add('drag-src');
+    try{ navigator.vibrate && navigator.vibrate(12); }catch(err){}
+    const loop = ()=>{   // 端に来たら、表や画面をすべらせる
+      const sc = $('#ppScroll'), b = sc.getBoundingClientRect();
+      if(px < b.left + 34) sc.scrollLeft -= 9; else if(px > b.right - 34) sc.scrollLeft += 9;
+      if(py < 90) window.scrollBy(0, -9); else if(py > innerHeight - 120) window.scrollBy(0, 9);
+      find(); raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  };
+  const find = ()=>{
+    clear(); tgt = null;
+    const el = document.elementFromPoint(px, py), cell = el && el.closest('#paper .pp-c, #paper .pp-r'); if(!cell) return;
+    const items = [...cell.querySelectorAll('.pp-item')].filter(x=>x !== item);
+    let k = items.findIndex(x=>{ const r = x.getBoundingClientRect(); return py < r.top + r.height/2; });
+    if(k < 0) k = items.length;
+    cell.classList.add('drop-cell');
+    if(k < items.length) items[k].classList.add('drop-before'); else cell.classList.add('drop-end');
+    const b = k < items.length && items[k].querySelector('.pp-body');
+    tgt = { i:+cell.dataset.i, rev:cell.classList.contains('pp-r'), before: b ? dayOf(S.cur, +b.dataset.i).tasks[+b.dataset.n] : null };
+  };
+  const move = ev => {
+    px = ev.clientX; py = ev.clientY;
+    if(!DRAG.on){
+      const far = Math.hypot(px - sx, py - sy);
+      if(touch){ if(far > 10) end(false); return; }   // 指が先に動いたら、いつものスクロール
+      if(far > 6) start(); else return;
+    }
+    ev.preventDefault();
+    ghost.style.transform = 'translate('+(px - sx)+'px,'+(py - sy)+'px) rotate(1.5deg)';
+    find();   // 画面の描きなおしが止まっていても、置く場所は指に合わせて決める
+  };
+  const end = drop => {
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', cancel);
+    const was = DRAG.on; DRAG.on = false; DRAG.wait = false;
+    if(!was) return;
+    DRAG.dropAt = Date.now(); if(ghost) ghost.remove(); item.classList.remove('drag-src'); clear();
+    if(drop && tgt) ppDropTask(t, srcI, tgt.i, tgt.rev, tgt.before);
+  };
+  const up = ()=>end(true), cancel = ()=>end(false);
+  if(touch){ DRAG.wait = true; timer = setTimeout(start, 380); }
+  document.addEventListener('pointermove', move, { passive:false });
+  document.addEventListener('pointerup', up); document.addEventListener('pointercancel', cancel);
+});
+function ppDropTask(t, srcI, dstI, rev, before){
+  const src = dayOf(S.cur, srcI), at = src.tasks.indexOf(t); if(at < 0 || before === t) return;
+  const old = { rev:t.rev, slot:t.slot };
+  const dst = dayOf(S.cur, dstI);
+  src.tasks.splice(at, 1);
+  t.rev = rev || undefined;
+  let idx;
+  if(before && dst.tasks.includes(before)) idx = dst.tasks.indexOf(before);
+  else { const row = dst.tasks.filter(x=>!!x.rev === !!rev), last = row[row.length-1]; idx = last ? dst.tasks.indexOf(last) + 1 : dst.tasks.length; }
+  dst.tasks.splice(idx, 0, t);
+  if(!t.time){
+    const row = dst.tasks.filter(x=>!!x.rev === !!rev), j = row.indexOf(t), above = row[j-1], below = row[j+1];
+    t.slot = above ? (sortKey(above) || undefined) : (below ? '00:00' : undefined);
+  }
+  sortTasks(dst); if(src !== dst) sortTasks(src);
+  ppRefresh();
+  const moved = srcI !== dstI || !!old.rev !== !!rev;
+  if(!moved && t.time){ toast('時こくのある予定は、時こくの順にならびます'); return; }
+  toastUndo(moved ? '「'+t.text+'」を'+WD[dstI]+'曜日'+(rev ? 'の復習・解き直し' : '')+'に移しました' : '「'+t.text+'」の順番を変えました', ()=>{
+    const d = dayOf(S.cur, dstI), k = d.tasks.indexOf(t); if(k >= 0) d.tasks.splice(k, 1);
+    t.rev = old.rev; t.slot = old.slot; const s2 = dayOf(S.cur, srcI); s2.tasks.splice(Math.min(at, s2.tasks.length), 0, t); sortTasks(s2); ppRefresh(); toast('もどしました');
+  });
+}
 function ppRefresh(){ renderDays(); renderDay(); renderTQC(); save(); }
 /* 表の◯：1回でできた → 2回で★極まった → 3回で空の◯（v72・Vczzさん）。★なしのものは、できた ⇔ 空の◯ */
 function ppCycle(t){
@@ -2342,15 +2453,15 @@ function ppCycle(t){
     t.star = true; ppRefresh();
     toastBtn('★ 「'+t.text+'」極まった！', 'じっさいの時間', ()=>openActPicker(t)); return;
   }
-  const star = t.star, act = t.act, at = t.actTime;
-  t.done = false; t.star = false; t.act = undefined; t.actTime = undefined; ppRefresh();
+  const star = t.star, act = t.act, at = t.actTime, ax = t.actText;
+  t.done = false; t.star = false; t.act = undefined; t.actTime = undefined; t.actText = undefined; ppRefresh();
   // じっさいの時間を入れてあったときは、押しすぎて消えても戻せるように
-  if(typeof act === 'number' || at) toastUndo('◯にもどしました（じっさいの時刻・時間も消えました）', ()=>{ t.done = true; t.star = star; t.act = act; t.actTime = at; ppRefresh(); });
+  if(typeof act === 'number' || at || ax) toastUndo('◯にもどしました（じっさいの時刻・時間・内容も消えました）', ()=>{ t.done = true; t.star = star; t.act = act; t.actTime = at; t.actText = ax; ppRefresh(); });
   else toast('◯にもどしました');
 }
 function ppToggleDone(t){
   t.done = !t.done;
-  if(!t.done){ t.star = false; t.act = undefined; t.actTime = undefined; }
+  if(!t.done){ t.star = false; t.act = undefined; t.actTime = undefined; t.actText = undefined; }
   ppRefresh();
   if(t.done) toastBtn('「'+t.text+'」できた（よてい '+fmtHM(t.min)+'）', 'じっさいの時間', ()=>openActPicker(t));
 }
@@ -2412,7 +2523,8 @@ function openPaperTask(i, t, rev){
     + '<div class="field"><div class="lab">はじめる時こく（なくてもOK）</div><button class="timebtn wide" id="psT" data-v=""></button></div>'
     + (!isNew && t.done && !t.evt ? '<div class="field pps-act"><div class="lab">じっさい（よていとちがったとき）</div><div class="pps-2">'
         + '<button class="subbtn" id="psAT"></button><button class="subbtn" id="psAM"></button></div>'
-        + '<p class="note">よていは消えずに、線を引いて残ります（例：<s>8:15</s> 8:25〜、<s>30分</s> 40分）。「できた」の時間とTの計算は、じっさいの時間でします。</p></div>' : '')
+        + '<input type="text" id="psAX" class="pps-ax" value="'+esc(t.actText||'')+'" placeholder="じっさいにやった内容（例：基礎問 4p）" enterkeyhint="done" autocomplete="off">'
+        + '<p class="note">よていは消えずに、線を引いて残ります（例：<s>8:15</s> 8:25〜、<s>30分</s> 40分、<s>基礎問 3p</s> 基礎問 4p）。「できた」の時間とTの計算は、じっさいの時間でします。</p></div>' : '')
     + '<details class="pps-more"><summary>くわしく</summary>'
     + (isNew ? '<div class="field"><div class="lab">入れる曜日（いくつでも）</div><div class="mchips" id="psD">'+WD.map((w,j)=>'<button data-j="'+j+'">'+w+'</button>').join('')+'</div></div>' : '')
     + '<div class="field"><div class="lab">しゅるい</div><div class="mchips" id="psK"><button data-k="">★あり</button><button data-k="nostar">★なし</button><button data-k="evt">予定（勉強時間に入れない）</button></div></div>'
@@ -2473,7 +2585,8 @@ function openPaperTask(i, t, rev){
       if(to.length > 1) toast(to.length+'日ぶんに入れました');
     }else{
       t.text = text; t.time = time; t.min = min; t.rev = r || undefined;
-      if(q('#psAT')){ t.actTime = aTime && aTime !== time ? aTime : undefined; t.act = aMin !== null && aMin !== min ? aMin : undefined; }
+      if(q('#psAT')){ t.actTime = aTime && aTime !== time ? aTime : undefined; t.act = aMin !== null && aMin !== min ? aMin : undefined;
+        const ax = q('#psAX').value.trim(); t.actText = ax && ax !== ppSplit(text).x ? ax : undefined; }
       t.evt = kind === 'evt'; t.nostar = kind === 'nostar'; if(kind) t.star = false;
       sortTasks(dayOf(S.cur, i));
     }
@@ -2505,11 +2618,16 @@ function openWeekGoal(n){
   const sh = openSheet('<div class="pps"><h2>週目標'+(isNew ? 'を追加' : 'を直す')+'</h2>'
     + '<label class="field"><span class="lab">科目</span>'+ppSubjSelect('pgS', p.s)+'</label>'
     + '<div class="field"><div class="lab">今週の目標</div><input type="text" id="pgX" value="'+esc(p.x)+'" placeholder="例）数列の例題を15問解き切る" enterkeyhint="done" autocomplete="off"></div>'
+    + (isNew ? '' : '<div class="field"><div class="lab">じっさい（目標とちがったとき）</div><input type="text" id="pgA" value="'+esc(weekGoalAct(k)[old]||'')+'" placeholder="例）数列の例題を12問解いた" enterkeyhint="done" autocomplete="off"><p class="note">目標は消えずに、線を引いて残ります。</p></div>')
     + '<button class="bigbtn" id="pgOK">'+(isNew ? '＋ 週目標を追加' : 'きめる')+'</button>'
     + (isNew ? '' : '<button class="subbtn" id="pgDel" style="color:var(--sun)">この目標を消す</button>')+'</div>');
   const inp = sh.querySelector('#pgX'); ppBindSubj(sh.querySelector('#pgS'));
   const put = v => { const ls = weekGoalLines(k); if(isNew) ls.push(v); else if(v) ls[n] = v; else ls.splice(n, 1);
-    week(k).goal = ls.join('\n'); sh.remove(); renderPaper(); save(); };
+    const w = week(k), ga = Object.assign({}, weekGoalAct(k)), a = sh.querySelector('#pgA') ? sh.querySelector('#pgA').value.trim() : '';
+    if(!isNew) delete ga[old];
+    if(v && a) ga[v] = a;
+    w.goal = ls.join('\n'); if(Object.keys(ga).length) w.goalAct = ga; else delete w.goalAct;
+    sh.remove(); renderPaper(); save(); };
   const ok = ()=>{ const v = ppJoin(sh.querySelector('#pgS').value, inp.value.trim()); if(!v){ toast('目標を書いてください'); return; } put(v); };
   sh.querySelector('#pgOK').onclick = ok;
   inp.addEventListener('keydown', e=>{ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); ok(); } });
@@ -2522,10 +2640,10 @@ function drawPaper(light){
   const INK = '#16202F', MUT = '#69748A', DONE = '#12A06A', SOFT = light ? '#fff' : '#F2F5F9';
   const W = 1500, PAD = 34, LBL = 92, HW = 100, CW = (W-PAD*2-LBL)/4, FS = 20, LH = 26, DH = 46, TH = 42, GAP = 22;
   const m = parseISO(S.cur), wm = weekMonth(S.cur), ms = mapCanvas(10,10).g; ms.font = '700 '+FS+'px '+F;
-  const cell = t => { const l = wrapText(ms, (t.star ? '★' : t.done ? '✓' : '')+(actTimeSet(t) ? (t.time ? t.time+'→' : '')+t.actTime+'〜 ' : t.time ? t.time+' ' : '')+t.text, CW-HW-18, 4); return { t, l, h:l.length*LH+12 }; };
+  const cell = t => { const l = wrapText(ms, (t.star ? '★' : t.done ? '✓' : '')+(actTimeSet(t) ? (t.time ? t.time+'→' : '')+t.actTime+'〜 ' : t.time ? t.time+' ' : '')+t.text+(actTextSet(t) ? '→'+t.actText : ''), CW-HW-18, 4); return { t, l, h:l.length*LH+12 }; };
   const days = WD.map((w,i)=>{ const r = dayRaw(S.cur,i), ts = (r && r.tasks)||[]; return { w, i, d:addDays(m,i), s:sumDay(r), a:ts.filter(t=>!t.rev).map(cell), b:ts.filter(t=>t.rev).map(cell) }; });
   const sum = a => a.reduce((n,x)=>n+x.h, 0);
-  const wg = weekGoalLines(S.cur).map(x=>wrapText(ms, '・'+x, CW-24, 5)), wgH = wg.reduce((n,l)=>n+l.length*LH+8, 0);
+  const wg = weekGoalLines(S.cur).map(x=>wrapText(ms, '・'+x+(weekGoalAct(S.cur)[x] ? '→'+weekGoalAct(S.cur)[x] : ''), CW-24, 5)), wgH = wg.reduce((n,l)=>n+l.length*LH+8, 0);
   const tier = ds => ({ ds, a:Math.max(300, ...ds.map(x=>sum(x.a)))+10, b:Math.max(48, ...ds.map(x=>sum(x.b)+8)) });
   const T1 = tier(days.slice(0,4)), T2 = tier(days.slice(4));
   T2.a = Math.max(T2.a, wgH+60-T2.b);
@@ -3276,7 +3394,7 @@ function addTask(){
     const d = dayOf(S.cur, i);
     d.tasks.push({ time:tm, text:txt, min:mn, done:false, star:false,
                    nostar: k === 'nostar', evt: k === 'evt', note:'' });
-    d.tasks.sort((a,b)=> a.time&&b.time ? (a.time<b.time?-1:a.time>b.time?1:0) : a.time?-1:b.time?1:0);
+    sortTasks(d);
   });
   $('#newText').value = ''; setTimeBtn($('#newTime'), '');
   pendTouched = false;
@@ -3296,7 +3414,7 @@ $('#tasks').onclick = e => {
   const act = btn.dataset.act;
   if(act === 'done'){
     t.done = !t.done;
-    if(!t.done){ t.star = false; t.act = undefined; t.actTime = undefined; }
+    if(!t.done){ t.star = false; t.act = undefined; t.actTime = undefined; t.actText = undefined; }
     else{
       renderDays(); renderDay(); renderTQC(); save();
       // 計画どおりでなかったときに、その場で直せるようにする
@@ -3375,7 +3493,7 @@ function openTaskEditor(t){
     t.nostar = kind === 'nostar';
     if(t.evt || t.nostar) t.star = false;
     const d = dayOf(S.cur, S.day);
-    d.tasks.sort((a,b)=> a.time&&b.time ? (a.time<b.time?-1:a.time>b.time?1:0) : a.time?-1:b.time?1:0);
+    sortTasks(d);
     sh.remove(); renderDays(); renderDay(); renderTQC(); renderPast(); save();
   };
   sh.querySelector('#edOK').onclick = done;
@@ -3931,7 +4049,7 @@ function openTemplates(){
     for(let i=0;i<7;i++){
       const d = dayRaw(S.cur, i), ts = (d && d.tasks) || [];
       days.push(ts.map(t=>({ time:t.time||'', text:t.text, min:Number(t.min)||S.defMin,
-                             nostar:!!t.nostar, evt:!!t.evt, rev:t.rev || undefined })));
+                             nostar:!!t.nostar, evt:!!t.evt, rev:t.rev || undefined, slot:t.slot || undefined })));
       n += ts.length;
     }
     if(!n){ toast('この週にはやることがありません'); return; }
@@ -4011,7 +4129,7 @@ function openTplPreview(tp){
         // 同じ日に、同じ時こく・同じ文字のものがすでにあれば入れない（2回押しても重ならない）
         if(d2.tasks.some(x=>x.text === t.text && (x.time||'') === (t.time||''))){ dup++; return; }
         d2.tasks.push({ time:t.time||'', text:t.text, min:Number(t.min)||S.defMin,
-                        done:false, star:false, nostar:!!t.nostar, evt:!!t.evt, note:'', rev:t.rev || undefined });
+                        done:false, star:false, nostar:!!t.nostar, evt:!!t.evt, note:'', rev:t.rev || undefined, slot:t.slot || undefined });
         histAdd(t.text); n++; put++;
       });
       if(put) ds++;
@@ -4094,7 +4212,7 @@ $('#btnCopyPrev').onclick = ()=>{
     const dst = dayOf(S.cur, i);
     (src.tasks||[]).forEach(t=>{
       if(dst.tasks.some(x=>x.text === t.text && (x.time||'') === (t.time||''))){ dup++; return; }
-      dst.tasks.push({ time:t.time, text:t.text, min:t.min||S.defMin, done:false, star:false, nostar:!!t.nostar, evt:!!t.evt, note:'', rev:t.rev || undefined }); n++;
+      dst.tasks.push({ time:t.time, text:t.text, min:t.min||S.defMin, done:false, star:false, nostar:!!t.nostar, evt:!!t.evt, note:'', rev:t.rev || undefined, slot:t.slot || undefined }); n++;
     });
     sortTasks(dst);
   }
@@ -4266,6 +4384,7 @@ const SLIDES = [
 <b>「紙と同じ表」</b>は、紙の計画マップと同じならびです。まず<b>月の目標</b>と<b>週目標</b>を決めます。<br>
 つぎに、表の<b>空いているところ</b>を押して、科目・勉強時間・勉強内容を入れます。<b>予定を押す</b>と直せます。<br>
 左の<b>◯</b>は、1回押すと「できた」、もう1回で<b>「★極まった」</b>、もう1回で空の◯にもどります。<br>
+予定は<b>長押し</b>（パソコンはつかんで）すると、ほかの場所や日に動かせます。時こくのない予定も、置いた場所にならびます。<br>
 科目は、えらぶ欄のいちばん下の<b>「＋ 科目を足す・えらぶ」</b>で、自分の科目を足したり、使うものだけにしたりできます。<br>
 <b>「画像にする」</b>で、紙と同じ形の画像を提出できます。<br>
 このあとの①〜④は、「1日ずつ」の画面の使い方です。</p>`,

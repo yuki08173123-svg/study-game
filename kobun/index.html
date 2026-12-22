@@ -88,6 +88,7 @@ section > h2{font-family:var(--mincho);font-size:19px;margin:22px 2px 10px;font-
 .remind{display:flex;align-items:center;gap:12px}
 .remind .num{font-family:var(--mincho);font-size:34px;font-weight:900;color:var(--shu);line-height:1}
 .remind .num small{font-size:14px}
+.rtc .rtr{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.rtc .rtr>div{flex:1;min-width:0}.rtc .rtr .btn{width:auto;margin:0;padding:11px 14px;white-space:nowrap}
 .ptc{flex-wrap:wrap}.ptc .ptb{display:flex;gap:6px;width:100%}.ptc .ptb .btn{flex:1;margin:0;padding:10px 8px}
 
 /* 8周×7日 の表 */
@@ -897,7 +898,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 
-const VER = 38;
+const VER = 39;
 const W = (window.KOBUN_WORDS || []).map((x, i) => ({ ...x, i, s: x.s || [] }));
 const N = W.length;
 const PER = 50;                          // 1日の語数
@@ -1145,7 +1146,7 @@ function renderToday(){
   const sortCard = uns ? `<div class="card remind"><div class="num" style="color:var(--ai)">${uns}<small>語</small></div>
     <div style="flex:1"><h3>仕分け</h3><div class="dim">完璧に知っている単語を外すと、覚える単語だけになります。${exn ? `<br>外した単語 ${exn}語` : ''}</div></div>
     <button class="btn" style="width:auto;padding:12px 16px" id="goSort">仕分け</button></div>` : '';
-  el.innerHTML = hero + ptCardHTML() + sortCard + lvCardHTML() + remind + `<h2>2か月の計画（1日50語 × 7日 × 8周）</h2><div class="card">${gridHTML()}</div>`;
+  el.innerHTML = hero + ptCardHTML() + retryCardHTML() + sortCard + lvCardHTML() + remind + `<h2>2か月の計画（1日50語 × 7日 × 8周）</h2><div class="card">${gridHTML()}</div>`;
   if(n < TOTAL){
     const p = plan(n);
     $('#stStudy').onclick = () => openStudy(n);
@@ -1158,7 +1159,7 @@ function renderToday(){
   if($('#goRemind')) $('#goRemind').onclick = startRemind;
   if($('#goSort')) $('#goSort').onclick = () => startSort(unsortedIds().slice(0, PER), '仕分け');
   $('#lvCard').onclick = openLevel;
-  bindPt(el);
+  bindPt(el); bindRetry(el);
   bindGrid(el);
 }
 function rateColor(r){ return r >= .9 ? '#2E7A57' : r >= .7 ? '#6E9A5C' : r >= .5 ? '#C9953A' : '#B63E2B'; }
@@ -1624,21 +1625,21 @@ function ptSave(){
   if(!T) return;
   const k = ptDone();
   if(!k || k >= T.order.length) return;
-  S.ptest = { type: T.type, plan: T.plan, label: T.label, ids: T.ids, order: T.order, k, ok: T.ok, wrong: T.wrong, secs: Math.round(tSecs()), dir: T.dir, xp: S.xp - T.xp0, at: new Date().toISOString(), d: today() };
+  S.ptest = { type: T.type, src: T.src, plan: T.plan, label: T.label, ids: T.ids, order: T.order, k, ok: T.ok, wrong: T.wrong, secs: Math.round(tSecs()), dir: T.dir, xp: S.xp - T.xp0, at: new Date().toISOString(), d: today() };
   save();
 }
 function resumeTest(){
   const p = S.ptest; if(!p) return;
   if(S.timer) endStudy(true);
   closeOv();
-  T = { type: p.type, plan: p.plan, label: p.label, ids: p.ids, order: p.order, k: p.k, ok: p.ok, wrong: p.wrong || [], acc: p.secs || 0, t0: Date.now(), dir: p.dir, answered:false, timer:null, xp:0, xp0: S.xp - (p.xp || 0) };
+  T = { type: p.type, src: p.src, plan: p.plan, label: p.label, ids: p.ids, order: p.order, k: p.k, ok: p.ok, wrong: p.wrong || [], acc: p.secs || 0, t0: Date.now(), dir: p.dir, answered:false, timer:null, xp:0, xp0: S.xp - (p.xp || 0) };
   if(T.k >= T.order.length){ finishTest(); return; }
   runTest();
 }
 /* 途中のテストを、ここまでの分だけで終える（Day の1回目の記録にはしない） */
 function endPaused(quiet){
   const p = S.ptest; if(!p) return;
-  S.tests.push({ at: new Date().toISOString(), d: today(), type: p.type, label: p.label + '（途中まで）', n: p.k, ok: p.ok, secs: p.secs || 0 });
+  S.tests.push({ at: new Date().toISOString(), d: today(), type: p.type, label: p.label + '（途中まで）', n: p.k, ok: p.ok, secs: p.secs || 0, ...ngInfo(p.type, p.src, p.wrong, p.order.slice(0, p.k)) });
   delete S.ptest; save(); renderAll();
   if(!quiet) toast(`途中まで（${p.k}問）を記録しました`);
 }
@@ -1661,6 +1662,37 @@ function bindPt(el){
   const g = el.querySelector('[data-pt=go]'), e = el.querySelector('[data-pt=end]');
   if(g) g.onclick = resumeTest;
   if(e) e.onclick = () => { if(confirm('途中のテストを、ここまでの分で記録して終えますか？（あとから続きはできなくなります）')) endPaused(); };
+}
+/* ---- まちがえた単語のやり直しを、結果の画面を閉じたあとでも（塾生の声） ----
+   テストの記録に ng（まちがえた単語）を残す。やり直しの記録には、もとのテストの at（src）と解いた単語 ids も残す。
+   のこり＝もとのテストの ng から、やり直しで正解した単語を引いたもの。記録から数えるので、同期しても合う */
+function ngInfo(type, src, wrong, done){
+  const o = { ng: [...new Set(wrong || [])] };
+  if(type === 'retry' && src){ o.src = src; o.ids = done; }
+  return o;
+}
+function retryLabel(label){ return 'やり直し　' + label.replace(/^(やり直し　)+/, '').replace(/（.*）$/, ''); }
+function retryLeft(t){
+  const fixed = new Set();
+  S.tests.forEach(r => { if(r.src === t.at && r.ids) r.ids.forEach(i => { if(!(r.ng || []).includes(i)) fixed.add(i); }); });
+  return (t.ng || []).filter(i => !fixed.has(i) && !isEx(i));
+}
+function retryList(){
+  const d = today();
+  return S.tests.filter(t => t.d === d && !t.src && t.ng && t.ng.length && !(S.ptest && S.ptest.src === t.at))
+    .map(t => ({ t, left: retryLeft(t) })).filter(x => x.left.length).reverse();
+}
+function retryCardHTML(){
+  const l = retryList(); if(!l.length) return '';
+  return `<div class="card rtc"><h3>まちがえた単語のやり直し</h3><div class="dim">今日のテストでまちがえた単語だけを、もう一度解けます。正解した単語は、ここから消えます。</div>
+    ${l.map(x => `<div class="rtr"><div><b>のこり ${x.left.length}語</b><div class="dim">${esc(x.t.label)}</div></div><button class="btn shu" data-rt="${esc(x.t.at)}">やり直す</button></div>`).join('')}</div>`;
+}
+function bindRetry(el){
+  el.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => {
+    const x = retryList().find(x => x.t.at === b.dataset.rt);
+    if(!x){ renderAll(); return; }
+    startTest({ ids: x.left, type:'retry', src: x.t.at, label: retryLabel(x.t.label) });
+  });
 }
 /* 意味のまとまり（いちばん大事な意味＋ほかの意味を「・／、」で区切ったもの）。
    4択のまちがいの選択肢に、正解の単語の「ほかの意味」が出ないようにするため（塾生Vczzの声：たより＝手紙 なのに×になった） */
@@ -1814,7 +1846,7 @@ function finishTest(){
   clearInterval(T.timer);
   delete S.ptest;
   const secs = Math.round(tSecs()), n = T.order.length, rate = T.ok / n;
-  const rec = { at: new Date().toISOString(), d: today(), type: T.type, label: T.label, n, ok: T.ok, secs };
+  const rec = { at: new Date().toISOString(), d: today(), type: T.type, label: T.label, n, ok: T.ok, secs, ...ngInfo(T.type, T.src, T.wrong, T.order) };
   S.tests.push(rec);
   let bonus = [];
   if(T.type === 'day'){
@@ -1840,7 +1872,7 @@ function finishTest(){
         <div class="dim" style="font-size:13px">Lv.${xi.lv}「${rankOf(xi.lv)}」　次のレベルまで あと ${xi.need - xi.cur} XP</div></div></div>
       ${wrong.length ? `<button class="btn shu" data-a="retry">まちがえた ${wrong.length}語だけ もう一度</button>
         <button class="btn sub" data-a="cards">まちがえた単語をカードで覚える</button>
-        <div class="dim" style="margin-top:12px">まちがえた単語は、<b>明日のリマインドテスト</b>に出ます。</div>
+        <div class="dim" style="margin-top:12px">この画面を閉じても、今日のうちは今日の画面の<b>「まちがえた単語のやり直し」</b>から解けます。<br>まちがえた単語は、<b>明日のリマインドテスト</b>に出ます。</div>
         <div class="wlist wrongs">${wrong.map(i => `<button class="wrow" data-i="${i}"><span class="no">${i+1}</span><span class="wd">${esc(W[i].w)}</span><span class="mn">${esc(W[i].m)}</span></button>`).join('')}</div>`
       : `<div class="note" style="text-align:center">全問正解！</div>`}
       ${reportFor(today()) ? `<h3 style="margin:16px 2px 0;font-size:15px">今日の記録（報告用）</h3><pre class="rep">${esc(reportFor(today()))}</pre>` : ''}
@@ -1852,9 +1884,9 @@ function finishTest(){
   ov.querySelector('[data-a=x2]').onclick = closeOv;
   ov.querySelector('[data-a=copy]').onclick = () => copyText(reportFor(today()) || report, '今日の記録をまとめてコピーしました');
   if(wrong.length){
-    const relabel = 'やり直し　' + keep.label.replace(/（.*）$/, '');
-    ov.querySelector('[data-a=retry]').onclick = () => startTest({ ids: wrong, type:'retry', label: relabel });
-    ov.querySelector('[data-a=cards]').onclick = () => openCards(wrong, 'まちがえた単語', null, () => startTest({ ids: wrong, type:'retry', label: relabel }));
+    const again = () => startTest({ ids: wrong, type:'retry', src: keep.src || rec.at, label: retryLabel(keep.label) });
+    ov.querySelector('[data-a=retry]').onclick = again;
+    ov.querySelector('[data-a=cards]').onclick = () => openCards(wrong, 'まちがえた単語', null, again);
     ov.querySelectorAll('.wrongs .wrow').forEach(r => r.onclick = () => openWord(+r.dataset.i, wrong));
   }
   renderAll();
@@ -1868,7 +1900,7 @@ function renderTest(){
   const el = $('#tab-test'), cur = curN(), due = dueList();
   const learnedTo = Math.min(N, cur >= DAYS ? N : cur * PER);
   const weak = W.filter(w => isWeak(w.i) && !isEx(w.i)).map(w => w.i);
-  el.innerHTML = ptCardHTML() + `
+  el.innerHTML = ptCardHTML() + retryCardHTML() + `
     ${cur < TOTAL ? `<div class="card"><h3>${lagOf(cur) < 0 ? '次の日のテスト（先取り）' : '今日のテスト'}</h3><div class="dim">第${plan(cur).lap}周 Day${plan(cur).d}（No.${plan(cur).from+1}〜${plan(cur).to}）</div><button class="btn" id="tDay" style="margin-top:10px">${plan(cur).ids.length}問 はじめる</button></div>` : ''}
     <div class="card"><h3>リマインドテスト　<span style="color:var(--shu)">${due.length}語</span></h3><div class="dim">まちがえた単語が、翌日 → 3日後 → 1週間後 にもどってきます。3回つづけて正解で卒業。</div>
       <button class="btn shu" id="tRem" style="margin-top:10px" ${due.length ? '' : 'disabled'}>${due.length ? due.length + '問 はじめる' : '今日はありません'}</button></div>
@@ -1884,7 +1916,7 @@ function renderTest(){
       ${S.cfg.dir === 'type' || S.cfg.dir === 'cloze' ? '<p class="dim" style="margin:6px 0 0">ひらがなで書いて答えます。旧かな（をかし）で書けたら完璧、現代の読み（おかし）でも正解です。4択より勘が効かないので、しっかり覚えたか確かめられます。</p>' : ''}</div>`;
   if($('#tDay')) $('#tDay').onclick = () => testOrStudy(cur);
   $('#tRem').onclick = startRemind;
-  bindPt(el);
+  bindPt(el); bindRetry(el);
   $$('#tScope button').forEach(b => b.onclick = () => { tf.scope = b.dataset.k; renderTest(); });
   $$('#tDayPick button').forEach(b => b.onclick = () => { tf.day = +b.dataset.d; renderTest(); });
   $$('#tCnt button').forEach(b => b.onclick = () => { tf.cnt = +b.dataset.c; renderTest(); });
@@ -2370,7 +2402,7 @@ function guideSlides(){
       v:`<div style="background:#1F2A4D;color:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px"><b style="font-size:24px">9:42</b><small style="opacity:.8">覚える時間</small><span style="margin-left:auto;font-size:12px;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px">一時停止</span></div><div class="minicard">単語カード　／　一覧（意味をかくせる）　／　1分解説</div>` },
     { t:'1分解説', p:['音声で、1語を約1分で解説します。上のスライドに見出し語と意味、下に覚え方・語呂・例文。<b>読んでいる所が光ります</b>。','覚えにくい単語だけ見ればOK。単語タブから、どの単語でも見られます。'],
       v:`<div class="minicard" style="flex-direction:column;align-items:flex-start"><b style="font-size:22px">こころもとなし</b><span style="color:var(--shu);font-weight:700;border:1.5px solid var(--shu);border-radius:8px;padding:2px 8px">じれったい</span><span class="dim" style="font-size:12.5px">覚え方：心が「もと（本来の位置）」になく落ち着かない…</span></div>` },
-    { t:'② テスト', p:['50問の4択テスト。<b>時間と正答率は自動で記録</b>されます。','まちがえた単語だけ、すぐにもう一度。「報告用にコピー」で、勉強報告にそのまま貼れます。','すきま時間に少しずつでもOK。<b>途中でやめても、そこまでは記録</b>されて、今日の画面の「続きから」で再開できます。覚える時間も、止めたところまで記録されます。','慣れてきたら、テストタブの「出題の形式」で<b>書いて答える</b>・<b>例文の穴埋め</b>にも変えられます。'],
+    { t:'② テスト', p:['50問の4択テスト。<b>時間と正答率は自動で記録</b>されます。','まちがえた単語だけ、すぐにもう一度。画面を閉じても、その日のうちは今日の画面の<b>「まちがえた単語のやり直し」</b>から解けます。「報告用にコピー」で、勉強報告にそのまま貼れます。','すきま時間に少しずつでもOK。<b>途中でやめても、そこまでは記録</b>されて、今日の画面の「続きから」で再開できます。覚える時間も、止めたところまで記録されます。','慣れてきたら、テストタブの「出題の形式」で<b>書いて答える</b>・<b>例文の穴埋め</b>にも変えられます。'],
       v:`<div style="text-align:center"><div style="font-family:var(--mincho);font-weight:900;font-size:44px;color:#2E7A57;line-height:1.1">92<small style="font-size:18px">%</small></div><div class="dim">50問中 46問 正解　・　時間 6分12秒</div></div>` },
     { t:'リマインドテスト', p:['まちがえた単語は、<b>翌日 → 3日後 → 1週間後</b>にもどってきます。','3回つづけて正解したら卒業。苦手な単語ほど何度も出るので、自然に覚えきれます。'],
       v:`<div class="minicard"><b style="color:var(--shu)">✕</b> まちがえた</div><div class="minicard">翌日 → 3日後 → 1週間後 にもう一度</div><div class="minicard"><b style="color:#2E7A57">◯◯◯</b> 3回つづけて正解で卒業</div>` },

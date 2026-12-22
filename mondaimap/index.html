@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script src="../common/users.js?v=1" data-app="mondaimap"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>問題集マップ</title>
+<meta name="theme-color" content="#F3F3F0">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon-v1.png">
+<link rel="icon" href="icon-192-v1.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="問題集マップ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#F3F3F0; --card:#FFFFFF; --ink:#191919; --muted:#63625D; --line:#DCDBD5;
+  --accent:#191919; --accent-ink:#FFFFFF; --accent-soft:#E9E9E9;
+  --plan:#C2342B; --plan-soft:#FBE9E7; --rec:#1F5FBF; --rec-soft:#E6EFFB;
+  --ok:#1B7F50; --ok-soft:#E2F3E9; --warn:#8F5600; --warn-soft:#FFF1D6; --chip:#E9E8E3;
+  --shadow:0 1px 3px rgba(0,0,0,.09);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151515; --card:#212120; --ink:#F0EFEB; --muted:#A8A69F; --line:#3B3A37;
+    --accent:#F0EFEB; --accent-ink:#151515; --accent-soft:#33322F;
+    --plan:#FF9086; --plan-soft:#3C2220; --rec:#8DB9FF; --rec-soft:#1D2B40;
+    --ok:#63D29A; --ok-soft:#173326; --warn:#F1B75B; --warn-soft:#3A2D16; --chip:#302F2C;
+    --shadow:0 1px 3px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,-apple-system,"Hiragino Sans",sans-serif;font-size:16px;line-height:1.6;font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(60px + env(safe-area-inset-bottom))}
+#map .wrap{max-width:1240px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:19px;margin:0;font-weight:900;flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+header.top h1 img{width:28px;height:28px;border-radius:7px}
+header.top h1 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;font-size:20px;position:relative;flex:none}
+.dot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--plan)}
+.card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:16px;margin:12px 0}
+.btn{border:0;border-radius:12px;padding:11px 18px;min-height:48px;background:var(--chip);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn.line{background:transparent;border:1.5px solid var(--line)}
+.btn.danger{background:var(--plan-soft);color:var(--plan)}
+.btn.wide{width:100%}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
+.mini{font-size:13px;color:var(--muted)}
+h2{font-size:17px;margin:22px 0 6px;font-weight:900}
+h3{font-size:17px;margin:0 0 8px;font-weight:900}
+.actions{display:grid;gap:8px;margin:14px 0 0}
+.updbar{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--rec);color:var(--card);border-radius:12px;padding:10px 14px;margin:8px 0 0;text-align:left}
+.updbar .t{flex:1;display:flex;flex-direction:column;font-size:13px}
+.vlink{color:var(--rec);font-weight:700;font-size:14px;text-underline-offset:3px;display:inline-block;padding:10px 0}
+.ver{text-align:center;font-size:12px;color:var(--muted);margin:24px 0}
+
+/* 今日やる分 */
+.today{list-style:none;margin:0;padding:0;background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.today button{width:100%;border:0;background:transparent;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:58px}
+.today li+li{border-top:1px solid var(--line)}
+.today .m{flex:1;min-width:0}
+.today .n{font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.today .s{font-size:13px;color:var(--muted)}
+.today .late{color:var(--plan);font-weight:700}
+.today .go{color:var(--rec);font-weight:700;font-size:14px;flex:none}
+
+/* 問題集のカード */
+.seg{display:flex;gap:6px;margin:22px 0 4px}
+.seg button{border:0;background:transparent;padding:8px 14px;min-height:44px;border-radius:10px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.books{display:grid;gap:10px}
+.book{width:100%;border:0;text-align:left;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;display:block}
+.book .h{display:flex;gap:12px;align-items:flex-start}
+.book .n{flex:1;font-weight:900;font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.book .d{text-align:right;font-size:13px;color:var(--muted);flex:none;line-height:1.4}
+.book .d b{display:block;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.book .d b.over{color:var(--plan)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0 5px}
+.bar i{display:block;height:100%;background:var(--rec)}
+.book .p{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);font-weight:700}
+.laps{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.laps th,.laps td{border:1px solid var(--line);padding:4px 8px;font-weight:700;text-align:center}
+.laps th{background:var(--accent-soft);font-weight:700;color:var(--ink)}
+.need{color:var(--plan);font-weight:700}
+.empty{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:20px 16px}
+.empty p{margin:0 0 14px}
+.empty svg{width:100%;height:auto;display:block;background:#fff;border-radius:4px;margin:14px 0 0}
+
+/* マップ */
+.note{border-radius:12px;padding:12px 14px;margin:0 0 12px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;background:var(--card);box-shadow:var(--shadow)}
+.note .t{flex:1 1 220px;font-size:15px;line-height:1.5}
+.note .t b{display:block;font-weight:900}
+.note .b{display:flex;gap:8px;flex-wrap:wrap}
+.note.plan{background:var(--plan-soft)} .note.done{background:var(--ok-soft)} .note.late{background:var(--warn-soft)}
+.bartop{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-wrap:wrap}
+.lapnav{display:flex;gap:6px;overflow-x:auto;flex:1;padding:3px;scrollbar-width:none}
+.lapnav::-webkit-scrollbar{display:none}
+.lapnav button{border:0;border-radius:10px;background:var(--chip);min-height:40px;padding:4px 14px;font-weight:700;font-size:14px;white-space:nowrap;flex:none}
+.lapnav button.on{background:var(--accent);color:var(--accent-ink)}
+.paper svg{display:block;width:100%;height:auto;background:#fff}
+.sheetbox{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.16);margin:0 0 18px}
+.sheetbox.head{margin:0;padding:8px 8px 0;box-shadow:none}
+.colwrap{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.16);margin:0 -16px 14px}
+.cols{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 8px 14px;scroll-padding:0 8px;scrollbar-width:none}
+.cols::-webkit-scrollbar{display:none}
+.cols>div{flex:0 0 calc(100% - 26px);max-width:520px;scroll-snap-align:start}
+g[data-l],g[data-meta]{cursor:pointer}
+g[data-l] .hit,g[data-meta] .hit{fill:transparent}
+@media (hover:hover){ g[data-l] .hit:hover,g[data-meta] .hit:hover{fill:rgba(31,95,191,.10)} }
+g[data-l]:focus-visible,g[data-meta]:focus-visible{outline:none}
+g[data-l]:focus-visible .hit,g[data-meta]:focus-visible .hit{fill:rgba(31,95,191,.20)}
+.mapacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:14px 0}
+
+/* 下から出る入力 */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:18px 18px 0 0;padding:0 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+@media (min-width:700px){ .sheet{align-items:center;padding:20px} .panel{border-radius:18px} .panel.big{max-width:900px} }
+.ph{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:8px;padding:14px 0 8px;z-index:2}
+.ph h3{flex:1;margin:0;overflow-wrap:anywhere;line-height:1.4}
+.x{width:44px;height:44px;border:0;background:transparent;font-size:19px;border-radius:10px;flex:none}
+.field{margin:0 0 14px}
+.field>label,.lab{display:block;font-weight:700;font-size:14px;margin:0 0 5px}
+.inp{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:9px 12px;font-size:16px;min-width:0}
+input[type=date].inp{appearance:none;-webkit-appearance:none}
+.box{border-radius:14px;padding:12px 14px 2px;margin:0 0 12px}
+.box.plan{background:var(--plan-soft)} .box.rec{background:var(--rec-soft)}
+.box>.bt{display:flex;align-items:baseline;gap:8px;font-weight:900;margin:0 0 8px}
+.box.plan>.bt{color:var(--plan)} .box.rec>.bt{color:var(--rec)}
+.box>.bt small{font-weight:500;color:var(--muted);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.unit{display:flex;align-items:center;gap:6px} .unit span{flex:none;font-weight:700;font-size:14px}
+.lr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 5px}
+.lr .lab{margin:0}
+.lk{border:0;background:transparent;color:var(--rec);font-weight:700;font-size:13px;padding:8px 0 8px 8px;text-decoration:underline;text-underline-offset:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:42px;padding:4px 13px;font-weight:700;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chips.wd button{flex:1;padding:4px 0;min-width:38px}
+.help{font-size:13px;color:var(--muted);margin:5px 0 0}
+.err{color:var(--plan);font-weight:700;font-size:14px;margin:0 0 10px}
+.prevbox{background:var(--card);border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 12px;font-variant-numeric:tabular-nums}
+.prevbox b{font-size:16px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:0 0 12px;font-weight:700} .ck input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--rec)}
+.foot{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--bg);padding:10px 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;margin:0 0 calc(-18px - env(safe-area-inset-bottom))}
+.foot .btn{flex:1;padding-inline:10px}
+.subacts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.prevs img{width:100%;display:block;border:1px solid var(--line);margin:0 0 10px;background:#fff}
+.prevs a{display:flex;margin:-2px 0 14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;background:#191919;color:#fff;border-radius:12px;padding:8px 10px 8px 16px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);width:max-content;max-width:calc(100vw - 32px)}
+.toast span{padding:4px 0}
+.toast button{border:0;background:#fff;color:#191919;border-radius:8px;padding:6px 12px;min-height:36px;font-weight:700;flex:none}
+#hsBox .hs-btns{gap:8px} #hsBox p.mini{margin:10px 0 0}
+ol.how{margin:0;padding-left:1.4em} ol.how li{margin:6px 0}
+#print{display:none}
+@page{size:A4 landscape;margin:0}
+@media print{
+  body{background:#fff} body>*:not(#print){display:none!important}
+  #print{display:block} #print svg{display:block;width:297mm;height:209mm;break-after:page} #print svg:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<section id="home">
+  <header class="top">
+    <h1><img src="icon-192-v1.png" alt=""><span>問題集マップ</span></h1>
+    <button data-users-tag hidden></button>
+    <button class="iconbtn" id="btnHow" aria-label="使い方">？</button>
+    <button class="iconbtn" id="btnSet" aria-label="設定">⚙︎<i class="dot" id="setDot" hidden></i></button>
+  </header>
+  <main class="wrap">
+    <button class="updbar" id="btnUpdate" hidden><span class="t"><b>新しいバージョンがあります</b><span id="updVer"></span></span><span>入れる</span></button>
+    <div id="homeBody"></div>
+    <p class="ver" id="ver"></p>
+  </main>
+</section>
+
+<section id="map" hidden>
+  <header class="top">
+    <button class="iconbtn" id="mBack" aria-label="一覧へもどる">‹</button>
+    <h1><span id="mTtl"></span></h1>
+    <button class="btn sm" id="mMeta">編集</button>
+  </header>
+  <main class="wrap">
+    <div id="mNote"></div>
+    <div class="bartop"><nav class="lapnav" id="lapnav" aria-label="周回"></nav><button class="btn sm line" id="mView"></button></div>
+    <div class="paper" id="paper"></div>
+    <div class="mapacts">
+      <button class="btn pri" id="mImg">画像にして提出する</button>
+      <button class="btn line" id="mPlan">計画をまとめて作る</button>
+      <button class="btn line" id="mPrint">印刷・PDF</button>
+      <button class="btn line" id="mDone"></button>
+    </div>
+  </main>
+</section>
+
+<div class="sheet" id="metaSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="metaH">
+  <div class="ph"><h3 id="metaH"></h3><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="field"><label for="fName">教材名</label><input class="inp" id="fName" maxlength="40" placeholder="例：ストック3000"><p class="help">単語帳でも漢字でも、どんな問題集でも使えます。</p></div>
+  <div class="field"><label for="fStart">開始日</label><input class="inp" type="date" id="fStart"></div>
+  <div class="field"><label for="fGoal">極める日</label><input class="inp" type="date" id="fGoal">
+    <div class="chips" id="fGoalChips" style="margin-top:8px"><button type="button" data-m="1">1か月後</button><button type="button" data-m="2">2か月後</button><button type="button" data-m="3">3か月後</button></div>
+    <p class="help">終わりを決めることが大事。わからなければ3か月後でOK。あとから直せます。</p></div>
+  <p class="err" id="metaErr" role="alert" hidden></p>
+  <div class="actions"><button class="btn pri wide" id="metaOK"></button><button class="btn danger wide" id="metaDel">この問題集を消す</button></div>
+</div></div>
+
+<div class="sheet" id="planSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="planH">
+  <div class="ph"><h3 id="planH"></h3><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div id="planBody"></div>
+</div></div>
+
+<div class="sheet" id="rowSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="rowH">
+  <div class="ph"><h3 id="rowH"></h3><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div id="rowBody"></div>
+</div></div>
+
+<div class="sheet" id="imgSheet" hidden><div class="panel big" role="dialog" aria-modal="true" aria-labelledby="imgH">
+  <div class="ph"><h3 id="imgH">画像にしました</h3><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <p class="mini" style="margin:0 0 10px" id="imgMsg"></p>
+  <button class="btn pri wide" id="btnShare" style="margin:0 0 12px">送る・保存する</button>
+  <div class="prevs" id="imgPrev"></div>
+</div></div>
+
+<div class="sheet" id="howSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="howH">
+  <div class="ph"><h3 id="howH">問題集マップの使い方</h3><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <a class="vlink" href="https://youtu.be/HyxsFAgnC8w" target="_blank" rel="noopener">使い方の動画を見る（約12分）</a>
+  <ol class="how">
+    <li><b>教材名・開始日・極める日</b>を書く。</li>
+    <li><b style="color:var(--plan)">先に計画。</b>「周目」「日付」「ページ数」をうめる。単語帳なら「1〜200」のように個数でOK。</li>
+    <li><b style="color:var(--rec)">勉強したら記録。</b>「時間」と「正答率」を書く。時間は必ず測る。80分でも、10/60/10（テスト/暗記/テスト）でもOK。</li>
+    <li>正答率は<b>ビフォー→アフター</b>（60%→95%）。初めて習う範囲ならアフターだけでOK。</li>
+    <li><b>1周終わるごとに提出。</b>そのときの正答率で、あと何周するかが変わります。</li>
+    <li>極まるまで、2周目・3周目と回す。前の周より「時間が短く・正答率が高く」なっているかを見る。</li>
+  </ol>
+  <p class="mini">マップのマスを押すと、いつでも書けるし直せます。</p>
+</div></div>
+
+<div class="sheet" id="setSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="setH">
+  <div class="ph"><h3 id="setH">設定</h3><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div data-users-card></div>
+  <div data-ai-card></div>
+  <div class="card"><h3>同期（iPad・スマホ・パソコンで同じにする）</h3><div id="hsBox"></div></div>
+  <div class="card"><h3>アップデート</h3><button class="btn line wide" id="btnCheckUpd">更新があるか調べる</button><p class="mini" id="updMsg" style="margin:6px 0 0"></p></div>
+  <div class="card"><h3>バックアップ</h3>
+    <p class="mini" style="margin:0 0 8px">同期していないときは、記録はこの端末の中だけにあります。機種変更の前などにコピーして残しておくと、読みこんで戻せます。</p>
+    <button class="btn line wide" id="btnExport">バックアップをコピー</button>
+    <div class="field" style="margin:12px 0 0"><label for="impText">読みこむ（コピーした文字を貼る）</label><textarea class="inp" id="impText" rows="3"></textarea></div>
+    <button class="btn line wide" id="btnImport" style="margin-top:8px">読みこむ</button>
+  </div>
+</div></div>
+
+<div id="print" aria-hidden="true"></div>
+
+<script>
+/* HSYNC BEGIN ─────────────────────────────────────────────
+   同期（iPad・スマホ・パソコンで同じにする）。テストマップと同じもの（2026-12-14 Vczz（Takuto）「同期ができるアプリとできないアプリがあるので、すべて実装して」）。
+   ※ 理科の一問一答の HSYNC（共通版）をそのまま持ってきたもの。違いは init の設定だけ。
+   預け先は計画マップと同じ Google Apps Script（plan/gas/Sync.gs）。サーバー側は変えていない。
+   ・同期コードは全アプリで1つ。サーバーには、そのコードから作った「アプリごとのコード」で預ける。
+   ・預けるのは config.keys の localStorage だけ。記録は1つのキーなので、C.mergeKey（hsListMerge）でマップごとに合わせる。
+   ※ 共通版（2026-10-31）：理科の一問一答・高校ルート・Essence・勉強報告・ほかと同じ中身。直すときは全部（とヒラボイス）同じように直す。
+   ─────────────────────────────────────────────────────────── */
+const HSync = (function(){
+  /* 手元（localhost）で試すときだけ、まねの預け先を使える（本物に書きこまないため・公開ページでは使わない） */
+  const URL = (location.hostname === 'localhost' && sessionStorage.getItem('hs.testurl')) ||
+    'https://script.google.com/macros/s/AKfycbztk0Zk4YnnAjKcOgsVU690-gAn_FfN5xGILx5u_YUj6syG5xk80sV6Biqa1WOce-uQ/exec';
+  const SECRET = 'hiramap-2026';
+  const CH = 'abcdefghjkmnpqrstuvwxyz23456789';      // 0/o/1/l/i は使わない（計画マップと同じ）
+  const TOMB_DAYS = 90;
+
+  let C = null;                 // 設定（init で受けとる）
+  let M = null;                 // この端末の同期の記録 { code, mt, at, dirty, err }
+  let T = {};                   // 消したしるし { key: { id: 時刻 } }
+  let applying = false, reloading = false, busy = false, seq = 0, timer = null, pending = null;
+  const ls = window.localStorage;
+  const _set = Storage.prototype.setItem, _get = Storage.prototype.getItem, _rm = Storage.prototype.removeItem;
+
+  /* ---------- 小道具 ---------- */
+  const now = () => Date.now();
+  const metaKey = () => 'hs.' + (C.metaApp || C.app), tombKey = () => 'hs.' + (C.metaApp || C.app) + '.tomb';
+  function loadMeta(){
+    try{ M = JSON.parse(_get.call(ls, metaKey()) || 'null') || {}; }catch(e){ M = {}; }
+    try{ T = JSON.parse(_get.call(ls, tombKey()) || 'null') || {}; }catch(e){ T = {}; }
+  }
+  function saveMeta(){ try{ _set.call(ls, metaKey(), JSON.stringify(M)); _set.call(ls, tombKey(), JSON.stringify(T)); }catch(e){} }
+  function norm(v){
+    const a = String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    return a.length === 8 ? a.slice(0, 4) + '-' + a.slice(4) : '';
+  }
+  /* コード X から、このアプリ用のコードを作る（どの端末でも同じになる） */
+  function h32(s, seed){ let h = seed >>> 0; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; }
+  function derive(master){ return deriveWith(master, C.app); }
+  function deriveWith(master, app){
+    let a = h32(master + '|' + app, 2166136261), b = h32(app + '|' + master, 0x9747b28c), s = '';
+    for(let i = 0; i < 8; i++){
+      if(i === 4) s += '-';
+      if(i < 4){ s += CH[a % 31]; a = Math.floor(a / 31); } else { s += CH[b % 31]; b = Math.floor(b / 31); }
+    }
+    return s;
+  }
+  async function call(p){
+    const r = await fetch(URL, { method:'POST', body: JSON.stringify(Object.assign({ secret:SECRET }, p)) });
+    return r.json();
+  }
+  const say = (m) => { try{ C.toast && C.toast(m); }catch(e){} };
+  /* 入力と確認。C.ask / C.yes があればアプリの画面で聞く（iPhoneのホーム画面アプリでは prompt/confirm が出ないことがあるため） */
+  const ask = (msg) => C.ask ? C.ask(msg) : Promise.resolve(prompt(msg));
+  const yes = (msg) => C.yes ? C.yes(msg) : Promise.resolve(confirm(msg));
+  const fmt = (t) => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+  /* ---------- 中身の出し入れ ---------- */
+  function collect(){
+    const keys = {};
+    C.keys.forEach(k => { const v = _get.call(ls, k); if(v !== null) keys[k] = v; });
+    pruneTomb();
+    return { app: C.app, v: 1, keys, tomb: T, who: whoNow() };
+  }
+  /* 兄弟で1台を使うときの「いまの人」の名前（ヒラボイス v13 で追加・ほかの人のコードを入れたら止めるため） */
+  function whoNow(){ try{ return C.who ? (C.who() || '') : ''; }catch(e){ return ''; } }
+  function hasLocal(){ return C.hasData ? !!C.hasData() : C.keys.some(k => _get.call(ls, k) !== null); }
+  function pruneTomb(){
+    const lim = now() - TOMB_DAYS * 864e5;
+    Object.keys(T).forEach(k => { Object.keys(T[k] || {}).forEach(id => { if(T[k][id] < lim) delete T[k][id]; }); });
+  }
+  const idOf = (spec, x) => (x && x[spec.id] !== undefined) ? String(x[spec.id]) : null;
+
+  /* 消したものを覚える（lists のキーだけ） */
+  function tombDiff(k, oldRaw, newRaw){
+    const spec = C.lists && C.lists[k]; if(!spec) return;
+    let a = [], b = [];
+    try{ a = JSON.parse(oldRaw || '[]') || []; }catch(e){}
+    try{ b = JSON.parse(newRaw || '[]') || []; }catch(e){}
+    if(!Array.isArray(a) || !Array.isArray(b)) return;
+    const keep = {}; b.forEach(x => { const id = idOf(spec, x); if(id) keep[id] = 1; });
+    a.forEach(x => { const id = idOf(spec, x); if(id && !keep[id]){ (T[k] = T[k] || {})[id] = now(); } });
+    b.forEach(x => { const id = idOf(spec, x); if(id && T[k] && T[k][id]) delete T[k][id]; });   // 戻したものは消さない
+  }
+
+  /* 2台の中身を合わせる。lists は id ごとに足し合わせ、ほかは新しいほうの値 */
+  function merge(loc, rem, remNewer){
+    const out = { app: C.app, v: 1, keys: {}, tomb: {}, who: whoNow() || rem.who || loc.who || '' };
+    const tb = {};
+    [loc.tomb || {}, rem.tomb || {}].forEach(t => Object.keys(t).forEach(k => Object.keys(t[k] || {}).forEach(id => {
+      tb[k] = tb[k] || {}; tb[k][id] = Math.max(tb[k][id] || 0, t[k][id]);
+    })));
+    out.tomb = tb;
+    C.keys.forEach(k => {
+      const lv = loc.keys[k], rv = rem.keys[k];
+      const spec = C.lists && C.lists[k];
+      if(!spec){
+        let v;
+        if(C.mergeKey && lv !== undefined && rv !== undefined && lv !== rv){ try{ v = C.mergeKey(k, lv, rv, remNewer); }catch(e){ v = undefined; } }
+        if(v === undefined) v = remNewer ? (rv !== undefined ? rv : lv) : (lv !== undefined ? lv : rv);
+        if(v !== undefined) out.keys[k] = v;
+        return;
+      }
+      let la = [], ra = [];
+      try{ la = JSON.parse(lv || '[]') || []; }catch(e){}
+      try{ ra = JSON.parse(rv || '[]') || []; }catch(e){}
+      const first = remNewer ? ra : la, second = remNewer ? la : ra;   // 同じ id は新しい側を優先
+      const map = {}, order = [];
+      first.concat(second).forEach(x => {
+        const id = idOf(spec, x); if(!id) return;
+        const cur = map[id];
+        if(!cur){ map[id] = x; order.push(id); return; }
+        if(spec.t && (Number(x[spec.t]) || 0) > (Number(cur[spec.t]) || 0)) map[id] = x;
+      });
+      const dead = tb[k] || {};
+      let arr = order.filter(id => !(dead[id] && !(spec.t && (Number(map[id][spec.t]) || 0) > dead[id]))).map(id => map[id]);
+      if(spec.sort) arr.sort(spec.sort);
+      out.keys[k] = JSON.stringify(arr);
+    });
+    return out;
+  }
+
+  /* 預かっていた中身をこの端末に入れて、画面を読みなおす */
+  function applyAndReload(obj, msg){
+    if(isBusy()){
+      if(!pending) setTimeout(retryPending, 5000);
+      pending = { obj, msg, seq: pending ? pending.seq : seq };
+      return;
+    }
+    applying = true;
+    try{
+      C.keys.forEach(k => {
+        if(obj.keys && obj.keys[k] !== undefined) _set.call(ls, k, obj.keys[k]);
+        else _rm.call(ls, k);
+      });
+      T = obj.tomb || {};
+    }catch(e){}
+    applying = false;
+    saveMeta();
+    try{ sessionStorage.setItem('hs.msg', msg || '同期しました'); }catch(e){}
+    reloading = true;            // このあとアプリが閉じぎわに古い中身を保存しても、書きもどさない
+    location.reload();
+  }
+  function retryPending(){
+    if(!pending) return;
+    if(isBusy()){ setTimeout(retryPending, 5000); return; }
+    const p = pending; pending = null;
+    // 待っている間にこの端末でも書いた → 2つを合わせて入れ、合わせたものを預けなおす
+    if(seq !== p.seq){
+      const merged = merge(collect(), p.obj, false);
+      M.mt = Math.max(now(), (M.mt || 0) + 1); M.dirty = true; saveMeta();
+      applyAndReload(merged, '2台の記録を合わせました');
+      return;
+    }
+    applyAndReload(p.obj, p.msg);
+  }
+  function isBusy(){
+    try{ if(C.busy && C.busy()) return true; }catch(e){}
+    const a = document.activeElement;
+    return !!(a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /text|search|number|time|date/.test(a.type || 'text'))));
+  }
+
+  /* ---------- 変わったら送る ---------- */
+  function touch(){
+    if(!M.code) return;
+    seq++;
+    M.mt = Math.max(now(), (M.mt || 0) + 1);   // 端末の時計が多少ずれていても前に進む
+    M.dirty = true; saveMeta();
+    clearTimeout(timer);
+    timer = setTimeout(push, C.delay || 3000);
+  }
+  /* localStorage への書きこみを見張る。アプリ側のコードは直さなくてよい */
+  Storage.prototype.setItem = function(k, v){
+    if(this === ls && C && !applying && C.keys.indexOf(k) >= 0){
+      if(reloading) return;
+      const old = _get.call(this, k);
+      _set.call(this, k, v);
+      if(old !== String(v)){ tombDiff(k, old, String(v)); touch(); }
+      return;
+    }
+    return _set.call(this, k, v);
+  };
+  Storage.prototype.removeItem = function(k){
+    if(this === ls && C && !applying && C.keys.indexOf(k) >= 0){
+      if(reloading) return;
+      const old = _get.call(this, k);
+      _rm.call(this, k);
+      if(old !== null){ tombDiff(k, old, '[]'); touch(); }
+      return;
+    }
+    return _rm.call(this, k);
+  };
+
+  async function push(){
+    if(!M.code) return;
+    if(M.stale && !pending) return pull(true);   // まだ受けとっていない分があるときは、先に受けとって合わせる（この端末の古い中身で上書きしない）
+    if(busy){ clearTimeout(timer); timer = setTimeout(push, 1500); return; }
+    busy = true;
+    const mySeq = seq;
+    try{
+      const r = await call({ action:'put', code:derive(M.code), mt:M.mt || 0, name:C.label, data:JSON.stringify(outgoing()) });
+      if(r && r.ok && r.stale) await onRemote(r);
+      else if(r && r.ok){ M.at = now(); M.err = ''; if(seq === mySeq) M.dirty = false; }
+      else M.err = (r && r.err) || '送れませんでした';
+    }catch(e){ M.err = 'つながりませんでした'; }
+    busy = false; saveMeta(); render();
+    if(M.err){ clearTimeout(timer); timer = setTimeout(push, 30000); }
+    else if(M.dirty && seq !== mySeq){ clearTimeout(timer); timer = setTimeout(push, C.delay || 3000); }
+  }
+  /* 送る中身。受けとった記録を（カードの最中などで）まだ入れていないときは、それと合わせてから送る。
+     2026-10-31 ヒラボイス v14 で見つけた穴：合わせずに送ると、もう1台の記録を上書きして消していた */
+  function outgoing(){
+    if(!pending) return collect();
+    const m = merge(collect(), pending.obj, false);
+    pending.obj = m;
+    M.stale = true; saveMeta();   // 預け先には合わせたものを送るが、この端末にはまだ入っていない → 次に開いたら必ず受けとる
+    return m;
+  }
+  /* 2つの中身が同じか（キーの順番がちがっても同じとみる） */
+  function canon(v){
+    if(Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+    if(v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+    return JSON.stringify(v);
+  }
+  function sameKeys(a, b){
+    const ka = a.keys || {}, kb = b.keys || {};
+    return C.keys.every(k => {
+      if(ka[k] === kb[k]) return true;
+      try{ return canon(JSON.parse(ka[k])) === canon(JSON.parse(kb[k])); }catch(e){ return false; }
+    });
+  }
+  /* 閉じるとき。書いた直後に閉じても届くように */
+  function flush(){
+    if(!M || !M.code || !M.dirty || reloading) return;
+    const body = JSON.stringify({ secret:SECRET, action:'put', code:derive(M.code), mt:M.mt || 0, name:C.label, data:JSON.stringify(outgoing()) });
+    if(body.length > 60000) return;            // keepalive で送れる大きさをこえたら、次に開いたときに送る
+    try{ fetch(URL, { method:'POST', body, keepalive:true }); }catch(e){}
+  }
+
+  /* 預かりのほうが新しかったとき */
+  async function onRemote(r){
+    let rem = null; try{ rem = JSON.parse(r.data || 'null'); }catch(e){}
+    if(!rem || rem.app !== C.app || !rem.keys){ M.err = 'このコードの中身が読めません'; return; }
+    M.stale = false;
+    /* 合わせ方がわかるアプリ（mergeKey）は、送りそこねがなくても、いつも合わせて入れる。
+       この端末にだけある記録（送る前に上書きされた分など）も消さずに残し、預けなおす（v14 の直し） */
+    if(C.mergeKey){
+      const loc = collect(), merged = merge(loc, rem, true);
+      const toRemote = !sameKeys(merged, rem), toLocal = !sameKeys(merged, loc);
+      M.mt = toRemote ? Math.max(now(), (r.mt || 0) + 1) : (r.mt || M.mt); M.at = now(); M.err = '';
+      if(toRemote) M.dirty = true;
+      saveMeta();
+      if(toLocal){ applyAndReload(merged, toRemote ? '2台の記録を合わせました' : 'ほかの端末の記録を受けとりました'); return; }
+      if(toRemote){ clearTimeout(timer); timer = setTimeout(push, 300); }
+      return;
+    }
+    if(!M.dirty){
+      M.mt = r.mt || M.mt; M.at = now(); M.err = ''; saveMeta();
+      applyAndReload(rem, 'ほかの端末の記録を受けとりました');
+      return;
+    }
+    // この端末にもまだ送っていない書きこみがある → 合わせて、合わせたものを預けなおす
+    const merged = merge(collect(), rem, true);
+    M.mt = Math.max(now(), (r.mt || 0) + 1); M.dirty = true; M.at = now(); M.err = ''; saveMeta();
+    applyAndReload(merged, '2台の記録を合わせました');
+  }
+
+  async function pull(quiet){
+    if(!M.code) return;
+    if(busy) return;
+    busy = true;
+    try{
+      const r = await call({ action:'get', code:derive(M.code) });
+      busy = false;
+      if(r && r.ok && r.found){
+        if((r.mt || 0) > (M.mt || 0) || M.stale){ await onRemote(r); }
+        else if((r.mt || 0) < (M.mt || 0) || M.dirty){ await push(); return; }
+        else { M.at = now(); M.err = ''; if(!quiet) say('同期ずみです'); }
+      }else if(r && r.ok){ await push(); return; }
+      else M.err = (r && r.err) || '受けとれませんでした';
+    }catch(e){ busy = false; M.err = 'つながりませんでした'; }
+    saveMeta(); render();
+  }
+
+  /* ---------- ボタン ---------- */
+  async function start(){
+    say('コードを作っています…');
+    try{
+      const r = await call({ action:'new' });
+      if(!r || !r.ok){ say((r && r.err) || 'つながりませんでした'); return; }
+      M = { code:r.code, mt:now(), dirty:true, at:0, err:'' }; saveMeta(); render();
+      await push();
+      say(M.err ? M.err : '同期をはじめました');
+    }catch(e){ say('つながりませんでした'); }
+  }
+  async function join(){
+    const v = await ask('同期コード（8文字）を入れてください。\n計画マップなど、ほかのアプリで使っているコードと同じでOKです。');
+    if(v === null) return;
+    const code = norm(v);
+    if(!code){ say('コードは8文字です（例 abcd-2345）'); return; }
+    try{
+      const r = await call({ action:'get', code:derive(code) });
+      if(r && r.ok && !r.found &&
+         !(await yes('コード「' + code + '」の' + C.label + 'の記録は、まだ預けられていません。\nこの端末の記録を、このコードで預けはじめますか？\n\n計画マップなどで使っているコードなら、このままで大丈夫です。打ちまちがいがないかだけ確認してください。'))) return;
+    }catch(e){}
+    joinWith(code);
+  }
+  async function stop(){
+    if(!(await yes('この端末の同期をやめます。記録はこの端末に残り、預けたぶんも消えません。よろしいですか？'))) return;
+    M = {}; saveMeta(); render(); say('同期をやめました');
+  }
+  /* 同じサイトのほかのアプリが同期コードを持っていれば、それを使える（パソコン・Android。
+     iPhoneのホーム画面アプリはアプリごとに保存場所が別なので、たいてい見つからない） */
+  function siblingCode(){
+    const tries = [];
+    try{
+      for(let i = 0; i < ls.length; i++){
+        const k = ls.key(i); let o = null;
+        if(/^planmap_(v1|p.+)$/.test(k)){ try{ o = JSON.parse(_get.call(ls, k) || '{}'); }catch(e){} if(o && o.syncCode) tries.push(['計画マップ', o.syncCode]); }
+        else if(k === 'mn_sync'){ try{ o = JSON.parse(_get.call(ls, k) || '{}'); }catch(e){} if(o && o.code) tries.push(['ReNote', o.code]); }
+        else if(/^hs\.[a-z]+$/.test(k) && k !== metaKey() && k.indexOf('hs.' + C.app) !== 0){ try{ o = JSON.parse(_get.call(ls, k) || '{}'); }catch(e){} if(o && o.code) tries.push(['ほかのアプリ', o.code]); }
+      }
+    }catch(e){}
+    for(const t of tries){ const c = norm(t[1]); if(c) return { from:t[0], code:c }; }
+    return null;
+  }
+  async function joinWith(code){
+    say('さがしています…');
+    try{
+      const r = await call({ action:'get', code:derive(code) });
+      if(!r || !r.ok){ say((r && r.err) || 'つながりませんでした'); return; }
+      if(r.found){
+        let rem = null; try{ rem = JSON.parse(r.data || 'null'); }catch(e){}
+        if(!rem || rem.app !== C.app || !rem.keys){ say('このコードの中身が読めません'); return; }
+        const me = whoNow();
+        if(rem.who && me && rem.who !== me &&
+           !(await yes('このコードは「' + rem.who + '」の記録です。\nいまの使う人は「' + me + '」です。\n\n兄弟は、人ごとに別の同期コードにしてください。もう1台でも、先に「使う人」を同じ人に切りかえてから入れます。\n\nこのまま「' + me + '」に入れますか？'))) return;
+        if((C.lists || C.mergeKey) && hasLocal()){
+          if(!(await yes('この端末の記録と、コード「' + code + '」に預けてある記録を合わせます。\nどちらの記録も残ります。よろしいですか？'))) return;
+          const merged = merge(collect(), rem, true);
+          M = { code, mt:Math.max(now(), (r.mt || 0) + 1), dirty:true, at:now(), err:'' }; saveMeta();
+          applyAndReload(merged, '2台の記録を合わせました');
+          return;
+        }
+        if(hasLocal() && !(await yes('この端末のいまの記録は、コード「' + code + '」の記録に入れかわります。よろしいですか？\n（この端末にだけある記録は消えます）'))) return;
+        M = { code, mt:r.mt || 0, dirty:false, at:now(), err:'' }; saveMeta();
+        applyAndReload(rem, '同じ記録になりました');
+        return;
+      }
+      M = { code, mt:now(), dirty:true, at:0, err:'' }; saveMeta(); render();
+      await push();
+      say(M.err ? M.err : '同期をはじめました');
+    }catch(e){ say('つながりませんでした'); }
+  }
+  async function copy(){
+    try{ await navigator.clipboard.writeText(M.code); say('コピーしました'); }
+    catch(e){ say('長押しでコピーしてください'); }
+  }
+
+  /* ---------- 画面 ---------- */
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  function render(){
+    const el = C && document.querySelector(C.mount); if(!el) return;
+    const k = C.cls || {};
+    if(!M.code){
+      const sib = siblingCode();
+      el.innerHTML =
+        '<div class="hs-btns">' +
+          (sib ? '<button class="' + (k.btn || '') + '" data-hs="sib" data-code="' + sib.code + '">' + sib.from + 'と同じコード（' + sib.code + '）で同期する</button>' : '') +
+          '<button class="' + (sib ? (k.ghost || k.btn || '') : (k.btn || '')) + '" data-hs="start">同期をはじめる（この端末の記録をあずける）</button>' +
+          '<button class="' + (k.ghost || k.btn || '') + '" data-hs="join">ほかの端末・アプリのコードを入れる</button>' +
+        '</div>' +
+        '<p class="' + (k.dim || '') + '">1台目で「同期をはじめる」を押すと、<b>同期コード</b>（8文字）が出ます。2台目でそのコードを入れると同じ記録になり、そのあとは<b>書くたびに自動で同期</b>します。<br>' +
+        '<b>計画マップで同期している人は、そのコードをここに入れればOK</b>です（コードは全アプリ共通）。<br>' +
+        (C.note ? C.note + '<br>' : '') +
+        '記録は、ヒラのGoogleドライブに預けます。コードを知っている人は中身を見られるので、コードは人に見せないでください。</p>';
+    }else{
+      const st = M.err
+        ? '<span class="hs-dot bad"></span>' + esc(M.err) + '。つながったら自動でもう一度送ります。'
+        : '<span class="hs-dot"></span>さいごの同期：' + (M.at ? fmt(M.at) : 'まだ');
+      el.innerHTML =
+        '<div class="hs-code"><span>同期コード</span><b>' + esc(M.code) + '</b><button data-hs="copy">コピー</button></div>' +
+        '<p class="' + (k.dim || '') + '">' + st + '<br>ほかの端末でも、このコードを入れてください。計画マップなど、ほかのアプリも同じコードで同期できます。' +
+        (C.note ? '<br>' + C.note : '') + '</p>' +
+        '<div class="hs-btns">' +
+          '<button class="' + (k.btn || '') + '" data-hs="now">いま同期する</button>' +
+          '<button class="' + (k.ghost || k.btn || '') + '" data-hs="stop">同期をやめる（この端末だけ）</button>' +
+        '</div>';
+    }
+  }
+  function onClick(e){
+    const b = e.target.closest && e.target.closest('[data-hs]'); if(!b) return;
+    const a = b.getAttribute('data-hs');
+    if(a === 'start') start();
+    else if(a === 'join') join();
+    else if(a === 'stop') stop();
+    else if(a === 'copy') copy();
+    else if(a === 'sib') joinWith(b.getAttribute('data-code'));
+    else if(a === 'now'){ say('同期しています…'); pull(false); }
+  }
+
+  function init(cfg){
+    C = cfg;
+    loadMeta();
+    const st = document.createElement('style');
+    st.textContent =
+      '.hs-btns{display:flex;flex-direction:column;gap:0;margin:8px 0 0}' +
+      '.hs-code{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin:8px 0;' +
+        'background:' + (C.codeBg || 'rgba(127,127,127,.12)') + '}' +
+      '.hs-code span{font-size:11px;opacity:.7;flex:none}' +
+      '.hs-code b{flex:1;font-size:20px;letter-spacing:.08em;font-family:ui-monospace,Menlo,monospace;user-select:all;-webkit-user-select:all}' +
+      '.hs-code button{flex:none;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700;' +
+        'border:1px solid currentColor;background:transparent;color:inherit;opacity:.85}' +
+      '.hs-dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:#35b37e;margin-right:6px;vertical-align:middle}' +
+      '.hs-dot.bad{background:#e0762a}';
+    document.head.appendChild(st);
+    document.addEventListener('click', onClick);
+    render();
+    try{ const m = sessionStorage.getItem('hs.msg'); if(m){ sessionStorage.removeItem('hs.msg'); setTimeout(() => say(m), 600); } }catch(e){}
+    if(M.code){
+      setTimeout(() => { if(M.dirty && !M.stale) push(); else pull(true); }, 1200);
+    }
+    let lastPull = 0;
+    const wake = () => { if(M.code && !document.hidden && now() - lastPull > 20000){ lastPull = now(); pull(true); } };
+    document.addEventListener('visibilitychange', () => { if(document.hidden) flush(); else { wake(); retryPending(); } });
+    addEventListener('focus', wake);
+    addEventListener('pagehide', flush);
+  }
+  return { init, render, pull, push, _derive: m => derive(m), _merge: merge, _collect: collect,
+    code: () => (M && M.code) || '', _call: call, _deriveFor: (m, app) => deriveWith(m, app) };
+})();
+/* HSYNC END */
+</script>
+<script>
+const VER = 1;
+const KEY = 'mondaimap-v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const N = 20;   // 紙の1列の行数
+
+/* ── 保存 ──
+   books:[{ id, name, start, goal, done:'極めた日', laps:[{ sent:'提出した日', rows:[{ d:日付, p:ページ数, t:[分,…], b:ビフォー, a:アフター }] }] }]
+   正答率（b・a）は "60"（%）か "7/15"（正解数/問題数）の文字 */
+let S = { books: [] };
+function fixBook(b) {
+  b.laps = (Array.isArray(b.laps) ? b.laps : []).map(l => ({ sent: l.sent || '', rows: (l.rows || []).map(r => ({ d: r.d || '', p: r.p || '', t: Array.isArray(r.t) ? r.t : [], b: r.b || '', a: r.a || '' })) }));
+  return b;
+}
+try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && Array.isArray(j.books)) { S = Object.assign(S, j); S.books.forEach(fixBook); } } catch (e) {}
+function save() {
+  hsTrackDel();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { toast('保存できませんでした。端末の空き容量を確かめてください'); }
+}
+
+/* ── 日付・数 ── */
+const pad2 = n => String(n).padStart(2, '0');
+const isoOf = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => isoOf(new Date());
+const addDays = (iso, n) => { const d = parseISO(iso); d.setDate(d.getDate() + n); return isoOf(d); };
+const addMonths = (iso, n) => { const d = parseISO(iso), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return isoOf(d); };
+const daysBetween = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 864e5);
+const WD = '日月火水木金土';
+const md = iso => { if (!iso) return ''; const d = parseISO(iso); return (d.getMonth() + 1) + '/' + d.getDate(); };
+const mdw = iso => iso ? md(iso) + '（' + WD[parseISO(iso).getDay()] + '）' : '';
+const half = v => String(v ?? '').replace(/[０-９．／]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).trim();
+const num = v => { const s = half(v); return /^\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; };
+
+/* ── 計算 ── */
+function pctOf(v) {   // "60"→60 ／ "7/15"→46（切り捨て。満点でないのに100%にならないように）
+  if (!v) return null;
+  if (v.includes('/')) { const [c, q] = v.split('/').map(Number); return q > 0 ? Math.floor(c / q * 100) : null; }
+  return Number(v);
+}
+const sumT = r => r.t.reduce((a, b) => a + b, 0);
+const isRec = r => r.t.length > 0 || !!r.b || !!r.a;
+const minTxt = m => m >= 60 ? Math.floor(m / 60) + '時間' + (m % 60 ? m % 60 + '分' : '') : m + '分';
+const avg = a => a.length ? Math.floor(a.reduce((x, y) => x + y, 0) / a.length) : null;
+const lapOf = (b, i) => { while (b.laps.length <= i) b.laps.push({ sent: '', rows: [] }); return b.laps[i]; };
+const lastLap = b => { let k = -1; b.laps.forEach((l, i) => { if (l.rows.length) k = i; }); return k; };
+/* いま取り組んでいる周：まだの行がある最初の周。なければ最後の周 */
+const curLap = b => { const k = b.laps.findIndex(l => l.rows.some(r => !isRec(r))); return k >= 0 ? k : Math.max(0, lastLap(b)); };
+function lapStat(l) {
+  const rows = l ? l.rows : [], rec = rows.filter(isRec);
+  return { all: rows.length, rec: rec.length, fin: rows.length > 0 && rec.length === rows.length, min: rec.reduce((s, r) => s + sumT(r), 0),
+    b: avg(rows.map(r => pctOf(r.b)).filter(x => x !== null)), a: avg(rows.map(r => pctOf(r.a)).filter(x => x !== null)) };
+}
+const accTxt = s => s.b !== null && s.a !== null ? s.b + '%→' + s.a + '%' : s.a !== null ? s.a + '%' : s.b !== null ? s.b + '%' : '—';
+const unsent = b => b.laps.findIndex(l => lapStat(l).fin && !l.sent);
+/* 記録がまだの行のうち、今日までのもの */
+function dueRows(b) {
+  const out = [], t = today();
+  b.laps.forEach((l, li) => l.rows.forEach((r, i) => { if (!isRec(r) && r.d && r.d <= t) out.push({ b, li, i, r }); }));
+  return out;
+}
+
+/* ══════════ 紙（最新の問題集マップ.pdf と同じ寸法。1800×1273 の座標） ══════════
+   画面（SVG）と提出用の画像（canvas）を、同じ「描く命令の並び」から作る */
+const X0 = [61, 634.5, 1208.5], CW = 530, INK = '#111', THIN = '#5c5c5c', F1 = '#e9e9e9', F2 = '#f3f3f3';
+const mctx = document.createElement('canvas').getContext('2d');
+const FONT = '"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif';
+const widthOf = (t, s, w) => { mctx.font = w + ' ' + s + 'px ' + FONT; return mctx.measureText(t).width; };
+function fit(t, max, size, w, min) {   // 入らない字は小さくし、それでも入らなければ2行にする
+  t = String(t); let s = size;
+  while (s > min && widthOf(t, s, w) > max) s -= 1;
+  if (widthOf(t, s, w) <= max) return { s, lines: [t] };
+  s = min; const ch = [...t], out = ['', '']; let k = 0;
+  for (const c of ch) { if (widthOf(out[k] + c, s, w) > max) { if (k === 1) { out[1] = out[1].slice(0, -1) + '…'; break; } k = 1; } out[k] += c; }
+  return { s, lines: out };
+}
+const opR = (o, x, y, w, h, f) => o.push({ k: 'r', x, y, w, h, f });
+const opL = (o, x1, y1, x2, y2, w, c) => o.push({ k: 'l', x1, y1, x2, y2, w, c });
+function opT(o, t, cx, cy, max, size, w, c, min) {
+  if (t === '' || t == null) return;
+  const f = fit(t, max, size, w, min || 15), lh = f.s * 1.12;
+  f.lines.forEach((ln, i) => o.push({ k: 't', t: ln, x: cx, y: cy + (i - (f.lines.length - 1) / 2) * lh + f.s * .36, s: f.s, w, c: c || '#1c1c1c' }));
+}
+const cellT = r => r.t.length ? r.t.join('/') + (r.t.length === 1 ? 'm' : '') : '';
+const cellA = r => { const f = v => pctOf(v) + '%'; if (r.b && r.a) return f(r.b) + '→' + f(r.a); const v = r.a || r.b; return !v ? '' : v.includes('/') ? v + '（' + f(v) + '）' : f(v); };
+
+/* 列のならび：1周が20行をこえたら、次の列に「同じ周の続き」。3列で1枚 */
+function layout(b) {
+  const L = lastLap(b), cols = [];
+  for (let i = 0; i <= Math.max(L, 0); i++) {
+    const n = b.laps[i] ? b.laps[i].rows.length : 0;
+    let c = Math.max(1, Math.ceil(n / N));
+    if (i === L && n && n % N === 0 && !lapStat(b.laps[i]).fin) c++;   // 続きを書く場所
+    for (let k = 0; k < c; k++) cols.push({ lap: i, part: k });
+  }
+  let next = Math.max(L, 0) + 1;
+  if (L >= 0 && lapStat(b.laps[L]).fin && !b.done && cols.length % 3 === 0) cols.push({ lap: next++, part: 0 });
+  while (cols.length % 3) cols.push({ lap: next++, part: 0 });
+  return cols;
+}
+const colHas = (b, c) => !!(b.laps[c.lap] && b.laps[c.lap].rows.length > c.part * N);
+
+function opCol(o, b, c, x, y, g, img) {   // g：行の高さなど
+  const w = CW / 4, rows = b.laps[c.lap] ? b.laps[c.lap].rows : [], has = colHas(b, c), t = today();
+  const yh = y + g.h1, yr = yh + g.h2, ye = yr + g.rh * N;
+  opR(o, x, y, CW, g.h1, F1); opR(o, x, yh, CW, g.h2, F2);
+  if (!img) rows.slice(c.part * N, c.part * N + N).forEach((r, i) => { if (!isRec(r) && r.d && r.d <= t) opR(o, x, yr + i * g.rh, CW, g.rh, r.d === t ? '#FFF6CF' : '#FDE7E4'); });
+  opT(o, (has || (!img && b.id) ? (c.lap + 1) : '') + '周目' + (has && c.part ? '（続き）' : ''), x + CW / 2, y + g.h1 / 2, CW - 20, g.fs, 700, has ? '' : (img ? '' : '#8a8a8a'));
+  ['日付', 'ページ数', '時間', '正答率'].forEach((h, i) => opT(o, h, x + w * (i + .5), yh + g.h2 / 2, w - 8, g.fs, 700));
+  for (let i = 1; i < N; i++) opL(o, x, yr + i * g.rh, x + CW, yr + i * g.rh, 1.6, THIN);
+  for (let i = 1; i < 4; i++) opL(o, x + w * i, yh, x + w * i, ye, 1.6, THIN);
+  for (let i = 0; i < N; i++) {
+    const r = rows[c.part * N + i]; if (!r) continue;
+    const cy = yr + (i + .5) * g.rh;
+    [md(r.d), r.p, cellT(r), cellA(r)].forEach((v, k) => opT(o, v, x + w * (k + .5), cy, w - 10, g.fs, 500));
+  }
+  opL(o, x, yh, x + CW, yh, 3.4, INK); opL(o, x, yr, x + CW, yr, 3.6, INK);
+  opL(o, x, y, x + CW, y, 4.8, INK); opL(o, x, ye, x + CW, ye, 5, INK);
+  opL(o, x, y - 2, x, ye + 2.5, 5, INK); opL(o, x + CW, y - 2, x + CW, ye + 2.5, 5, INK);
+  o.push({ k: 'hits', lap: c.lap, part: c.part, x, y: yr, w, rh: g.rh });
+}
+const GP = { h1: 41, h2: 39, rh: 47.45, fs: 24 }, GM = { h1: 48, h2: 44, rh: 66, fs: 27 };
+function sheetOps(b, cols, img) {
+  const o = [];
+  opT(o, '問題集マップ', 900, 98, 1600, 48, 700);
+  [[61, 177], [943.5, 177.5], [1341.5, 176.5]].forEach(a => opR(o, a[0], 132, a[1], 49.5, F1));
+  [['教材名', 149.5], ['開始日', 1032], ['極める日', 1429.5]].forEach(a => opT(o, a[0], a[1], 157, 165, 24, 700));
+  opT(o, b.name, 590.5, 157, 690, 28, 500); opT(o, md(b.start), 1231, 157, 205, 26, 500); opT(o, md(b.goal), 1628, 157, 205, 26, 500);
+  [237.5, 943.5, 1120.5, 1341.5, 1517.5].forEach(x => opL(o, x, 132, x, 181.5, 1.8, THIN));
+  cols.forEach((c, i) => opCol(o, b, c, X0[i] + (i === 2 ? .5 : 0), 181.5, GP, img));
+  opL(o, 58.5, 62.5, 1741.5, 62.5, 5, INK); opL(o, 61, 132, 1739, 132, 4.6, INK); opL(o, 61, 181.5, 1739, 181.5, 4.8, INK);
+  opL(o, 61, 62.5, 61, 183, 5, INK); opL(o, 1739, 62.5, 1739, 183, 5, INK);
+  o.push({ k: 'meta', x: 61, y: 62, w: 1678, h: 118 });
+  return o;
+}
+function headOps(b) {   // スマホ用：題名・教材名・開始日・極める日（紙と同じ並びを、スマホの幅にたたむ）
+  const o = [], W = 590, x = 3, w = W - 6;
+  opT(o, '問題集マップ', W / 2, 38, w, 42, 700);
+  opR(o, x, 72, 120, 54, F1); opR(o, x, 126, 120, 54, F1); opR(o, x + 292, 126, 120, 54, F1);
+  opT(o, '教材名', x + 60, 99, 110, 27, 700); opT(o, '開始日', x + 60, 153, 110, 27, 700); opT(o, '極める日', x + 352, 153, 112, 27, 700);
+  opT(o, b.name, x + 120 + (w - 120) / 2, 99, w - 136, 29, 500, '', 19); opT(o, md(b.start), x + 206, 153, 160, 29, 500); opT(o, md(b.goal), x + 498, 153, 160, 29, 500);
+  opL(o, x, 126, x + w, 126, 1.8, THIN);
+  [[120, 72], [292, 126], [412, 126]].forEach(a => opL(o, x + a[0], a[1], x + a[0], 180, 1.8, THIN));
+  opL(o, 0, 3, W, 3, 5, INK); opL(o, x, 72, x + w, 72, 4.6, INK); opL(o, 0, 180, W, 180, 4.8, INK);
+  opL(o, x, 3, x, 180, 5, INK); opL(o, W - 3, 3, W - 3, 180, 5, INK);
+  o.push({ k: 'meta', x, y: 3, w, h: 177 });
+  return { o, W, H: 192 };
+}
+function toSVG(b, o, W, H, tap, label) {
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg"' + (tap ? '' : ' role="img"') + ' aria-label="' + esc(label) + '" font-family="' + esc(FONT) + '">';
+  o.forEach(p => {
+    if (p.k === 'r') s += '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="' + p.f + '"/>';
+    else if (p.k === 'l') s += '<line x1="' + p.x1 + '" y1="' + p.y1 + '" x2="' + p.x2 + '" y2="' + p.y2 + '" stroke="' + p.c + '" stroke-width="' + p.w + '"/>';
+    else if (p.k === 't') s += '<text x="' + p.x + '" y="' + p.y.toFixed(1) + '" text-anchor="middle" font-size="' + p.s + '" font-weight="' + p.w + '" fill="' + p.c + '">' + esc(p.t) + '</text>';
+    else if (!tap) return;
+    else if (p.k === 'meta') s += '<g data-meta role="button" tabindex="0" aria-label="教材名・開始日・極める日を直す"><rect class="hit" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '"/></g>';
+    else if (p.k === 'hits') for (let i = 0; i < N; i++) {
+      const idx = p.part * N + i, rows = b.laps[p.lap] ? b.laps[p.lap].rows : [], r = rows[idx];
+      s += '<g data-l="' + p.lap + '" data-i="' + idx + '" role="button" tabindex="' + (idx <= rows.length ? 0 : -1) + '" aria-label="' + esc((p.lap + 1) + '周目 ' + (idx + 1) + '行目 ' + (r ? [md(r.d), r.p, r.t.length ? sumT(r) + '分' : '時間はまだ', cellA(r) || '正答率はまだ'].join(' ') : '空き')) + '">';
+      for (let k = 0; k < 4; k++) s += '<rect class="hit" data-f="' + k + '" x="' + (p.x + p.w * k) + '" y="' + (p.y + p.rh * i) + '" width="' + p.w + '" height="' + p.rh + '"/>';
+      s += '</g>';
+    }
+  });
+  return s + '</svg>';
+}
+function toCanvas(o, W, H, z) {
+  const cv = document.createElement('canvas'); cv.width = Math.round(W * z); cv.height = Math.round(H * z);
+  const c = cv.getContext('2d'); c.scale(z, z); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textAlign = 'center';
+  o.forEach(p => {
+    if (p.k === 'r') { c.fillStyle = p.f; c.fillRect(p.x, p.y, p.w, p.h); }
+    else if (p.k === 'l') { c.strokeStyle = p.c; c.lineWidth = p.w; c.beginPath(); c.moveTo(p.x1, p.y1); c.lineTo(p.x2, p.y2); c.stroke(); }
+    else if (p.k === 't') { c.fillStyle = p.c; c.font = p.w + ' ' + p.s + 'px ' + FONT; c.fillText(p.t, p.x, p.y); }
+  });
+  return cv;
+}
+const pagesOf = cols => { const out = []; for (let i = 0; i < cols.length; i += 3) out.push(cols.slice(i, i + 3)); return out; };
+
+/* 書き方の例（使い方の動画に出てくる書き方） */
+const EX = { id: '', name: 'ストック3000', start: '2026-08-04', goal: '2026-11-04', done: '', laps: [
+  { rows: [['08-04', '1〜200', [80], '60', '95'], ['08-05', '201〜400', [10, 60, 10], '55', '92'], ['08-06', '401〜600', [75], '62', '94'], ['08-07', '601〜800', [67], '64', '96'], ['08-08', '801〜1000', [70], '58', '95']] },
+  { rows: [['08-09', '1〜200', [35], '88', '100'], ['08-10', '201〜400', [32], '86', '99'], ['08-11', '401〜600', [], '', ''], ['08-12', '601〜800', [], '', ''], ['08-13', '801〜1000', [], '', '']] }
+].map(l => ({ sent: '', rows: l.rows.map(a => ({ d: '2026-' + a[0], p: a[1], t: a[2], b: a[3], a: a[4] })) })) };
+
+/* ══════════ 一覧 ══════════ */
+let tab = 'on', cur = null;
+function renderHome() {
+  $('ver').textContent = '問題集マップ v' + VER;
+  const t = today();
+  if (!S.books.length) {
+    $('homeBody').innerHTML = '<div class="empty"><h3>問題集を1冊、登録しよう</h3><p>紙の問題集マップと同じ表に、計画と記録を書けます。何冊でもまとめて管理できて、書き直しもすぐです。</p>'
+      + '<button class="btn pri wide" data-new>問題集を足す</button>'
+      + '<a class="vlink" href="https://youtu.be/HyxsFAgnC8w" target="_blank" rel="noopener">使い方の動画を見る（約12分）</a>'
+      + '<p class="mini" style="margin:8px 0 0">書き方の例</p>' + toSVG(EX, sheetOps(EX, layout(EX), true), 1800, 1273, false, '書き方の例：ストック3000の問題集マップ') + '</div>';
+    return;
+  }
+  const on = S.books.filter(b => !b.done).sort((a, b) => (a.goal || '9').localeCompare(b.goal || '9')), fin = S.books.filter(b => b.done).sort((a, b) => b.done.localeCompare(a.done));
+  const due = on.flatMap(b => {   // おくれている行は1冊1つにまとめる。今日の行はそのまま
+    const a = dueRows(b).sort((x, y) => x.r.d.localeCompare(y.r.d)), late = a.filter(x => x.r.d < t);
+    return (late.length ? [Object.assign({ late: late.length }, late[0])] : []).concat(a.filter(x => x.r.d === t));
+  });
+  let h = '';
+  if (due.length) {
+    h += '<h2>今日やる分</h2><ul class="today">' + due.slice(0, 12).map(x => '<li><button data-due="' + x.b.id + '" data-l="' + x.li + '" data-i="' + x.i + '"><span class="m"><span class="n">' + esc(x.b.name) + '　' + esc(x.r.p || '（ページ数なし）') + '</span><br><span class="s">' + (x.li + 1) + '周目・' + (x.late ? '<span class="late">' + mdw(x.r.d) + 'の分がまだ' + (x.late > 1 ? '（ほか' + (x.late - 1) + '行）' : '') + '</span>' : '今日') + '</span></span><span class="go">記録する</span></button></li>').join('') + '</ul>'
+      + (due.length > 12 ? '<p class="mini">ほか ' + (due.length - 12) + '行</p>' : '');
+  }
+  if (!on.length) tab = 'fin'; else if (!fin.length) tab = 'on';
+  h += '<div class="seg"><button data-tab="on" aria-pressed="' + (tab === 'on') + '">取り組み中 ' + on.length + '</button><button data-tab="fin" aria-pressed="' + (tab === 'fin') + '">極めた ' + fin.length + '</button></div><div class="books">';
+  h += (tab === 'on' ? on : fin).map(b => {
+    const k = curLap(b), s = lapStat(b.laps[k]), left = b.goal ? daysBetween(t, b.goal) : null, u = unsent(b);
+    const laps = b.laps.map((l, i) => [i, lapStat(l)]).filter(a => a[1].rec);
+    return '<button class="book" data-open="' + b.id + '"><span class="h"><span class="n">' + esc(b.name) + '</span><span class="d">' + (b.done ? '極めた日<b>' + md(b.done) + '</b>' : '極める日 ' + (md(b.goal) || '—') + (left === null ? '' : '<b class="' + (left < 0 ? 'over' : '') + '">' + (left > 0 ? 'あと' + left + '日' : left === 0 ? '今日' : -left + '日すぎた') + '</b>')) + '</span></span>'
+      + (b.done ? '' : s.all ? '<span class="bar" style="display:block"><i style="width:' + Math.round(s.rec / s.all * 100) + '%"></i></span><span class="p"><span>' + (k + 1) + '周目　' + s.rec + '/' + s.all + '行</span>' + (u >= 0 ? '<span class="need">' + (u + 1) + '周目を提出しよう</span>' : '') + '</span>' : '<span class="p" style="margin-top:8px"><span class="need">1周目の計画がまだ</span></span>')
+      + (laps.length ? '<table class="laps"><tr><th>周目</th><th>正答率</th><th>時間</th></tr>' + laps.map(a => '<tr><td>' + (a[0] + 1) + (a[1].fin ? '' : '（途中）') + '</td><td>' + accTxt(a[1]) + '</td><td>' + (a[1].min ? minTxt(a[1].min) : '—') + '</td></tr>').join('') + '</table>' : '') + '</button>';
+  }).join('') + '</div><button class="btn pri wide" data-new style="margin-top:14px">問題集を足す</button>';
+  $('homeBody').innerHTML = h;
+}
+$('homeBody').addEventListener('click', e => {
+  const q = s => e.target.closest(s); let x;
+  if (q('[data-new]')) openMeta(null);
+  else if ((x = q('[data-tab]'))) { tab = x.dataset.tab; renderHome(); }
+  else if ((x = q('[data-open]'))) openMap(x.dataset.open);
+  else if ((x = q('[data-due]'))) { const b = S.books.find(b => b.id === x.dataset.due); if (b) { cur = b; openRow(+x.dataset.l, +x.dataset.i, 2); } }
+});
+
+/* ══════════ マップ ══════════ */
+const wide = matchMedia('(min-width:900px)');
+let whole = false;   // スマホで「紙ぜんぶ」を見る
+const onMap = () => !$('map').hidden;
+function openMap(id) {
+  cur = S.books.find(b => b.id === id); if (!cur) return;
+  const o = document.querySelector('.toast'); if (o) o.hidden = true;
+  $('home').hidden = true; $('map').hidden = false; whole = false; scrollTo(0, 0);
+  try { history.pushState({ map: 1 }, ''); } catch (e) {}
+  renderMap(true);
+}
+function showHome() { $('map').hidden = true; $('home').hidden = false; cur = null; renderHome(); scrollTo(0, 0); HSync.pull && HSync.code() && HSync.pull(true); }
+addEventListener('popstate', () => { const s = [...document.querySelectorAll('.sheet:not([hidden])')].pop(); if (s && onMap()) { closeSheet(s); try { history.pushState({ map: 1 }, ''); } catch (e) {} } else if (onMap()) showHome(); });
+$('mBack').onclick = () => { if (history.state && history.state.map) history.back(); else showHome(); };
+
+function renderMap(jump) {
+  if (!cur || !onMap()) return;
+  const b = cur, cols = layout(b), box = $('paper'), full = wide.matches || whole;
+  const oldX = box.querySelector('.cols') ? box.querySelector('.cols').scrollLeft : 0;
+  $('mTtl').textContent = b.name;
+  $('mView').hidden = wide.matches; $('mView').textContent = whole ? '1列ずつ' : '紙ぜんぶ';
+  $('mDone').textContent = b.done ? '取り組み中にもどす' : 'この問題集を極めた';
+  $('mPlan').disabled = !!b.done;
+  if (full) box.innerHTML = pagesOf(cols).map((pg, i) => '<div class="sheetbox">' + toSVG(b, sheetOps(b, pg), 1800, 1273, true, b.name + 'の問題集マップ ' + (i + 1) + '枚目') + '</div>').join('');
+  else {
+    const hd = headOps(b), W = CW + 6, H = GM.h1 + GM.h2 + GM.rh * N + 6;
+    box.innerHTML = '<div class="colwrap"><div class="sheetbox head">' + toSVG(b, hd.o, hd.W, hd.H, true, '題名と教材名') + '</div><div class="cols">'
+      + cols.map((c, i) => { const o = []; opCol(o, b, c, 3, 3, GM); return '<div data-c="' + i + '">' + toSVG(b, o, W, H, true, (c.lap + 1) + '周目') + '</div>'; }).join('') + '</div></div>';
+    box.querySelector('.cols').addEventListener('scroll', markNav, { passive: true });
+  }
+  $('lapnav').innerHTML = cols.map((c, i) => '<button data-c="' + i + '">' + (c.lap + 1) + '周目' + (c.part ? '（続き）' : '') + '</button>').join('');
+  if (!full) { if (jump) { const k = curLap(b), y = b.laps[k] ? b.laps[k].rows.findIndex(r => !isRec(r)) : -1, i = cols.findIndex(c => c.lap === k && c.part === (y < 0 ? 0 : Math.floor(y / N))); goCol(Math.max(0, i), false); } else box.querySelector('.cols').scrollLeft = oldX; }
+  markNav(); renderNote();
+}
+function goCol(i, smooth) {
+  const row = $('paper').querySelector('.cols');
+  if (row) { const el = row.children[i]; if (el) row.scrollTo({ left: el.offsetLeft - row.offsetLeft - 8, behavior: smooth ? 'smooth' : 'auto' }); }
+  else { const el = $('paper').children[Math.floor(i / 3)]; if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' }); }
+}
+function markNav() {
+  const row = $('paper').querySelector('.cols'), bs = [...$('lapnav').children]; if (!row) { bs.forEach(b => b.classList.remove('on')); return; }
+  const i = Math.round(row.scrollLeft / (row.children[0].offsetWidth + 14)); let on = null;
+  bs.forEach(b => { if (+b.dataset.c <= i) on = b; }); bs.forEach(b => b.classList.toggle('on', b === on));
+  if (on) { const n = $('lapnav'); if (on.offsetLeft < n.scrollLeft + n.offsetLeft || on.offsetLeft + on.offsetWidth > n.scrollLeft + n.offsetLeft + n.offsetWidth) n.scrollLeft = on.offsetLeft - n.offsetLeft - 20; }
+}
+$('lapnav').onclick = e => { const b = e.target.closest('[data-c]'); if (b) goCol(+b.dataset.c, !matchMedia('(prefers-reduced-motion:reduce)').matches); };
+$('mView').onclick = () => { whole = !whole; renderMap(true); };
+wide.addEventListener('change', () => renderMap(true));
+
+function renderNote() {
+  const b = cur, k = curLap(b), s = lapStat(b.laps[k]), u = unsent(b), late = dueRows(b).filter(x => x.r.d < today());
+  let h = '';
+  if (b.done) h = '<div class="note done"><span class="t"><b>極めました（' + md(b.done) + '）</b>' + (lastLap(b) + 1) + '周で仕上げ。</span></div>';
+  else if (!s.all) h = '<div class="note plan"><span class="t"><b>まず計画を書こう</b>1周目の「日付」と「ページ数」を先にうめます。</span><span class="b"><button class="btn pri sm" data-a="plan">計画をまとめて作る</button></span></div>';
+  else {
+    if (u >= 0) { const q = lapStat(b.laps[u]); h += '<div class="note done"><span class="t"><b>' + (u + 1) + '周目が終わりました</b>正答率 ' + accTxt(q) + (q.min ? '・合計 ' + minTxt(q.min) : '') + '。1周ごとに提出しよう。</span><span class="b"><button class="btn pri sm" data-a="img">画像にする</button><button class="btn sm" data-a="sent" data-k="' + u + '">提出した</button></span></div>'; }
+    else if (s.fin) h += '<div class="note plan"><span class="t"><b>次は' + (k + 2) + '周目の計画</b>' + (k + 1) + '周目は ' + accTxt(s) + '。極まるまで回そう。</span><span class="b"><button class="btn pri sm" data-a="plan">' + (k + 2) + '周目の計画を作る</button></span></div>';
+    if (late.length) h += '<div class="note late"><span class="t"><b>計画より' + late.length + '行おくれています</b>いちばん古いのは ' + mdw(late.map(x => x.r.d).sort()[0]) + 'の分。</span><span class="b"><button class="btn sm" data-a="slide">今日からにずらす</button></span></div>';
+  }
+  $('mNote').innerHTML = h;
+}
+$('mNote').onclick = e => {
+  const x = e.target.closest('[data-a]'); if (!x) return; const a = x.dataset.a;
+  if (a === 'plan') openPlan(); else if (a === 'img') makeImages();
+  else if (a === 'sent') change('提出済みにしました', () => { cur.laps[+x.dataset.k].sent = today(); });
+  else if (a === 'slide') {
+    const ds = dueRows(cur).map(q => q.r.d).sort(), n = daysBetween(ds[0], today());
+    change('まだの行を' + n + '日うしろにずらしました', () => cur.laps.forEach(l => l.rows.forEach(r => { if (!isRec(r) && r.d) r.d = addDays(r.d, n); })));
+  }
+};
+function tapPaper(e) {
+  const g = e.target.closest('g[data-l]'), m = e.target.closest('g[data-meta]');
+  if (m) return openMeta(cur);
+  if (!g) return;
+  const rows = lapOf(cur, +g.dataset.l).rows;
+  openRow(+g.dataset.l, Math.min(+g.dataset.i, rows.length), e.target.dataset && e.target.dataset.f !== undefined ? +e.target.dataset.f : -1);
+}
+$('paper').addEventListener('click', tapPaper);
+$('paper').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('g[role=button]')) { e.preventDefault(); tapPaper(e); } });
+$('mMeta').onclick = () => openMeta(cur);
+$('mPlan').onclick = () => openPlan();
+$('mDone').onclick = () => change(cur.done ? '取り組み中にもどしました' : '極めた問題集に入れました', () => { cur.done = cur.done ? '' : today(); });
+
+/* 変える → 保存 → 描きなおす。「元に戻す」つき */
+function change(msg, fn) {
+  const id = cur.id, before = JSON.stringify(cur);
+  fn(); refresh();
+  toast(msg, () => { const i = S.books.findIndex(b => b.id === id); if (i < 0) return; S.books[i] = JSON.parse(before); if (cur && cur.id === id) cur = S.books[i]; refresh(); });
+}
+function refresh() { save(); if (onMap()) renderMap(false); else renderHome(); }
+
+/* ══════════ 教材名・開始日・極める日 ══════════ */
+let metaB = null;
+function openMeta(b) {
+  metaB = b;
+  $('metaH').textContent = b ? '教材名・日付を直す' : '問題集を足す';
+  $('metaOK').textContent = b ? '保存する' : '次へ（1周目の計画）';
+  $('metaDel').hidden = !b; $('metaErr').hidden = true;
+  $('fName').value = b ? b.name : ''; $('fStart').value = b ? b.start : today(); $('fGoal').value = b ? b.goal : '';
+  openSheet('metaSheet'); if (!b) $('fName').focus();
+}
+$('fGoalChips').onclick = e => { const x = e.target.closest('[data-m]'); if (x) $('fGoal').value = addMonths($('fStart').value || today(), +x.dataset.m); };
+$('metaOK').onclick = () => {
+  const name = $('fName').value.trim(), start = $('fStart').value, goal = $('fGoal').value;
+  const err = !name ? '教材名を書いてください。' : !start ? '開始日を入れてください。' : !goal ? '極める日を入れてください。わからなければ「3か月後」でOKです。' : goal < start ? '極める日が、開始日より前になっています。' : '';
+  $('metaErr').textContent = err; $('metaErr').hidden = !err; if (err) return;
+  closeSheet($('metaSheet'));
+  if (metaB) { cur = metaB; change('保存しました', () => Object.assign(cur, { name, start, goal })); if (!onMap()) cur = null; }
+  else { const b = { id: uid(), name, start, goal, done: '', laps: [] }; S.books.push(b); save(); openMap(b.id); openPlan(); }
+};
+$('metaDel').onclick = async () => {
+  const b = metaB; if (!(await hsDlg('この問題集を消しますか？', '「' + b.name + '」の計画と記録が、全部消えます。', false))) return;
+  const i = S.books.indexOf(b); S.books.splice(i, 1); save(); closeSheet($('metaSheet'));
+  if (history.state && history.state.map) history.back(); else showHome();
+  toast('消しました', () => { S.books.splice(i, 0, b); if (S.del) delete S.del[b.id]; save(); renderHome(); });
+};
+
+/* ══════════ 計画をまとめて作る ══════════ */
+let P = null;
+const MAXROWS = 200;
+function openPlan() {
+  const k0 = lastLap(cur), L = k0 < 0 ? 0 : lapStat(cur.laps[k0]).fin ? k0 + 1 : curLap(cur);
+  P = { lap: L, mode: '', u: 'P', from: '1', to: '', per: '', days: '', by: 'per', start: '', off: [], n: '1', wrong: false, redo: true };
+  setPlanLap(L); drawPlan(); openSheet('planSheet');
+}
+function setPlanLap(L) {
+  P.lap = L;
+  const prev = L > 0 && cur.laps[L - 1] ? cur.laps[L - 1].rows : [], me = lapOf(cur, L).rows, done = me.filter(isRec);
+  P.mode = prev.length ? 'same' : 'new';
+  const lastD = (done.length ? done : prev).map(r => r.d).filter(Boolean).sort().pop();
+  P.start = L === 0 && !done.length ? (cur.start > today() || !me.length ? cur.start : today()) : lastD && addDays(lastD, 1) > today() ? addDays(lastD, 1) : today();
+}
+function planDates(count, perDay) {   // 休みの曜日をとばして、count 行ぶんの日付
+  const out = []; let d = P.start;
+  while (out.length < count) { if (!P.off.includes(parseISO(d).getDay())) for (let i = 0; i < perDay && out.length < count; i++) out.push(d); d = addDays(d, 1); }
+  return out;
+}
+function planRows() {
+  if (!P.start) return { err: '始める日を入れてください。' };
+  if (P.off.length > 6) return { err: '休みの曜日が多すぎます。1日は空けてください。' };
+  let ps;
+  if (P.mode === 'same') {
+    ps = cur.laps[P.lap - 1].rows.filter(r => !P.wrong || pctOf(r.a || r.b) !== 100).map(r => r.p);
+    if (!ps.length) return { err: '前の周は、ぜんぶ100%です。' };
+    const n = num(P.n); if (!n || n % 1 || n < 1) return { err: '1日に進む行数を入れてください。' };
+    return { ps, ds: planDates(ps.length, n) };
+  }
+  const f = num(P.from), t = num(P.to), per = num(P.per);
+  if (f === null || t === null || !per) return { wait: true };
+  if (f % 1 || t % 1 || per % 1) return { err: '整数で入れてください。' };
+  if (t < f) return { err: '「どこまで」が「どこから」より前になっています。' };
+  if (Math.ceil((t - f + 1) / per) > MAXROWS) return { err: '行が多すぎます（' + MAXROWS + '行まで）。1日の量をふやしてください。' };
+  ps = []; for (let a = f; a <= t; a += per) { const z = Math.min(t, a + per - 1); ps.push(P.u + a + (z > a ? '〜' + z : '')); }
+  return { ps, ds: planDates(ps.length, 1) };
+}
+function drawPlan() {
+  const prev = P.lap > 0 && cur.laps[P.lap - 1] ? cur.laps[P.lap - 1].rows.length : 0, me = lapOf(cur, P.lap).rows, yet = me.filter(r => !isRec(r)).length;
+  const laps = Math.max(lastLap(cur) + 2, P.lap + 1);
+  $('planH').textContent = '計画をまとめて作る';
+  $('planBody').innerHTML = '<div class="field"><span class="lab">何周目</span><div class="chips" data-g="lap">' + Array.from({ length: laps }, (_, i) => '<button type="button" data-v="' + i + '" aria-pressed="' + (i === P.lap) + '">' + (i + 1) + '周目</button>').join('') + '</div></div>'
+    + (prev ? '<div class="field"><div class="chips" data-g="mode"><button type="button" data-v="same" aria-pressed="' + (P.mode === 'same') + '">前の周と同じ分け方</button><button type="button" data-v="new" aria-pressed="' + (P.mode === 'new') + '">新しく分ける</button></div></div>' : '')
+    + '<div class="field"><label for="pStart">始める日</label><input class="inp" type="date" id="pStart" data-k="start" value="' + P.start + '"></div>'
+    + (P.mode === 'same'
+      ? '<div class="field"><label for="pN">1日に進む行数</label><input class="inp" id="pN" data-k="n" inputmode="numeric" value="' + esc(P.n) + '"></div><label class="ck"><input type="checkbox" data-k="wrong"' + (P.wrong ? ' checked' : '') + '><span>前の周で100%だった行は入れない</span></label>'
+      : '<div class="field"><span class="lab">書き方</span><div class="chips" data-g="u"><button type="button" data-v="P" aria-pressed="' + (P.u === 'P') + '">ページ（P1〜10）</button><button type="button" data-v="" aria-pressed="' + (P.u === '') + '">番号・個数（1〜200）</button></div></div>'
+        + '<div class="field two"><div><label class="lab" for="pFrom">どこから</label><input class="inp" id="pFrom" data-k="from" inputmode="numeric" value="' + esc(P.from) + '"></div><div><label class="lab" for="pTo">どこまで</label><input class="inp" id="pTo" data-k="to" inputmode="numeric" value="' + esc(P.to) + '" placeholder="' + (P.u ? '例：120' : '例：1528') + '"></div></div>'
+        + '<div class="field two"><div><label class="lab" for="pPer">1日に進む量</label><div class="unit"><input class="inp" id="pPer" data-k="per" inputmode="numeric" value="' + esc(P.per) + '"><span>' + (P.u ? 'ページ' : '個') + '</span></div></div><div><label class="lab" for="pDays">何日で1周</label><div class="unit"><input class="inp" id="pDays" data-k="days" inputmode="numeric" value="' + esc(P.days) + '"><span>日</span></div></div></div><p class="help" style="margin:-8px 0 14px">どちらか片方を入れると、もう片方は自動で出ます。</p>')
+    + '<div class="field"><span class="lab">休みの曜日</span><div class="chips wd" data-g="off">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<button type="button" data-v="' + d + '" aria-pressed="' + P.off.includes(d) + '">' + WD[d] + '</button>').join('') + '</div></div>'
+    + (yet ? '<label class="ck"><input type="checkbox" data-k="redo"' + (P.redo ? ' checked' : '') + '><span>この周の、まだ記録していない' + yet + '行を消して作り直す</span></label>' : '')
+    + '<div id="pPrev" aria-live="polite"></div><div class="foot"><button class="btn pri" id="pOK">この計画を書きこむ</button></div>';
+  drawPlanPrev();
+}
+function drawPlanPrev() {
+  const r = planRows(), el = $('pPrev'); $('pOK').disabled = !r.ps;
+  if (!r.ps) { el.innerHTML = r.err ? '<p class="err">' + r.err + '</p>' : '<div class="prevbox mini">範囲と1日の量を入れると、ここに計画が出ます。</div>'; return; }
+  const n = r.ps.length, end = r.ds[n - 1], show = n <= 4 ? r.ps.map((_, i) => i) : [0, 1, -1, n - 1], g = cur.goal ? daysBetween(end, cur.goal) : null;
+  el.innerHTML = '<div class="prevbox"><b>' + n + '行・' + mdw(end) + 'に' + (P.lap + 1) + '周目が終わる</b><br>' + show.map(i => i < 0 ? '⋮' : md(r.ds[i]) + '　' + esc(r.ps[i] || '（ページ数なし）')).join('<br>')
+    + (g === null ? '' : '<br><span class="' + (g < 0 ? 'need' : 'mini') + '">' + (g < 0 ? '極める日（' + md(cur.goal) + '）を' + -g + '日すぎます' : '極める日まで、そのあと' + g + '日') + '</span>') + '</div>';
+}
+$('planBody').addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  P[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  if (k === 'per' || k === 'days') P.by = k;
+  if (['per', 'days', 'from', 'to'].includes(k)) {   // 片方から、もう片方を出す
+    const len = num(P.to) !== null && num(P.from) !== null ? num(P.to) - num(P.from) + 1 : 0, o = P.by === 'per' ? 'days' : 'per', v = num(P[P.by]);
+    P[o] = len > 0 && v ? String(Math.ceil(len / v)) : ''; $(o === 'per' ? 'pPer' : 'pDays').value = P[o];
+  }
+  drawPlanPrev();
+});
+$('planBody').addEventListener('click', e => {
+  const x = e.target.closest('[data-g] [data-v]');
+  if (x) {
+    const g = x.parentNode.dataset.g, v = x.dataset.v;
+    if (g === 'lap') setPlanLap(+v); else if (g === 'off') { P.off = P.off.includes(+v) ? P.off.filter(d => d !== +v) : P.off.concat(+v); } else P[g] = v;
+    drawPlan(); const y = $('planBody').querySelector('[data-g="' + g + '"] [data-v="' + v + '"]'); if (y) y.focus({ preventScroll: true });
+  } else if (e.target.id === 'pOK') {
+    const r = planRows(); if (!r.ps) return;
+    closeSheet($('planSheet'));
+    change((P.lap + 1) + '周目の計画を' + r.ps.length + '行書きました', () => {
+      const l = lapOf(cur, P.lap); if (P.redo) l.rows = l.rows.filter(isRec);
+      r.ps.forEach((p, i) => l.rows.push({ d: r.ds[i], p, t: [], b: '', a: '' })); l.sent = '';
+    });
+    const i = layout(cur).findIndex(c => c.lap === P.lap); goCol(i, false);
+  }
+});
+
+/* ══════════ 1行を書く・直す ══════════ */
+let R = null;
+function nextRange(p) {   // "P11〜20" の次は "P21〜30"
+  const m = /^(.*?)(\d+)\s*[〜~～\-ー]\s*([A-Za-zＡ-Ｚ]*)(\d+)(\D*)$/.exec(half(p || '')); if (!m) { const s = /^(.*?)(\d+)(\D*)$/.exec(half(p || '')); return s ? s[1] + (+s[2] + 1) + s[3] : ''; }
+  const a = +m[2], z = +m[4]; return z >= a ? m[1] + (z + 1) + '〜' + m[3] + (z + z - a + 1) + m[5] : '';
+}
+function openRow(li, i, f) {
+  const l = lapOf(cur, li), r = l.rows[i], pv = l.rows[i - 1], base = li > 0 && cur.laps[li - 1].rows.length ? cur.laps[li - 1].rows : null;
+  const same = r && r.p && base ? base.find(q => q.p === r.p) : !r && base ? base[i] : null;
+  const any = r && isRec(r) ? r : null;
+  R = { li, i, isNew: !r, d: r ? r.d : pv && pv.d ? (addDays(pv.d, 1)) : li === 0 ? cur.start : today(), p: r ? r.p : '', same,
+    sug: r ? '' : same && same.p ? same.p : pv ? nextRange(pv.p) : '',
+    split: any && any.t.length ? any.t.length > 1 : !!S.split, frac: any && (any.b || any.a) ? (any.a || any.b).includes('/') : !!S.frac,
+    t: r ? r.t.map(String) : [], b: r ? r.b : '', a: r ? r.a : '' };
+  drawRow(); openSheet('rowSheet');
+  const id = f === 0 ? 'rD' : f === 1 ? 'rP' : f === 2 ? 'rT0' : f === 3 ? (R.frac ? 'rBc' : 'rB') : '';
+  if (id && $(id)) { const el = $(id); if (id !== 'rD') { el.focus({ preventScroll: true }); el.select && el.select(); } el.scrollIntoView({ block: 'center' }); }
+}
+const accIn = (k, label) => {
+  const v = R[k], fr = v.includes('/') ? v.split('/') : ['', ''], id = k === 'b' ? 'rB' : 'rA';
+  return '<div><label class="lab" for="' + id + (R.frac ? 'c' : '') + '">' + label + '</label><div class="unit">' + (R.frac
+    ? '<input class="inp" id="' + id + 'c" inputmode="numeric" value="' + esc(fr[0]) + '" aria-label="' + label + ' 正解数"><span>/</span><input class="inp" id="' + id + 'q" inputmode="numeric" value="' + esc(fr[1]) + '" aria-label="' + label + ' 問題数">'
+    : '<input class="inp" id="' + id + '" inputmode="decimal" value="' + esc(v && v.includes('/') ? pctOf(v) : v) + '"><span>%</span>') + '</div></div>';
+};
+function drawRow() {
+  const s = R.same;
+  $('rowH').textContent = cur.name + '　' + (R.li + 1) + '周目・' + (R.i + 1) + '行目';
+  $('rowBody').innerHTML = '<div class="box plan"><p class="bt">計画<small>先に書く</small></p>'
+    + '<div class="field two"><div><label class="lab" for="rD">日付</label><input class="inp" type="date" id="rD" value="' + esc(R.d) + '"></div><div><label class="lab" for="rP">ページ数</label><input class="inp" id="rP" maxlength="30" value="' + esc(R.p) + '" placeholder="例：P5〜10"></div></div>'
+    + (R.sug ? '<div class="chips" style="margin:-4px 0 12px"><button type="button" id="rSug">' + esc(R.sug) + ' を入れる</button></div>' : '') + '</div>'
+    + '<div class="box rec"><p class="bt">記録<small>勉強したら書く</small></p>'
+    + (s && isRec(s) ? '<p class="mini" style="margin:-4px 0 10px">前の周：' + [s.t.length ? sumT(s) + '分' : '', cellA(s)].filter(Boolean).join('・') + '</p>' : '')
+    + '<div class="field"><div class="lr"><span class="lab">時間</span><button type="button" class="lk" id="rSplit">' + (R.split ? '合計だけ書く' : 'テスト/暗記/テストに分けて書く') + '</button></div>'
+    + (R.split ? '<div class="three">' + ['テスト', '暗記', '最後テスト'].map((n, i) => '<div><label class="mini" for="rT' + i + '">' + n + '</label><div class="unit"><input class="inp" id="rT' + i + '" inputmode="numeric" value="' + esc(R.t[i] || '') + '"><span>分</span></div></div>').join('') + '</div>'
+      : '<div class="unit"><input class="inp" id="rT0" inputmode="numeric" aria-label="時間（分）" value="' + esc(R.t.length ? (R.t.every(x => num(x) !== null) ? R.t.reduce((a, x) => a + num(x), 0) : R.t[0]) : '') + '"><span>分</span></div>') + '</div>'
+    + '<div class="field"><div class="lr"><span class="lab">正答率</span><button type="button" class="lk" id="rFrac">' + (R.frac ? '%で書く' : '正解数/問題数で書く') + '</button></div><div class="two">' + accIn('b', 'ビフォー') + accIn('a', 'アフター') + '</div><p class="help">初めて習う範囲なら、アフターだけでOK。</p></div></div>'
+    + '<p class="err" id="rErr" role="alert" hidden></p>'
+    + (R.isNew ? '' : '<div class="subacts"><button class="btn sm line" data-r="m1">この行から後を1日前へ</button><button class="btn sm line" data-r="p1">この行から後を1日後ろへ</button><button class="btn sm line" data-r="ins">上に1行足す</button><button class="btn sm danger" data-r="del">この行を消す</button></div>')
+    + '<div class="foot"><button class="btn" id="rNext">保存して次の行</button><button class="btn pri" id="rOK">保存する</button></div>';
+}
+function readRow() {   // 画面 → R（切りかえのときに書いたものを残す）。まちがいがあれば文字で返す
+  let err = '';
+  R.d = $('rD').value; R.p = $('rP').value.trim().replace(/[~～]/g, '〜');
+  const ts = (R.split ? [0, 1, 2] : [0]).map(i => half($('rT' + i).value));
+  if (ts.some(x => x && (num(x) === null || num(x) > 1440))) err = '時間は、分の数字で入れてください（例：80）。';
+  R.t = R.split && ts.some(Boolean) ? ts.map(x => x || '0') : ts.filter(Boolean);
+  ['b', 'a'].forEach(k => {
+    const id = k === 'b' ? 'rB' : 'rA', nm = k === 'b' ? 'ビフォー' : 'アフター';
+    if (R.frac) {
+      const c = half($(id + 'c').value), q = half($(id + 'q').value); R[k] = c || q ? c + '/' + q : '';
+      if (R[k] && !(/^\d+$/.test(c) && /^\d+$/.test(q) && +q > 0)) err = err || nm + 'は、正解数と問題数の両方を数字で入れてください。';
+      else if (R[k] && +c > +q) err = err || nm + 'の正解数が、問題数より多くなっています。';
+    } else {
+      const v = half($(id).value).replace(/[%％]/g, ''); R[k] = v;
+      if (v && (num(v) === null || num(v) > 100)) err = err || nm + 'は、0〜100の数字で入れてください。';
+    }
+  });
+  return err;
+}
+function saveRow() {
+  const err = readRow() || (!R.d && !R.p && !R.t.length && !R.b && !R.a ? '日付かページ数を入れてください。' : '');
+  $('rErr').textContent = err; $('rErr').hidden = !err; if (err) { $('rErr').scrollIntoView({ block: 'nearest' }); return false; }
+  S.split = R.split; S.frac = R.frac;
+  const row = { d: R.d, p: R.p, t: R.t.map(num), b: R.b, a: R.a }, was = lapStat(cur.laps[R.li]).fin;
+  change('保存しました', () => { const l = lapOf(cur, R.li); l.rows[R.i] = row; if (!was || R.isNew) l.sent = ''; });
+  return true;
+}
+$('rowBody').addEventListener('click', e => {
+  const x = e.target.closest('button'); if (!x) return;
+  if (x.id === 'rSug') { $('rP').value = R.sug; }
+  else if (x.id === 'rSplit') { readRow(); if (R.split) { R.t = R.t.length ? [R.t.every(v => num(v) !== null) ? String(R.t.reduce((a, v) => a + num(v), 0)) : R.t[0]] : []; } else if (R.t.length) R.t = ['', R.t[0], '']; R.split = !R.split; drawRow(); $('rT0').focus(); }
+  else if (x.id === 'rFrac') { readRow(); if (!R.frac) { R.b = R.a = ''; } else ['b', 'a'].forEach(k => { const v = R[k] ? pctOf(R[k]) : null; R[k] = v === null || !isFinite(v) ? '' : String(v); }); R.frac = !R.frac; drawRow(); $(R.frac ? 'rBc' : 'rB').focus(); }
+  else if (x.id === 'rOK') { if (saveRow()) { closeSheet($('rowSheet')); if (!onMap()) cur = null; } }
+  else if (x.id === 'rNext') { const li = R.li, i = R.i; if (saveRow()) openRow(li, i + 1, cur.laps[li].rows[i + 1] ? 2 : 1); }
+  else if (x.dataset.r) {
+    const a = x.dataset.r, { li, i } = R; closeSheet($('rowSheet'));
+    if (a === 'del') change('1行消しました', () => cur.laps[li].rows.splice(i, 1));
+    else if (a === 'ins') { change('1行足しました', () => cur.laps[li].rows.splice(i, 0, { d: cur.laps[li].rows[i].d, p: '', t: [], b: '', a: '' })); openRow(li, i, 1); return; }
+    else { const n = a === 'p1' ? 1 : -1; change('まだの行の日付を' + (n > 0 ? '1日後ろへ' : '1日前へ') + 'ずらしました', () => cur.laps[li].rows.forEach((r, k) => { if (k >= i && r.d && !isRec(r)) r.d = addDays(r.d, n); })); }
+    if (!onMap()) cur = null;
+  }
+});
+$('rowBody').addEventListener('keydown', e => {   // Enter で次の欄へ。最後の欄なら保存
+  if (e.key !== 'Enter' || e.isComposing || e.target.tagName !== 'INPUT') return; e.preventDefault();
+  const a = [...$('rowBody').querySelectorAll('input')], n = a[a.indexOf(e.target) + 1]; if (n) { n.focus(); n.select && n.type !== 'date' && n.select(); } else $('rOK').click();
+});
+
+/* ══════════ 画像・印刷 ══════════ */
+const imgPages = b => { const p = pagesOf(layout(b)).filter(pg => pg.some(c => colHas(b, c))); return p.length ? p : pagesOf(layout(b)).slice(0, 1); };
+let urls = [];
+async function makeImages() {
+  try { await document.fonts.load('700 24px "Zen Kaku Gothic New"', '問題集'); await document.fonts.load('500 24px "Zen Kaku Gothic New"', cur.name); await document.fonts.ready; } catch (e) {}
+  const b = cur, pg = imgPages(b), nm = b.name.replace(/[\\/:*?"<>|\s]+/g, '_');
+  const files = await Promise.all(pg.map((c, i) => new Promise((ok, ng) => toCanvas(sheetOps(b, c, true), 1800, 1273, 1.25).toBlob(x => x ? ok(new File([x], '問題集マップ_' + nm + (pg.length > 1 ? '_' + (i + 1) : '') + '.jpg', { type: 'image/jpeg' })) : ng(new Error('blob')), 'image/jpeg', .92)))).catch(() => null);
+  if (!files) return toast('画像にできませんでした。もう一度ためしてください');
+  urls.forEach(u => URL.revokeObjectURL(u)); urls = files.map(f => URL.createObjectURL(f));
+  const can = !!(navigator.canShare && navigator.canShare({ files }));
+  $('imgMsg').textContent = (files.length > 1 ? files.length + '枚になりました。' : '') + (can ? '「送る・保存する」から Discord を選ぶと、問題集マップの部屋に出せます。' : '画像を保存して、Discord の問題集マップの部屋に出してください。');
+  $('btnShare').hidden = !can;
+  $('btnShare').onclick = () => navigator.share({ files }).catch(e => { if (e && e.name !== 'AbortError') toast('送れませんでした。下の「画像を保存」を使ってください'); });
+  $('imgPrev').innerHTML = files.map((f, i) => '<img src="' + urls[i] + '" alt="問題集マップ ' + (i + 1) + '枚目"><a class="btn ' + (can ? 'line' : 'pri') + '" href="' + urls[i] + '" download="' + esc(f.name) + '">画像を保存' + (files.length > 1 ? '（' + (i + 1) + '枚目）' : '') + '</a>').join('');
+  openSheet('imgSheet');
+}
+$('mImg').onclick = makeImages;
+$('mPrint').onclick = () => { $('print').innerHTML = imgPages(cur).map(c => toSVG(cur, sheetOps(cur, c, true), 1800, 1273, false, '問題集マップ')).join(''); print(); };
+
+/* ══════════ 小物 ══════════ */
+let lastFocus = null;
+function openSheet(id) { if (!document.querySelector('.sheet:not([hidden])')) lastFocus = document.activeElement; const t = document.querySelector('.toast'); if (t) t.hidden = true; $(id).hidden = false; $(id).querySelector('.panel').scrollTop = 0; document.body.style.overflow = 'hidden'; }
+function closeSheet(el) { el.hidden = true; if (!document.querySelector('.sheet:not([hidden])')) { document.body.style.overflow = ''; if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true }); } }
+const shut = el => { closeSheet(el); if (!onMap() && el.id === 'rowSheet') cur = null; };
+document.querySelectorAll('.sheet').forEach(sh => sh.addEventListener('click', e => { if (e.target === sh && !['rowSheet', 'planSheet', 'metaSheet'].includes(sh.id) || e.target.closest('[data-close]')) shut(sh); }));   // 書いている途中のシートは、外を押しても閉じない
+addEventListener('keydown', e => { if (e.key === 'Escape') { const s = [...document.querySelectorAll('.sheet:not([hidden])')].pop(); if (s) shut(s); } });
+let toastT = 0;
+function toast(msg, undo) {
+  let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.innerHTML = '<span>' + esc(msg) + '</span>' + (undo ? '<button>元に戻す</button>' : ''); t.hidden = false;
+  if (undo) t.querySelector('button').onclick = () => { t.hidden = true; undo(); };
+  clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, undo ? 6000 : 2800);
+}
+$('btnHow').onclick = () => openSheet('howSheet');
+$('btnSet').onclick = () => { openSheet('setSheet'); HSync.render(); };
+$('btnExport').onclick = async () => {
+  const t = JSON.stringify(S); let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { $('impText').value = t; $('impText').select(); try { ok = document.execCommand('copy'); } catch (x) {} if (ok) $('impText').value = ''; }
+  toast(ok ? 'コピーしました。メモなどに貼って残してください' : '下の欄の文字を、長押しでコピーしてください');
+};
+$('btnImport').onclick = async () => {
+  let j = null; try { j = JSON.parse($('impText').value); } catch (e) {}
+  if (!j || !Array.isArray(j.books)) return toast('読みこめませんでした。コピーした文字を全部貼ってください');
+  if (!(await hsDlg('読みこみますか？', 'いまの記録（' + S.books.length + '冊）を、読みこんだ記録（' + j.books.length + '冊）に置きかえます。', false))) return;
+  const before = JSON.stringify(S);
+  S = Object.assign({ books: [] }, j); S.books.forEach(fixBook); if (S.del) S.books.forEach(b => delete S.del[b.id]); save(); $('impText').value = ''; closeSheet($('setSheet')); renderHome();
+  toast('読みこみました', () => { S = JSON.parse(before); save(); renderHome(); });
+};
+
+async function checkUpdate(silent) {
+  const msg = t => { if (!silent) $('updMsg').textContent = t; };
+  try {
+    const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!res.ok) throw 0;
+    const j = await res.json(), v = Number(j.v) || 0, nw = v > VER;
+    $('btnUpdate').hidden = !nw; $('setDot').hidden = !nw;
+    if (nw) $('updVer').textContent = 'v' + VER + ' → v' + v + (j.note ? '　' + j.note : '');
+    msg(nw ? '新しいバージョン v' + v + ' があります。一覧の上の「入れる」を押してください。' : 'いまが最新です（v' + VER + '）。');
+  } catch (e) { msg('いまは調べられませんでした。電波のよい所でもう一度ためしてください。'); }
+}
+$('btnUpdate').onclick = async () => {
+  toast('更新しています…');
+  try {
+    if ('serviceWorker' in navigator) { const r = await navigator.serviceWorker.getRegistration(); if (r) await r.unregister(); }
+    if (window.caches) await Promise.all((await caches.keys()).filter(k => k.startsWith('mdm-')).map(k => caches.delete(k)));
+  } catch (e) {}
+  location.replace(location.pathname + '?u=' + Date.now());
+};
+$('btnCheckUpd').onclick = () => { $('updMsg').textContent = '調べています…'; checkUpdate(false); };
+
+/* AIに共有（共通部品 common/ai-share.js）。どの記録を文章にするか */
+function aiBuild(o) {
+  return S.books.map(b => {
+    const L = [], left = b.goal ? daysBetween(today(), b.goal) : null;
+    b.laps.forEach((l, i) => l.rows.forEach(r => { if (r.d && o.has(r.d)) L.push((i + 1) + '周目　' + md(r.d) + '　' + r.p + '　' + (isRec(r) ? (r.t.length ? sumT(r) + '分' + (r.t.length > 1 ? '（' + r.t.join('/') + '）' : '') : '時間なし') + '　正答率 ' + (cellA(r) || 'なし') : r.d < today() ? '計画したが、まだ' : 'これからの計画')); }));
+    if (!L.length) return null;
+    const sum = b.laps.map((l, i) => [i, lapStat(l)]).filter(a => a[1].rec).map(a => (a[0] + 1) + '周目：' + a[1].rec + '/' + a[1].all + '行・正答率の平均 ' + accTxt(a[1]) + '・合計 ' + minTxt(a[1].min));
+    return [b.name, [(b.done ? '極めた日：' + b.done : '開始日：' + b.start + '　極める日：' + b.goal + (left !== null ? '（あと' + left + '日）' : ''))].concat(sum, L)];
+  }).filter(Boolean);
+}
+
+/* ══════════ 同期（共通部品 HSync）。2台で別々に書いたときは、問題集ごとに、あとで書いた端末のほうを残す ══════════ */
+function hsIdsOf(o) { return new Set((o && o.books || []).filter(x => x && x.id != null).map(x => String(x.id))); }
+var hsSeen; if (!hsSeen) hsSeen = hsIdsOf(S);
+function hsTrackDel() {
+  const now = hsIdsOf(S);
+  if (hsSeen) hsSeen.forEach(id => { if (!now.has(id)) (S.del = S.del || {})[id] = Date.now(); });
+  hsSeen = now;
+}
+function hsListMerge(k, lr, rr, remNewer) {
+  const a = JSON.parse(lr), b = JSON.parse(rr), nw = remNewer ? b : a, od = remNewer ? a : b, out = { ...od, ...nw }, del = {}, lim = Date.now() - 180 * 864e5;
+  [od.del || {}, nw.del || {}].forEach(d => Object.keys(d).forEach(id => { if (d[id] >= lim) del[id] = Math.max(del[id] || 0, d[id]); }));
+  out.del = del;
+  const map = new Map(); (od.books || []).concat(nw.books || []).forEach(x => { if (x && x.id != null) map.set(String(x.id), x); });
+  out.books = [...map.values()].filter(x => !del[String(x.id)]);
+  return JSON.stringify(out);
+}
+/* 確認と入力（iPhoneのホーム画面アプリでは prompt/confirm が出ないことがあるので、アプリの画面で聞く） */
+function hsDlg(title, msg, input) {
+  return new Promise(res => {
+    const bg = document.createElement('div'); bg.className = 'sheet'; bg.style.zIndex = 2147482000;
+    bg.innerHTML = '<div class="panel" role="alertdialog" aria-modal="true"><div class="ph"><h3>' + esc(title) + '</h3></div><p style="white-space:pre-line;margin:0 0 14px;font-size:15px">' + esc(msg) + '</p>'
+      + (input ? '<input class="inp" data-i autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="abcd-2345" aria-label="' + esc(title) + '" style="margin:0 0 14px;letter-spacing:.08em">' : '')
+      + '<div style="display:flex;gap:8px"><button class="btn line" data-n style="flex:1">やめる</button><button class="btn pri" data-y style="flex:1">' + (input ? '入れる' : 'はい') + '</button></div></div>';
+    document.body.appendChild(bg);
+    let fin = false; const done = v => { if (!fin) { fin = true; bg.remove(); res(v); } };
+    bg.querySelector('[data-y]').onclick = () => done(input ? bg.querySelector('[data-i]').value : true);
+    bg.querySelector('[data-n]').onclick = () => done(input ? null : false);
+    bg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); done(input ? null : false); } });
+    (bg.querySelector('[data-i]') || bg.querySelector('[data-n]')).focus();
+  });
+}
+const many = () => !!(window.SGUsers && SGUsers.many());
+HSync.init({
+  app: 'mondaimap', label: '問題集マップ', keys: [KEY], mergeKey: hsListMerge,
+  hasData: () => S.books.length > 0,
+  busy: () => onMap() || !!document.querySelector('.sheet:not([hidden]):not(#setSheet)'),   // 書いている最中は読みなおさない
+  mount: '#hsBox', cls: { btn: 'btn pri wide', ghost: 'btn line wide', dim: 'mini' },
+  note: (many() ? '<b>いまは「' + esc(SGUsers.name()) + '」の同期です。</b>兄弟は、人ごとに別の同期コードにしてください。' : '') + '問題集マップが全部同期されます。',
+  who: () => many() ? SGUsers.name() : '', delay: 3000,
+  toast: m => toast(m), ask: m => hsDlg('同期コード', m, true), yes: m => hsDlg('確認', m, false)
+});
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkUpdate(true); if (!document.querySelector('.sheet:not([hidden])')) { if (onMap()) renderMap(false); else renderHome(); } } });
+renderHome();
+document.fonts && document.fonts.ready.then(() => { if (onMap()) renderMap(false); else if (!S.books.length) renderHome(); });
+checkUpdate(true);
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+<script src="../common/ai-share.js?v=1"></script>
+<script>
+AIShare.init({ name: '問題集マップ', about: '問題集を周回して極めるための計画（日付・ページ数）と記録（時間・正答率のビフォー→アフター）をまとめるアプリです。', build: aiBuild });
+</script>
+</body>
+</html>

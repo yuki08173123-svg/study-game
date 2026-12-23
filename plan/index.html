@@ -157,7 +157,7 @@ textarea::placeholder, input::placeholder{color:var(--muted); opacity:.95;}
 .pp-c.drop-cell, .pp-r.drop-cell{background:var(--accent-soft);}
 .pp-body i.ax, .pp-wg i.ax{font-style:normal; color:var(--done); font-weight:700; display:inline; width:auto; height:auto; background:none; border-radius:0; transform:none;}
 .pp-wg s{opacity:.55;}
-.pps-ax{margin-top:9px; border-top:1px solid var(--line); padding-top:9px;}
+.pps-axf{margin-top:-4px; border-color:var(--done);} .pps-axf .lab{color:var(--done);}
 .pp-ck{flex:none; padding:9px 3px 9px 6px;}
 .pp-ck i{display:grid; place-items:center; width:19px; height:19px; border-radius:50%; border:2px solid var(--sc,var(--muted)); font-size:11px; font-style:normal; font-weight:900; line-height:1; color:#fff;}
 .pp-item.did .pp-ck i{background:var(--done); border-color:var(--done);}
@@ -1009,7 +1009,7 @@ table.ytbl{border-collapse:separate; border-spacing:0; font-size:12.5px; line-he
 
 <script>
 'use strict';
-const VER = 74;
+const VER = 75;
 const PROF_KEY = 'planmap_profiles', CUR_KEY = 'planmap_cur';
 const PID = localStorage.getItem(CUR_KEY) || '0';
 const KEY = PID === '0' ? 'planmap_v1' : 'planmap_p' + PID;
@@ -2451,7 +2451,7 @@ function ppCycle(t){
   if(!t.done){ ppToggleDone(t); return; }
   if(!t.star && !t.nostar){
     t.star = true; ppRefresh();
-    toastBtn('★ 「'+t.text+'」極まった！', 'じっさいの時間', ()=>openActPicker(t)); return;
+    toast('★ 「'+t.text+'」極まった！'); return;
   }
   const star = t.star, act = t.act, at = t.actTime, ax = t.actText;
   t.done = false; t.star = false; t.act = undefined; t.actTime = undefined; t.actText = undefined; ppRefresh();
@@ -2463,7 +2463,7 @@ function ppToggleDone(t){
   t.done = !t.done;
   if(!t.done){ t.star = false; t.act = undefined; t.actTime = undefined; t.actText = undefined; }
   ppRefresh();
-  if(t.done) toastBtn('「'+t.text+'」できた（よてい '+fmtHM(t.min)+'）', 'じっさいの時間', ()=>openActPicker(t));
+  if(t.done) toast('「'+t.text+'」できた');
 }
 function ppSubjOpts(cur){
   const ls = subjShown().map(x=>x.n); if(cur && !ls.includes(cur)) ls.unshift(cur);   // 出さない科目でも、もう書いてあるものは残す
@@ -2519,12 +2519,12 @@ function openPaperTask(i, t, rev){
     + '<div class="pps-2"><label class="field"><span class="lab">科目</span>'+ppSubjSelect('psS', p.s)+'</label>'
     + '<div class="field"><span class="lab">勉強時間</span><div class="pps-step"><button id="psMinus" aria-label="へらす">−</button><button id="psMin" class="num"></button><button id="psPlus" aria-label="ふやす">＋</button></div></div></div>'
     + '<div class="field"><div class="lab">勉強内容</div><input type="text" id="psX" value="'+esc(p.x)+'" placeholder="例）数列 例題11〜15" enterkeyhint="done" autocomplete="off"></div>'
+    + (!isNew && t.done && !t.evt ? '<div class="field pps-axf"><div class="lab">じっさいにやった内容（よていとちがったとき）</div><input type="text" id="psAX" value="'+esc(t.actText||'')+'" placeholder="例）基礎問 4p" enterkeyhint="done" autocomplete="off"><p class="note">よていの内容は消えずに、線を引いて残ります。</p></div>' : '')
     + (isNew ? '<div class="sugg" id="psSg"></div>' : '')
     + '<div class="field"><div class="lab">はじめる時こく（なくてもOK）</div><button class="timebtn wide" id="psT" data-v=""></button></div>'
     + (!isNew && t.done && !t.evt ? '<div class="field pps-act"><div class="lab">じっさい（よていとちがったとき）</div><div class="pps-2">'
         + '<button class="subbtn" id="psAT"></button><button class="subbtn" id="psAM"></button></div>'
-        + '<input type="text" id="psAX" class="pps-ax" value="'+esc(t.actText||'')+'" placeholder="じっさいにやった内容（例：基礎問 4p）" enterkeyhint="done" autocomplete="off">'
-        + '<p class="note">よていは消えずに、線を引いて残ります（例：<s>8:15</s> 8:25〜、<s>30分</s> 40分、<s>基礎問 3p</s> 基礎問 4p）。「できた」の時間とTの計算は、じっさいの時間でします。</p></div>' : '')
+        + '<p class="note">よていは消えずに、線を引いて残ります（例：<s>8:15</s> 8:25〜、<s>30分</s> 40分）。「できた」の時間とTの計算は、じっさいの時間でします。</p></div>' : '')
     + '<details class="pps-more"><summary>くわしく</summary>'
     + (isNew ? '<div class="field"><div class="lab">入れる曜日（いくつでも）</div><div class="mchips" id="psD">'+WD.map((w,j)=>'<button data-j="'+j+'">'+w+'</button>').join('')+'</div></div>' : '')
     + '<div class="field"><div class="lab">しゅるい</div><div class="mchips" id="psK"><button data-k="">★あり</button><button data-k="nostar">★なし</button><button data-k="evt">予定（勉強時間に入れない）</button></div></div>'

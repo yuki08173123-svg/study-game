@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>エンドの動画ページ</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root { --navy:#12244a; --blue:#1f5fd6; --line:#dbe2ee; --sub:#55617a; --bg:#f3f6fb; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:#1b2333; line-height:1.6;
+         font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif; }
+  .top { position:sticky; top:0; z-index:5; background:var(--navy); color:#fff; padding:calc(12px + env(safe-area-inset-top)) 16px 14px; }
+  .in { max-width:680px; margin:0 auto; }
+  .ttl { display:flex; align-items:center; gap:10px; margin:0 0 10px; font-size:1.05rem; font-weight:700; }
+  .ttl img { width:30px; height:30px; border-radius:7px; }
+  .box { position:relative; }
+  #q { width:100%; height:52px; border:0; border-radius:12px; padding:0 48px 0 16px; font-size:1.1rem; font-family:inherit; color:#1b2333; background:#fff; }
+  #q::-webkit-search-cancel-button { display:none; }
+  #q:focus-visible { outline:3px solid #8db4ff; }
+  #clr { position:absolute; right:4px; top:4px; width:44px; height:44px; border:0; background:none; font-size:1.2rem; color:var(--sub); cursor:pointer; }
+  main { padding:16px 16px calc(40px + env(safe-area-inset-bottom)); }
+  .how { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:0 0 14px; font-size:.95rem; }
+  .how b { color:var(--navy); }
+  .kinds { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .kinds button { border:1px solid var(--line); background:#fff; color:#1b2333; border-radius:999px; min-height:40px; padding:0 14px; font-size:.9rem; font-family:inherit; cursor:pointer; }
+  .kinds button[aria-pressed=true] { background:var(--navy); color:#fff; border-color:var(--navy); }
+  #cnt { margin:0 0 10px; color:var(--sub); font-size:.9rem; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:0 0 10px; }
+  li.hit { border:2px solid var(--blue); }
+  .no { display:inline-block; font-weight:700; color:var(--blue); font-size:.95rem; margin-right:8px; }
+  .meta { color:var(--sub); font-size:.85rem; }
+  .t { font-weight:700; margin:4px 0 10px; overflow-wrap:anywhere; }
+  .go { display:flex; align-items:center; justify-content:center; min-height:48px; border-radius:10px; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; }
+  .go:focus-visible, button:focus-visible { outline:3px solid #8db4ff; outline-offset:2px; }
+  #more { width:100%; min-height:48px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--navy); font-size:1rem; font-weight:700; font-family:inherit; cursor:pointer; }
+  .msg { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 16px; }
+  .msg p { margin:0 0 8px; } .msg p:last-child { margin:0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1 class="ttl"><img src="icon.png" alt="">エンドの動画ページ</h1>
+  <div class="box" id="box" hidden>
+    <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="動画番号かタイトルで探す" placeholder="動画番号（例：C011）かタイトル">
+    <button id="clr" type="button" aria-label="入力を消す" hidden>✕</button>
+  </div>
+</div></header>
+<main class="in">
+  <div class="msg" id="msg"><p>読み込んでいます…</p></div>
+  <div id="app" hidden>
+    <p class="how" id="how">エンドが教えてくれた<b>動画番号</b>を、上の欄に入れてください。タイトルの一部でも探せます。</p>
+    <div class="kinds" id="kinds" role="group" aria-label="動画の種類"></div>
+    <p id="cnt" aria-live="polite"></p>
+    <ul id="list"></ul>
+    <button id="more" type="button" hidden>もっと見る</button>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), KEY = 'end-douga-k', STEP = 30;
+  const b64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  let all = [], kind = '', shown = STEP;
+  const say = (...ps) => { $('msg').replaceChildren(...ps.map(t => Object.assign(document.createElement('p'), { textContent: t }))); $('msg').hidden = false; $('app').hidden = $('box').hidden = true; };
+  // 全角・半角、大文字・小文字、ひらがな・カタカナのちがいをなくして比べる
+  const norm = s => s.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
+  const flat = s => norm(s).replace(/[\s「」『』【】（）()、。・~〜-]/g, '');
+  // 「c11」「Ｃ０１１」「番号：C011」「マインド7」をどれも同じ番号として読む
+  const toNo = s => { const m = norm(s).replace(/^動画/, '').replace(/^番号/, '').replace(/[\s:：]/g, '').match(/^(c|l|r|マインド動画|マインド|マ|プレミア動画|プレミア|プ)(\d{1,4})$/); return m ? m[1].replace(/^マ.*/, 'マ').replace(/^プ.*/, 'プ') + (+m[2]) : ''; };
+  const url = u => { const id = u.slice(1); return u[0] === 'y' ? 'https://www.youtube.com/watch?v=' + id : u[0] === 'l' ? 'https://www.loom.com/share/' + id : 'https://hira-juku.github.io/#' + id; };
+  function find() {
+    const raw = $('q').value.trim(), no = toNo(raw);
+    if (no) { const h = all.filter(r => r.k === no); if (h.length) return { rows: h, hit: true }; }
+    const ws = norm(raw).split(/\s+/).map(flat).filter(Boolean);
+    return { rows: all.filter(r => (!kind || r.g === kind) && ws.every(w => r.s.includes(w))), hit: false };
+  }
+  function draw() {
+    const { rows, hit } = find(), q = $('q').value.trim();
+    $('clr').hidden = !q; $('how').hidden = !!q; $('kinds').hidden = hit;
+    $('cnt').textContent = rows.length ? (hit ? 'この動画です' : rows.length.toLocaleString() + '本') : '見つかりませんでした。番号の英字と数字を、もう一度確かめてください。';
+    $('list').replaceChildren(...rows.slice(0, shown).map(r => {
+      const li = document.createElement('li'); if (hit) li.className = 'hit';
+      const no = Object.assign(document.createElement('span'), { className: 'no', textContent: r.n });
+      const me = Object.assign(document.createElement('span'), { className: 'meta', textContent: [r.g, r.d.replace(/-/g, '/'), r.l].filter(Boolean).join('・') });
+      const t = Object.assign(document.createElement('div'), { className: 't', textContent: r.t });
+      const a = Object.assign(document.createElement('a'), { className: 'go', href: url(r.u), target: '_blank', rel: 'noopener noreferrer', textContent: '▶ 動画を見る' });
+      a.setAttribute('aria-label', r.t + ' の動画を見る'); li.append(no, me, t, a); return li;
+    }));
+    $('more').hidden = rows.length <= shown;
+  }
+  async function start() {
+    const h = new URLSearchParams(location.hash.slice(1)).get('k'); let k = h;
+    try { if (!k) k = localStorage.getItem(KEY); } catch (e) {}
+    if (!k) return say('このページは、エンドの中のリンクから開いてください。', 'エンドが動画を紹介した時に出る「👉」のリンクを押すと、動画を探せるようになります。');
+    let d;
+    try { const r = await fetch('data.json', { cache: 'no-cache' }); if (!r.ok) throw 0; d = await r.json(); }
+    catch (e) { return say('動画の一覧を読み込めませんでした。', '電波のよい所で、ページを開き直してください。'); }
+    try {
+      const ck = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
+      const rows = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(d.iv) }, ck, b64(d.ct))));
+      all = rows.map(([n, g, t, da, l, u]) => ({ n, g, t, d: da, l, u, k: toNo(n), s: flat(t + g) }));
+    } catch (e) { return say('リンクが途中で切れているようです。', 'エンドの中の「👉」のリンクを、もう一度押してください。'); }
+    try { localStorage.setItem(KEY, k); } catch (e) {}
+    const ks = [...new Set(all.map(r => r.g))];
+    $('kinds').replaceChildren(...['', ...ks].map(x => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: x || 'すべて' }); b.setAttribute('aria-pressed', x === kind); b.onclick = () => { kind = x; shown = STEP; [...$('kinds').children].forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); }; return b; }));
+    $('msg').hidden = true; $('app').hidden = $('box').hidden = false; draw();
+  }
+  $('q').addEventListener('input', () => { shown = STEP; draw(); window.scrollTo(0, 0); });
+  $('q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) $('q').blur(); });
+  $('clr').onclick = () => { $('q').value = ''; shown = STEP; draw(); $('q').focus(); };
+  $('more').onclick = () => { shown += STEP; draw(); };
+  window.addEventListener('hashchange', start);
+  start();
+})();
+</script>
+</body>
+</html>

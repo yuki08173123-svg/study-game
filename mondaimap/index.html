@@ -151,6 +151,12 @@ input[type=date].inp{appearance:none;-webkit-appearance:none}
 .err{color:var(--plan);font-weight:700;font-size:14px;margin:0 0 10px}
 .prevbox{background:var(--card);border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 12px;font-variant-numeric:tabular-nums}
 .prevbox b{font-size:16px}
+.prevbox .free{color:var(--rec);font-weight:700}
+.opt{font-weight:500;font-size:12px;color:var(--muted);margin-left:8px}
+.unit.gap .inp{width:96px;flex:none}
+.moderow{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .moderow .btn{margin-left:auto}
+.memo{display:flex;gap:10px;width:100%;text-align:left;border:0;background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:11px 14px;margin:0 0 10px;font-size:14px;line-height:1.6}
+.memo .k{flex:none;font-weight:900;color:var(--muted);font-size:13px;line-height:22px} .memo .v{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:6.4em;overflow:auto}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:0 0 12px;font-weight:700} .ck input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--rec)}
 .foot{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--bg);padding:10px 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;margin:0 0 calc(-18px - env(safe-area-inset-bottom))}
 .foot .btn{flex:1;padding-inline:10px}
@@ -212,6 +218,7 @@ ol.how{margin:0;padding-left:1.4em} ol.how li{margin:6px 0}
   <div class="field"><label for="fGoal">極める日</label><input class="inp" type="date" id="fGoal">
     <div class="chips" id="fGoalChips" style="margin-top:8px"><button type="button" data-m="1">1か月後</button><button type="button" data-m="2">2か月後</button><button type="button" data-m="3">3か月後</button></div>
     <p class="help">終わりを決めることが大事。わからなければ3か月後でOK。あとから直せます。</p></div>
+  <div class="field"><label for="fMemo">メモ<small class="opt">なくてもOK</small></label><textarea class="inp" id="fMemo" rows="3" maxlength="500" placeholder="例：基本例題だけ先に回す。間違えた問題は次の日にもう1回。"></textarea><p class="help">進め方や補足を書いておけます。マップの上に出ます。</p></div>
   <p class="err" id="metaErr" role="alert" hidden></p>
   <div class="actions"><button class="btn pri wide" id="metaOK"></button><button class="btn danger wide" id="metaDel">この問題集を消す</button></div>
 </div></div>
@@ -697,7 +704,7 @@ const HSync = (function(){
 /* HSYNC END */
 </script>
 <script>
-const VER = 1;
+const VER = 2;
 const KEY = 'mondaimap-v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -705,7 +712,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const N = 20;   // 紙の1列の行数
 
 /* ── 保存 ──
-   books:[{ id, name, start, goal, done:'極めた日', laps:[{ sent:'提出した日', rows:[{ d:日付, p:ページ数, t:[分,…], b:ビフォー, a:アフター }] }] }]
+   books:[{ id, name, start, goal, memo:'メモ', done:'極めた日', laps:[{ sent:'提出した日', rows:[{ d:日付, p:ページ数, t:[分,…], b:ビフォー, a:アフター }] }] }]
    正答率（b・a）は "60"（%）か "7/15"（正解数/問題数）の文字 */
 let S = { books: [] };
 function fixBook(b) {
@@ -982,11 +989,12 @@ function renderNote() {
     else if (s.fin) h += '<div class="note plan"><span class="t"><b>次は' + (k + 2) + '周目の計画</b>' + (k + 1) + '周目は ' + accTxt(s) + '。極まるまで回そう。</span><span class="b"><button class="btn pri sm" data-a="plan">' + (k + 2) + '周目の計画を作る</button></span></div>';
     if (late.length) h += '<div class="note late"><span class="t"><b>計画より' + late.length + '行おくれています</b>いちばん古いのは ' + mdw(late.map(x => x.r.d).sort()[0]) + 'の分。</span><span class="b"><button class="btn sm" data-a="slide">今日からにずらす</button></span></div>';
   }
+  if (b.memo) h += '<button class="memo" data-a="memo"><span class="k">メモ</span><span class="v">' + esc(b.memo) + '</span></button>';
   $('mNote').innerHTML = h;
 }
 $('mNote').onclick = e => {
   const x = e.target.closest('[data-a]'); if (!x) return; const a = x.dataset.a;
-  if (a === 'plan') openPlan(); else if (a === 'img') makeImages();
+  if (a === 'plan') openPlan(); else if (a === 'memo') openMeta(cur, 'fMemo'); else if (a === 'img') makeImages();
   else if (a === 'sent') change('提出済みにしました', () => { cur.laps[+x.dataset.k].sent = today(); });
   else if (a === 'slide') {
     const ds = dueRows(cur).map(q => q.r.d).sort(), n = daysBetween(ds[0], today());
@@ -1016,22 +1024,22 @@ function refresh() { save(); if (onMap()) renderMap(false); else renderHome(); }
 
 /* ══════════ 教材名・開始日・極める日 ══════════ */
 let metaB = null;
-function openMeta(b) {
+function openMeta(b, focus) {
   metaB = b;
   $('metaH').textContent = b ? '教材名・日付を直す' : '問題集を足す';
   $('metaOK').textContent = b ? '保存する' : '次へ（1周目の計画）';
   $('metaDel').hidden = !b; $('metaErr').hidden = true;
-  $('fName').value = b ? b.name : ''; $('fStart').value = b ? b.start : today(); $('fGoal').value = b ? b.goal : '';
-  openSheet('metaSheet'); if (!b) $('fName').focus();
+  $('fName').value = b ? b.name : ''; $('fStart').value = b ? b.start : today(); $('fGoal').value = b ? b.goal : ''; $('fMemo').value = b && b.memo || '';
+  openSheet('metaSheet'); if (!b) $('fName').focus(); else if (focus) { $(focus).focus({ preventScroll: true }); $(focus).scrollIntoView({ block: 'center' }); }
 }
 $('fGoalChips').onclick = e => { const x = e.target.closest('[data-m]'); if (x) $('fGoal').value = addMonths($('fStart').value || today(), +x.dataset.m); };
 $('metaOK').onclick = () => {
-  const name = $('fName').value.trim(), start = $('fStart').value, goal = $('fGoal').value;
+  const name = $('fName').value.trim(), start = $('fStart').value, goal = $('fGoal').value, memo = $('fMemo').value.trim();
   const err = !name ? '教材名を書いてください。' : !start ? '開始日を入れてください。' : !goal ? '極める日を入れてください。わからなければ「3か月後」でOKです。' : goal < start ? '極める日が、開始日より前になっています。' : '';
   $('metaErr').textContent = err; $('metaErr').hidden = !err; if (err) return;
   closeSheet($('metaSheet'));
-  if (metaB) { cur = metaB; change('保存しました', () => Object.assign(cur, { name, start, goal })); if (!onMap()) cur = null; }
-  else { const b = { id: uid(), name, start, goal, done: '', laps: [] }; S.books.push(b); save(); openMap(b.id); openPlan(); }
+  if (metaB) { cur = metaB; change('保存しました', () => Object.assign(cur, { name, start, goal, memo })); if (!onMap()) cur = null; }
+  else { const b = { id: uid(), name, start, goal, memo, done: '', laps: [] }; S.books.push(b); save(); openMap(b.id); openPlan(); }
 };
 $('metaDel').onclick = async () => {
   const b = metaB; if (!(await hsDlg('この問題集を消しますか？', '「' + b.name + '」の計画と記録が、全部消えます。', false))) return;
@@ -1045,7 +1053,7 @@ let P = null;
 const MAXROWS = 200;
 function openPlan() {
   const k0 = lastLap(cur), L = k0 < 0 ? 0 : lapStat(cur.laps[k0]).fin ? k0 + 1 : curLap(cur);
-  P = { lap: L, mode: '', u: 'P', from: '1', to: '', per: '', days: '', by: 'per', start: '', off: [], n: '1', wrong: false, redo: true };
+  P = { lap: L, mode: '', u: 'P', from: '1', to: '', per: '', days: '', by: 'per', start: '', off: [], gap: '', n: '1', wrong: false, redo: true };
   setPlanLap(L); drawPlan(); openSheet('planSheet');
 }
 function setPlanLap(L) {
@@ -1055,20 +1063,27 @@ function setPlanLap(L) {
   const lastD = (done.length ? done : prev).map(r => r.d).filter(Boolean).sort().pop();
   P.start = L === 0 && !done.length ? (cur.start > today() || !me.length ? cur.start : today()) : lastD && addDays(lastD, 1) > today() ? addDays(lastD, 1) : today();
 }
-function planDates(count, perDay) {   // 休みの曜日をとばして、count 行ぶんの日付
-  const out = []; let d = P.start;
-  while (out.length < count) { if (!P.off.includes(parseISO(d).getDay())) for (let i = 0; i < perDay && out.length < count; i++) out.push(d); d = addDays(d, 1); }
-  return out;
+function planDates(count, perDay) {   // 休みの曜日と、「何日に1回」あける日をとばして、count 行ぶんの日付。あけた日は free に
+  const out = [], free = [], g = num(P.gap); let d = P.start, k = 0;
+  while (out.length < count) {
+    if (!P.off.includes(parseISO(d).getDay())) {
+      if (g && ++k % g === 0) free.push(d);   // 休みの曜日は数えない
+      else for (let i = 0; i < perDay && out.length < count; i++) out.push(d);
+    }
+    d = addDays(d, 1);
+  }
+  return { ds: out, free };
 }
 function planRows() {
   if (!P.start) return { err: '始める日を入れてください。' };
   if (P.off.length > 6) return { err: '休みの曜日が多すぎます。1日は空けてください。' };
+  const gp = half(P.gap); if (gp && (num(gp) === null || num(gp) % 1 || num(gp) < 2)) return { err: '「何日に1回あける」は、2以上の整数で入れてください。' };
   let ps;
   if (P.mode === 'same') {
     ps = cur.laps[P.lap - 1].rows.filter(r => !P.wrong || pctOf(r.a || r.b) !== 100).map(r => r.p);
     if (!ps.length) return { err: '前の周は、ぜんぶ100%です。' };
     const n = num(P.n); if (!n || n % 1 || n < 1) return { err: '1日に進む行数を入れてください。' };
-    return { ps, ds: planDates(ps.length, n) };
+    return Object.assign({ ps }, planDates(ps.length, n));
   }
   const f = num(P.from), t = num(P.to), per = num(P.per);
   if (f === null || t === null || !per) return { wait: true };
@@ -1076,14 +1091,14 @@ function planRows() {
   if (t < f) return { err: '「どこまで」が「どこから」より前になっています。' };
   if (Math.ceil((t - f + 1) / per) > MAXROWS) return { err: '行が多すぎます（' + MAXROWS + '行まで）。1日の量をふやしてください。' };
   ps = []; for (let a = f; a <= t; a += per) { const z = Math.min(t, a + per - 1); ps.push(P.u + a + (z > a ? '〜' + z : '')); }
-  return { ps, ds: planDates(ps.length, 1) };
+  return Object.assign({ ps }, planDates(ps.length, 1));
 }
 function drawPlan() {
   const prev = P.lap > 0 && cur.laps[P.lap - 1] ? cur.laps[P.lap - 1].rows.length : 0, me = lapOf(cur, P.lap).rows, yet = me.filter(r => !isRec(r)).length;
   const laps = Math.max(lastLap(cur) + 2, P.lap + 1);
   $('planH').textContent = '計画をまとめて作る';
   $('planBody').innerHTML = '<div class="field"><span class="lab">何周目</span><div class="chips" data-g="lap">' + Array.from({ length: laps }, (_, i) => '<button type="button" data-v="' + i + '" aria-pressed="' + (i === P.lap) + '">' + (i + 1) + '周目</button>').join('') + '</div></div>'
-    + (prev ? '<div class="field"><div class="chips" data-g="mode"><button type="button" data-v="same" aria-pressed="' + (P.mode === 'same') + '">前の周と同じ分け方</button><button type="button" data-v="new" aria-pressed="' + (P.mode === 'new') + '">新しく分ける</button></div></div>' : '')
+    + (prev || yet ? '<div class="field moderow">' : '') + (prev ? '<div class="chips" data-g="mode"><button type="button" data-v="same" aria-pressed="' + (P.mode === 'same') + '">前の周と同じ分け方</button><button type="button" data-v="new" aria-pressed="' + (P.mode === 'new') + '">新しく分ける</button></div>' : '') + (yet ? '<button type="button" class="btn danger sm" id="pDel">' + (P.lap + 1) + '周目の計画を消す</button>' : '') + (prev || yet ? '</div>' : '')
     + '<div class="field"><label for="pStart">始める日</label><input class="inp" type="date" id="pStart" data-k="start" value="' + P.start + '"></div>'
     + (P.mode === 'same'
       ? '<div class="field"><label for="pN">1日に進む行数</label><input class="inp" id="pN" data-k="n" inputmode="numeric" value="' + esc(P.n) + '"></div><label class="ck"><input type="checkbox" data-k="wrong"' + (P.wrong ? ' checked' : '') + '><span>前の周で100%だった行は入れない</span></label>'
@@ -1091,15 +1106,18 @@ function drawPlan() {
         + '<div class="field two"><div><label class="lab" for="pFrom">どこから</label><input class="inp" id="pFrom" data-k="from" inputmode="numeric" value="' + esc(P.from) + '"></div><div><label class="lab" for="pTo">どこまで</label><input class="inp" id="pTo" data-k="to" inputmode="numeric" value="' + esc(P.to) + '" placeholder="' + (P.u ? '例：120' : '例：1528') + '"></div></div>'
         + '<div class="field two"><div><label class="lab" for="pPer">1日に進む量</label><div class="unit"><input class="inp" id="pPer" data-k="per" inputmode="numeric" value="' + esc(P.per) + '"><span>' + (P.u ? 'ページ' : '個') + '</span></div></div><div><label class="lab" for="pDays">何日で1周</label><div class="unit"><input class="inp" id="pDays" data-k="days" inputmode="numeric" value="' + esc(P.days) + '"><span>日</span></div></div></div><p class="help" style="margin:-8px 0 14px">どちらか片方を入れると、もう片方は自動で出ます。</p>')
     + '<div class="field"><span class="lab">休みの曜日</span><div class="chips wd" data-g="off">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<button type="button" data-v="' + d + '" aria-pressed="' + P.off.includes(d) + '">' + WD[d] + '</button>').join('') + '</div></div>'
+    + '<div class="field"><label for="pGap">復習・読み直しの日をあける<small class="opt">なくてもOK</small></label><div class="unit gap"><input class="inp" id="pGap" data-k="gap" inputmode="numeric" maxlength="3" value="' + esc(P.gap) + '" placeholder="例：7"><span>日に1回あける</span></div><p class="help" id="pGapH"></p></div>'
     + (yet ? '<label class="ck"><input type="checkbox" data-k="redo"' + (P.redo ? ' checked' : '') + '><span>この周の、まだ記録していない' + yet + '行を消して作り直す</span></label>' : '')
     + '<div id="pPrev" aria-live="polite"></div><div class="foot"><button class="btn pri" id="pOK">この計画を書きこむ</button></div>';
   drawPlanPrev();
 }
 function drawPlanPrev() {
-  const r = planRows(), el = $('pPrev'); $('pOK').disabled = !r.ps;
+  const r = planRows(), el = $('pPrev'), gp = num(P.gap); $('pOK').disabled = !r.ps;
+  $('pGapH').textContent = gp >= 2 && gp % 1 === 0 ? gp - 1 + '日進んで、1日あけます。' + (P.off.length ? '休みの曜日は数えません。' : '') : '7なら、6日進んで1日あけます。';
   if (!r.ps) { el.innerHTML = r.err ? '<p class="err">' + r.err + '</p>' : '<div class="prevbox mini">範囲と1日の量を入れると、ここに計画が出ます。</div>'; return; }
   const n = r.ps.length, end = r.ds[n - 1], show = n <= 4 ? r.ps.map((_, i) => i) : [0, 1, -1, n - 1], g = cur.goal ? daysBetween(end, cur.goal) : null;
   el.innerHTML = '<div class="prevbox"><b>' + n + '行・' + mdw(end) + 'に' + (P.lap + 1) + '周目が終わる</b><br>' + show.map(i => i < 0 ? '⋮' : md(r.ds[i]) + '　' + esc(r.ps[i] || '（ページ数なし）')).join('<br>')
+    + (r.free.length ? '<br><span class="free">あける日：' + r.free.slice(0, 6).map(md).join('・') + (r.free.length > 6 ? ' など' : '') + '（' + r.free.length + '日）</span>' : '')
     + (g === null ? '' : '<br><span class="' + (g < 0 ? 'need' : 'mini') + '">' + (g < 0 ? '極める日（' + md(cur.goal) + '）を' + -g + '日すぎます' : '極める日まで、そのあと' + g + '日') + '</span>') + '</div>';
 }
 $('planBody').addEventListener('input', e => {
@@ -1118,7 +1136,8 @@ $('planBody').addEventListener('click', e => {
     const g = x.parentNode.dataset.g, v = x.dataset.v;
     if (g === 'lap') setPlanLap(+v); else if (g === 'off') { P.off = P.off.includes(+v) ? P.off.filter(d => d !== +v) : P.off.concat(+v); } else P[g] = v;
     drawPlan(); const y = $('planBody').querySelector('[data-g="' + g + '"] [data-v="' + v + '"]'); if (y) y.focus({ preventScroll: true });
-  } else if (e.target.id === 'pOK') {
+  } else if (e.target.id === 'pDel') delPlan();
+  else if (e.target.id === 'pOK') {
     const r = planRows(); if (!r.ps) return;
     closeSheet($('planSheet'));
     change((P.lap + 1) + '周目の計画を' + r.ps.length + '行書きました', () => {
@@ -1128,6 +1147,15 @@ $('planBody').addEventListener('click', e => {
     const i = layout(cur).findIndex(c => c.lap === P.lap); goCol(i, false);
   }
 });
+
+/* まちがえて作った計画を、周ごとにまとめて消す。記録を書いた行は消さない */
+async function delPlan() {
+  const L = P.lap, me = lapOf(cur, L).rows, yet = me.filter(r => !isRec(r)).length, rec = me.length - yet; if (!yet) return;
+  if (!(await hsDlg('本当に消していいですか？', (L + 1) + '周目の計画を' + yet + '行、まとめて消します。' + (rec ? '\n記録を書いた' + rec + '行は残ります。' : ''), false, '消す'))) return;
+  closeSheet($('planSheet'));
+  change((L + 1) + '周目の計画を' + yet + '行消しました', () => { const l = cur.laps[L]; l.rows = l.rows.filter(isRec); if (!l.rows.length) l.sent = ''; });
+  goCol(layout(cur).findIndex(c => c.lap === L), false);
+}
 
 /* ══════════ 1行を書く・直す ══════════ */
 let R = null;
@@ -1292,7 +1320,7 @@ function aiBuild(o) {
     b.laps.forEach((l, i) => l.rows.forEach(r => { if (r.d && o.has(r.d)) L.push((i + 1) + '周目　' + md(r.d) + '　' + r.p + '　' + (isRec(r) ? (r.t.length ? sumT(r) + '分' + (r.t.length > 1 ? '（' + r.t.join('/') + '）' : '') : '時間なし') + '　正答率 ' + (cellA(r) || 'なし') : r.d < today() ? '計画したが、まだ' : 'これからの計画')); }));
     if (!L.length) return null;
     const sum = b.laps.map((l, i) => [i, lapStat(l)]).filter(a => a[1].rec).map(a => (a[0] + 1) + '周目：' + a[1].rec + '/' + a[1].all + '行・正答率の平均 ' + accTxt(a[1]) + '・合計 ' + minTxt(a[1].min));
-    return [b.name, [(b.done ? '極めた日：' + b.done : '開始日：' + b.start + '　極める日：' + b.goal + (left !== null ? '（あと' + left + '日）' : ''))].concat(sum, L)];
+    return [b.name, [(b.done ? '極めた日：' + b.done : '開始日：' + b.start + '　極める日：' + b.goal + (left !== null ? '（あと' + left + '日）' : ''))].concat(b.memo ? ['メモ：' + b.memo.replace(/\s*\n\s*/g, ' ／ ')] : [], sum, L)];
   }).filter(Boolean);
 }
 
@@ -1313,12 +1341,12 @@ function hsListMerge(k, lr, rr, remNewer) {
   return JSON.stringify(out);
 }
 /* 確認と入力（iPhoneのホーム画面アプリでは prompt/confirm が出ないことがあるので、アプリの画面で聞く） */
-function hsDlg(title, msg, input) {
+function hsDlg(title, msg, input, yes) {
   return new Promise(res => {
     const bg = document.createElement('div'); bg.className = 'sheet'; bg.style.zIndex = 2147482000;
     bg.innerHTML = '<div class="panel" role="alertdialog" aria-modal="true"><div class="ph"><h3>' + esc(title) + '</h3></div><p style="white-space:pre-line;margin:0 0 14px;font-size:15px">' + esc(msg) + '</p>'
       + (input ? '<input class="inp" data-i autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="abcd-2345" aria-label="' + esc(title) + '" style="margin:0 0 14px;letter-spacing:.08em">' : '')
-      + '<div style="display:flex;gap:8px"><button class="btn line" data-n style="flex:1">やめる</button><button class="btn pri" data-y style="flex:1">' + (input ? '入れる' : 'はい') + '</button></div></div>';
+      + '<div style="display:flex;gap:8px"><button class="btn line" data-n style="flex:1">やめる</button><button class="btn ' + (yes ? 'danger' : 'pri') + '" data-y style="flex:1">' + (yes || (input ? '入れる' : 'はい')) + '</button></div></div>';
     document.body.appendChild(bg);
     let fin = false; const done = v => { if (!fin) { fin = true; bg.remove(); res(v); } };
     bg.querySelector('[data-y]').onclick = () => done(input ? bg.querySelector('[data-i]').value : true);

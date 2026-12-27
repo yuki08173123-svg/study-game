@@ -165,6 +165,7 @@ ol.how{margin:0;padding-left:1.4em} ol.how li{margin:6px 0}
   <div class="acts">
     <button class="btn pri" id="btnImg">画像にして提出する</button>
     <button class="btn line" id="btnView"></button>
+    <button class="btn line" id="btnRt">毎日やることを入れる</button>
     <button class="btn line" id="btnCopy">前の週の予定をコピー</button>
     <button class="btn line" id="btnPrint">印刷・PDF</button>
   </div>
@@ -189,7 +190,7 @@ ol.how{margin:0;padding-left:1.4em} ol.how li{margin:6px 0}
   <div class="ph"><h3 id="dayH"></h3><button class="x" data-close aria-label="閉じる">✕</button></div>
   <div id="dBody"></div>
   <p class="err" id="dErr" role="alert" hidden></p>
-  <div class="foot"><button class="btn" id="dPrev"></button><button class="btn" id="dNext"></button><button class="btn pri" data-close>書けた</button></div>
+  <div class="foot"><button class="btn" id="dPrev"></button><button class="btn" id="dNext"></button><button class="btn pri" id="dDone" data-close>書けた</button><button class="btn pri" id="dRtOK" hidden>この週に入れる</button></div>
 </div></div>
 
 <div class="sheet" id="copySheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="copyH">
@@ -222,7 +223,7 @@ ol.how{margin:0;padding-left:1.4em} ol.how li{margin:6px 0}
     <li><b>月の目標</b>を書く。</li>
     <li><b>週目標</b>を書く。いきなり月曜日から書かない。問題集マップを見て、今週どこからどこまで進めるかを先に決めます。</li>
     <li>週目標を見ながら、<b>月曜日から順に</b>「開始時刻・勉強内容・時間」を書く。開始時刻は必ず書きます。</li>
-    <li><b>復習・解き直し</b>も毎日入れる。</li>
+    <li><b>復習・解き直し</b>も毎日入れる。毎日やることは、「毎日やることを入れる」で1週間にまとめて入れられます。</li>
     <li>毎週<b>日曜日</b>に、次の週の計画を提出する。</li>
     <li>終わったら、右の時間を押す。丸がついて、線で消えます。かかった時間がちがったら、もう一度押して直します。</li>
   </ol>
@@ -681,7 +682,7 @@ const HSync = (function(){
 /* HSYNC END */
 </script>
 <script>
-const VER = 2;
+const VER = 3;
 const KEY = 'keikaku-v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -689,12 +690,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 /* ── 保存 ──
    weeks:{ '月曜の日付': { g:[{ t:週目標, done }], gm:直した時刻,
                           d:{ 0〜6: { r:[{ s:'16:10', t:内容, m:予定の分, done, am:じっさいの分 }], v:復習・解き直し（同じ形）, mt:直した時刻 } } } }
+   rt:{ r, v, mt }：毎日やること（1日ぶんと同じ形。p＝前に入れたときの時刻と時間）
    months:{ 'YYYY-MM': { t:月の目標, mt } }   unit:'h'（0.5）か 'm'（30分）
    am は「予定とちがったとき」だけ入れる */
-let S = { weeks: {}, months: {}, unit: 'h' };
+let S = { weeks: {}, months: {}, unit: 'h', rt: { r: [], v: null, mt: 0 } };
 function fix(o) {
   const row = r => ({ s: r.s || '', t: r.t || '', m: r.m > 0 ? +r.m : null, done: !!r.done, am: r.am > 0 ? +r.am : null });
-  const out = { weeks: {}, months: o.months || {}, unit: o.unit === 'm' ? 'm' : 'h' };
+  const q = o.rt || {}, rr = r => ({ ...row(r), done: false, am: null, ...(r.p ? { p: { s: r.p.s || '', m: r.p.m > 0 ? +r.p.m : null } } : {}) });
+  const out = { weeks: {}, months: o.months || {}, unit: o.unit === 'm' ? 'm' : 'h', rt: { r: (q.r || []).map(rr), v: q.v ? rr(q.v) : null, mt: q.mt || 0 } };
   Object.keys(o.weeks || {}).forEach(k => {
     const w = o.weeks[k] || {}, d = {};
     Object.keys(w.d || {}).forEach(i => { const x = w.d[i] || {}; d[i] = { r: (x.r || []).map(row), v: x.v ? row(x.v) : null, mt: x.mt || 0 }; });
@@ -964,10 +967,10 @@ function renderNote() {
   const now = weekOf(today()), nx = addDays(now, 7), g = goalsR(cur).length, r = hasRows(cur); let t = '', s = '', b = '';
   if (cur === now && dow(today()) === 6 && !goalsR(nx).length && !hasRows(nx)) { t = '今日は日曜日。来週の計画を書いて出そう'; b = '<button class="btn pri sm" data-n="next">来週を書く</button>'; }
   else if (cur >= now && !g) { t = 'まず、週目標を書こう'; s = '問題集マップを見て、この週にどこからどこまで進めるかを書きます。'; b = '<button class="btn pri sm" data-n="goal">週目標を書く</button>'; }
-  else if (cur >= now && !r) { t = '次は、月曜日から順に書こう'; s = '開始時刻・勉強内容・時間を書きます。'; b = '<button class="btn pri sm" data-n="mon">月曜日を書く</button>'; }
+  else if (cur >= now && !r) { t = '次は、月曜日から順に書こう'; s = '開始時刻・勉強内容・時間を書きます。'; b = '<button class="btn pri sm" data-n="mon">月曜日を書く</button><button class="btn sm" data-n="rt">毎日やることを入れる</button>'; }
   $('note').innerHTML = t ? '<div class="note"><span class="t"><b>' + t + '</b>' + s + '</span><span class="b">' + b + '</span></div>' : '';
 }
-$('note').onclick = e => { const x = e.target.closest('[data-n]'); if (!x) return; const n = x.dataset.n; if (n === 'next') goWeek(addDays(weekOf(today()), 7)); else if (n === 'goal') openGoals(); else openDay(0); };
+$('note').onclick = e => { const x = e.target.closest('[data-n]'); if (!x) return; const n = x.dataset.n; if (n === 'next') goWeek(addDays(weekOf(today()), 7)); else if (n === 'goal') openGoals(); else if (n === 'rt') openRt(); else openDay(0); };
 
 function tap(e) {
   const g = e.target.closest('g[data-a]'); if (!g) return;
@@ -983,10 +986,10 @@ $('paper').addEventListener('keydown', e => {
 });
 
 /* 変える → 保存 → 描きなおす。「元に戻す」つき（この週だけ） */
-function change(msg, fn) {
+function change(msg, fn, back) {
   const k = cur, before = JSON.stringify(S.weeks[k] || null);
   const m = fn(); save(); render();   // fn が文字を返したら、それを出す。何も変わっていなければ「元に戻す」は出さない
-  toast(m || msg, JSON.stringify(S.weeks[k] || null) === before ? null : () => undoWeek(k, before));
+  toast(m || msg, JSON.stringify(S.weeks[k] || null) === before ? null : () => { if (back) back(); undoWeek(k, before); });
 }
 function undoWeek(k, before) {
   const b = JSON.parse(before) || { g: [], gm: 0, d: {} }, n = Date.now(); b.gm = n;
@@ -1042,7 +1045,7 @@ $('gNext').onclick = () => { shut($('goalSheet')); openDay(0); };
 
 /* ══════════ 1日を書く（紙と同じ1行＝開始・内容・時間。書くたびに保存） ══════════ */
 let D = null;
-const raw = r => ({ s: r.s, t: r.t, m: fmtM(r.m), done: r.done, am: r.am, pm: r.m });
+const raw = r => ({ s: r.s, t: r.t, m: fmtM(r.m), done: r.done, am: r.am, pm: r.m, p: r.p });
 const blank = () => ({ s: '', t: '', m: '', done: false, am: null, pm: null });
 const isEmpty = r => !r.s.trim() && !r.t.trim() && !r.m.trim();
 function openDay(i, j, f) {
@@ -1050,29 +1053,32 @@ function openDay(i, j, f) {
   D = { i, rows: d.r.map(raw).concat(blank()), v: d.v ? raw(d.v) : blank(), before: JSON.stringify(S.weeks[cur] || null), del: false };
   $('dayH').textContent = md(addDays(cur, i)) + '（' + WD[i] + '）'; $('dErr').hidden = true;
   $('dPrev').textContent = i ? '‹ ' + WD[i - 1] : '‹ 週目標'; $('dNext').textContent = i < 6 ? WD[i + 1] + ' ›' : ''; $('dNext').hidden = i === 6;
+  $('dPrev').hidden = false; $('dDone').hidden = false; $('dRtOK').hidden = true;
   PK = {}; drawDay(); openSheet('daySheet');
   const el = fieldAt(j === undefined ? D.rows.length - 1 : j, f || 's'); if (el) { el.focus(); el.scrollIntoView({ block: 'nearest' }); }
 }
 const fieldAt = (j, f) => $('dBody').querySelector('.rw[data-j="' + j + '"] [data-f="' + f + '"]');
 const dRow = (r, j) => { const v = j === 'v', n = v ? '復習・解き直し' : (j + 1) + '行目'; return '<div class="rw' + (r.done ? ' done' : '') + '" data-j="' + j + '"><input class="inp" data-f="s" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="' + esc(r.s) + '" aria-label="' + n + ' 開始時刻" placeholder="' + (v ? '21:00' : j ? '' : '16:10') + '"><input class="inp" data-f="t" maxlength="60" enterkeyhint="next" autocomplete="off" value="' + esc(r.t) + '" aria-label="' + n + ' 勉強内容" placeholder="' + (v ? '書かなくてもOK' : j ? '' : '例：数学ワーク P56〜60') + '"><input class="inp" data-f="m" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="' + esc(r.m) + '" aria-label="' + n + ' 時間" placeholder="' + (j && !v ? '' : S.unit === 'm' ? '1時間' : '1') + '"><button type="button" class="del" aria-label="' + n + 'を消す">✕</button></div>'; };
+const dObj = () => D.i < 0 ? S.rt : dayR(cur, D.i);
 function drawDay() {
-  const g = goalsR(cur);
-  $('dBody').innerHTML = (g.length ? '<div class="golist"><b>週目標</b>' + g.map(a => a.done ? '<s>' + esc(a.t) + '</s>' : esc(a.t)).join('／') + '</div>' : '')
+  const g = goalsR(cur), rt = D.i < 0;
+  $('dBody').innerHTML = (rt ? '<p class="mini" style="margin:0 0 10px">1回書くと、えらんだ曜日にまとめて入ります。次の週からは、押すだけです。</p>' : '') + (g.length ? '<div class="golist"><b>週目標</b>' + g.map(a => a.done ? '<s>' + esc(a.t) + '</s>' : esc(a.t)).join('／') + '</div>' : '')
     + '<div class="rw h"><span>開始</span><span>勉強内容</span><span>時間' + (S.unit === 'm' ? '' : '(h)') + '</span><span></span></div><div id="dRows">' + D.rows.map(dRow).join('') + '</div>'
     + '<div class="revbox"><p class="lab">復習・解き直し</p>' + dRow(D.v, 'v') + '</div><p class="sum" id="dSum"></p>'
-    + '<button type="button" class="lk" id="dSame">この日と同じ予定を、ほかの曜日にも入れる</button><div id="dSameBox" hidden><div class="chips" style="margin:0 0 8px">' + D7.filter(i => i !== D.i).map(i => '<button type="button" data-d="' + i + '" aria-pressed="false">' + WD[i] + '</button>').join('') + '</div><button type="button" class="btn sm" id="dSameOK" disabled>えらんだ曜日に入れる</button><div class="pgs" id="dPages" style="margin:12px 0 0"></div></div>';
-  daySum();
+    + (rt ? '<div id="dSameBox"><p class="lab" style="margin-top:8px">入れる曜日</p><div class="chips">' + D7.map(i => '<button type="button" data-d="' + i + '" aria-pressed="' + D.to.includes(i) + '">' + WD[i] + '</button>').join('') + '</div><div class="pgs" id="dPages" style="margin:12px 0 0"></div></div>' :
+    '<button type="button" class="lk" id="dSame">この日と同じ予定を、ほかの曜日にも入れる</button><div id="dSameBox" hidden><div class="chips" style="margin:0 0 8px">' + D7.filter(i => i !== D.i).map(i => '<button type="button" data-d="' + i + '" aria-pressed="false">' + WD[i] + '</button>').join('') + '</div><button type="button" class="btn sm" id="dSameOK" disabled>えらんだ曜日に入れる</button><div class="pgs" id="dPages" style="margin:12px 0 0"></div></div>');
+  daySum(); if (rt) drawSame();
 }
-const toRow = r => { const m = readM(r.m) || null; return { s: readT(r.s) || '', t: r.t.trim(), m, done: r.done, am: r.done && r.am && r.am !== m ? r.am : null }; };
+const toRow = r => { const m = readM(r.m) || null; return { s: readT(r.s) || '', t: r.t.trim(), m, done: r.done, am: r.done && r.am && r.am !== m ? r.am : null, ...(r.p ? { p: r.p } : {}) }; };
 function daySum() { const n = D.rows.concat(D.v).reduce((a, r) => a + (readM(r.m) || 0), 0); $('dSum').textContent = '勉強時間　' + (n ? fmtH(n) : S.unit === 'm' ? '0分' : '0 h'); }
-function saveDay() { const d = dayW(cur, D.i); d.r = D.rows.filter(r => !isEmpty(r)).map(toRow); d.v = isEmpty(D.v) ? null : toRow(D.v); save(); daySum(); }
+function saveDay() { const d = D.i < 0 ? S.rt : dayW(cur, D.i); d.mt = Date.now(); d.r = D.rows.filter(r => !isEmpty(r)).map(toRow); d.v = isEmpty(D.v) ? null : toRow(D.v); save(); daySum(); }
 /* 開始時刻の順にならべる。時刻のない行は、書いた場所（上の行のすぐ下）のまま */
-function sortDay() { const d = dayR(cur, D.i); let last = -1; const a = d.r.map((r, n) => { if (r.s) last = tMin(r.s); return { r, n, k: last }; }); a.sort((x, y) => x.k - y.k || x.n - y.n); d.r = a.map(x => x.r); }
+function sortDay() { const d = dObj(); let last = -1; const a = d.r.map((r, n) => { if (r.s) last = tMin(r.s); return { r, n, k: last }; }); a.sort((x, y) => x.k - y.k || x.n - y.n); d.r = a.map(x => x.r); }
 const badOf = () => { const a = D.rows.map((r, j) => [r, j]).concat([[D.v, 'v']]); for (const [r, j] of a) { if (readT(r.s) === null) return [j, 's', '開始時刻は 16:10 か 1610 のように書いてください。']; if (readM(r.m) === null) return [j, 'm', '時間は 0.5 や 30分 のように書いてください。']; } return null; };
 /* 閉じる・ほかの日へ行く前に。読めない字があれば、そこへもどす */
 function leaveDay() {
   const b = badOf(); $('dErr').hidden = !b; if (b) { $('dErr').textContent = b[2]; const el = fieldAt(b[0], b[1]); el.classList.add('bad'); el.focus(); return false; }
-  sortDay(); save(); const k = cur, before = D.before; if (D.del) toast('予定を消しました', () => undoWeek(k, before));
+  sortDay(); save(); const k = cur, before = D.before; if (D.del && D.i >= 0) toast('予定を消しました', () => undoWeek(k, before));
   return true;
 }
 const refOf = el => { const w = el.closest('.rw[data-j]'); if (!w) return null; const j = w.dataset.j === 'v' ? 'v' : +w.dataset.j; return { w, j, r: j === 'v' ? D.v : D.rows[j] }; };
@@ -1120,7 +1126,7 @@ $('dBody').addEventListener('click', e => {
     goNext(j, f);
   } else if (del) {
     const x = refOf(del); if (isEmpty(x.r)) return; D.del = true;
-    if (x.j === 'v') D.v = blank(); else D.rows.splice(x.j, 1); saveDay(); drawDay();
+    if (x.j === 'v') D.v = blank(); else D.rows.splice(x.j, 1); if (D.i < 0) D.to = sameDays(); saveDay(); drawDay();
   } else if (e.target.id === 'dSame') { $('dSameBox').hidden = !$('dSameBox').hidden; drawSame(); }
   else if (d) { d.setAttribute('aria-pressed', d.getAttribute('aria-pressed') !== 'true'); drawSame(); }
   else if (e.target.id === 'dSameOK') {
@@ -1169,14 +1175,18 @@ function planCopy(k, jobs, st, on) {
     if (!job) { d.r.forEach(q => { if (st['r' + pgKey(q.t)]) st['r' + pgKey(q.t)] = pages(q.t); }); if (d.v && st['v' + pgKey(d.v.t)]) st['v' + pgKey(d.v.t)] = pages(d.v.t); return; }
     const used = new Set(), put = [];
     const one = (r, kd, q) => {   // q＝もうある同じ予定
-      const key = pgKey(r.t), pg = pages(r.t), go = job.adv && pg.length && on(key, r.t), t = go ? nextPage(r.t, st[kd + key]) : r.t;
+      const key = pgKey(r.t), pg = pages(r.t), go = job.adv && pg.length && on(key, r.t), l = st[kd + key], t = go && l ? nextPage(r.t, l) : r.t;
       let nw = null;
-      if (q) { if (go && !q.done && q.t === r.t && t !== q.t) { q.t = t; out.fix++; ch = true; } } else { nw = { ...r, t, done: false, am: null }; out.add++; ch = true; }
-      const z = (q || nw).t; if (go && z !== r.t) st[kd + key] = pages(z);   // 終わった日は直さず、数えるのは続きから
+      if (q) {
+        const was = JSON.stringify(q);
+        if (!q.done) { if (go && q.t === r.t) q.t = t; if (r.p) { if (q.s === r.p.s) q.s = r.s; if (q.m === r.p.m) q.m = r.m; } }   // r.p＝毎日やることの時刻・時間を直したときは、入れてある分も直す
+        if (JSON.stringify(q) !== was) { out.fix++; ch = true; }
+      } else { nw = { s: r.s, t, m: r.m, done: false, am: null }; out.add++; ch = true; }
+      const z = (q || nw).t; if (go && (!l || z !== r.t)) st[kd + key] = pages(z);   // 終わった日は直さず、数えるのは続きから
       if (pg.length) { const e = out.see[key] || (out.see[key] = {}), f = e[kd] || (e[kd] = {}); (f[i] || (f[i] = [])).push(pgText(z)); }
       return nw;
     };
-    job.src.r.forEach(r => { const j = d.r.findIndex((q, n) => !used.has(n) && q.s === r.s && pgKey(q.t) === pgKey(r.t)); if (j >= 0) used.add(j); const n = one(r, 'r', d.r[j]); if (n) put.push(n); });
+    job.src.r.forEach(r => { const at = (s, dn) => d.r.findIndex((q, n) => !used.has(n) && q.s === s && !(dn && q.done) && pgKey(q.t) === pgKey(r.t)); let j = at(r.s); if (j < 0 && r.p) j = at(r.p.s, true); if (j >= 0) used.add(j); const n = one(r, 'r', d.r[j]); if (n) put.push(n); });
     if (job.src.v) { if (!d.v) d.v = one(job.src.v, 'v', null); else if (pgKey(d.v.t) === pgKey(job.src.v.t)) one(job.src.v, 'v', d.v); }
     d.r = d.r.concat(put).map((r, n) => ({ r, n, k: r.s ? tMin(r.s) : 9999 })).sort((a, b) => a.k - b.k || a.n - b.n).map(x => x.r);
     if (ch) out.days[i] = d;
@@ -1186,6 +1196,7 @@ function planCopy(k, jobs, st, on) {
 const lastOf = ds => { const st = {}; ds.forEach(d => { d.r.forEach(r => { st['r' + pgKey(r.t)] = pages(r.t); }); if (d.v) st['v' + pgKey(d.v.t)] = pages(d.v.t); }); return st; };
 const planDay = (i0, to, on) => { const src = dayR(cur, i0), jobs = {}; to.forEach(i => { jobs[i] = { src, adv: i > i0 }; }); const st = lastOf([src]); D7.forEach(i => { if (i <= i0 && !jobs[i]) jobs[i] = { src: NOD }; }); return planCopy(cur, jobs, st, on); };
 const planWeek = on => { const p = addDays(cur, -7), jobs = {}; D7.forEach(i => { jobs[i] = { src: dayR(p, i), adv: true }; }); return planCopy(cur, jobs, lastOf(D7.map(i => dayR(p, i))), on); };
+const planRt = (to, on) => { const jobs = {}; to.forEach(i => { jobs[i] = { src: S.rt, adv: true }; }); return planCopy(cur, jobs, {}, on); };
 function applyPlan(k, o) { Object.keys(o.days).forEach(i => { const w = dayW(k, i); w.r = o.days[i].r; w.v = o.days[i].v; }); return o; }
 const copyMsg = (o, to, none) => o.add ? to + o.add + '件入れました' : o.fix ? o.fix + '件のページ数を進めました' : none;
 /* 進めるかどうか。本人が選んだらそれ。まだなら、この週か前の週に、どの日も同じページのもの（単語帳のくり返しなど）と、章の番号かもしれないものは「進めない」 */
@@ -1205,9 +1216,36 @@ function drawPages(el, srcs, o) {
 }
 const onPick = (el, draw) => el.addEventListener('change', e => { const n = e.target.dataset.p; if (n === undefined) return; PK[PV[n][0]] = e.target.checked; draw(); const c = el.querySelector('[data-p="' + n + '"]'); if (c) c.focus(); });
 const sameDays = () => [...$('dSameBox').querySelectorAll('[data-d][aria-pressed="true"]')].map(b => +b.dataset.d);
-function drawSame() { if ($('dSameBox').hidden) return; const to = sameDays(); $('dSameOK').disabled = !to.length; drawPages($('dPages'), [dayR(cur, D.i)], planDay(D.i, to, pick)); }
+function drawSame() {
+  if ($('dSameBox').hidden) return; const to = sameDays();
+  if (D.i < 0) { $('dRtOK').disabled = !to.length || !allRows(S.rt).length; drawPages($('dPages'), [S.rt], planRt(to, pick)); return; }
+  $('dSameOK').disabled = !to.length; drawPages($('dPages'), [dayR(cur, D.i)], planDay(D.i, to, pick));
+}
 onPick($('dBody'), drawSame);
 const moveDay = n => { if (!leaveDay()) return; const i = D.i + n; closeSheet($('daySheet')); render(); if (i < 0) openGoals(); else { if (!wide.matches && !whole) goCol(i + 1); openDay(i); } };
+/* ══════════ 毎日やること（ルーティン）：1回書いて、えらんだ曜日にまとめて入れる（2026-12-27 塾生の声） ══════════
+   画面は「1日を書く」と同じもの。書いた分は S.rt に残り、次の週は続きのページから出る */
+function openRt() {
+  const now = weekOf(today()), to = cur === now ? D7.filter(i => i >= dow(today())) : D7, i1 = to[0], d1 = dayR(cur, i1); PK = {};
+  const st = lastOf(Object.keys(S.weeks).filter(k => k < cur).sort().flatMap(k => D7.map(i => dayR(k, i))).concat(D7.filter(i => i < i1).map(i => dayR(cur, i))));
+  const go = (r, kd) => {   // 最初の日のページ：もう入っていればそのまま、なければ前にやったところの続き
+    if (!pages(r.t).length) return r; const key = pgKey(r.t), q = (kd === 'v' ? (d1.v ? [d1.v] : []) : d1.r).find(q => q.s === r.s && pgKey(q.t) === key), l = st[kd + key];
+    return q ? { ...r, t: q.t } : l && pick(key, r.t) ? { ...r, t: nextPage(r.t, l) } : r;
+  };
+  S.rt = { r: S.rt.r.map(r => go(r, 'r')), v: S.rt.v && go(S.rt.v, 'v'), mt: S.rt.mt };
+  D = { i: -1, to, rows: S.rt.r.map(raw).concat(blank()), v: S.rt.v ? raw(S.rt.v) : blank(), before: null, del: false };
+  $('dayH').textContent = '毎日やること（' + md(cur) + '〜' + md(addDays(cur, 6)) + '）'; $('dErr').hidden = true;
+  $('dPrev').hidden = $('dNext').hidden = $('dDone').hidden = true; $('dRtOK').hidden = false;
+  drawDay(); openSheet('daySheet'); if (!allRows(S.rt).length) fieldAt(0, 's').focus();
+}
+$('btnRt').onclick = openRt;
+$('dRtOK').onclick = () => {
+  const to = sameDays(); if (!leaveDay()) return; closeSheet($('daySheet')); const rt = JSON.stringify(S.rt);
+  change('', () => {
+    const o = applyPlan(cur, planRt(to, pick)); allRows(S.rt).forEach(r => { r.p = { s: r.s, m: r.m }; }); S.rt.mt = Date.now();
+    return o.add ? (to.length > 6 ? '1週間' : to.map(i => WD[i]).join('・')) + 'に' + o.add + '件入れました' : o.fix ? o.fix + '件を直しました' : 'もう入っています';
+  }, () => { S.rt = { ...JSON.parse(rt), mt: Date.now() }; });
+};
 $('dPrev').onclick = () => moveDay(-1);
 $('dNext').onclick = () => moveDay(1);
 
@@ -1282,7 +1320,7 @@ $('btnImport').onclick = async () => {
   let j = null; try { j = JSON.parse($('impText').value); if (!j || !j.weeks || Array.isArray(j.weeks)) j = null; else if (Object.keys(j.weeks).some(k => !/^\d{4}-\d\d-\d\d$/.test(k))) j = null; else j = fix(j); } catch (e) { j = null; }
   if (!j) return toast('読みこめませんでした。コピーした文字を全部貼ってください');
   if (!(await hsDlg('読みこみますか？', 'いまの記録（' + Object.keys(S.weeks).length + '週ぶん）を、読みこんだ記録（' + Object.keys(j.weeks).length + '週ぶん）に置きかえます。', false))) return;
-  const before = JSON.stringify(S); S = j; save(); $('impText').value = ''; closeSheet($('setSheet')); render(true);
+  const before = JSON.stringify(S); S = fix(j); save(); $('impText').value = ''; closeSheet($('setSheet')); render(true);
   toast('読みこみました', () => { S = fix(JSON.parse(before)); save(); render(true); });
 };
 
@@ -1321,7 +1359,7 @@ function aiBuild(o) {
 
 /* ══════════ 同期（共通部品 HSync）。2台で別々に書いたときは、日ごと・週目標ごとに、あとで書いたほうを残す ══════════ */
 function hsMerge(k, lr, rr, remNewer) {
-  const a = fix(JSON.parse(lr)), b = fix(JSON.parse(rr)), nw = remNewer ? b : a, od = remNewer ? a : b, out = { weeks: {}, months: { ...od.months }, unit: nw.unit };
+  const a = fix(JSON.parse(lr)), b = fix(JSON.parse(rr)), nw = remNewer ? b : a, od = remNewer ? a : b, out = { weeks: {}, months: { ...od.months }, unit: nw.unit, rt: nw.rt.mt >= od.rt.mt ? nw.rt : od.rt };
   Object.keys(nw.months).forEach(m => { if (!out.months[m] || (nw.months[m].mt || 0) >= (out.months[m].mt || 0)) out.months[m] = nw.months[m]; });
   new Set(Object.keys(od.weeks).concat(Object.keys(nw.weeks))).forEach(w => {
     const p = od.weeks[w], q = nw.weeks[w]; if (!p || !q) { out.weeks[w] = p || q; return; }

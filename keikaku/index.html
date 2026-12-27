@@ -121,6 +121,11 @@ g[data-a]:focus-visible .hit{fill:rgba(31,95,191,.2)}
 .chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .golist{font-size:14px;margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--red-soft)}
 .golist b{color:var(--red);margin-right:6px} .golist s{color:var(--muted)}
+.pgs{margin:0 0 10px} .pgs p{margin:0 0 6px}
+.pgs label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 10px;align-items:start;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.pgs input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent)}
+.pgs b{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.pgs .pv{grid-column:2;display:flex;flex-wrap:wrap;gap:0 12px;font-size:14px;line-height:1.7;font-variant-numeric:tabular-nums} .pgs .pv span{white-space:nowrap} .pgs .pv i{font-style:normal;color:var(--muted);margin-right:4px}
 .sum{text-align:right;font-weight:900;margin:8px 0 0;font-variant-numeric:tabular-nums}
 .err{color:var(--red);font-weight:700;font-size:14px;margin:8px 0 0}
 .foot{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--bg);padding:10px 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;margin:10px 0 calc(-18px - env(safe-area-inset-bottom))}
@@ -187,6 +192,12 @@ ol.how{margin:0;padding-left:1.4em} ol.how li{margin:6px 0}
   <div class="foot"><button class="btn" id="dPrev"></button><button class="btn" id="dNext"></button><button class="btn pri" data-close>書けた</button></div>
 </div></div>
 
+<div class="sheet" id="copySheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="copyH">
+  <div class="ph"><h3 id="copyH">前の週の予定をコピー</h3><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="pgs" id="cPages"></div>
+  <div class="foot"><button class="btn" data-close>やめる</button><button class="btn pri" id="copyOK">この週に入れる</button></div>
+</div></div>
+
 <div class="sheet" id="actSheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="actH">
   <div class="ph"><h3 id="actH"></h3><button class="x" data-close aria-label="閉じる">✕</button></div>
   <p class="lab">じっさいにかかった時間</p>
@@ -215,7 +226,7 @@ ol.how{margin:0;padding-left:1.4em} ol.how li{margin:6px 0}
     <li>毎週<b>日曜日</b>に、次の週の計画を提出する。</li>
     <li>終わったら、右の時間を押す。丸がついて、線で消えます。かかった時間がちがったら、もう一度押して直します。</li>
   </ol>
-  <p class="mini" style="margin:12px 0 0">合計の時間は、自動で計算されます。</p>
+  <p class="mini" style="margin:12px 0 0">合計の時間は、自動で計算されます。同じ予定をほかの曜日や次の週に写すと、「P56〜60」のようなページ数は、続きのページに自動で進みます。</p>
   <div class="ex" id="ex"></div>
 </div></div>
 
@@ -670,7 +681,7 @@ const HSync = (function(){
 /* HSYNC END */
 </script>
 <script>
-const VER = 1;
+const VER = 2;
 const KEY = 'keikaku-v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1039,7 +1050,7 @@ function openDay(i, j, f) {
   D = { i, rows: d.r.map(raw).concat(blank()), v: d.v ? raw(d.v) : blank(), before: JSON.stringify(S.weeks[cur] || null), del: false };
   $('dayH').textContent = md(addDays(cur, i)) + '（' + WD[i] + '）'; $('dErr').hidden = true;
   $('dPrev').textContent = i ? '‹ ' + WD[i - 1] : '‹ 週目標'; $('dNext').textContent = i < 6 ? WD[i + 1] + ' ›' : ''; $('dNext').hidden = i === 6;
-  drawDay(); openSheet('daySheet');
+  PK = {}; drawDay(); openSheet('daySheet');
   const el = fieldAt(j === undefined ? D.rows.length - 1 : j, f || 's'); if (el) { el.focus(); el.scrollIntoView({ block: 'nearest' }); }
 }
 const fieldAt = (j, f) => $('dBody').querySelector('.rw[data-j="' + j + '"] [data-f="' + f + '"]');
@@ -1049,7 +1060,7 @@ function drawDay() {
   $('dBody').innerHTML = (g.length ? '<div class="golist"><b>週目標</b>' + g.map(a => a.done ? '<s>' + esc(a.t) + '</s>' : esc(a.t)).join('／') + '</div>' : '')
     + '<div class="rw h"><span>開始</span><span>勉強内容</span><span>時間' + (S.unit === 'm' ? '' : '(h)') + '</span><span></span></div><div id="dRows">' + D.rows.map(dRow).join('') + '</div>'
     + '<div class="revbox"><p class="lab">復習・解き直し</p>' + dRow(D.v, 'v') + '</div><p class="sum" id="dSum"></p>'
-    + '<button type="button" class="lk" id="dSame">この日と同じ予定を、ほかの曜日にも入れる</button><div id="dSameBox" hidden><div class="chips" style="margin:0 0 8px">' + D7.filter(i => i !== D.i).map(i => '<button type="button" data-d="' + i + '" aria-pressed="false">' + WD[i] + '</button>').join('') + '</div><button type="button" class="btn sm" id="dSameOK" disabled>えらんだ曜日に入れる</button></div>';
+    + '<button type="button" class="lk" id="dSame">この日と同じ予定を、ほかの曜日にも入れる</button><div id="dSameBox" hidden><div class="chips" style="margin:0 0 8px">' + D7.filter(i => i !== D.i).map(i => '<button type="button" data-d="' + i + '" aria-pressed="false">' + WD[i] + '</button>').join('') + '</div><button type="button" class="btn sm" id="dSameOK" disabled>えらんだ曜日に入れる</button><div class="pgs" id="dPages" style="margin:12px 0 0"></div></div>';
   daySum();
 }
 const toRow = r => { const m = readM(r.m) || null; return { s: readT(r.s) || '', t: r.t.trim(), m, done: r.done, am: r.done && r.am && r.am !== m ? r.am : null }; };
@@ -1068,7 +1079,7 @@ const refOf = el => { const w = el.closest('.rw[data-j]'); if (!w) return null; 
 $('dBody').addEventListener('input', e => {
   const f = e.target.dataset.f; if (!f) return; const x = refOf(e.target); x.r[f] = e.target.value; e.target.classList.remove('bad');
   if (x.j === D.rows.length - 1 && !isEmpty(x.r)) { D.rows.push(blank()); $('dRows').insertAdjacentHTML('beforeend', dRow(D.rows[x.j + 1], x.j + 1)); }
-  saveDay();
+  saveDay(); drawSame();
 });
 $('dBody').addEventListener('focusin', e => { if (e.target.dataset.f) showSug(e.target); });
 $('dBody').addEventListener('focusout', e => {   // "1610" → "16:10"、"30分" → "0.5"
@@ -1110,26 +1121,104 @@ $('dBody').addEventListener('click', e => {
   } else if (del) {
     const x = refOf(del); if (isEmpty(x.r)) return; D.del = true;
     if (x.j === 'v') D.v = blank(); else D.rows.splice(x.j, 1); saveDay(); drawDay();
-  } else if (e.target.id === 'dSame') { $('dSameBox').hidden = !$('dSameBox').hidden; }
-  else if (d) { d.setAttribute('aria-pressed', d.getAttribute('aria-pressed') !== 'true'); $('dSameOK').disabled = !$('dSameBox').querySelector('[aria-pressed="true"]'); }
+  } else if (e.target.id === 'dSame') { $('dSameBox').hidden = !$('dSameBox').hidden; drawSame(); }
+  else if (d) { d.setAttribute('aria-pressed', d.getAttribute('aria-pressed') !== 'true'); drawSame(); }
   else if (e.target.id === 'dSameOK') {
-    const to = [...$('dSameBox').querySelectorAll('[aria-pressed="true"]')].map(b => +b.dataset.d); if (!leaveDay()) return;
-    const src = dayR(cur, D.i); closeSheet($('daySheet')); let n = 0;
-    change('', () => { to.forEach(i => { n += addRows(cur, i, src); }); return n ? to.map(i => WD[i]).join('・') + 'に' + n + '件入れました' : '同じ予定がもう入っています'; });
+    const to = sameDays(), i0 = D.i, on = pick; if (!leaveDay()) return;
+    closeSheet($('daySheet')); change('', () => copyMsg(applyPlan(cur, planDay(i0, to, on)), to.map(i => WD[i]).join('・') + 'に', '同じ予定がもう入っています'));
   }
 });
-/* src の予定を入れる。同じ時刻・同じ内容がもうあれば入れない（2回押しても重ならない） */
-function addRows(k, i, src) {
-  const d = dayR(k, i), add = src.r.filter(r => !d.r.some(q => q.s === r.s && q.t === r.t)), v = src.v && !d.v; if (!add.length && !v) return 0;
-  const w = dayW(k, i), c = r => ({ ...r, done: false, am: null }); w.r = w.r.concat(add.map(c)); if (v) w.v = c(src.v);
-  w.r = w.r.map((r, n) => ({ r, n, k: r.s ? tMin(r.s) : 9999 })).sort((a, b) => a.k - b.k || a.n - b.n).map(x => x.r);
-  return add.length + (v ? 1 : 0);
+/* ══════════ 写すときに、ページ数を続きへ進める（2026-12-27 塾生の声） ══════════
+   「P56〜60」を写すと、次は「P61〜65」。進めるのは、範囲（56〜60）と、しるしのある1つの数（P56・No.5・第3回）だけ。
+   「1〜2時間」「12/25〜27」「3〜5級」「3ページ」（量）は進めない。sure＝false（「1-3」など、章の番号かもしれない）は、選んだときだけ進める */
+const PG = /((?:P|No|Lesson|Unit|Day|Section|第|#)[.．]?\s*)?(\d+)(?:(\s*(?:P|ページ|頁|番|問|回|語)?\s*(?:[〜～~\-－‐‑–—―−ー→]|から)\s*(?:P|No|第|#)?[.．]?\s*)(\d+))?/gi;
+const hv = t => t.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[Ｐｐ]/g, 'P');   // 字数は変えない
+function pages(t) {
+  const s = hv(t), out = [];
+  for (const m of s.matchAll(PG)) {
+    const x = m.index, y = x + m[0].length, pv = s.slice(0, x), nx = s.slice(y), a = +m[2], b = m[4] === undefined ? a : +m[4], a0 = x + (m[1] || '').length;
+    const lat = /^[a-z]/i.test(m[1] || ''), pre = m[1] && !(lat && /[a-z0-9]$/i.test(pv)) ? m[1] : '';
+    if (!m[1] && /[\d:：\/]$|\d[.．]$|[中高小]$/.test(pv)) continue;
+    if (/^(?:[:：\/]|[.．]\d)/.test(nx) || m[2].length > 5 || b < a) continue;
+    let sure = true;
+    if (m[4] !== undefined) {
+      if (/^\s*(?:時|分|年|月|日(?!目)|周|級|点|割|人|[%％]|h(?![a-z]))/i.test(nx)) continue;
+      sure = /[〜～~→]|から/.test(m[3]) || /^(?:P|No|#)/i.test(pre) || /P|ページ|頁|番|問|語/i.test(m[3]) || /^\s*(?:P|ページ|頁|番|問|語)/i.test(nx);
+    } else if (!pre || /^第/.test(pre) && !/^\s*[回講課章節問話日集]/.test(nx) || /^\s*(?:[〜～~\-－‐‑–—―−ー→]|から|[,，、・&＆と]\s*P?[.．]?\s*\d)/i.test(nx)) continue;
+    out.push({ x, y, a, b, sure, n: m[4] === undefined ? [[a0, m[2].length]] : [[a0, m[2].length], [y - m[4].length, m[4].length]] });
+  }
+  return out;
 }
+const pgKey = t => { let o = '', p = 0; pages(t).forEach(q => { o += t.slice(p, q.x) + '#'; p = q.y; }); return (o + t.slice(p)).replace(/\s/g, ''); };   // 数だけがちがう予定を、同じ問題集とみる
+const pgText = t => pages(t).map(q => t.slice(q.x, q.y)).join('・');
+/* last（1つ前のページ）の続きにする。1回分の量は、写す予定のまま */
+function nextPage(t, last) {
+  let o = '', p = 0;
+  pages(t).forEach((q, i) => {
+    const a = (last[i] || q).b + 1, v = [a, a + q.b - q.a];
+    q.n.forEach(([x, l], k) => { const w = t.slice(x, x + l); let z = String(v[k]); if (/^[0０]/.test(w)) z = z.padStart(l, '0'); if (/[０-９]/.test(w)) z = z.replace(/\d/g, c => String.fromCharCode(c.charCodeAt(0) + 0xFEE0)); o += t.slice(p, x) + z; p = x + l; });
+  });
+  return o + t.slice(p);
+}
+/* 写したあとの形を先に作る（まだ保存しない）。jobs:{ 曜日:{ src, adv } }、st＝問題集ごとの「いまどこまで」
+   ・同じ時刻・同じ問題集がもうあれば足さない（2回押しても重ならない）。ページが写す元と同じままなら、続きのページに直す */
+function planCopy(k, jobs, st, on) {
+  const out = { days: {}, add: 0, fix: 0, see: {} };
+  D7.forEach(i => {
+    const d = JSON.parse(JSON.stringify(dayR(k, i))), job = jobs[i]; let ch = false;
+    if (!job) { d.r.forEach(q => { if (st['r' + pgKey(q.t)]) st['r' + pgKey(q.t)] = pages(q.t); }); if (d.v && st['v' + pgKey(d.v.t)]) st['v' + pgKey(d.v.t)] = pages(d.v.t); return; }
+    const used = new Set(), put = [];
+    const one = (r, kd, q) => {   // q＝もうある同じ予定
+      const key = pgKey(r.t), pg = pages(r.t), go = job.adv && pg.length && on(key, r.t), t = go ? nextPage(r.t, st[kd + key]) : r.t;
+      let nw = null;
+      if (q) { if (go && !q.done && q.t === r.t && t !== q.t) { q.t = t; out.fix++; ch = true; } } else { nw = { ...r, t, done: false, am: null }; out.add++; ch = true; }
+      const z = (q || nw).t; if (go && z !== r.t) st[kd + key] = pages(z);   // 終わった日は直さず、数えるのは続きから
+      if (pg.length) { const e = out.see[key] || (out.see[key] = {}), f = e[kd] || (e[kd] = {}); (f[i] || (f[i] = [])).push(pgText(z)); }
+      return nw;
+    };
+    job.src.r.forEach(r => { const j = d.r.findIndex((q, n) => !used.has(n) && q.s === r.s && pgKey(q.t) === pgKey(r.t)); if (j >= 0) used.add(j); const n = one(r, 'r', d.r[j]); if (n) put.push(n); });
+    if (job.src.v) { if (!d.v) d.v = one(job.src.v, 'v', null); else if (pgKey(d.v.t) === pgKey(job.src.v.t)) one(job.src.v, 'v', d.v); }
+    d.r = d.r.concat(put).map((r, n) => ({ r, n, k: r.s ? tMin(r.s) : 9999 })).sort((a, b) => a.k - b.k || a.n - b.n).map(x => x.r);
+    if (ch) out.days[i] = d;
+  });
+  return out;
+}
+const lastOf = ds => { const st = {}; ds.forEach(d => { d.r.forEach(r => { st['r' + pgKey(r.t)] = pages(r.t); }); if (d.v) st['v' + pgKey(d.v.t)] = pages(d.v.t); }); return st; };
+const planDay = (i0, to, on) => { const src = dayR(cur, i0), jobs = {}; to.forEach(i => { jobs[i] = { src, adv: i > i0 }; }); const st = lastOf([src]); D7.forEach(i => { if (i <= i0 && !jobs[i]) jobs[i] = { src: NOD }; }); return planCopy(cur, jobs, st, on); };
+const planWeek = on => { const p = addDays(cur, -7), jobs = {}; D7.forEach(i => { jobs[i] = { src: dayR(p, i), adv: true }; }); return planCopy(cur, jobs, lastOf(D7.map(i => dayR(p, i))), on); };
+function applyPlan(k, o) { Object.keys(o.days).forEach(i => { const w = dayW(k, i); w.r = o.days[i].r; w.v = o.days[i].v; }); return o; }
+const copyMsg = (o, to, none) => o.add ? to + o.add + '件入れました' : o.fix ? o.fix + '件のページ数を進めました' : none;
+/* 進めるかどうか。本人が選んだらそれ。まだなら、この週か前の週に、どの日も同じページのもの（単語帳のくり返しなど）と、章の番号かもしれないものは「進めない」 */
+let PK = {};
+function pick(key, t) {
+  if (key in PK) return PK[key];
+  const f = g => [cur, addDays(cur, -7)].some(p => { const a = D7.flatMap(i => g(dayR(p, i))).filter(r => pgKey(r.t) === key).map(r => pgText(r.t)); return a.length > 1 && new Set(a).size === 1; });
+  return pages(t).every(q => q.sure) && !f(d => d.r) && !f(d => d.v ? [d.v] : []);
+}
+/* 「どこからどこまで」を先に見せる。押すと、進める／同じページのまま が変わる */
+let PV = [];
+function drawPages(el, srcs, o) {
+  const m = new Map(); srcs.forEach(d => allRows(d).forEach(r => { const k = pgKey(r.t); if (pages(r.t).length && o.see[k]) m.set(k, r.t); }));
+  PV = [...m]; el.hidden = !PV.length;
+  el.innerHTML = PV.length ? '<p class="mini">チェックを入れると、続きのページに進みます。</p>' + PV.map(([k, t], n) => {
+    const f = o.see[k].r || o.see[k].v; return '<label><input type="checkbox" data-p="' + n + '"' + (pick(k, t) ? ' checked' : '') + '><b>' + esc(t) + '</b><span class="pv">' + Object.keys(f).map(i => '<span><i>' + WD[i] + '</i>' + esc(f[i].join('・')) + '</span>').join('') + '</span></label>'; }).join('') : '';
+}
+const onPick = (el, draw) => el.addEventListener('change', e => { const n = e.target.dataset.p; if (n === undefined) return; PK[PV[n][0]] = e.target.checked; draw(); const c = el.querySelector('[data-p="' + n + '"]'); if (c) c.focus(); });
+const sameDays = () => [...$('dSameBox').querySelectorAll('[data-d][aria-pressed="true"]')].map(b => +b.dataset.d);
+function drawSame() { if ($('dSameBox').hidden) return; const to = sameDays(); $('dSameOK').disabled = !to.length; drawPages($('dPages'), [dayR(cur, D.i)], planDay(D.i, to, pick)); }
+onPick($('dBody'), drawSame);
 const moveDay = n => { if (!leaveDay()) return; const i = D.i + n; closeSheet($('daySheet')); render(); if (i < 0) openGoals(); else { if (!wide.matches && !whole) goCol(i + 1); openDay(i); } };
 $('dPrev').onclick = () => moveDay(-1);
 $('dNext').onclick = () => moveDay(1);
 
-$('btnCopy').onclick = () => { const p = addDays(cur, -7); let n = 0; change('', () => { D7.forEach(i => { n += addRows(cur, i, dayR(p, i)); }); return n ? '前の週から' + n + '件入れました' : '前の週と同じ予定が、もう入っています'; }); };
+const copyWeek = () => change('', () => copyMsg(applyPlan(cur, planWeek(pick)), '前の週から', '前の週と同じ予定が、もう入っています'));
+const drawCopy = () => { const p = addDays(cur, -7); drawPages($('cPages'), D7.map(i => dayR(p, i)), planWeek(pick)); };
+onPick($('cPages'), drawCopy);
+$('btnCopy').onclick = () => {   // ページ数のある予定があるときだけ、先に見せる
+  PK = {}; const o = planWeek(pick); if (!Object.keys(o.see).length || !o.add && !o.fix) return copyWeek();
+  drawCopy(); openSheet('copySheet');
+};
+$('copyOK').onclick = () => { closeSheet($('copySheet')); copyWeek(); };
 
 /* ══════════ 画像・印刷 ══════════ */
 let url = '';

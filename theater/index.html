@@ -242,6 +242,8 @@ main{max-width:680px;margin:0 auto;
 /* Loom はプレーヤーを差し替えられないので、Loom自身の画面をそのまま使う。
    おすすめ動画に流されるつくりではないので、これで問題ない */
 #loomfr{z-index:3}
+/* ヒラ録画は動画ファイルをそのまま流す（操作パネルは YouTube と同じものを使う） */
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
 /* iframe への直接タップを止め、YouTubeへ飛ばさない */
 .catch{position:absolute;inset:0;z-index:2}
 /* 一時停止するとYouTubeがタイトルとロゴを上に出すので、そこだけ隠す。
@@ -644,6 +646,7 @@ select{background:var(--surf2);border:1px solid var(--line2);border-radius:10px;
   <div class="stage" id="stage">
     <div class="vwrap" id="vwrap">
       <div id="yt"></div>
+      <video id="recv" class="hidden" playsinline preload="metadata"></video>
       <iframe id="loomfr" class="hidden" allowfullscreen
         allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -660,7 +663,7 @@ select{background:var(--surf2);border:1px solid var(--line2);border-radius:10px;
 <script>
 'use strict';
 /* ===================== 定数 ===================== */
-const VER = 68;
+const VER = 69;
 const K_PROG='th_prog', K_FAV='th_fav', K_CFG='th_cfg', K_CACHE='th_cache', K_ADM='th_adm',
       K_FOLD='th_folders', K_OUT='th_out', K_CHAP='th_chap', K_MAN='th_man', K_MYCH='th_mych',
       K_TOK='th_tok', K_OKAT='th_okat', K_AT='th_at', K_DAY='th_day', K_DGOAL='th_dgoal',
@@ -1027,6 +1030,7 @@ const catName = c => c === 'mych' ? 'マイチャンネル' : ((DATA.cats.find(x
 /* Loom のサムネイルは外から取れないので、代わりの絵を描く */
 const thumbHTML = id => isLoom(id)
   ? `<span class="lm">${ICO.play({s:20})}<b>Loom</b></span>`
+  : isRec(id) ? `<span class="lm">${ICO.play({s:20})}<b>ヒラ録画</b></span>`
   : `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">`;
 /* 動画の長さは videos.json に書かなくてよい。再生したときに覚える */
 const durOf = v => (prog[v.id] && prog[v.id].d) || v.sec || 0;
@@ -1268,12 +1272,18 @@ function ytId(s){
   s = String(s || '').trim();
   const l = s.match(/^loom:([0-9a-f]{32})$/) || s.match(/loom\.com\/(?:share|embed)\/([0-9a-f]{32})/);
   if(l) return 'loom:' + l[1];
+  /* ヒラ録画（hira-juku.github.io/#ドライブのID）は 'rec:' を付けて持つ */
+  const h = s.match(/^rec:([\w-]{20,60})$/) || s.match(/hira-juku\.github\.io\/[^#\s]*#([\w-]{20,60})/);
+  if(h) return 'rec:' + h[1];
   if(/^[\w-]{11}$/.test(s)) return s;
   const m = s.match(/(?:v=|\/embed\/|youtu\.be\/|\/live\/|\/shorts\/|\/v\/)([\w-]{11})/);
   return m ? m[1] : '';
 }
 const isLoom = id => String(id).startsWith('loom:');
+const isRec  = id => String(id).startsWith('rec:');
+const recUrl = id => 'https://hira-rec-video.yuki08173123.workers.dev/v/' + id.slice(4) + '?r=0';
 /* 資料が Discord の投稿（スライドのPDF）なら、ボタンの言い方を変える */
+const isSlideDoc = u => /^https:\/\/docs\.google\.com\/presentation\//.test(String(u || ''));
 const isPdfDoc = u => /^https:\/\/discord\.com\/channels\//.test(String(u || ''));
 
 /* ===================== 動画リストの取りこみ ===================== */
@@ -2528,7 +2538,8 @@ async function doUpd(){
 }
 
 /* ===================== 再生 ===================== */
-let player = null, playerReady = false, curId = '', tick = null, seeking = false, started = false;
+/* player は「いま使っているプレーヤー」。YouTube（ytP）か ヒラ録画（recP）のどちらかを指す */
+let player = null, playerReady = false, ytP = null, ytReady = false, curId = '', tick = null, seeking = false, started = false;
 
 /* YouTube の再生部品を読みこむ（1回だけ） */
 let ytLoading = null;
@@ -2543,13 +2554,90 @@ function loadYT(){
   });
   return ytLoading;
 }
+/* ヒラ録画のプレーヤー。YouTube のプレーヤーと同じ呼び方で動かせるようにして、
+   操作パネル・速さ・つづきから・回数・付箋・切り抜き・くり返しを そのまま使えるようにする */
+const recP = {
+  id:'', want:null, tries:0, dur:0, head:false,
+  get el(){ return $('#recv'); },
+  /* 指定の秒から読みこむ。#t=秒 を付けると、はじめからその場所だけを読む */
+  load(sec, play){
+    const e = this.el;
+    this.want = Math.max(0, sec || 0);
+    /* 録画のファイルは先頭の数秒だけ作りがちがい、頭から流したあとに飛ぶと
+       Chrome が映像を読めずに止まる（2026-12-28 実機で確認）。頭から流したかを覚えておく */
+    this.head = this.want < 5;
+    e.src = recUrl(this.id) + (this.tries ? '&n=' + this.tries : '') + (this.want ? '#t=' + this.want : '');
+    e.load();
+    e.playbackRate = e.defaultPlaybackRate = speedOf(this.id);
+    if(play) this.playVideo();
+  },
+  open(o, play){ this.id = o.videoId; this.tries = 0; this.dur = (prog[this.id] || {}).d || 0; this.load(o.startSeconds, play); },
+  loadVideoById(o){ this.open(o, true); },
+  cueVideoById(o){ this.open(o, false); },
+  playVideo(){
+    const id = this.id, p = this.el.play();
+    if(p && p.catch) p.catch(x => {
+      if(curId !== id || !x || x.name !== 'NotAllowedError') return;
+      $('#phint').textContent = 'もう一度 再生ボタンを押してください';
+      $('#phint').classList.remove('hidden'); $('#poster').classList.remove('hidden');
+    });
+  },
+  pauseVideo(){ this.el.pause(); },
+  seekTo(sec){
+    const e = this.el;
+    if(this.dur) sec = Math.min(sec, Math.max(0, this.dur - 0.3));
+    if(this.head || e.readyState < 1 || e.error) this.load(sec, !e.paused);   /* その場所から開き直す */
+    else e.currentTime = sec;
+  },
+  getCurrentTime(){ return this.want != null ? this.want : this.el.currentTime; },
+  getDuration(){ const d = this.el.duration; return isFinite(d) && d ? d : this.dur; },
+  getPlayerState(){ const e = this.el; return e.ended ? 0 : e.paused ? 2 : 1; },
+  setPlaybackRate(r){ this.el.playbackRate = this.el.defaultPlaybackRate = r; },
+  getVideoData(){ return { video_id:this.id }; },
+  close(){ const e = this.el; if(!this.id) return; this.id = ''; this.want = null;
+    e.pause(); e.removeAttribute('src'); e.load(); }
+};
+function bindRec(){
+  const e = recP.el, on = (ev, f) => e.addEventListener(ev, () => { if(isRec(curId) && recP.id === curId) f(); });
+  on('loadedmetadata', () => { recP.dur = recP.getDuration(); if(!seeking) drawTime(recP.getCurrentTime(), recP.dur); });
+  on('playing', () => {
+    const w = recP.want; recP.want = null;
+    if(w && Math.abs(e.currentTime - w) > 3) e.currentTime = w;   /* #t= が効かない端末のため */
+    onState({ data:1 });
+  });
+  on('timeupdate', () => { if(!e.paused && e.currentTime > 0 && recP.want == null && !e.seeking) recP.tries = 0; });
+  on('pause',   () => { if(!e.ended && !e.error) onState({ data:2 }); });
+  on('ended',   () => onState({ data:0 }));
+  on('error',   () => {
+    /* 途中で読みこみが切れたら、同じ場所から 2回まで入り直す */
+    const id = recP.id, at = recP.getCurrentTime();
+    stopTick();
+    if(recP.tries < 2){
+      recP.tries++;
+      setTimeout(() => { if(curId === id && recP.id === id) recP.load(at, true); }, 600);
+      return;
+    }
+    recP.tries = 0;
+    $('#phint').textContent = '読みこめませんでした。電波のよいところで、開き直してください';
+    $('#phint').classList.remove('hidden'); $('#poster').classList.remove('hidden');
+  });
+}
+/* 開く動画に合わせて、使うプレーヤーを切りかえる。使わない方は必ず止める（裏で音が鳴らないように） */
+function usePlayer(id){
+  const rec = isRec(id);
+  player = rec ? recP : ytP;
+  playerReady = rec ? true : ytReady;
+  $('#recv').classList.toggle('hidden', !rec);
+  if(rec){ try{ ytP && ytReady && ytP.pauseVideo(); }catch(e){} }
+  else recP.close();
+}
 async function makePlayer(){
   await loadYT();
-  if(player) return;
+  if(ytP) return;
   await new Promise(res => {
-    player = new YT.Player('yt', {
+    ytP = new YT.Player('yt', {
       host: 'https://www.youtube-nocookie.com',
-      videoId: curId,
+      videoId: (isRec(curId) || isLoom(curId)) ? undefined : curId,
       playerVars: {
         /* YouTube の画面を出さない。関連動画・ロゴ・キーボード操作もふさぐ */
         controls:0, rel:0, modestbranding:1, playsinline:1, disablekb:1,
@@ -2557,9 +2645,9 @@ async function makePlayer(){
         cc_load_policy: cfg.cc ? 1 : 0, cc_lang_pref:'ja'
       },
       events: {
-        onReady: () => { playerReady = true; applyCCSoon(); res(); },
-        onStateChange: onState,
-        onError: () => { $('#phint').classList.remove('hidden');
+        onReady: () => { ytReady = true; if(!isRec(curId)){ player = ytP; playerReady = true; applyCCSoon(); } res(); },
+        onStateChange: e => { if(player === ytP) onState(e); },
+        onError: () => { if(player !== ytP) return; $('#phint').classList.remove('hidden');
           $('#phint').textContent = 'この動画は再生できませんでした（限定公開の設定をご確認ください）'; }
       }
     });
@@ -2602,7 +2690,8 @@ function openPlay(id, push, opt){
   $('#pv').scrollTop = 0;
   document.body.style.overflow = 'hidden';
   $('#pvnm').textContent = catName(v.cat) || 'Theater';
-  if(isLoom(id)) $('#posterimg').removeAttribute('src');
+  usePlayer(id);
+  if(isLoom(id) || isRec(id)) $('#posterimg').removeAttribute('src');
   else $('#posterimg').src = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
   $('#poster').classList.remove('hidden');
   $('#scrim').classList.add('hidden');
@@ -2643,7 +2732,7 @@ function openPlay(id, push, opt){
          プレーヤーが動いている（1=再生中・3=読みこみ中）＝広告が流れている → 幕を外す。
          動いていない（-1・2・5）＝iPhoneの自動再生どめ → これまでどおりの案内。 */
       clearTimeout(adTimer);
-      adTimer = setTimeout(() => {
+      if(!isRec(id)) adTimer = setTimeout(() => {
         if(started || curId !== id) return;
         let st = -1;
         try{ st = player.getPlayerState(); }catch(e){}
@@ -2675,6 +2764,7 @@ function closePlay(){
   clearTimeout(adTimer); adOn = false;
   $('#loomfr').classList.add('hidden');
   $('#loomfr').removeAttribute('src');   /* これを消さないと裏で音が鳴り続ける */
+  recP.close();
   try{ player && player.pauseVideo(); }catch(e){}
   $('#pv').classList.add('hidden');
   $('#pv').classList.remove('exp','rot');
@@ -2705,7 +2795,7 @@ function adDone(){
   if(!isLoom(curId)) $('#catch').classList.remove('hidden');   /* 幕を戻す */
 }
 function onState(e){
-  const S = YT.PlayerState;
+  const S = { ENDED:0, PLAYING:1, PAUSED:2 };   /* YouTube と同じ番号 */
   if(e.data === S.PLAYING){
     started = true;
     adDone();                 /* 広告が終わって本編が始まった。幕を戻す */
@@ -2718,7 +2808,7 @@ function onState(e){
   }else if(e.data === S.PAUSED){
     /* 止めた瞬間にYouTubeの画面が出るので、すぐ幕をかける。
        ただし広告のあいだは、幕をかけると「スキップ」が隠れるので出さない */
-    if(!isLoom(curId) && !adOn) $('#scrim').classList.remove('hidden');
+    if(!isLoom(curId) && !isRec(curId) && !adOn) $('#scrim').classList.remove('hidden');
     saveNow(); stopTick(); showCtrl(true); drawCtrl();
   }else if(e.data === S.ENDED){
     stopTick();
@@ -2814,6 +2904,8 @@ function saveNow(){ saveDay();
   /* まだ一度も再生していないときは書きこまない。
      （iPhoneで自動再生されずに閉じたとき、つづきの位置が0で消えてしまうため） */
   if(!curId || !player || !playerReady || !started) return;
+  /* Loom の位置は Loom 側の知らせで覚えている。ここで書くと、前に見た YouTube の位置で上書きしてしまう */
+  if(isLoom(curId)){ saveProg(); return; }
   try{
     const t = player.getCurrentTime() || 0, d = player.getDuration() || 0;
     if(!d) return;
@@ -3026,12 +3118,26 @@ async function checkLoomVideo(id){
   return { ok:true, t:j.title || 'ヒラ先生の動画（Loom）' };
 }
 
+/* ヒラ録画は ヒラ先生だけが使う録画なので、持ち主の確認はいらない。動画として読めるかだけ確かめる */
+function checkRecVideo(id){
+  return new Promise(res => {
+    const e = document.createElement('video');
+    const end = r => { clearTimeout(t); e.onloadedmetadata = e.onerror = null; e.removeAttribute('src'); e.load(); res(r); };
+    const t = setTimeout(() => end({ ok:false, why:'net' }), 15000);
+    e.preload = 'metadata'; e.muted = true; e.playsInline = true;
+    e.onloadedmetadata = () => { const d = new Date();
+      end({ ok:true, t:`ヒラ録画（${d.getMonth() + 1}/${d.getDate()} に追加）` }); };
+    e.onerror = () => end({ ok:false, why: navigator.onLine === false ? 'net' : 'notfound' });
+    e.src = recUrl(id); e.load();
+  });
+}
+
 function askAddMych(after){
   openSheet(`
     <h3>マイチャンネルに動画を足す</h3>
     <div class="lead" style="margin:-4px 2px 10px;line-height:1.9">
       Theater に入っていない <b>ヒラ先生の動画</b>（個別のレビューなど）を、自分用に足せます。<br>
-      YouTube か Loom の URL を貼りつけてください。</div>
+      YouTube・ヒラ録画・Loom の URL を貼りつけてください。</div>
     <div class="fld"><input id="myUrl" type="url" inputmode="url" placeholder="https://youtu.be/… や https://www.loom.com/share/…"></div>
     <div class="lead" id="myMsg" style="margin-top:8px;min-height:1.6em"></div>
     <div class="acts" style="margin-top:10px">
@@ -3044,12 +3150,12 @@ function askAddMych(after){
     $('#myNo').onclick = closeSheet;
     $('#myOk').onclick = async () => {
       const id = ytId($('#myUrl').value);
-      if(!id) return msg('YouTube か Loom の URL を貼りつけてください。');
+      if(!id) return msg('YouTube・ヒラ録画・Loom の URL を貼りつけてください。');
       if(DATA.videos.some(v => v.id === id)) return msg('この動画は もう Theater に入っています。「さがす」から見られます。');
       if(mych.some(m => m.id === id)) return msg('この動画は もうマイチャンネルに入っています。');
       if(mych.length >= MAX_MYCH) return msg(`マイチャンネルは ${MAX_MYCH}本までです。`);
       msg('確かめています…');
-      const c = isLoom(id) ? await checkLoomVideo(id) : await checkHiraVideo(id);
+      const c = isRec(id) ? await checkRecVideo(id) : isLoom(id) ? await checkLoomVideo(id) : await checkHiraVideo(id);
       if(!c.ok){
         return msg(({
           other:   `この動画は <b>${esc(c.who) || 'ほかの人'}</b> さんのチャンネルの動画なので、足せません。<br>マイチャンネルには ヒラ先生の動画と、ヒラ先生が許可した動画だけ足せます。<br>どうしても入れたい動画があれば、ヒラ先生に相談してください。`,
@@ -3561,9 +3667,10 @@ function drawBody(){
       <b>回数のカウント・つづきから・付箋は使えます。</b>
       速さの切りかえだけは Loom の画面の中（右下）で行ってください。</div>` : ''}
     ${v.doc ? `<a class="btn" id="docbtn" href="${esc(v.doc)}" target="_blank" rel="noopener" style="margin-top:14px">
-      ${ICO.book({s:18})}<span>${isPdfDoc(v.doc) ? 'この動画のスライド（PDF）を見る' : 'この動画のテキストを見る'}</span></a>
+      ${ICO.book({s:18})}<span>${isPdfDoc(v.doc) ? 'この動画のスライド（PDF）を見る' : isSlideDoc(v.doc) ? 'この動画のスライドを見る' : 'この動画のテキストを見る'}</span></a>
       <div class="lead" style="margin-top:6px">${isPdfDoc(v.doc)
         ? 'Discord の投稿が開きます。そこから PDF を見たり、保存したりできます。'
+        : isSlideDoc(v.doc) ? '動画で使ったスライドです（別の画面で開きます）。'
         : '動画の内容を1枚にまとめたものです（別の画面で開きます）。'}</div>` : ''}
     ${v.d ? `<div class="desc">${esc(v.d)}</div>` : ''}
     ${canReview(v.id) ? `<div class="sec"><h2>ふりかえり</h2></div>
@@ -4053,6 +4160,7 @@ async function boot(){
   $$('#tabin .tab').forEach(b => b.onclick = () => go(b.dataset.tab));
   $('#pvback').innerHTML = ICO.back({ s:20 });
   $('#bigplay').innerHTML = ICO.play({ s:26 });
+  bindRec();
   $('#pvback').onclick = () => { closePlay(); try{ history.back(); }catch(e){} };
 
   /* 動画の上をタップ = 操作パネルの出し入れ。YouTubeへは絶対に飛ばさない */
@@ -4062,7 +4170,7 @@ async function boot(){
   };
   $('#bigplay').onclick = async () => {
     $('#phint').classList.add('hidden');
-    await makePlayer();
+    if(!isRec(curId)) await makePlayer();   /* ヒラ録画は待たずに再生（iPhoneは待つと再生が止められる） */
     try{
       if(player.getVideoData && player.getVideoData().video_id !== curId){
         player.loadVideoById({ videoId:curId, startSeconds:startSecOf(vid(curId)) });

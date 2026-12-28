@@ -58,6 +58,10 @@ var JUKU_PREFIX = 'JK';
 var SHEET_LICENSES = 'licenses';
 var SHEET_DEVICES = 'devices';
 var SHEET_LOG = 'log';
+var SHEET_HITS = 'hits';
+
+/** 人数を数える段階（common/eiken-count.js と同じ）：販売ページを開いた・1日目を始めた・1日目を終えた・購入ボタンを押した */
+var HIT_STEPS = ['shop', 'start', 'done', 'buy'];
 
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k) || ''; }
 function support_() { return prop_('SUPPORT_EMAIL') || '（問い合わせ先が未設定です）'; }
@@ -71,6 +75,7 @@ function setup() {
   ensureSheet_(ss, SHEET_LICENSES, ['code', 'type', 'grade', 'status', 'email', 'stripe_session_id', 'issued_at', 'revoked_at', 'note']);
   ensureSheet_(ss, SHEET_DEVICES, ['code', 'device_id', 'first_seen', 'last_seen', 'user_agent', 'grade']);
   ensureSheet_(ss, SHEET_LOG, ['timestamp', 'action', 'code', 'detail']);
+  ensureSheet_(ss, SHEET_HITS, ['timestamp', 'step', 'grade']);
 
   var key = prop_('STRIPE_KEY');
   if (!key) Logger.log('【未設定】スクリプトプロパティ STRIPE_KEY がありません。購入の確認ができません。');
@@ -100,6 +105,17 @@ function doGet(e) {
   if (action === 'verify') return jsonOut_(verifyLicense_(p.code, p.grade, p.device, p.ua));
   if (action === 'ping') return jsonOut_({ ok: true });
   return htmlPage_('ページが見つかりません', '<p>お探しの内容は見つかりませんでした。</p>');
+}
+
+/** 人数を数える（2026-12-28）。書くのは日時・段階・級だけ。購入の処理とは別の入り口で、鍵（LockService）も使わない */
+function doPost(e) {
+  var p = (e && e.parameter) || {};
+  if (p.action !== 'hit') return jsonOut_({ ok: false });
+  var step = String(p.step || ''), grade = String(p.grade || '');
+  if (HIT_STEPS.indexOf(step) < 0) return jsonOut_({ ok: false });
+  if (grade !== 'top' && Object.keys(GRADES).indexOf(grade) < 0) return jsonOut_({ ok: false });
+  sheet_(SHEET_HITS).appendRow([new Date(), step, grade]);
+  return jsonOut_({ ok: true });
 }
 
 // ===== 購入 → コード発行 =========================================

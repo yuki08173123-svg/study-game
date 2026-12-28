@@ -57,6 +57,7 @@ def build(g, tpl):
     # アプリと画像の場所（このページは eiken/<slug>/ にある）
     s = s.replace("../eiken-3/", f"../../{app}/")
     s = s.replace('src="img/', 'src="img/')
+    s = sub(s, '<script src="../common/eiken-count.js?v=1" data-shop="top">', f'<script src="../../common/eiken-count.js?v=1" data-shop="{app}">')   # 人数を数える
     # ヒーロー
     s = sub(s, '<a class="brand" href="#top">', '<a class="brand" href="../">')
     s = sub(s, ">英検 単熟語アプリ</a>", f">英検{nm} 単熟語アプリ</a>")

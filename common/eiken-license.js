@@ -63,6 +63,9 @@
     return fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); });
   }
 
+  /** 販売の人数を数える（common/eiken-count.js）。読みこめていないときは何もしない */
+  function count(step) { if (CFG && window.EIKEN_COUNT) EIKEN_COUNT.hit(step, CFG.grade); }
+
   function reasonText(reason) {
     if (reason === 'grade') return 'このコードは別の級のものです。' + CFG.name + ' のコード（' + PREFIX[CFG.grade] + '- から始まる）を入れてください。';
     if (reason === 'notfound') return 'そのコードは見つかりませんでした。もう一度ご確認ください。';
@@ -83,6 +86,7 @@
       if (API.unlocked() || !ids) return ids;
       var n = FREE[book] || 0;
       var ok = ids.filter(function (i) { return i < n; });
+      if (ok.length) count('start');
       if (ok.length === ids.length) return ids;
       if (!ok.length) { API.showBuy(); return null; }
       if (window.toast) toast('無料の分（' + n + (book === 'i' ? '個' : '語') + 'まで）だけにしました');
@@ -92,6 +96,7 @@
     /** 無料の1日分を終えた人に出すカード（テストの結果・「今日」の画面）。o = { free, words, idioms, exam } */
     nextHTML: function (o) {
       if (API.unlocked()) return '';
+      count('done');
       return '<div class="card" style="border-color:var(--gold);background:var(--gold-soft);text-align:left"><h3>無料の' + esc(o.free) + 'が終わりました</h3>'
         + '<p style="margin:6px 0 0">' + esc(o.exam) + '続きは、' + esc(CFG.name.replace(/ .*/, '')) + 'の単語' + o.words.toLocaleString() + '語と熟語' + o.idioms + '個が全部使えて <b>980円（税込）</b>。買い切りで、月額はかかりません。</p>'
         + '<p class="dim" style="margin:6px 0 0">いままでの記録は、そのまま残ります。</p>'
@@ -143,6 +148,7 @@
       CFG = cfg;
       if (cfg.free) FREE = cfg.free;   // 級ごとの1日目の数（例：5級は単語100語・熟語25個）。書かなければ 200語・50個
       if (cfg.off) LICENSE_URL = '';   // 販売を始める前の級は off:true（ゲートは何もしない）。販売開始のときに off を消す
+      if (LICENSE_URL) { var sc = document.createElement('script'); sc.src = '../common/eiken-count.js?v=1'; document.head.appendChild(sc); }
       var l = readLic();
       if (LICENSE_URL && l && l.code && Date.now() - (l.at || 0) > RECHECK_DAYS * 86400000) {
         verify(l.code).then(function (res) {

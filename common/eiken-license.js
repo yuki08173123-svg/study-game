@@ -89,13 +89,22 @@
       return ok;
     },
 
+    /** 無料の1日分を終えた人に出すカード（テストの結果・「今日」の画面）。o = { free, words, idioms, exam } */
+    nextHTML: function (o) {
+      if (API.unlocked()) return '';
+      return '<div class="card" style="border-color:var(--gold);background:var(--gold-soft);text-align:left"><h3>無料の' + esc(o.free) + 'が終わりました</h3>'
+        + '<p style="margin:6px 0 0">' + esc(o.exam) + '続きは、' + esc(CFG.name.replace(/ .*/, '')) + 'の単語' + o.words.toLocaleString() + '語と熟語' + o.idioms + '個が全部使えて <b>980円（税込）</b>。買い切りで、月額はかかりません。</p>'
+        + '<p class="dim" style="margin:6px 0 0">いままでの記録は、そのまま残ります。</p>'
+        + '<button class="btn" data-el="buy" style="margin-top:12px">続きを使う</button></div>';
+    },
+
     /** 購入の案内とコードの入力 */
     showBuy: function () {
       var bg = window.sheet('<h2>2日目からは購入して使えます</h2>'
         + '<p>' + esc(CFG.name) + ' は、最初の1日分（単語' + FREE.w + '語・熟語' + FREE.i + '個）を無料で使えます。'
         + 'その先を使うには、購入したときに出るコードを入れてください。</p>'
         + '<p class="dim">980円（税込）・買い切り・月額なし。1つのコードで5台まで使えます。いままでの記録はそのまま残ります。</p>'
-        + '<a class="btn" href="' + SHOP_URL + CFG.grade.replace('eiken-', '') + '/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">購入ページを開く</a>'
+        + '<a class="btn" href="' + SHOP_URL + CFG.grade.replace('eiken-', '') + '/#' + CFG.grade + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">購入ページを開く</a>'
         + '<div style="margin-top:18px;font-weight:600">コードを持っている人</div>'
         + '<input id="elCode" type="text" inputmode="latin" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"'
         + ' placeholder="' + PREFIX[CFG.grade] + '-XXXX-XXXX" maxlength="14" style="width:100%;box-sizing:border-box;margin-top:6px;padding:13px 10px;font-size:18px;text-align:center;letter-spacing:.08em;border-radius:12px;border:1px solid #ccc">'

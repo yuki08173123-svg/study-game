@@ -919,7 +919,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 
-const VER = 21;
+const VER = 22;
 /* ===================== 使う人（兄弟で1台） =====================
    1人目は今までの保存場所のまま（記録はそのまま残る）。2人目からは保存の名前のうしろに「__id」をつけて分ける。
    切りかえたらページを読みなおす。レベル・仕分け・計画・記録・タイマーはすべて人ごと。 */
@@ -2653,7 +2653,7 @@ function eikenMerge(k, lr, rr, remNewer){
   const xpOut = (o) => { o.xp = Math.max(nw.xp || 0, od.xp || 0);
     o.xpDay = { ...(od.xpDay || {}) }; Object.entries(nw.xpDay || {}).forEach(([d, v]) => { o.xpDay[d] = Math.max(o.xpDay[d] || 0, v); });
     o.guideSeen = !!(nw.guideSeen || od.guideSeen); return o; };
-  if(!/_(w|i)_v3/.test(k)) return JSON.stringify(xpOut({ ...od, ...nw }));      // レベル（COMMON）
+  if(!/_(w|i)_v\d/.test(k)) return JSON.stringify(xpOut({ ...od, ...nw }));      // レベル（COMMON）
   if((a.resetAt || 0) !== (b.resetAt || 0)) return JSON.stringify(xpOut({ ...((a.resetAt || 0) > (b.resetAt || 0) ? a : b) }));
   const out = { ...od, ...nw };
   const cnt = x => x ? (x.c || 0) + (x.x || 0) + (x.ex ? .5 : 0) + (x.srt ? .5 : 0) : -1;

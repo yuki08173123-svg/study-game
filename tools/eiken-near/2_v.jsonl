@@ -32,8 +32,8 @@
 {"k": "起こる・現れる・生じる", "w": ["1086:occur", "655:arise", "62:emerge", "1114:exist", "1043:unfold"]}
 {"k": "謝る・告白・認める", "w": ["26:apologize", "1067:confess", "541:admit", "145:acknowledge", "77:grant", "606:declare", "555:approve"]}
 {"k": "不足・奪う", "w": ["27:lack", "663:deprive", "1107:strip", "631:seize", "573:capture"]}
-{"k": "修正・変更・改訂", "w": ["29:modify", "111:revise", "147:alter", "536:adjust", "40:transform", "51:convert", "41:vary", "532:adapt", "563:rewrite", "558:reshape", "1020:rearrange", "552:redesign", "1025:refine", "1024:reconsider"]}
-{"k": "変える・変形・作り変える", "w": ["40:transform", "51:convert", "558:reshape", "147:alter", "29:modify", "66:evolve", "560:restructure", "556:reorganize", "110:reverse", "534:modernize", "532:adapt"]}
+{"k": "修正・変更・改訂", "w": ["29:modify", "111:revise", "147:alter", "536:adjust", "40:transform", "51:convert", "41:vary", "532:adapt", "563:rewrite", "1020:rearrange", "552:redesign", "1025:refine", "1024:reconsider"]}
+{"k": "変える・変形・作り変える", "w": ["40:transform", "51:convert", "147:alter", "29:modify", "66:evolve", "560:restructure", "110:reverse", "534:modernize", "532:adapt"]}
 {"k": "近代化・革新・進歩", "w": ["534:modernize", "521:innovate", "66:evolve", "654:advance", "134:upgrade", "1025:refine", "101:renovate", "1015:mature"]}
 {"k": "改良・高める・豊かにする", "w": ["134:upgrade", "64:enhance", "1025:refine", "152:boost", "614:enrich", "1093:polish", "122:strengthen", "1026:promote", "1011:intensify"]}
 {"k": "強化・強める", "w": ["122:strengthen", "553:reinforce", "64:enhance", "1011:intensify", "152:boost", "577:supplement", "1042:tighten", "169:deepen", "125:sustain"]}
@@ -57,7 +57,7 @@
 {"k": "保護・保存・守る", "w": ["47:conserve", "63:preserve", "619:defend", "141:maintain", "108:retain", "125:sustain"]}
 {"k": "維持・続く・残る", "w": ["141:maintain", "125:sustain", "108:retain", "627:persist", "63:preserve", "107:resume", "96:proceed", "1109:remain", "612:endure", "545:prolong"]}
 {"k": "建設・再建", "w": ["48:construct", "1023:rebuild", "551:reconstruct", "18:establish", "560:restructure", "651:assemble"]}
-{"k": "再編・再構築・並べかえ", "w": ["556:reorganize", "560:restructure", "558:reshape", "1020:rearrange", "1023:rebuild", "551:reconstruct", "552:redesign", "557:reset", "101:renovate"]}
+{"k": "再編・再構築・並べかえ", "w": ["560:restructure", "1020:rearrange", "1023:rebuild", "551:reconstruct", "552:redesign", "557:reset", "101:renovate"]}
 {"k": "消費・使い果たす・食べる", "w": ["49:consume", "672:exhaust", "669:drain", "500:digest", "1049:starve", "540:overuse"]}
 {"k": "使う・利用・活用", "w": ["591:utilize", "508:exploit", "1118:employ", "540:overuse", "644:abuse", "1110:tap", "530:maximize", "1099:resort"]}
 {"k": "使いすぎ・乱用・虐待", "w": ["540:overuse", "644:abuse", "508:exploit", "542:overwork", "645:bully"]}
@@ -69,7 +69,7 @@
 {"k": "減る・減らす・下げる", "w": ["53:decline", "610:decrease", "526:lessen", "1014:lower", "114:shrink", "567:shorten", "531:minimize", "594:weaken", "1113:trim", "1127:dip", "1073:descend", "510:fade", "172:depress"]}
 {"k": "断る・拒否・否定", "w": ["53:decline", "90:reject", "1123:deny", "664:dismiss", "506:exclude", "146:oppose"]}
 {"k": "預ける・蓄える・たまる", "w": ["56:deposit", "600:accumulate", "1140:stock"]}
-{"k": "強調", "w": ["58:emphasize", "515:highlight", "588:underline", "68:exaggerate", "123:insist"]}
+{"k": "強調", "w": ["58:emphasize", "515:highlight", "68:exaggerate", "123:insist"]}
 {"k": "誇張・自慢", "w": ["68:exaggerate", "1057:boast"]}
 {"k": "思いとどまらせる・落胆", "w": ["61:discourage", "172:depress", "1002:frustrate", "173:devastate"]}
 {"k": "明らかにする・暴露", "w": ["72:reveal", "157:clarify", "71:expose", "1043:unfold", "116:specify", "1055:betray", "62:emerge", "1067:confess", "1105:release"]}
@@ -168,7 +168,7 @@
 {"k": "操縦・導く・航海", "w": ["535:navigate", "1037:steer", "1004:govern", "1065:command"]}
 {"k": "追い越す・襲う", "w": ["539:overtake", "631:seize", "84:invade", "543:precede"]}
 {"k": "先行・優先", "w": ["543:precede", "544:prioritize", "58:emphasize"]}
-{"k": "重視・優先・大切にする", "w": ["544:prioritize", "58:emphasize", "1064:cherish", "515:highlight", "588:underline"]}
+{"k": "重視・優先・大切にする", "w": ["544:prioritize", "58:emphasize", "1064:cherish", "515:highlight"]}
 {"k": "充電・回復・元気", "w": ["549:recharge", "86:recover", "1027:regain", "562:revive", "99:restore", "121:stimulate", "1047:activate"]}
 {"k": "活性化・作動・始める", "w": ["1047:activate", "121:stimulate", "1137:launch", "133:trigger", "640:accelerate", "14:enable", "547:prompt"]}
 {"k": "促進・加速", "w": ["1026:promote", "640:accelerate", "121:stimulate", "152:boost", "654:advance", "547:prompt"]}
@@ -266,11 +266,11 @@
 {"k": "強く求める", "w": ["135:urge", "624:demand", "123:insist", "1065:command", "578:claim", "621:impose"]}
 {"k": "解散・解放", "w": ["1105:release", "664:dismiss", "1028:relieve", "666:dissolve"]}
 {"k": "似ている・相当", "w": ["67:resemble", "661:correspond", "1100:represent"]}
-{"k": "分類・整理", "w": ["158:classify", "156:categorize", "556:reorganize", "1020:rearrange", "572:standardize", "607:coordinate"]}
+{"k": "分類・整理", "w": ["158:classify", "156:categorize", "1020:rearrange", "572:standardize", "607:coordinate"]}
 {"k": "あきらめる・手放す", "w": ["143:abandon", "1039:surrender", "142:yield", "103:resign", "139:withdraw", "112:sacrifice"]}
 {"k": "投げる・放つ", "w": ["1061:cast", "1112:toss", "1137:launch", "639:emit", "1105:release"]}
 {"k": "使いこなす", "w": ["1065:command", "529:master", "1069:conquer", "611:dominate"]}
-{"k": "改造", "w": ["51:convert", "101:renovate", "40:transform", "558:reshape", "134:upgrade", "552:redesign"]}
+{"k": "改造", "w": ["51:convert", "101:renovate", "40:transform", "134:upgrade", "552:redesign"]}
 {"k": "発する・起こす", "w": ["639:emit", "23:generate", "142:yield", "131:transmit"]}
 {"k": "害する・損なう", "w": ["1045:wound", "119:spoil", "92:offend", "622:infect", "1106:strain", "594:weaken", "1128:endanger", "605:compromise", "644:abuse", "1:pollute"]}
 {"k": "説得・動機づけ", "w": ["1072:persuade", "104:convince", "1017:motivate", "647:inspire", "547:prompt", "121:stimulate"]}

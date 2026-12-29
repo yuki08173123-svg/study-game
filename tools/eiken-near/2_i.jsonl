@@ -46,7 +46,7 @@
 {"k": "埋め合わせ・取り戻す", "w": ["29:make up for ~", "254:take back ~", "328:recover from ~", "258:take the place of ~"]}
 {"k": "最大限に利用・利用できる・得をする", "w": ["30:make the most of ~", "295:have access to ~", "307:benefit from ~", "231:pick on ~"]}
 {"k": "〜させない・妨げる", "w": ["31:keep A from ~ing", "34:stop A from ~ing", "334:interfere with ~", "207:hold back ~", "244:put pressure on ~"]}
-{"k": "昼寝・休む・ひと息", "w": ["32:take a nap", "373:catch one's breath", "366:settle down"]}
+{"k": "昼寝・休む・ひと息", "w": ["32:take a nap", "373:catch one's breath"]}
 {"k": "我慢する", "w": ["33:put up with ~", "196:settle for ~", "199:go without ~", "225:make do with ~", "191:stand up to ~", "207:hold back ~"]}
 {"k": "我慢できない・〜せずにいられない", "w": ["390:lose one's patience", "35:cannot help ~ing"]}
 {"k": "〜せざるを得ない・せずにいられない", "w": ["38:have no choice but to do", "35:cannot help ~ing"]}
@@ -66,7 +66,7 @@
 {"k": "暗記・口コミ", "w": ["50:by heart", "157:by word of mouth"]}
 {"k": "直面・立ち向かう", "w": ["51:in the face of ~", "348:be faced with ~", "187:face up to ~", "191:stand up to ~", "255:cope with ~"]}
 {"k": "〜に関係なく・〜にもかかわらず・たとえ", "w": ["74:regardless of ~", "138:no matter what ~", "139:whether or not ~", "51:in the face of ~"]}
-{"k": "くつろいで・落ち着く・緊張をほぐす", "w": ["54:at ease", "366:settle down", "257:break the ice", "364:keep one's balance"]}
+{"k": "くつろいで・落ち着く・緊張をほぐす", "w": ["54:at ease", "257:break the ice", "364:keep one's balance"]}
 {"k": "頼る・信頼する・当てにする", "w": ["56:rely on ~", "58:fall back on ~", "60:count on ~", "271:turn to ~", "351:have faith in ~", "355:have confidence in ~"]}
 {"k": "独立している・頼らない", "w": ["370:be independent of ~", "43:on one's own", "367:be free from ~"]}
 {"k": "ある意味では・ある程度", "w": ["59:in a way", "251:to some extent", "121:more or less", "55:on average"]}
@@ -102,7 +102,7 @@
 {"k": "困って・なすがまま", "w": ["83:at a loss", "140:at the mercy of ~", "244:put pressure on ~"]}
 {"k": "無作為・急に", "w": ["85:at random", "144:out of the blue"]}
 {"k": "時々", "w": ["86:at times", "120:now and then", "391:on and off"]}
-{"k": "何度も・必ず", "w": ["179:time and again", "397:without fail", "86:at times"]}
+{"k": "何度も・必ず", "w": ["179:time and again", "86:at times"]}
 {"k": "一目で・その場で", "w": ["88:at first sight", "372:on the spot", "148:on short notice", "380:in person"]}
 {"k": "効力を生じる・有効", "w": ["89:come into effect", "259:take effect", "392:in effect", "331:make a difference"]}
 {"k": "〜経由・〜によって・手段", "w": ["92:by way of ~", "247:by means of ~"]}
@@ -137,7 +137,7 @@
 {"k": "限られている・〜に特有", "w": ["136:be confined to ~", "127:be native to ~", "132:be peculiar to ~"]}
 {"k": "原産・特有", "w": ["127:be native to ~", "132:be peculiar to ~"]}
 {"k": "専念・専門・限定", "w": ["279:specialize in ~", "309:concentrate on ~", "365:be committed to ~"]}
-{"k": "立ち寄る", "w": ["126:drop in", "362:drop by", "160:come by ~"]}
+{"k": "立ち寄る", "w": ["126:drop in", "160:come by ~"]}
 {"k": "言うまでもなく・当然", "w": ["129:not to mention ~", "130:needless to say", "155:no wonder ~", "238:take ~ for granted", "375:may well do"]}
 {"k": "〜と一緒に・〜に加えて", "w": ["143:along with ~", "389:apart from ~", "129:not to mention ~", "270:side by side"]}
 {"k": "〜を除いて・〜ではなく", "w": ["389:apart from ~", "128:rather than ~", "2:rule out ~"]}
@@ -155,8 +155,8 @@
 {"k": "遅れずについていく・匹敵・競争", "w": ["211:keep pace with ~", "337:compete with ~", "363:be superior to ~"]}
 {"k": "かかる・うつる", "w": ["158:come down with ~", "349:break out", "227:pass on ~", "346:be exposed to ~", "106:be prone to ~"]}
 {"k": "手に入れる・利用できる", "w": ["160:come by ~", "295:have access to ~", "72:take credit for ~", "168:bring in ~"]}
-{"k": "接触する・出会う", "w": ["163:come into contact with ~", "280:bump into ~", "353:run into ~", "358:come across ~", "346:be exposed to ~"]}
-{"k": "偶然出会う", "w": ["280:bump into ~", "353:run into ~", "358:come across ~", "288:catch sight of ~"]}
+{"k": "接触する・出会う", "w": ["163:come into contact with ~", "280:bump into ~", "358:come across ~", "346:be exposed to ~"]}
+{"k": "偶然出会う", "w": ["280:bump into ~", "358:come across ~", "288:catch sight of ~"]}
 {"k": "試す・試行錯誤", "w": ["161:trial and error", "267:try out ~"]}
 {"k": "回復・乗り越える", "w": ["162:get over ~", "328:recover from ~", "192:get by", "255:cope with ~"]}
 {"k": "長所短所・浮き沈み", "w": ["165:pros and cons", "170:ups and downs"]}
@@ -179,16 +179,16 @@
 {"k": "奪う・乗っ取る", "w": ["313:deprive A of B", "78:take over ~"]}
 {"k": "期待に応える・役割を果たす", "w": ["215:live up to ~", "335:play a role in ~"]}
 {"k": "やり直す・復習・慣れる", "w": ["218:brush up on ~", "237:run over ~", "252:get the hang of ~"]}
-{"k": "慣れる・適応する", "w": ["330:adapt to ~", "332:adjust to ~", "252:get the hang of ~", "366:settle down"]}
+{"k": "慣れる・適応する", "w": ["330:adapt to ~", "332:adjust to ~", "252:get the hang of ~"]}
 {"k": "変える・違いを生む", "w": ["326:convert A into B", "331:make a difference", "323:substitute A for B"]}
-{"k": "注意・用心・意識", "w": ["221:look out for ~", "278:take precautions", "342:be conscious of ~", "261:catch one's eye"]}
+{"k": "注意・用心・意識", "w": ["221:look out for ~", "278:take precautions", "342:be conscious of ~", "261:catch one's eye", "353:watch out for ~"]}
 {"k": "説得・圧力・理解させる", "w": ["222:talk A into ~ing", "244:put pressure on ~", "190:get across ~"]}
 {"k": "役立つ・貢献する・利益", "w": ["223:make for ~", "264:contribute to ~", "325:make a contribution to ~", "307:benefit from ~"]}
 {"k": "貢献・役割", "w": ["264:contribute to ~", "325:make a contribution to ~", "335:play a role in ~", "331:make a difference", "72:take credit for ~"]}
 {"k": "ひっくり返す・向く・背を向ける", "w": ["272:turn over ~", "271:turn to ~", "248:turn one's back on ~"]}
 {"k": "気を失う・倒れる", "w": ["228:pass out", "158:come down with ~", "265:lose heart"]}
 {"k": "車を寄せる・車でひく・降りる", "w": ["232:pull over", "237:run over ~", "209:step down"]}
-{"k": "ひく・ぶつかる", "w": ["237:run over ~", "280:bump into ~", "353:run into ~"]}
+{"k": "ひく・ぶつかる", "w": ["237:run over ~", "280:bump into ~"]}
 {"k": "損害を与える・傷つける", "w": ["273:do damage to ~", "312:take offense at ~", "276:wipe out ~"]}
 {"k": "確保する・予約・とっておく", "w": ["245:set aside ~", "202:put aside ~", "369:save up ~"]}
 {"k": "成る・構成", "w": ["260:consist of ~", "356:be made up of ~", "357:be composed of ~", "352:be equipped with ~"]}
@@ -206,7 +206,7 @@
 {"k": "もうける・利益・財産", "w": ["316:make a fortune", "307:benefit from ~", "168:bring in ~", "369:save up ~"]}
 {"k": "例外・免除", "w": ["321:make an exception", "123:be exempt from ~", "389:apart from ~"]}
 {"k": "距離を置く・連絡が途絶える", "w": ["359:keep one's distance", "322:lose touch with ~", "248:turn one's back on ~", "389:apart from ~"]}
-{"k": "触れる・さらされる・直面", "w": ["346:be exposed to ~", "163:come into contact with ~", "348:be faced with ~", "353:run into ~"]}
+{"k": "触れる・さらされる・直面", "w": ["346:be exposed to ~", "163:come into contact with ~", "348:be faced with ~"]}
 {"k": "手の届かない・見えない・不可能", "w": ["341:out of reach", "107:out of sight", "150:out of the question"]}
 {"k": "自信・信頼", "w": ["355:have confidence in ~", "351:have faith in ~"]}
 {"k": "責任がある・〜のせいにする", "w": ["393:at fault", "306:attribute A to B", "256:take charge of ~", "236:on duty"]}
@@ -221,9 +221,9 @@
 {"k": "率先・発言権・態度を示す", "w": ["282:take the initiative", "333:have a say in ~", "299:take a stand"]}
 {"k": "興味・関連", "w": ["308:take an interest in ~", "350:be associated with ~", "297:have something to do with ~"]}
 {"k": "無視・軽視・見て見ぬふり", "w": ["245:set aside ~", "230:make light of ~", "248:turn one's back on ~", "219:look through ~", "285:lose sight of ~"]}
-{"k": "根づく・定住する", "w": ["294:take root", "366:settle down"]}
 {"k": "あきらめる・屈服・落胆", "w": ["167:give in", "200:give in to ~", "265:lose heart", "100:drop out of ~"]}
 {"k": "明らかにする・発覚", "w": ["93:come to light", "171:bring out ~", "82:point out ~", "25:figure out ~"]}
 {"k": "遮断・中止・止める", "w": ["177:cut off ~", "16:call off ~", "22:put an end to ~", "34:stop A from ~ing", "207:hold back ~"]}
 {"k": "考慮に入れて・考慮する", "w": ["153:in light of ~", "233:take ~ into account", "262:take ~ into consideration", "266:think over ~"]}
 {"k": "ふつうは・たいていは", "w": ["3:as a general rule", "79:as a rule", "90:by and large", "318:on the whole", "384:for the most part", "55:on average", "86:at times"]}
+{"k": "今までずっと・それ以来", "w": ["366:ever since", "4:up until now"]}

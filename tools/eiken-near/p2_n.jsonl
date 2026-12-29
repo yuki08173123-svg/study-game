@@ -48,7 +48,7 @@
 {"k": "温度・気候・熱", "w": ["245:temperature", "255:climate", "375:degree", "1300:fever"]}
 {"k": "伝統・慣習・習慣・遺産", "w": ["246:tradition", "371:custom", "269:habit", "792:heritage", "888:routine", "296:rule"]}
 {"k": "習慣・日課", "w": ["269:habit", "888:routine", "371:custom", "814:lifestyle", "391:pattern"]}
-{"k": "困難・難題・問題・迷惑", "w": ["247:trouble", "384:difficulty", "252:challenge", "841:pain", "791:headache", "1289:crisis", "912:stress", "957:mess", "1240:task", "1245:threat"]}
+{"k": "困難・難題・問題・迷惑", "w": ["247:trouble", "384:difficulty", "252:challenge", "841:pain", "791:headache", "1289:crisis", "912:stress", "957:mess", "1240:task", "1245:threat", "1320:inconvenience"]}
 {"k": "危機・緊急事態・危険・脅威", "w": ["1289:crisis", "760:emergency", "885:risk", "1245:threat", "247:trouble", "386:disaster", "916:adventure"]}
 {"k": "災害・事故・惨事", "w": ["386:disaster", "312:accident", "1289:crisis", "247:trouble", "760:emergency", "1261:violence"]}
 {"k": "天災", "w": ["386:disaster", "753:earthquake", "780:flood", "417:typhoon", "416:storm", "752:drought"]}
@@ -96,7 +96,7 @@
 {"k": "景色・光景・場面", "w": ["423:sight", "808:landscape", "972:scenery", "892:scene", "1262:vision"]}
 {"k": "名所・目印・記念碑", "w": ["1311:landmark", "825:monument", "1236:symbol", "909:statue", "901:signal", "333:attraction"]}
 {"k": "像・画像・写真・図", "w": ["795:image", "909:statue", "848:photograph", "779:figure", "1236:symbol", "921:cartoon"]}
-{"k": "記念・お土産", "w": ["324:anniversary", "825:monument", "1320:souvenir"]}
+{"k": "記念・お土産", "w": ["324:anniversary", "825:monument"]}
 {"k": "式・行事・儀式", "w": ["345:ceremony", "833:occasion", "789:graduation", "324:anniversary"]}
 {"k": "知識・理解・感覚・知能", "w": ["273:knowledge", "897:sense", "1280:brain"]}
 {"k": "薬・錠剤・ワクチン・治療", "w": ["276:medicine", "1323:tablet", "1325:vaccine", "1252:treatment", "1316:pharmacy", "347:chemical"]}
@@ -253,7 +253,7 @@
 {"k": "理論・原則・法則", "w": ["1244:theory", "809:law", "296:rule"]}
 {"k": "信頼・自信・勇気", "w": ["1334:confidence", "1335:courage", "895:security"]}
 {"k": "想像・視力・見ること", "w": ["1262:vision", "423:sight", "795:image"]}
-{"k": "宝石・お土産・贈り物", "w": ["1309:jewelry", "1320:souvenir", "1251:treasure"]}
+{"k": "宝石・お土産・贈り物", "w": ["1309:jewelry", "1251:treasure"]}
 {"k": "語彙・言語", "w": ["1263:vocabulary", "984:tongue", "815:literature"]}
 {"k": "真実・証拠", "w": ["1254:truth", "868:proof", "767:evidence"]}
 {"k": "移民・見知らぬ人", "w": ["1305:immigrant", "1338:stranger", "882:resident"]}

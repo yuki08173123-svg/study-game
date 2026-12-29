@@ -21,7 +21,7 @@
 {"k": "少ない", "w": ["389:few", "285:little", "668:less"]}
 {"k": "幼い・若い・年下", "w": ["285:little", "299:young", "918:junior"]}
 {"k": "もう1つ・別の・ほかの・追加", "w": ["286:another", "291:different", "677:else", "348:extra", "358:more"]}
-{"k": "次の・隣の・近く", "w": ["287:next", "687:near", "666:nearby", "993:beside"]}
+{"k": "次の・隣の・近く", "w": ["287:next", "687:near", "666:nearby", "993:beside", "911:by"]}
 {"k": "あとで・次に", "w": ["287:next", "400:later", "362:after", "681:soon"]}
 {"k": "毎〜・それぞれ", "w": ["288:each", "335:daily", "921:everyday"]}
 {"k": "みんな・だれでも", "w": ["669:everyone", "288:each", "678:anyone", "386:someone"]}
@@ -131,12 +131,12 @@
 {"k": "あちこち・どこかに・どこでも", "w": ["376:around", "987:everywhere", "983:somewhere", "985:anywhere"]}
 {"k": "〜なしで・〜に反対", "w": ["381:without", "382:against", "691:instead"]}
 {"k": "〜の方へ・向かって・中へ", "w": ["984:toward", "363:into", "382:against", "969:ahead"]}
-{"k": "〜のそばに・もたれて・近く", "w": ["993:beside", "687:near", "382:against", "666:nearby", "676:along", "376:around"]}
+{"k": "〜のそばに・もたれて・近く", "w": ["993:beside", "687:near", "382:against", "666:nearby", "676:along", "376:around", "911:by"]}
 {"k": "今までに・一度・かつて", "w": ["384:ever", "396:once", "369:before", "391:already"]}
 {"k": "だれか", "w": ["386:someone", "678:anyone", "973:nobody"]}
 {"k": "離れて・遠く・外国", "w": ["387:away", "398:far", "933:abroad"]}
 {"k": "不在・欠席・からっぽ", "w": ["387:away", "952:absent", "663:empty"]}
-{"k": "〜まで・〜以来・ずっと", "w": ["388:until", "378:since"]}
+{"k": "〜まで・〜以来・ずっと", "w": ["388:until", "378:since", "911:by"]}
 {"k": "しかし・それでも・とにかく", "w": ["390:however", "370:still", "397:though", "394:yet", "977:anyway", "684:although"]}
 {"k": "一度・2回", "w": ["396:once", "978:twice"]}
 {"k": "いったん〜すると・もし", "w": ["396:once", "357:if"]}

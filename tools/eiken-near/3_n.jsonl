@@ -115,7 +115,7 @@
 {"k": "コーチ・指導者・教授", "w": ["209:coach", "215:leader", "231:professor"]}
 {"k": "話題・主題・テーマ", "w": ["210:subject", "558:topic", "180:title"]}
 {"k": "作家・書く人", "w": ["211:author", "496:writer", "783:reporter", "891:librarian"]}
-{"k": "宿泊・ホテル・ホームステイ", "w": ["212:hotel", "911:homestay", "511:apartment"]}
+{"k": "宿泊・ホテル・ホームステイ", "w": ["212:hotel", "511:apartment"]}
 {"k": "恐怖・危険・不安", "w": ["213:fear", "525:danger"]}
 {"k": "危険・緊急事態・困ったこと", "w": ["525:danger", "486:emergency", "269:trouble", "489:accident"]}
 {"k": "製品・品物・産物", "w": ["214:product", "533:item", "531:fruit"]}
@@ -245,7 +245,6 @@
 {"k": "学校・幼稚園・大学", "w": ["877:kindergarten", "126:university", "143:college"]}
 {"k": "平日・正午", "w": ["904:weekday", "220:weekend", "509:holiday"]}
 {"k": "汚染・環境・ごみ", "w": ["811:pollution", "814:garbage", "508:smoke"]}
-{"k": "家・故郷", "w": ["862:hometown", "911:homestay"]}
 {"k": "道具・用具", "w": ["535:tool", "798:instrument", "903:racket", "790:bat"]}
 {"k": "救助・緊急", "w": ["843:ambulance", "486:emergency", "900:firefighter"]}
 {"k": "にじ・雲・空", "w": ["839:rainbow", "572:cloud", "487:sky"]}
@@ -263,7 +262,7 @@
 {"k": "ガラス・鏡", "w": ["245:glass", "569:mirror"]}
 {"k": "条件・規則", "w": ["244:condition", "217:rule"]}
 {"k": "楽しみ・趣味・興味", "w": ["532:pleasure", "860:hobby", "62:interest"]}
-{"k": "住む家・建物", "w": ["511:apartment", "136:building", "911:homestay", "212:hotel"]}
+{"k": "住む家・建物", "w": ["511:apartment", "136:building", "212:hotel"]}
 {"k": "空港・搭乗口", "w": ["250:airport", "243:flight", "565:gate"]}
 {"k": "昼・時刻", "w": ["832:noon", "168:hour"]}
 {"k": "チップ・現金", "w": ["543:tip", "222:cash"]}

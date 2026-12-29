@@ -1,6 +1,6 @@
 {"k": "言いかえる・要約", "w": ["1:paraphrase", "863:condense", "484:render", "1259:abbreviate", "444:digest", "917:compress"]}
 {"k": "収容・宿泊", "w": ["2:accommodate", "1273:lodge", "873:reside"]}
-{"k": "適応・順応・同化", "w": ["2:accommodate", "86:conform", "821:assimilate", "910:integrate"]}
+{"k": "適応・順応・同化", "w": ["2:accommodate", "86:conform", "821:assimilate", "910:integrate", "1178:familiarize"]}
 {"k": "要望に応じる・満たす", "w": ["2:accommodate", "839:cater", "822:fulfill", "846:comply", "428:indulge"]}
 {"k": "和らげる・軽減・なだめる", "w": ["3:alleviate", "16:mitigate", "504:soothe", "508:subside", "878:dampen", "111:diminish", "898:dilute"]}
 {"k": "悪化・劣化", "w": ["4:deteriorate", "15:exacerbate", "806:aggravate", "883:degrade", "1310:decay", "133:erode"]}
@@ -224,7 +224,7 @@
 {"k": "解消・解散・終わらせる", "w": ["837:dissolve", "1326:terminate", "905:dismantle", "53:revoke", "117:dismiss"]}
 {"k": "再開・復活", "w": ["1299:resume", "1237:revive", "476:reclaim"]}
 {"k": "中断・止める", "w": ["834:disrupt", "1241:suspend", "1214:cease", "1320:stall", "1257:intercept"]}
-{"k": "移り歩く・さまよう", "w": ["1283:migrate", "1311:roam", "1236:haunt", "1239:hover"]}
+{"k": "移り歩く・さまよう", "w": ["1283:migrate", "1311:roam", "1236:haunt", "1239:hover", "1183:loiter"]}
 {"k": "導き出す・推論", "w": ["890:derive", "97:deduce", "29:extract"]}
 {"k": "支配・管理・統制", "w": ["850:dominate", "452:oversee", "802:administer", "1291:regulate", "445:manipulate", "412:occupy", "526:colonize", "1290:override"]}
 {"k": "浸す・湿らせる", "w": ["1243:immerse", "878:dampen"]}
@@ -245,3 +245,4 @@
 {"k": "刈り取る・収穫", "w": ["473:reap", "417:garner", "1302:cultivate"]}
 {"k": "飛び込む・突っ込む", "w": ["457:plunge", "1327:thrust", "1243:immerse", "23:embark"]}
 {"k": "転がる・ひっくり返る", "w": ["491:tumble", "432:collapse", "1292:overthrow", "483:stumble"]}
+{"k": "ぶらぶら・うろつく", "w": ["1183:loiter", "467:stroll", "1311:roam"]}

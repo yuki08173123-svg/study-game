@@ -13,7 +13,7 @@
 {"k": "思いつく・作り上げる・考え出す", "w": ["9:come up with ~", "105:figure out ~", "157:make up ~"]}
 {"k": "提案・話題に出す・指摘", "w": ["9:come up with ~", "80:bring up ~", "166:point out ~", "91:come up"]}
 {"k": "追いつく・遅れずについていく", "w": ["10:catch up with ~", "11:keep up with ~", "256:go after ~"]}
-{"k": "把握する・記録をつける・連絡", "w": ["11:keep up with ~", "285:keep track of ~", "10:catch up with ~", "216:write down ~", "50:be aware of ~"]}
+{"k": "把握する・記録をつける・連絡", "w": ["11:keep up with ~", "285:keep track of ~", "10:catch up with ~", "50:be aware of ~"]}
 {"k": "我慢する・耐える・乗り切る", "w": ["12:put up with ~", "188:stand for ~", "114:get through ~", "226:cope with ~", "113:get over ~", "131:hold on", "262:hold back ~"]}
 {"k": "仲よく・うまくやる", "w": ["13:get along with ~", "226:cope with ~", "215:work out", "257:go along with ~", "260:hang out"]}
 {"k": "使い果たす・不足・品切れ", "w": ["14:run out of ~", "48:be short of ~", "351:out of stock", "186:sold out", "98:do without ~"]}
@@ -22,12 +22,12 @@
 {"k": "〜によって・助けを借りて", "w": ["35:by means of ~", "359:with the help of ~", "348:thanks to ~", "29:be based on ~"]}
 {"k": "注意を払う・注目・心に留める", "w": ["18:pay attention to ~", "134:keep ~ in mind", "203:take ~ into account", "50:be aware of ~", "135:keep an eye on ~", "87:look out", "385:watch out"]}
 {"k": "覚える・暗記・記憶・思い出す", "w": ["34:learn ~ by heart", "134:keep ~ in mind", "235:remind A of B", "313:look back on ~", "81:bring back ~"]}
-{"k": "気をつける・用心・見張る", "w": ["87:look out", "385:watch out", "135:keep an eye on ~", "136:keep away from ~"]}
+{"k": "気をつける・用心・見張る", "w": ["87:look out", "385:watch out", "135:keep an eye on ~"]}
 {"k": "有名・よく知っている", "w": ["21:be known for ~", "24:be familiar with ~", "50:be aware of ~", "26:be filled with ~", "189:stand out"]}
 {"k": "慣れている・慣れる・詳しい", "w": ["37:be used to ~ing", "60:be accustomed to ~", "253:get used to ~", "24:be familiar with ~", "38:used to do"]}
 {"k": "よく〜した・いつも", "w": ["38:used to do", "274:as usual", "37:be used to ~ing"]}
 {"k": "いっぱい・満たす", "w": ["26:be filled with ~", "244:fill up ~", "106:fill in ~", "107:fill out ~"]}
-{"k": "記入する・書き留める", "w": ["106:fill in ~", "107:fill out ~", "216:write down ~", "285:keep track of ~"]}
+{"k": "記入する・書き留める", "w": ["106:fill in ~", "107:fill out ~", "285:keep track of ~"]}
 {"k": "提出する・配る", "w": ["125:hand in ~", "211:turn in ~", "117:give in", "126:hand out ~", "116:give away ~"]}
 {"k": "与える・供給する・提供する", "w": ["234:provide A with B", "252:supply A with B", "116:give away ~", "126:hand out ~"]}
 {"k": "手放す・あきらめる・やめる", "w": ["116:give away ~", "118:give up ~", "117:give in", "138:lay off ~", "82:call off ~", "98:do without ~"]}
@@ -36,9 +36,9 @@
 {"k": "引き起こす・つながる・もたらす", "w": ["79:bring about ~", "139:lead to ~", "173:result in ~", "225:contribute to ~", "179:set off", "174:result from ~", "40:be responsible for ~", "254:give birth to ~"]}
 {"k": "結果として・生じる", "w": ["173:result in ~", "174:result from ~", "267:as a result", "139:lead to ~", "209:turn out to be ~", "102:end up ~ing"]}
 {"k": "結局〜になる・〜と分かる", "w": ["102:end up ~ing", "209:turn out to be ~", "212:turn into ~", "264:after all", "283:in the long run", "173:result in ~"]}
-{"k": "結局・長い目で見れば・ついに", "w": ["264:after all", "283:in the long run", "277:at last", "102:end up ~ing", "364:sooner or later", "372:on the whole", "209:turn out to be ~"]}
+{"k": "結局・長い目で見れば・ついに", "w": ["264:after all", "283:in the long run", "277:at last", "102:end up ~ing", "364:sooner or later", "372:on the whole", "209:turn out to be ~", "136:at length"]}
 {"k": "現在・今のところ・今後", "w": ["27:at present", "345:so far", "302:from now on", "384:up to date"]}
-{"k": "今まで・しばらく・長い間", "w": ["345:so far", "59:for long", "299:for a while", "367:for good", "397:after a while"]}
+{"k": "今まで・しばらく・長い間", "w": ["345:so far", "59:for long", "299:for a while", "367:for good", "397:after a while", "136:at length"]}
 {"k": "しばらくして・やがて・いつか", "w": ["397:after a while", "315:in time", "364:sooner or later", "65:in a minute"]}
 {"k": "前に・向かい・隣・前方", "w": ["28:at the front of ~", "20:across from ~", "112:next to ~", "265:ahead of ~", "340:on top of ~"]}
 {"k": "先に・前もって", "w": ["265:ahead of ~", "306:in advance", "28:at the front of ~"]}
@@ -65,7 +65,7 @@
 {"k": "心配・不安・恐れて", "w": ["54:be anxious about ~", "55:be concerned about ~", "56:for fear of ~"]}
 {"k": "関心・関係・関わり", "w": ["55:be concerned about ~", "57:be involved in ~", "58:be related to ~", "356:regardless of ~"]}
 {"k": "逃れる・逃げる", "w": ["63:get away with ~", "109:get away from ~", "175:run away", "114:get through ~"]}
-{"k": "避ける・近づかない・離れる", "w": ["136:keep away from ~", "192:stay away from ~", "109:get away from ~", "63:get away with ~"]}
+{"k": "避ける・近づかない・離れる", "w": ["192:stay away from ~", "109:get away from ~", "63:get away with ~"]}
 {"k": "話す・相談する", "w": ["64:have a word with ~", "204:talk over ~", "110:get in touch with ~"]}
 {"k": "連絡を取る・便り", "w": ["110:get in touch with ~", "132:keep in touch with ~", "128:hear from ~", "129:hear of ~", "10:catch up with ~"]}
 {"k": "耳にする・連絡がある", "w": ["129:hear of ~", "128:hear from ~"]}
@@ -122,7 +122,7 @@
 {"k": "ねたみ・恋しく思う", "w": ["52:be jealous of ~", "144:long for ~"]}
 {"k": "一人で・独力で・自分で", "w": ["147:on one's own", "290:by oneself", "300:for oneself", "370:in person"]}
 {"k": "問題外・不可能・手の届かない", "w": ["148:out of the question", "350:out of reach", "349:out of control"]}
-{"k": "むだに・うまくいかない", "w": ["284:in vain", "124:go wrong"]}
+{"k": "むだに・うまくいかない", "w": ["284:in vain", "124:go wrong", "216:for nothing"]}
 {"k": "未定・手に負えない", "w": ["150:up in the air", "349:out of control"]}
 {"k": "意味が通じる・筋", "w": ["153:make sense", "378:take in ~"]}
 {"k": "必ず〜する・確かめる", "w": ["154:make sure", "386:without fail", "32:by all means", "247:for sure", "326:no doubt"]}
@@ -132,7 +132,7 @@
 {"k": "専攻する・専門にする", "w": ["158:major in ~", "238:specialize in ~"]}
 {"k": "一度に・次々に・連続して・順番に", "w": ["160:at a time", "342:one after another", "368:in a row", "327:in order", "200:take turns", "280:at once", "312:line up"]}
 {"k": "名づける・表す", "w": ["161:named after ~", "188:stand for ~"]}
-{"k": "支払う・返済・貯金", "w": ["163:pay for ~", "164:pay back ~", "355:pay off", "156:make up for ~", "376:save up"]}
+{"k": "支払う・返済・貯金", "w": ["164:pay back ~", "355:pay off", "156:make up for ~", "376:save up"]}
 {"k": "車で迎えに行く・見送る・呼びに行く", "w": ["165:pick up ~", "177:see ~ off", "83:call for ~", "240:drop off ~"]}
 {"k": "拾う・選ぶ・身につける", "w": ["165:pick up ~", "362:pick out ~", "380:take up ~"]}
 {"k": "責める・指摘", "w": ["242:blame A for B", "166:point out ~"]}
@@ -151,7 +151,7 @@
 {"k": "試着・試す", "w": ["207:try on ~", "387:work on ~"]}
 {"k": "すり減る・使い果たす", "w": ["214:wear out", "14:run out of ~"]}
 {"k": "運動・解決", "w": ["215:work out", "105:figure out ~"]}
-{"k": "防ぐ・守る・妨げる", "w": ["232:prevent A from ~ing", "233:protect A from B", "251:get in the way", "262:hold back ~", "136:keep away from ~"]}
+{"k": "防ぐ・守る・妨げる", "w": ["232:prevent A from ~ing", "233:protect A from B", "251:get in the way", "262:hold back ~"]}
 {"k": "じゃまになる・場所を空ける", "w": ["251:get in the way", "321:make room for ~"]}
 {"k": "貢献・役割・影響", "w": ["225:contribute to ~", "363:play a role in ~", "322:make a difference", "139:lead to ~"]}
 {"k": "まず・最初は", "w": ["245:first of all", "276:at first", "265:ahead of ~"]}
@@ -160,7 +160,7 @@
 {"k": "大部分・たいてい・一般に・概して", "w": ["249:for the most part", "308:in general", "372:on the whole", "382:to some extent", "274:as usual", "278:at least"]}
 {"k": "気分転換・ふだん", "w": ["246:for a change", "201:take a break"]}
 {"k": "追いかける・得ようとする", "w": ["256:go after ~", "144:long for ~", "11:keep up with ~", "261:head for ~"]}
-{"k": "さまざまな・たくさん", "w": ["258:a variety of ~", "259:a great deal of ~", "23:and so on"]}
+{"k": "さまざまな・たくさん", "w": ["258:a variety of ~", "259:a great deal of ~", "23:and so on", "163:plenty of ~"]}
 {"k": "など・たとえば・〜のような", "w": ["23:and so on", "296:for instance", "347:such as ~"]}
 {"k": "抑える・隠す・引き止める", "w": ["262:hold back ~", "232:prevent A from ~ing"]}
 {"k": "はるばる・ずっと・じゅうで", "w": ["263:all the way", "22:all over ~", "366:by far", "59:for long", "272:as far as ~"]}
@@ -168,7 +168,7 @@
 {"k": "〜する限り・〜しさえすれば", "w": ["272:as far as ~", "273:as long as ~", "382:to some extent"]}
 {"k": "いずれにしても・たとえ・関係なく", "w": ["279:in any case", "293:even if ~", "356:regardless of ~"]}
 {"k": "〜にもかかわらず・だけれども", "w": ["294:even though ~", "317:in spite of ~", "293:even if ~", "356:regardless of ~"]}
-{"k": "詳しく・特に", "w": ["281:in detail", "320:in particular"]}
+{"k": "詳しく・特に", "w": ["281:in detail", "320:in particular", "136:at length"]}
 {"k": "流行・最新・時代遅れ", "w": ["282:in fashion", "384:up to date", "343:out of date"]}
 {"k": "対照的に・一方で", "w": ["319:in contrast", "336:on the other hand", "223:compare A with B"]}
 {"k": "言いかえれば", "w": ["323:in other words", "69:in a word", "311:in short", "266:in a sense"]}
@@ -193,12 +193,13 @@
 {"k": "並ぶ・並べる・順番", "w": ["312:line up", "327:in order", "368:in a row", "200:take turns"]}
 {"k": "重要である・影響", "w": ["322:make a difference", "363:play a role in ~", "225:contribute to ~"]}
 {"k": "売り切れ・在庫切れ", "w": ["186:sold out", "351:out of stock", "14:run out of ~"]}
-{"k": "特売・無料", "w": ["339:on sale", "297:for free"]}
-{"k": "話題を変える・ところで", "w": ["289:by the way", "336:on the other hand", "279:in any case", "268:as a matter of fact"]}
+{"k": "特売・無料", "w": ["339:on sale", "297:for free", "216:for nothing"]}
+{"k": "話題を変える・ところで", "w": ["336:on the other hand", "279:in any case", "268:as a matter of fact"]}
 {"k": "順調・予定どおり", "w": ["327:in order", "333:on schedule", "71:in good shape"]}
 {"k": "〜するとすぐ・までに・間は", "w": ["269:as soon as ~", "291:by the time ~", "273:as long as ~"]}
 {"k": "学ぶ・身につける", "w": ["165:pick up ~", "34:learn ~ by heart", "378:take in ~"]}
 {"k": "自慢する・誇る", "w": ["181:show off ~", "19:be proud of ~"]}
 {"k": "疲れる・うんざり", "w": ["214:wear out", "213:be fed up with ~", "218:be sick of ~"]}
 {"k": "トラブルにあう", "w": ["44:be in trouble", "124:go wrong", "176:run into ~", "57:be involved in ~"]}
-{"k": "見つからない・見失う・離れる", "w": ["316:lose touch with ~", "109:get away from ~", "395:lose one's way", "136:keep away from ~"]}
+{"k": "見つからない・見失う・離れる", "w": ["316:lose touch with ~", "109:get away from ~", "395:lose one's way"]}
+{"k": "巻きこまれる・困る", "w": ["289:be caught in ~", "57:be involved in ~", "44:be in trouble", "176:run into ~"]}

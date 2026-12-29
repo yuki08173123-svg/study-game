@@ -32,7 +32,7 @@
 {"k": "軽く扱う・控えめに言う", "w": ["18:play down ~", "69:tone down ~", "363:water down ~", "94:gloss over ~", "254:skim over ~", "55:shrug off ~", "39:brush off ~", "351:touch on ~", "220:talk down to ~", "92:pass over ~"]}
 {"k": "気にしない・一蹴する・無視する", "w": ["55:shrug off ~", "39:brush off ~", "393:brush aside ~", "267:laugh off ~", "18:play down ~", "365:put aside ~", "372:set aside ~", "390:sit by", "92:pass over ~", "481:shake off ~", "77:write off ~"]}
 {"k": "ごまかす・もみ消す・取りつくろう", "w": ["94:gloss over ~", "285:cover up ~", "324:smooth over ~", "120:patch up ~", "341:get away with ~", "429:cover for ~"]}
-{"k": "強調する・宣伝する・ほめる", "w": ["287:play up ~", "448:talk up ~", "478:point out ~", "496:bring out ~"]}
+{"k": "強調する・宣伝する・ほめる", "w": ["287:play up ~", "448:talk up ~", "496:bring out ~"]}
 {"k": "最後には〜になる・結局", "w": ["19:wind up", "38:boil down to ~", "381:come down to ~", "203:amount to ~", "235:add up to ~", "34:pan out", "416:turn out", "86:play out", "230:come off", "269:lead up to ~"]}
 {"k": "終える・締めくくる", "w": ["19:wind up", "75:wrap up ~", "50:round out ~", "349:round off ~", "339:polish off ~", "74:wind down", "464:carry through ~", "404:pack up", "238:break off ~", "164:call off ~", "306:see through ~", "70:work through ~"]}
 {"k": "やり遂げる・成し遂げる", "w": ["129:pull off ~", "291:bring off ~", "175:follow through on ~", "185:go through with ~", "140:carry out ~", "464:carry through ~", "306:see through ~", "452:plow through ~", "373:chalk up ~", "339:polish off ~", "471:sail through ~", "400:push ahead with ~"]}
@@ -60,7 +60,7 @@
 {"k": "立ち向かう・対処する", "w": ["302:face up to ~", "309:stand up to ~", "210:contend with ~", "216:grapple with ~", "248:face off", "70:work through ~", "282:brace for ~"]}
 {"k": "読み取る・見抜く・見極める", "w": ["31:read into ~", "306:see through ~", "60:size up ~", "347:make out ~", "283:pick up on ~", "196:figure out ~", "338:sum up ~", "325:sound out ~"]}
 {"k": "理解する・分かる・気づく", "w": ["196:figure out ~", "72:catch on", "102:take in ~", "347:make out ~", "87:dawn on ~", "320:sink in", "283:pick up on ~", "306:see through ~", "333:get across ~", "31:read into ~"]}
-{"k": "理解させる・伝える・説明する", "w": ["333:get across ~", "406:put across ~", "59:pass on ~", "271:hand down ~", "63:spell out ~", "106:lay out ~", "152:account for ~", "253:walk A through ~", "174:fill A in on ~", "273:let A in on ~", "478:point out ~", "295:reach out to ~"]}
+{"k": "理解させる・伝える・説明する", "w": ["333:get across ~", "406:put across ~", "59:pass on ~", "271:hand down ~", "63:spell out ~", "106:lay out ~", "152:account for ~", "253:walk A through ~", "174:fill A in on ~", "273:let A in on ~", "295:reach out to ~"]}
 {"k": "説明する・詳しく述べる", "w": ["63:spell out ~", "106:lay out ~", "152:account for ~", "367:flesh out ~", "88:dwell on ~", "262:write up ~", "253:walk A through ~"]}
 {"k": "打ち明ける・漏らす・白状する", "w": ["81:own up to ~", "486:confide in ~", "273:let A in on ~", "40:give away ~", "35:let out ~", "329:blurt out ~", "240:tip A off", "307:open up", "474:tell on ~", "496:bring out ~", "174:fill A in on ~"]}
 {"k": "教える・知らせる", "w": ["174:fill A in on ~", "273:let A in on ~", "240:tip A off", "253:walk A through ~", "397:catch up on ~"]}
@@ -145,7 +145,7 @@
 {"k": "成長して〜になる・慣れる", "w": ["131:grow into ~", "461:ease into ~", "479:settle in", "207:take to ~", "288:fit in", "187:grow on ~"]}
 {"k": "なじむ・定着する", "w": ["479:settle in", "288:fit in", "312:set in", "320:sink in"]}
 {"k": "裏付ける・保証する・支える", "w": ["130:bear out ~", "421:back up ~", "480:vouch for ~", "135:answer for ~", "289:prop up ~", "323:point to ~", "315:stand up for ~"]}
-{"k": "示す・指摘する", "w": ["323:point to ~", "478:point out ~", "106:lay out ~", "496:bring out ~"]}
+{"k": "示す・指摘する", "w": ["323:point to ~", "106:lay out ~", "496:bring out ~"]}
 {"k": "手を広げる・分岐する", "w": ["136:branch out", "432:branch off"]}
 {"k": "実行する・行う", "w": ["140:carry out ~", "175:follow through on ~", "185:go through with ~", "266:act on ~", "400:push ahead with ~"]}
 {"k": "導入する・発売する", "w": ["297:roll out ~", "450:phase in ~", "496:bring out ~", "356:usher in ~"]}
@@ -209,3 +209,4 @@
 {"k": "孤立・仲間外れ・除外", "w": ["484:cut off ~", "490:leave out ~", "264:single out ~"]}
 {"k": "持ちこたえる・長くもつ", "w": ["103:hold out", "26:drag on", "37:bear up", "90:get by"]}
 {"k": "逃げ出す・離脱する", "w": ["446:break out", "425:break away from ~", "341:get away with ~", "392:slip away", "437:make off with ~"]}
+{"k": "非難する・恨む", "w": ["478:hold A against B", "104:lash out at ~", "125:tear into ~", "249:lay into ~"]}

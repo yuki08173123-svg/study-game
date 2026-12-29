@@ -181,7 +181,7 @@
 {"k": "現象・感覚・光景", "w": ["559:phenomenon", "1411:spectacle", "1346:sensation"]}
 {"k": "過失・見落とし・うっかりミス", "w": ["560:negligence", "576:oversight", "1392:lapse"]}
 {"k": "監督・監視・精査", "w": ["576:oversight", "673:surveillance", "648:scrutiny", "1438:audit"]}
-{"k": "調査・検査・点検", "w": ["1435:inquiry", "648:scrutiny", "1438:audit", "607:poll", "1451:census", "1289:checkup", "886:autopsy"]}
+{"k": "調査・検査・点検", "w": ["1435:inquiry", "648:scrutiny", "1438:audit", "607:poll", "1451:census", "1289:checkup", "886:autopsy", "1181:inspection"]}
 {"k": "郷愁・感情・愛着", "w": ["561:nostalgia", "650:sentiment"]}
 {"k": "感情・感覚・認識", "w": ["650:sentiment", "1346:sensation", "582:perception", "272:intuition"]}
 {"k": "執着・固定観念", "w": ["567:obsession", "1355:stereotype", "262:impulse"]}
@@ -224,7 +224,7 @@
 {"k": "引換券・しるし", "w": ["925:voucher", "1378:token"]}
 {"k": "離職率・入れ替わり・循環", "w": ["946:turnover", "1454:circulation"]}
 {"k": "循環・流通・普及", "w": ["1454:circulation", "603:prevalence", "1026:transit"]}
-{"k": "輸送・移動・小旅行", "w": ["1026:transit", "1363:excursion", "1439:aviation"]}
+{"k": "輸送・移動・小旅行", "w": ["1026:transit", "1363:excursion", "1439:aviation", "1179:itinerary"]}
 {"k": "退役軍人・専門家・熟練者", "w": ["951:veteran", "996:practitioner"]}
 {"k": "美徳・道徳・長所", "w": ["955:virtue", "269:integrity", "1020:asset", "1379:humility"]}
 {"k": "悪徳・汚職・悪意", "w": ["1416:vice", "1464:corruption", "544:malice"]}
@@ -281,7 +281,7 @@
 {"k": "擁護・正当化", "w": ["1424:advocacy", "1390:justification"]}
 {"k": "直後・結果", "w": ["1425:aftermath", "565:consequence"]}
 {"k": "委員会・局・代表団", "w": ["1459:commission", "553:bureau", "194:delegation", "1473:jury"]}
-{"k": "会計監査・国勢調査", "w": ["1438:audit", "1451:census"]}
+{"k": "会計監査・国勢調査", "w": ["1438:audit", "1451:census", "1181:inspection"]}
 {"k": "畏敬・不安・恐れ", "w": ["1440:awe", "152:apprehension"]}
 {"k": "戦場・競技場", "w": ["1444:battlefield", "1434:arena"]}
 {"k": "急成長・急増・繁栄", "w": ["1447:boom", "609:prosperity", "554:momentum", "1008:resurgence"]}

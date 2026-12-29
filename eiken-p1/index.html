@@ -476,10 +476,10 @@ body.timing .ov{top:var(--sbh,52px);padding-top:8px}
 
 <div id="print"></div>
 
-<script src="words.js?v=3"></script>
-<script src="idioms.js?v=4"></script>
+<script src="words.js?v=4"></script>
+<script src="idioms.js?v=5"></script>
 <script src="../common/eiken-exam.js?v=1"></script>
-<script src="near.js?v=22"></script>
+<script src="near.js?v=25"></script>
 <script>
 'use strict';
 /* HSYNC BEGIN ─────────────────────────────────────────────
@@ -919,7 +919,7 @@ const HSync = (function(){
 /* HSYNC END */
 
 
-const VER = 24;
+const VER = 25;
 /* ===================== 使う人（兄弟で1台） =====================
    1人目は今までの保存場所のまま（記録はそのまま残る）。2人目からは保存の名前のうしろに「__id」をつけて分ける。
    切りかえたらページを読みなおす。レベル・仕分け・計画・記録・タイマーはすべて人ごと。 */
@@ -1013,6 +1013,12 @@ function fmtSec(t){ t = Math.round(t); const m = Math.floor(t/60), s = t%60; ret
 function clock(t){ t = Math.floor(t); return Math.floor(t/60) + ':' + String(t%60).padStart(2,'0'); }
 
 /* ===================== 保存 ===================== */
+/* 語を同じ番号で入れかえたとき、その番号に残っている前の語の記録を1度だけ消す（S.sw＝何回目の入れかえまで済んだか・tools/eiken-swap-patch.py） */
+const SWAPS = [{w:[397,790,1177,1178,1180,1182,1183,1184],i:[477]}];
+function swapOld(s, b){
+  if((+s.sw || 0) < SWAPS.length){ SWAPS.slice(+s.sw || 0).forEach(x => x[b].forEach(i => { if(s.w) delete s.w[i]; })); s.sw = SWAPS.length; }
+  return s;
+}
 let S;
 function blank(){ return { v:1, start: today(), cfg:{ dir:'w2m', voice:true, rate:1, pitch:1.1, voiceName:'', voiceMode:'ai', aRate:1, studyMin: IDIOM ? 20 : 30, laps: 8, autoSpk:true, chunk:20 }, w:{}, days:{}, parts:{}, tests:[], study:[], timer:null, xp:0, xpDay:{}, guideSeen:false }; }
 function load(){
@@ -1021,6 +1027,7 @@ function load(){
   S.cfg = { ...b.cfg, ...(S.cfg||{}) };
   S.study = S.study || []; S.timer = S.timer || null;
   S.w = S.w || {}; S.days = S.days || {}; S.tests = S.tests || []; S.start = S.start || b.start;
+  swapOld(S, BOOK);
   S.xpDay = S.xpDay || {};
   let c = null; try{ c = JSON.parse(localStorage.getItem(COMMON)); }catch(e){}
   if(c){ S.xp = c.xp || 0; S.xpDay = c.xpDay || {}; S.guideSeen = !!c.guideSeen; S.ftOpen = !!c.ftOpen; S.exAud = c.exAud || 'btn'; S.hideLv = !!c.hideLv; }
@@ -2653,7 +2660,8 @@ function eikenMerge(k, lr, rr, remNewer){
   const xpOut = (o) => { o.xp = Math.max(nw.xp || 0, od.xp || 0);
     o.xpDay = { ...(od.xpDay || {}) }; Object.entries(nw.xpDay || {}).forEach(([d, v]) => { o.xpDay[d] = Math.max(o.xpDay[d] || 0, v); });
     o.guideSeen = !!(nw.guideSeen || od.guideSeen); return o; };
-  if(!/_(w|i)_v3/.test(k)) return JSON.stringify(xpOut({ ...od, ...nw }));      // レベル（COMMON）
+  if(!/_(w|i)_v\d/.test(k)) return JSON.stringify(xpOut({ ...od, ...nw }));      // レベル（COMMON）
+  const bk = /_i_v\d/.test(k) ? 'i' : 'w'; swapOld(a, bk); swapOld(b, bk);
   if((a.resetAt || 0) !== (b.resetAt || 0)) return JSON.stringify(xpOut({ ...((a.resetAt || 0) > (b.resetAt || 0) ? a : b) }));
   const out = { ...od, ...nw };
   const cnt = x => x ? (x.c || 0) + (x.x || 0) + (x.ex ? .5 : 0) + (x.srt ? .5 : 0) : -1;

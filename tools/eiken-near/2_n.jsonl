@@ -132,7 +132,7 @@
 {"k": "がけ・地形・景色", "w": ["275:cliff", "729:landscape", "1257:horizon"]}
 {"k": "選択肢・代わり・例外", "w": ["277:alternative", "278:exception", "842:preference"]}
 {"k": "拡大・膨張・増加", "w": ["279:expansion", "687:inflation"]}
-{"k": "犯罪・罪・暴力", "w": ["281:crime", "735:guilt", "1161:violence", "686:fault"]}
+{"k": "犯罪・罪・暴力", "w": ["281:crime", "735:guilt", "1161:violence", "686:fault", "588:murder"]}
 {"k": "罰・罰金", "w": ["803:punishment", "1294:penalty"]}
 {"k": "承認・許可・賛成", "w": ["283:approval", "766:permission", "354:admission", "788:confirmation", "691:consensus", "693:agreement", "1179:authority"]}
 {"k": "必要条件・資格・条件", "w": ["284:requirement", "285:qualification", "1170:standard", "264:obligation"]}

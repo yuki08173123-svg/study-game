@@ -1,15 +1,15 @@
 {"k": "社交的・友好的", "w": ["274:outgoing", "770:cordial"]}
-{"k": "率直な", "w": ["298:candid", "337:blunt", "274:outgoing", "1109:straightforward", "1131:forthcoming", "356:explicit", "398:candidly", "399:bluntly", "1599:sincerely"]}
+{"k": "率直な", "w": ["298:candid", "337:blunt", "274:outgoing", "1109:straightforward", "1131:forthcoming", "356:explicit", "399:bluntly", "1599:sincerely"]}
 {"k": "革新的・独創的", "w": ["275:innovative", "1097:ingenious", "1125:radical", "718:unprecedented"]}
 {"k": "予定・来たるべき・期限", "w": ["276:due", "1131:forthcoming", "1530:overdue", "287:imminent", "1152:subsequent"]}
 {"k": "時代遅れ・古くさい", "w": ["277:obsolete", "713:medieval", "929:stale", "1111:primitive", "1475:conventional"]}
 {"k": "もうかる・有益・価値", "w": ["278:lucrative", "1127:beneficial", "1133:worthwhile", "1506:informative", "676:invaluable"]}
 {"k": "仮の・一時的・暫定", "w": ["279:tentative", "697:provisional", "694:preliminary", "715:transient", "386:temporarily", "375:tentatively", "1088:hypothetical"]}
-{"k": "仮に・仮定の", "w": ["375:tentatively", "1178:hypothetically", "1088:hypothetical", "279:tentative", "697:provisional", "787:supposedly"]}
+{"k": "仮に・仮定の", "w": ["375:tentatively", "1088:hypothetical", "279:tentative", "697:provisional", "787:supposedly"]}
 {"k": "ためらい・気が進まない・しぶしぶ", "w": ["279:tentative", "1525:hesitant", "338:reluctant", "374:reluctantly", "375:tentatively"]}
 {"k": "長期・長引く・慢性", "w": ["280:long-term", "1559:prolonged", "760:chronic", "1118:persistent", "1581:chronically", "1530:overdue"]}
 {"k": "避けられない・必然・必ず", "w": ["281:inevitable", "384:inevitably", "1583:invariably", "365:imperative"]}
-{"k": "全体的・包括的・総合", "w": ["283:overall", "1480:comprehensive", "743:collective", "675:universal", "1185:comprehensively", "1593:collectively", "1511:exhaustive", "1486:extensive"]}
+{"k": "全体的・包括的・総合", "w": ["283:overall", "1480:comprehensive", "743:collective", "675:universal", "1593:collectively", "1511:exhaustive", "1486:extensive"]}
 {"k": "広く行き渡った・蔓延", "w": ["284:prevalent", "1532:widespread", "1558:prevailing", "1554:pervasive", "699:rampant", "716:ubiquitous", "675:universal", "1486:extensive", "1505:endemic"]}
 {"k": "優勢・支配的", "w": ["1509:dominant", "1558:prevailing", "390:predominantly", "284:prevalent"]}
 {"k": "実行可能・現実的", "w": ["285:feasible", "720:viable", "691:pragmatic", "291:plausible"]}
@@ -24,7 +24,7 @@
 {"k": "疑わしい・懐疑的", "w": ["293:dubious", "727:skeptical", "1153:questionable", "1091:problematic", "758:alleged", "1077:cynical"]}
 {"k": "多才・有能・熟達", "w": ["294:versatile", "728:competent", "696:proficient"]}
 {"k": "多様な・異なった", "w": ["366:diverse", "1162:distinct", "294:versatile"]}
-{"k": "雄弁・言葉", "w": ["295:eloquent", "1183:eloquently", "1080:verbal"]}
+{"k": "雄弁・言葉", "w": ["295:eloquent", "1080:verbal"]}
 {"k": "裕福・繁栄", "w": ["296:affluent", "748:prosperous", "278:lucrative"]}
 {"k": "豊富・十分", "w": ["296:affluent", "333:ample", "732:abundant", "726:adequate", "1486:extensive", "1596:sufficiently", "379:adequately", "703:substantial"]}
 {"k": "危険・有害", "w": ["297:hazardous", "306:lethal", "730:detrimental", "331:adverse", "685:deadly", "1100:invasive"]}
@@ -32,7 +32,7 @@
 {"k": "不利な・不利に", "w": ["331:adverse", "730:detrimental", "1196:adversely"]}
 {"k": "勤勉・真剣・熱心", "w": ["299:diligent", "1081:earnest", "1483:conscientious", "1170:avid", "1555:keen", "347:devout", "395:diligently"]}
 {"k": "まじめ・良心的・倫理的", "w": ["1081:earnest", "1483:conscientious", "1150:ethical", "754:sober"]}
-{"k": "徹底的・入念", "w": ["326:thorough", "1511:exhaustive", "299:diligent", "1480:comprehensive", "389:thoroughly", "700:rigorous", "351:drastic", "1185:comprehensively", "1483:conscientious"]}
+{"k": "徹底的・入念", "w": ["326:thorough", "1511:exhaustive", "299:diligent", "1480:comprehensive", "389:thoroughly", "700:rigorous", "351:drastic", "1483:conscientious"]}
 {"k": "邪悪・悪意・不吉", "w": ["300:evil", "1107:malicious", "1507:sinister", "1565:vicious", "684:ominous"]}
 {"k": "残忍・無慈悲・どう猛", "w": ["704:ruthless", "705:brutal", "744:savage", "751:relentless", "1516:ferocious", "765:fierce", "1565:vicious"]}
 {"k": "激しい・猛烈", "w": ["765:fierce", "1516:ferocious", "692:furious", "722:vigorous", "1565:vicious", "744:savage", "323:turbulent", "376:vigorously", "1567:acute"]}
@@ -102,12 +102,12 @@
 {"k": "独断的・傲慢・押しつけ", "w": ["334:arbitrary", "761:arrogant", "1099:intrusive", "1244:insistent", "1550:oppressive"]}
 {"k": "自律・自治", "w": ["335:autonomous", "1076:voluntary"]}
 {"k": "遠慮のない・ぶっきらぼう", "w": ["337:blunt", "399:bluntly", "391:abruptly"]}
-{"k": "首尾一貫・筋の通った", "w": ["339:coherent", "755:consistent", "749:rational", "1184:coherently", "1584:consistently"]}
+{"k": "首尾一貫・筋の通った", "w": ["339:coherent", "755:consistent", "749:rational", "1584:consistently"]}
 {"k": "矛盾・支離滅裂・両立しない", "w": ["1095:inconsistent", "1094:incompatible", "1528:incoherent"]}
 {"k": "両立・互換・匹敵・同等", "w": ["340:compatible", "706:comparable", "1083:equivalent", "755:consistent"]}
 {"k": "気まずい・不器用・無能", "w": ["341:awkward", "1544:clumsy", "1529:incompetent", "1563:sloppy"]}
 {"k": "扱いにくい・問題のある", "w": ["341:awkward", "1091:problematic", "1153:questionable", "1485:contentious"]}
-{"k": "簡潔・短縮", "w": ["342:concise", "1255:abridged", "1181:concisely"]}
+{"k": "簡潔・短縮", "w": ["342:concise", "1255:abridged"]}
 {"k": "極めて重要・決定的・必須", "w": ["343:crucial", "349:vital", "1557:pivotal", "1117:paramount", "729:decisive", "365:imperative", "724:indispensable"]}
 {"k": "不可欠・必要", "w": ["724:indispensable", "365:imperative", "349:vital", "1526:mandatory", "1082:compulsory"]}
 {"k": "決定的な・致命的な", "w": ["729:decisive", "360:fatal", "343:crucial", "1557:pivotal"]}
@@ -142,7 +142,7 @@
 {"k": "〜とされる・報道・たぶん", "w": ["392:allegedly", "393:reportedly", "787:supposedly", "758:alleged", "771:presumably", "1173:seemingly"]}
 {"k": "おそらく・見たところ", "w": ["771:presumably", "1174:arguably", "1173:seemingly", "787:supposedly", "714:apparent"]}
 {"k": "大いに・大幅に・深く", "w": ["790:vastly", "788:profoundly", "396:drastically"]}
-{"k": "心から・率直に・本当に", "w": ["1599:sincerely", "1598:genuinely", "398:candidly", "1600:literally"]}
+{"k": "心から・率直に・本当に", "w": ["1599:sincerely", "1598:genuinely", "1600:literally"]}
 {"k": "心からの・誠実", "w": ["770:cordial", "1098:genuine", "1081:earnest", "1599:sincerely"]}
 {"k": "深い・重大・深刻", "w": ["1120:profound", "1567:acute", "788:profoundly", "343:crucial"]}
 {"k": "複雑・精巧・高度", "w": ["674:intricate", "1145:sophisticated"]}
@@ -163,7 +163,7 @@
 {"k": "代わり・補足", "w": ["702:alternate", "1154:supplementary"]}
 {"k": "離れられない・頼る", "w": ["717:inseparable", "1128:reliant"]}
 {"k": "前例のない・記念碑的", "w": ["718:unprecedented", "1547:monumental"]}
-{"k": "曖昧・ぼんやり・抽象的", "w": ["719:vague", "725:ambiguous", "1180:vaguely", "1179:ambiguously", "1112:opaque", "1498:abstract", "1580:indefinitely"]}
+{"k": "曖昧・ぼんやり・抽象的", "w": ["719:vague", "725:ambiguous", "1180:vaguely", "1112:opaque", "1498:abstract", "1580:indefinitely"]}
 {"k": "衝撃・壊滅・破壊的", "w": ["731:devastating", "1501:disruptive", "730:detrimental"]}
 {"k": "資格・適切", "w": ["733:eligible", "728:competent", "726:adequate", "1113:optimal"]}
 {"k": "独占的・排他・選択的", "w": ["736:exclusive", "1141:selective"]}
@@ -176,7 +176,7 @@
 {"k": "不安・おびえ・臆病", "w": ["759:apprehensive", "931:cowardly", "328:wary", "1525:hesitant"]}
 {"k": "説得力・魅力・刺激", "w": ["768:compelling", "1539:irresistible", "1124:provocative", "690:potent"]}
 {"k": "機密・ひそか・匿名", "w": ["769:confidential", "1115:covert", "766:anonymous", "348:discreet"]}
-{"k": "表面的・うわべ", "w": ["711:superficial", "791:superficially", "1173:seemingly", "714:apparent"]}
+{"k": "表面的・うわべ", "w": ["711:superficial", "1173:seemingly", "714:apparent"]}
 {"k": "微妙に・わずか", "w": ["792:subtly", "1514:subtle"]}
 {"k": "その後・続いて・それに応じて・それによって", "w": ["799:subsequently", "798:accordingly", "1172:thereby", "1152:subsequent", "1187:ultimately"]}
 {"k": "連続・累積", "w": ["1484:consecutive", "1487:cumulative", "301:incessant", "1553:perpetual"]}
@@ -199,10 +199,10 @@
 {"k": "野良・飼いならされた", "w": ["1169:stray", "1520:tame", "314:domestic"]}
 {"k": "落ち着いた・円熟", "w": ["1190:mellow", "1490:ripe", "754:sober", "752:serene"]}
 {"k": "熟した・豊か", "w": ["1490:ripe", "1190:mellow", "286:fertile"]}
-{"k": "体系的・組織的・厳密に", "w": ["1195:systematically", "1185:comprehensively", "1188:rigorously", "389:thoroughly", "1184:coherently"]}
+{"k": "体系的・組織的・厳密に", "w": ["1195:systematically", "1188:rigorously", "389:thoroughly"]}
 {"k": "好意的・有利", "w": ["1197:favorably", "1127:beneficial", "770:cordial"]}
 {"k": "現職・責務", "w": ["979:incumbent", "695:binding"]}
-{"k": "非現実的・架空", "w": ["1205:impractical", "1088:hypothetical", "1518:fictitious", "1498:abstract"]}
+{"k": "非現実的・架空", "w": ["1205:impractical", "1088:hypothetical", "1518:fictitious", "1498:abstract", "1184:idealistic"]}
 {"k": "欠陥・不足", "w": ["1493:defective", "1494:deficient", "1075:invalid"]}
 {"k": "無慈悲・容赦ない・抑圧", "w": ["751:relentless", "1550:oppressive", "1566:harsh", "704:ruthless", "289:stringent"]}
 {"k": "有益・情報", "w": ["1506:informative", "1127:beneficial", "1133:worthwhile"]}
@@ -263,3 +263,4 @@
 {"k": "すばらしい・すごい", "w": ["708:tremendous", "1084:formidable", "321:outstanding", "1541:admirable", "1547:monumental"]}
 {"k": "独裁・支配・横柄", "w": ["761:arrogant", "1509:dominant", "1550:oppressive"]}
 {"k": "一般的・普通", "w": ["1475:conventional", "1558:prevailing", "284:prevalent", "679:mediocre", "682:mundane"]}
+{"k": "不安・気がかり・上の空", "w": ["398:preoccupied", "759:apprehensive"]}

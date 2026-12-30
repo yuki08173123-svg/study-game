@@ -7,8 +7,8 @@
 <title>計画マップ シンプル</title>
 <meta name="theme-color" content="#F3F3F0">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon-v1.png">
-<link rel="icon" href="icon-192-v1.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
+<link rel="icon" href="icon-192-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="計画シンプル">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,7 +150,7 @@ ol.how{margin:0;padding-left:1.4em} ol.how li{margin:6px 0}
 <body>
 
 <header class="top">
-  <h1><img src="icon-192-v1.png" alt=""><span>計画マップ</span></h1>
+  <h1><img src="icon-192-v2.png" alt=""><span>計画マップ</span></h1>
   <button data-users-tag hidden></button>
   <button class="iconbtn" id="btnHow" aria-label="使い方">？</button>
   <button class="iconbtn" id="btnSet" aria-label="設定">⚙︎<i class="dot" id="setDot" hidden></i></button>
@@ -682,7 +682,7 @@ const HSync = (function(){
 /* HSYNC END */
 </script>
 <script>
-const VER = 3;
+const VER = 4;
 const KEY = 'keikaku-v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
